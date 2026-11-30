@@ -1,75 +1,42 @@
-name: Bug report
-description: Something is broken or acts wrong.
-labels: [bug]
+name: Segnalazione bug
+description: Segnala un problema di III Beta.
 body:
-  - type: markdown
-    attributes:
-      value: |
-        **One bug per issue.** Found more than one? Open a new issue for each.
-  - type: dropdown
-    id: game
-    attributes:
-      label: Game
-      description: Pick each game the bug shows up in.
-      multiple: true
-      options:
-        - GTA III
-        - GTA Vice City
-        - GTA Liberty City Stories
-    validations:
-      required: true
-  - type: dropdown
-    id: platform
-    attributes:
-      label: Platform
-      multiple: true
-      options:
-        - Windows
-        - Linux
-        - Other
-    validations:
-      required: true
-  - type: dropdown
+  - type: input
     id: version
     attributes:
-      label: Version
-      description: Check VERSION.txt in your game folder.
-      multiple: true
-      options:
-        - nightly-2026-11-26
-        - nightly-2026-11-25
-        - nightly-2026-11-24
-        - nightly-2026-11-23
-        - nightly-2026-11-22
-        - nightly-2026-11-21
-        - nightly-2026-11-20
-        - nightly-2026-10-29
-        - nightly-2026-09-01
-        - nightly-2026-08-31
-        - Older than nightly-2026-08-31
-        - Built from source
+      label: Versione o commit
     validations:
       required: true
-  - type: textarea
-    id: bug
+  - type: input
+    id: system
     attributes:
-      label: What happens
+      label: Sistema operativo e hardware
+    validations:
+      required: true
+  - type: dropdown
+    id: beta
+    attributes:
+      label: Modalità III Beta
+      options:
+        - Beta On
+        - Beta Off
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to repeat the bug
-      placeholder: |
-        1. Start a new game
-        2. ...
+      label: Passaggi per riprodurre il problema
+      description: Indica anche eventuali mod esterne e se accade con una nuova partita.
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: What should happen
+      label: Risultato atteso e risultato osservato
+    validations:
+      required: true
   - type: textarea
-    id: media
+    id: logs
     attributes:
-      label: Screenshots, videos or logs
+      label: Log e immagini
+      description: Rimuovi percorsi personali e non allegare dati del gioco.

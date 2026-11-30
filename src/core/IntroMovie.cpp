@@ -7,6 +7,9 @@
 #include "Pad.h"
 #include "ControllerConfig.h"
 #include "Frontend.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #include <stddef.h>
 #include <stdio.h>
@@ -165,7 +168,12 @@ OnVideo(plm_t *plm, plm_frame_t *frame, void *user)
 static bool
 Open(const char *path)
 {
-	FILE *file = fcaseopen(path, "rb");
+	const char *moviePath = path;
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	char resourcePath[260];
+	moviePath = Re3ResourcePath(path, resourcePath, sizeof(resourcePath));
+#endif
+	FILE *file = fcaseopen(moviePath, "rb");
 	if(file == nil){
 		debug("Intro movie %s not found\n", path);
 		return false;

@@ -1,4 +1,7 @@
 #include "common.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #include "RwHelper.h"
 #include "PlayerPed.h"
@@ -1310,11 +1313,35 @@ CPlayerPed::ProcessControl(void)
 		else
 			bTryingToReachDryLand = false;
 	}
+	// The look-behind action changes only the camera, on keyboard and controller.
+	if (CPad::GetPad(0)->GetLookBehindForPed() && !bInVehicle)
+		ClearLookFlag();
 	CPed::ProcessControl();
 	if (bWasPostponed)
 		return;
 
 	CPad *padUsed = CPad::GetPad(0);
+	// The beta-style taunt reuses the game's middle-finger animation and hand.
+	if (
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+        Re3BetaEnabled() &&
+#endif
+        padUsed && padUsed->BurpJustDown() && m_nPedState == PED_IDLE &&
+		!bInVehicle && bIsStanding && !bIsInTheAir && !bIsLanding &&
+		!bIsAimingGun && !bIsRestoringGun && !m_pPointGunAt &&
+		GetWeapon()->m_eWeaponType == WEAPONTYPE_UNARMED &&
+		m_nMoveState == PEDMOVE_STILL && !padUsed->GetPedWalkLeftRight() &&
+		!padUsed->GetPedWalkUpDown() && !padUsed->GetTarget() && !padUsed->GetWeapon() &&
+		!RpAnimBlendClumpGetFirstAssociation(GetClump(), ASSOC_BLOCK) &&
+		!RpAnimBlendClumpGetAssociation(GetClump(), ANIM_STD_PARTIAL_FUCKU)) {
+		CAnimBlendAssociation *taunt = CAnimManager::BlendAnimation(
+			GetClump(), ASSOCGRP_STD, ANIM_STD_PARTIAL_FUCKU, 4.0f);
+		if (taunt) {
+			taunt->flags |= ASSOC_FADEOUTWHENDONE | ASSOC_DELETEFADEDOUT;
+			taunt->SetDeleteCallback(FinishFuckUCB, this);
+			AddWeaponModel(MI_FINGERS);
+		}
+	}
 	m_pWanted->Update();
 	CEntity::PruneReferences();
 
@@ -1383,6 +1410,15 @@ CPlayerPed::ProcessControl(void)
 		case PED_ATTACK:
 		case PED_FIGHT:
 		case PED_AIM_GUN:
+			// Looking back is a camera action: keep Claude in his current heading.
+			if (padUsed && padUsed->GetLookBehindForPed() && !bInVehicle && bIsStanding &&
+			    !bIsInTheAir && (m_nPedState == PED_IDLE || m_nPedState == PED_NONE)) {
+				m_fRotationDest = m_fRotationCur;
+				m_fMoveSpeed = 0.0f;
+				m_nMoveState = PEDMOVE_STILL;
+				CAnimManager::BlendAnimation(GetClump(), m_animGroup, ANIM_STD_IDLE, 8.0f);
+				break;
+			}
 			if (!RpAnimBlendClumpGetFirstAssociation(GetClump(), ASSOC_BLOCK)) {
 				if (TheCamera.Cams[0].Using3rdPersonMouseCam()
 #ifdef FREE_CAM
@@ -1492,7 +1528,8 @@ CPlayerPed::ProcessControl(void)
 	ProcessAnimGroups();
 	if (padUsed) {
 		if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_FOLLOWPED
-			&& TheCamera.Cams[TheCamera.ActiveCam].DirectionWasLooking == LOOKING_BEHIND) {
+			&& TheCamera.Cams[TheCamera.ActiveCam].DirectionWasLooking == LOOKING_BEHIND
+			&& !padUsed->GetLookBehindForPed()) {
 
 			m_lookTimer = 0;
 			float camAngle = CGeneral::LimitRadianAngle(TheCamera.Cams[TheCamera.ActiveCam].Front.Heading());

@@ -13,6 +13,11 @@
 
 #include <regstr.h>
 #include <shlobj.h>
+#ifdef LIBRW
+#include <shobjidl.h>
+#include <string>
+#include "Re3Paths.h"
+#endif
 
 #include <dbt.h>
 
@@ -41,6 +46,7 @@
 #include <tchar.h>
 #endif /* (defined(_MSC_VER)) */
 #include <stdio.h>
+#include <wchar.h>
 #include "rwcore.h"
 #include "resource.h"
 #include "skeleton.h"
@@ -193,7 +199,14 @@ const char *_psGetUserFilesFolder()
 	return szUserFiles;
 #else
 	static CHAR szUserFiles[256];
+#ifdef LIBRW
+	char resourcePath[MAX_PATH];
+	const char *marker = "DATA\\RE3BETA-DARKEL";
+	const char *darkel = Re3ResourcePath(marker, resourcePath, sizeof(resourcePath));
+	strcpy(szUserFiles, darkel != marker ? "userfiles-darkel" : "userfiles");
+#else
 	strcpy(szUserFiles, "userfiles");
+#endif
 	_psCreateFolder(szUserFiles);
 	return szUserFiles;
 #endif
@@ -279,6 +292,8 @@ psTimer(void)
 void
 psMouseSetPos(RwV2d *pos)
 {
+	if (!IsForegroundApp())
+		return;
 	POINT point;
 
 	point.x = (RwInt32) pos->x;
@@ -893,15 +908,41 @@ MainWndProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
 	{
 		case WM_SETCURSOR:
 		{
-			ShowCursor(FALSE);
-			
-			SetCursor(nil);
-			
-			break; // is this correct ?
+			if (IsForegroundApp() && LOWORD(lParam) == HTCLIENT) {
+				SetCursor(nil);
+				return TRUE;
+			}
+			break;
+		}
+
+		case WM_ACTIVATE:
+		case WM_KILLFOCUS:
+		case WM_CANCELMODE:
+		{
+			if (message != WM_ACTIVATE || LOWORD(wParam) == WA_INACTIVE) {
+				ForegroundApp = FALSE;
+				ClipCursor(nil);
+				if (GetCapture() == window) ReleaseCapture();
+				while (ShowCursor(TRUE) < 0) {}
+				SetCursor(LoadCursor(nil, IDC_ARROW));
+				if (PSGLOBAL(mouse)) PSGLOBAL(mouse)->Unacquire();
+				CPad::GetPad(0)->Clear(false);
+				CPad::GetPad(1)->Clear(false);
+				RsEventHandler(rsACTIVATE, (void *)FALSE);
+			}
+			break;
 		}
 		
 		case WM_SIZE:
 		{
+			if (wParam == SIZE_MINIMIZED) {
+				ForegroundApp = FALSE;
+				ClipCursor(nil);
+				if (GetCapture() == window) ReleaseCapture();
+				while (ShowCursor(TRUE) < 0) {}
+				if (PSGLOBAL(mouse)) PSGLOBAL(mouse)->Unacquire();
+				return 0L;
+			}
 			RwRect r;
 
 			r.x = 0;
@@ -971,21 +1012,21 @@ MainWndProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
 
 		case WM_LBUTTONDOWN:
 		{
-			SetCapture(window);
+			if (IsForegroundApp()) SetCapture(window);
 
 			return 0L;
 		}
 
 		case WM_RBUTTONDOWN:
 		{
-			SetCapture(window);
+			if (IsForegroundApp()) SetCapture(window);
 
 			return 0L;
 		}
 		
 		case WM_MBUTTONDOWN:
 		{
-			SetCapture(window);
+			if (IsForegroundApp()) SetCapture(window);
 
 			return 0L;
 		}
@@ -1095,6 +1136,14 @@ MainWndProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
 
 		case WM_ACTIVATEAPP:
 		{
+			if (!wParam) {
+				ForegroundApp = FALSE;
+				ClipCursor(nil);
+				if (GetCapture() == window) ReleaseCapture();
+				while (ShowCursor(TRUE) < 0) {}
+				if (PSGLOBAL(mouse)) PSGLOBAL(mouse)->Unacquire();
+				RsEventHandler(rsACTIVATE, (void *)FALSE);
+			}
 			CPad::GetPad(0)->Clear(false);
 			CPad::GetPad(1)->Clear(false);
 			
@@ -1214,7 +1263,10 @@ InitApplication(HANDLE instance)
 
 RwBool IsForegroundApp()
 {
-	return !!ForegroundApp;
+	return ForegroundApp && PSGLOBAL(window) &&
+		GetForegroundWindow() == PSGLOBAL(window) &&
+		GetFocus() == PSGLOBAL(window) &&
+		IsWindowVisible(PSGLOBAL(window)) && !IsIconic(PSGLOBAL(window));
 }
 
 UINT GetBestRefreshRate(UINT width, UINT height, UINT depth)
@@ -1764,6 +1816,246 @@ void HandleExit()
 /*
  *****************************************************************************
  */
+#ifdef LIBRW
+static char packageDirectory[MAX_PATH];
+static char gameDirectory[MAX_PATH];
+static std::wstring settingsPath;
+static const wchar_t *const gameSection = L"Game";
+static const wchar_t *const dataPathKey = L"DataPath";
+
+static bool betaEnabled = true;
+static bool betaSelected = true;
+static bool onScreenLogo;
+bool Re3BetaEnabled() { return betaEnabled; }
+bool Re3BetaSelected() { return betaSelected; }
+bool Re3SaveBetaPreference(bool enabled)
+{
+ if (!WritePrivateProfileStringW(L"Beta", L"Enabled", enabled ? L"1" : L"0", settingsPath.c_str()))
+  return false;
+ betaSelected = enabled;
+ return true;
+}
+
+bool Re3OnScreenLogoEnabled() { return onScreenLogo; }
+bool Re3SaveOnScreenLogoPreference(bool enabled)
+{
+	if (!WritePrivateProfileStringW(L"Beta", L"OnScreenLogo", enabled ? L"1" : L"0", settingsPath.c_str()))
+		return false;
+	onScreenLogo = enabled;
+	return true;
+}
+
+bool
+Re3LoadAlphaClaudePreference()
+{
+	wchar_t skin[16];
+	GetPrivateProfileStringW(L"Player", L"Skin", L"Default", skin, ARRAYSIZE(skin), settingsPath.c_str());
+	return _wcsicmp(skin, L"Alpha") == 0;
+}
+
+bool
+Re3SaveAlphaClaudePreference(bool alpha)
+{
+	return WritePrivateProfileStringW(L"Player", L"Skin", alpha ? L"Alpha" : L"Default", settingsPath.c_str());
+}
+
+const char *
+Re3ResourcePath(const char *path, char *buffer, unsigned int capacity)
+{
+	if (!*packageDirectory || !*gameDirectory)
+		return path;
+
+	char fullPath[MAX_PATH];
+	DWORD length = GetFullPathNameA(path, ARRAYSIZE(fullPath), fullPath, nil);
+	size_t rootLength = strlen(gameDirectory);
+	if (!length || length >= ARRAYSIZE(fullPath) || _strnicmp(fullPath, gameDirectory, rootLength))
+		return path;
+
+	const char *relative = fullPath + rootLength;
+ // Keep the engine's menu translations available in classic mode as well.
+ if (!betaEnabled && _strnicmp(relative, "TEXT\\", 5) != 0)
+  return path;
+ int written = snprintf(buffer, capacity, "%s%s%s", packageDirectory,
+     betaEnabled ? "" : "classic\\", relative);
+	if (written < 0 || (unsigned int)written >= capacity)
+		return path;
+
+	DWORD attributes = GetFileAttributesA(buffer);
+	return attributes != INVALID_FILE_ATTRIBUTES && !(attributes & FILE_ATTRIBUTE_DIRECTORY) ? buffer : path;
+}
+
+static const wchar_t *
+MissingGameFile(const std::wstring &folder)
+{
+	static const wchar_t *const requiredFiles[] = {
+		L"DATA\\GTA3.DAT",
+		L"DATA\\DEFAULT.DAT",
+		L"DATA\\MAIN.SCM",
+		L"MODELS\\GTA3.IMG",
+		L"MODELS\\GTA3.DIR",
+		L"MODELS\\FRONTEND.TXD",
+		L"ANIM\\PED.IFP",
+		L"ANIM\\CUTS.IMG",
+		L"ANIM\\CUTS.DIR",
+#ifdef AUDIO_OAL
+		L"AUDIO\\SFX.SDT",
+		L"AUDIO\\SFX.RAW",
+#endif
+	};
+
+	for (const wchar_t *path : requiredFiles) {
+		std::wstring file = folder + L"\\" + path;
+		WIN32_FILE_ATTRIBUTE_DATA data;
+		if (!GetFileAttributesExW(file.c_str(), GetFileExInfoStandard, &data)
+		    || (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+		    || (!data.nFileSizeHigh && !data.nFileSizeLow))
+			return path;
+	}
+	return nil;
+}
+
+static std::wstring
+GetExecutableDirectory(void)
+{
+	wchar_t executablePath[MAX_PATH];
+	DWORD length = GetModuleFileNameW(nil, executablePath, ARRAYSIZE(executablePath));
+	if (length && length < ARRAYSIZE(executablePath)) {
+		wchar_t *filename = wcsrchr(executablePath, L'\\');
+		if (filename) {
+			filename[1] = L'\0';
+			return executablePath;
+		}
+	}
+	return std::wstring();
+}
+
+static std::wstring
+GetInitialGameFolder(const std::wstring &executableDirectory)
+{
+	for (std::wstring parent = executableDirectory; !parent.empty();) {
+		const wchar_t *folders[] = { L"gta3pcdata", L"gta3pc" };
+		for (const wchar_t *folder : folders) {
+			std::wstring candidate = parent + folder;
+			DWORD attributes = GetFileAttributesW(candidate.c_str());
+			if (attributes != INVALID_FILE_ATTRIBUTES && (attributes & FILE_ATTRIBUTE_DIRECTORY))
+				return candidate;
+		}
+		parent.pop_back();
+		size_t separator = parent.rfind(L'\\');
+		if (separator == std::wstring::npos)
+			break;
+		parent.resize(separator + 1);
+	}
+	return executableDirectory;
+}
+
+static bool
+UseGameDirectory(const std::wstring &folder)
+{
+	// CFileMgr stores paths in fixed-size ANSI buffers, including subdirectories.
+	char path[100];
+	wchar_t roundTrip[ARRAYSIZE(path)];
+	int length = WideCharToMultiByte(CP_ACP, 0, folder.c_str(), -1, path, ARRAYSIZE(path), nil, nil);
+	if (!length || !MultiByteToWideChar(CP_ACP, 0, path, -1, roundTrip, ARRAYSIZE(roundTrip))
+	    || folder != roundTrip || !SetCurrentDirectoryW(folder.c_str()))
+		return false;
+
+	strcpy(gameDirectory, path);
+	if (path[length - 2] != '\\')
+		strcat(gameDirectory, "\\");
+	return true;
+}
+
+static bool
+SelectGameDirectory(void)
+{
+	std::wstring executableDirectory = GetExecutableDirectory();
+	if (executableDirectory.empty()
+	    || !WideCharToMultiByte(CP_ACP, 0, executableDirectory.c_str(), -1,
+	        packageDirectory, ARRAYSIZE(packageDirectory), nil, nil))
+		return false;
+
+	settingsPath = executableDirectory + L"re3betamod.ini";
+	betaEnabled = betaSelected = GetPrivateProfileIntW(L"Beta", L"Enabled", 1, settingsPath.c_str()) != 0;
+	onScreenLogo = GetPrivateProfileIntW(L"Beta", L"OnScreenLogo", 0, settingsPath.c_str()) != 0;
+	wchar_t savedFolder[MAX_PATH];
+	DWORD savedLength = GetPrivateProfileStringW(gameSection, dataPathKey, L"",
+	    savedFolder, ARRAYSIZE(savedFolder), settingsPath.c_str());
+	if (savedLength && savedLength < ARRAYSIZE(savedFolder) - 1
+	    && !MissingGameFile(savedFolder) && UseGameDirectory(savedFolder))
+		return true;
+
+	HRESULT result = CoInitializeEx(nil, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+	if (FAILED(result))
+		return false;
+
+	IFileOpenDialog *dialog = nil;
+	result = CoCreateInstance(CLSID_FileOpenDialog, nil, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dialog));
+	bool selected = false;
+	if (SUCCEEDED(result)) {
+		DWORD options = 0;
+		dialog->GetOptions(&options);
+		dialog->SetOptions(options | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST);
+		dialog->SetTitle(L"re3beta - Scegli la cartella di GTA III");
+		dialog->SetOkButtonLabel(L"Usa questa cartella");
+
+		IShellItem *initialFolder = nil;
+		std::wstring initialPath = GetInitialGameFolder(executableDirectory);
+		DWORD savedAttributes = GetFileAttributesW(savedFolder);
+		if (savedLength && savedAttributes != INVALID_FILE_ATTRIBUTES
+		    && (savedAttributes & FILE_ATTRIBUTE_DIRECTORY))
+			initialPath = savedFolder;
+		if (SUCCEEDED(SHCreateItemFromParsingName(initialPath.c_str(), nil, IID_PPV_ARGS(&initialFolder)))) {
+			dialog->SetFolder(initialFolder);
+			initialFolder->Release();
+		}
+
+		while (SUCCEEDED(result = dialog->Show(nil))) {
+			IShellItem *item = nil;
+			wchar_t *path = nil;
+			if (FAILED(result = dialog->GetResult(&item)))
+				break;
+			result = item->GetDisplayName(SIGDN_FILESYSPATH, &path);
+			item->Release();
+			if (FAILED(result))
+				break;
+
+			std::wstring folder(path);
+			CoTaskMemFree(path);
+			const wchar_t *missingFile = MissingGameFile(folder);
+			if (missingFile) {
+				std::wstring message = L"Nella cartella selezionata manca un file di GTA III classico o il file è vuoto.\n\n";
+				message += missingFile;
+				message += L"\n\nScegli una cartella che contenga i dati estratti del gioco.";
+				MessageBoxW(nil, message.c_str(), L"re3beta - Dati di GTA III incompleti", MB_OK | MB_ICONERROR);
+				continue;
+			}
+
+			if (!UseGameDirectory(folder)) {
+				MessageBoxW(nil, L"re3beta non riesce a usare questo percorso. Scegli una cartella con un percorso più breve e compatibile con Windows.",
+				    L"re3beta - Percorso non disponibile", MB_OK | MB_ICONERROR);
+				continue;
+			}
+
+			selected = WritePrivateProfileStringW(gameSection, dataPathKey, folder.c_str(), settingsPath.c_str());
+			if (!selected) {
+				std::wstring message = L"Impossibile salvare le impostazioni di re3beta in:\n\n";
+				message += settingsPath;
+				MessageBoxW(nil, message.c_str(), L"re3beta - Errore di salvataggio", MB_OK | MB_ICONERROR);
+			}
+			break;
+		}
+		dialog->Release();
+	}
+	CoUninitialize();
+
+	if (!selected && FAILED(result) && result != HRESULT_FROM_WIN32(ERROR_CANCELLED))
+		MessageBoxW(nil, L"Impossibile aprire il selettore della cartella di GTA III.",
+		    L"re3beta", MB_OK | MB_ICONERROR);
+	return selected;
+}
+#endif
+
 int PASCAL
 WinMain(HINSTANCE instance, 
 		HINSTANCE prevInstance	__RWUNUSED__, 
@@ -1774,6 +2066,10 @@ WinMain(HINSTANCE instance,
 	RwV2d pos;
 	RwInt32 argc, i;
 	RwChar **argv;
+#ifdef LIBRW
+	if (!SelectGameDirectory())
+		return EXIT_FAILURE;
+#endif
 	SystemParametersInfo(SPI_SETFOREGROUNDLOCKTIMEOUT, 0, nil, SPIF_SENDCHANGE);
 
 #ifndef MASTER
@@ -2026,7 +2322,7 @@ WinMain(HINSTANCE instance,
 				TheModelViewer();
 			}
 #endif
-			else if( ForegroundApp )
+			else if( IsForegroundApp() )
 			{
 				switch ( gGameState )
 				{
@@ -2179,7 +2475,10 @@ WinMain(HINSTANCE instance,
 			}
 			else
 			{
-				if ( RwCameraBeginUpdate(Scene.camera) )
+				// Device recovery must never reactivate input behind another app.
+				if (PSGLOBAL(window) && GetForegroundWindow() == PSGLOBAL(window) &&
+					GetFocus() == PSGLOBAL(window) && !IsIconic(PSGLOBAL(window)) &&
+					RwCameraBeginUpdate(Scene.camera))
 				{
 					RwCameraEndUpdate(Scene.camera);
 					ForegroundApp = TRUE;

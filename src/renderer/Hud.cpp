@@ -4,6 +4,7 @@
 #include "DMAudio.h"
 #include "Clock.h"
 #include "Darkel.h"
+#include "FileMgr.h"
 #include "Hud.h"
 #include "Messages.h"
 #include "Frontend.h"
@@ -20,6 +21,9 @@
 #include "TxdStore.h"
 #include "User.h"
 #include "World.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 static const CHudLayout HudLayouts[NUM_HUD_POSITIONS] = {
 	// PC
@@ -130,6 +134,11 @@ uint16 CounterFlashTimer;
 bool TimerOnLastFrame;
 uint16 TimerFlashTimer;
 
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+static CSprite2d betaLogo;
+static int betaLogoTxd = -1;
+#endif
+
 RwTexture *gpSniperSightTex;
 RwTexture *gpRocketSightTex;
 
@@ -169,7 +178,17 @@ void CHud::Initialise()
 	m_Wants_To_Draw_3dMarkers = true;
 
 	int HudTXD = CTxdStore::AddTxdSlot("hud");
-	CTxdStore::LoadTxd(HudTXD, "MODELS/HUD.TXD");
+	bool loaded = false;
+#ifdef GTA_PC
+	const char *path = "MODELS/RE3BETA/HUD.TXD";
+	int fd = CFileMgr::OpenFile(path, "rb");
+	if (fd > 0) {
+		CFileMgr::CloseFile(fd);
+		loaded = CTxdStore::LoadTxd(HudTXD, path);
+	}
+#endif
+	if (!loaded)
+		CTxdStore::LoadTxd(HudTXD, "MODELS/HUD.TXD");
 	CTxdStore::AddRef(HudTXD);
 	CTxdStore::PopCurrentTxd();
 	CTxdStore::SetCurrentTxd(HudTXD);
@@ -177,6 +196,27 @@ void CHud::Initialise()
 	for (int i = 0; i < NUM_HUD_SPRITES; i++) {
 		Sprites[i].SetTexture(WeaponFilenames[i].name, WeaponFilenames[i].mask);
 	}
+
+
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	// Separate dictionary: changing the HUD or player skin cannot unload the logo.
+	int logoFile = CFileMgr::OpenFile("MODELS/RE3BETA/LOGO.TXD", "rb");
+	if (logoFile > 0) {
+		CFileMgr::CloseFile(logoFile);
+		betaLogoTxd = CTxdStore::AddTxdSlot("re3betalogo");
+		if (CTxdStore::LoadTxd(betaLogoTxd, "MODELS/RE3BETA/LOGO.TXD")) {
+			CTxdStore::AddRef(betaLogoTxd);
+			CTxdStore::PushCurrentTxd();
+			CTxdStore::SetCurrentTxd(betaLogoTxd);
+			betaLogo.SetTexture("gta3betalogo");
+			betaLogo.SetAddressing(rwTEXTUREADDRESSCLAMP);
+			CTxdStore::PopCurrentTxd();
+		} else {
+			CTxdStore::RemoveTxdSlot(betaLogoTxd);
+			betaLogoTxd = -1;
+		}
+	}
+#endif
 
 	GetRidOfAllHudMessages();
 
@@ -205,6 +245,14 @@ void CHud::Initialise()
 
 void CHud::Shutdown()
 {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	betaLogo.Delete();
+	if (betaLogoTxd != -1) {
+		CTxdStore::RemoveTxdSlot(betaLogoTxd);
+		betaLogoTxd = -1;
+	}
+#endif
+
 	for (int i = 0; i < NUM_HUD_SPRITES; ++i) {
 		Sprites[i].Delete();
 	}
@@ -217,6 +265,20 @@ void CHud::Shutdown()
 
 	int HudTXD = CTxdStore::FindTxdSlot("hud");
 	CTxdStore::RemoveTxdSlot(HudTXD);
+}
+
+void CHud::DrawBetaLogo()
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (!Re3OnScreenLogoEnabled() || !betaLogo.m_pTexture ||
+	    FrontEndMenuManager.m_bMenuActive || FrontEndMenuManager.m_bGameNotLoaded)
+		return;
+	// E3-style corner overlay, independent of the normal HUD and cinematic bars.
+	const float width = 132.0f;
+	const float height = width * 255.0f / 331.0f;
+	betaLogo.Draw(CRect(SCREEN_SCALE_FROM_LEFT(16.0f), SCREEN_SCALE_Y(12.0f),
+		SCREEN_SCALE_FROM_LEFT(16.0f + width), SCREEN_SCALE_Y(12.0f + height)), CRGBA(255, 255, 255, 255));
+#endif
 }
 
 void CHud::ReInitialise() {

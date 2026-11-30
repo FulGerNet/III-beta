@@ -1,4 +1,7 @@
 #include <csignal>
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 #define WITHWINDOWS
 #include "common.h"
 #if defined DETECT_JOYSTICK_MENU && defined XINPUT
@@ -133,7 +136,11 @@ CustomFrontendOptionsPopulate(void)
 	fd = CFileMgr::OpenFile("neo/neo.txd","r");
 	if (fd) {
 #ifdef GRAPHICS_MENU_OPTIONS
-		FrontendOptionSetCursor(MENUPAGE_GRAPHICS_SETTINGS, -3, false);
+		#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+        FrontendOptionSetCursor(MENUPAGE_RE3_RENDERING, -2, false);
+#else
+        FrontendOptionSetCursor(MENUPAGE_GRAPHICS_SETTINGS, -3, false);
+#endif
 		FrontendOptionAddSelect("FED_VPL", vehPipelineNames, ARRAY_SIZE(vehPipelineNames), (int8*)&CustomPipes::VehiclePipeSwitch, false, nil, "Graphics", "VehiclePipeline");
 		FrontendOptionAddSelect("FED_PRM", off_on, 2, (int8*)&CustomPipes::RimlightEnable, false, nil, "Graphics", "NeoRimLight");
 		FrontendOptionAddSelect("FED_WLM", off_on, 2, (int8*)&CustomPipes::LightmapEnable, false, nil, "Graphics", "NeoLightMaps");
@@ -573,6 +580,20 @@ bool LoadINISettings()
 
 	// Fetched in above block, but needs evaluation
 #ifdef PED_CAR_DENSITY_SLIDERS
+	// Apply the beta traffic default once, including existing installations.
+	// Later slider changes retain their normal persistence.
+	int32 betaTrafficVersion = 0;
+	if (
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+        Re3BetaEnabled() &&
+#endif
+        !ReadIniIfExists("re3beta", "TrafficVersion", &betaTrafficVersion)) {
+		CIniFile::CarNumberMultiplier = 3.0f;
+		cfg["Display"]["CarDensity"] = "3.000000";
+		cfg["re3beta"]["TrafficVersion"] = "1";
+		ini.write(cfg);
+	}
+	CIniFile::CarNumberMultiplier = Clamp(CIniFile::CarNumberMultiplier, 0.2f, 3.4f);
 	CPopulation::MaxNumberOfPedsInUse = DEFAULT_MAX_NUMBER_OF_PEDS * CIniFile::PedNumberMultiplier;
 	CCarCtrl::MaxNumberOfCarsInUse = DEFAULT_MAX_NUMBER_OF_CARS * CIniFile::CarNumberMultiplier;
 #endif

@@ -28,6 +28,7 @@
 #include "CutsceneMgr.h"
 #include "CdStream.h"
 #include "Streaming.h"
+#include "startoptions.h"
 #ifdef FIX_BUGS
 #include "Replay.h"
 #endif
@@ -36,6 +37,10 @@
 #include "Font.h"
 #include "MemoryMgr.h"
 #include "MemoryHeap.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "PlayerSkin.h"
+#include "BetaBuskers.h"
+#endif
 
 bool CStreaming::ms_disableStreaming;
 bool CStreaming::ms_bLoadingBigModel;
@@ -264,6 +269,21 @@ void
 CStreaming::Init(void)
 {
 #ifdef USE_TXD_CDIMAGE
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (CPlayerSkin::IsAlphaActive()) {
+		CStreaming::Init2();
+		return;
+	}
+#endif
+#ifdef GTA_PC
+	// Read the packaged textures directly, without writing them to the selected game's cache.
+	for (int i = 0; i < CdStreamGetNumImages(); i++) {
+		if (strcmp(CdStreamGetImageName(i), "MODELS\\RE3BETA\\BETA.IMG") == 0) {
+			CStreaming::Init2();
+			return;
+		}
+	}
+#endif
 	int txdHandle = CFileMgr::OpenFile("MODELS\\TXD.IMG", "r");
 	if (txdHandle)
 		CFileMgr::CloseFile(txdHandle);
@@ -1565,7 +1585,7 @@ CStreaming::RemoveCurrentZonesModels(void)
 	int i;
 
 	if(ms_currentPedGrp != -1)
-		for(i = 0; i < 8; i++){
+		for(i = 0; i < NUMMODELSPERPEDGROUP; i++){
 			if(CPopulation::ms_pPedGroups[ms_currentPedGrp].models[i] == -1)
 				break;
 			if(CPopulation::ms_pPedGroups[ms_currentPedGrp].models[i] != MI_MALE01)
@@ -2071,31 +2091,60 @@ CStreaming::LoadAllRequestedModels(bool priority)
 	int imgOffset, streamId, status;
 	int i;
 	uint32 posn, size;
+	uint8 attempts[NUMSTREAMINFO] = {};
 
 	if(bInsideLoadAll)
 		return;
 
+	bInsideLoadAll = true;
+	StartOptions::TraceStreamingTest("flush channels begin");
 	FlushChannels();
+	StartOptions::TraceStreamingTest("flush channels end");
 	imgOffset = GetCdImageOffset(CdStreamGetLastPosn());
 
 	while(ms_endRequestedList.m_prev != &ms_startRequestedList){
 		streamId = GetNextFileOnCd(0, priority);
+        StartOptions::TraceStreamingTest("sync model", streamId);
 		if(streamId == -1)
 			break;
+        // Failed conversions requeue their model. Leave repeated failures for
+        // asynchronous streaming instead of blocking the whole game forever.
+        if (++attempts[streamId] > 3) {
+            Error("Deferring repeatedly failing streaming model %d\n", streamId);
+            break;
+        }
 
 		ms_aInfoForModel[streamId].RemoveFromList();
 		DecrementRef(streamId);
 
 		if(ms_aInfoForModel[streamId].GetCdPosnAndSize(posn, size)){
-			do
-				status = CdStreamRead(0, ms_pStreamingBuffer[0], imgOffset+posn, size);
-			while(CdStreamSync(0) || status == STREAM_NONE);
+            bool readOK = false;
+            for (int retry = 0; retry < 3 && !readOK; retry++) {
+                status = CdStreamRead(0, ms_pStreamingBuffer[0], imgOffset+posn, size);
+                int result = CdStreamSync(0);
+                readOK = status != STREAM_NONE && result == STREAM_NONE;
+            }
+            if (!readOK) {
+                Error("Could not read streaming model %d at %u (%u sectors)\n", streamId, posn, size);
+                uint8 flags = ms_aInfoForModel[streamId].m_flags;
+                ms_aInfoForModel[streamId].m_loadState = STREAMSTATE_NOTLOADED;
+                RequestModel(streamId, flags);
+                break;
+            }
+			StartOptions::TraceStreamingTest("read finished", streamId);
 			ms_aInfoForModel[streamId].m_loadState = STREAMSTATE_READING;
 
-			MakeSpaceFor(size * CDSTREAM_SECTOR_SIZE);
+			// The synchronous loader removes the DFF from the request list before
+            // making space. Pin its TXD until conversion has taken its own ref;
+            // otherwise eviction can unload it and requeue the same DFF forever.
+            int txd = streamId < STREAM_OFFSET_TXD ? CModelInfo::GetModelInfo(streamId)->GetTxdSlot() : -1;
+            if (txd >= 0) CTxdStore::AddRef(txd);
+            MakeSpaceFor(size * CDSTREAM_SECTOR_SIZE);
 			ConvertBufferToObject(ms_pStreamingBuffer[0], streamId);
+            StartOptions::TraceStreamingTest("convert finished", streamId);
 			if(ms_aInfoForModel[streamId].m_loadState == STREAMSTATE_STARTED)
 				FinishLoadingLargeFile(ms_pStreamingBuffer[0], streamId);
+            if (txd >= 0) CTxdStore::RemoveRefWithoutDelete(txd);
 
 			if(streamId < STREAM_OFFSET_TXD){
 				CSimpleModelInfo *mi = (CSimpleModelInfo*)CModelInfo::GetModelInfo(streamId);
@@ -2505,12 +2554,12 @@ CStreaming::DeleteRwObjectsBehindCamera(size_t mem)
 		// Now a block that intersects with the camera's frustum
 		if(TheCamera.GetForward().x > 0.0f){
 			// looking east
-			xmax = Max(ix + 10, 0);
+			xmax = Min(ix + 10, NUMSECTORS_X - 1);
 			xmin = Max(ix - 2, 0);
 			inc = 1;
 		}else{
 			// looking west
-			xmax = Min(ix - 10, NUMSECTORS_X - 1);
+			xmax = Max(ix - 10, 0);
 			xmin = Min(ix + 2, NUMSECTORS_X - 1);
 			inc = -1;
 		}
@@ -2569,12 +2618,12 @@ CStreaming::DeleteRwObjectsBehindCamera(size_t mem)
 		// Now a block that intersects with the camera's frustum
 		if(TheCamera.GetForward().y > 0.0f){
 			// looking north
-			ymax = Max(iy + 10, 0);
+			ymax = Min(iy + 10, NUMSECTORS_Y - 1);
 			ymin = Max(iy - 2, 0);
 			inc = 1;
 		}else{
 			// looking south
-			ymax = Min(iy - 10, NUMSECTORS_Y - 1);
+			ymax = Max(iy - 10, 0);
 			ymin = Min(iy + 2, NUMSECTORS_Y - 1);
 			inc = -1;
 		}
@@ -2707,6 +2756,9 @@ CStreaming::LoadScene(const CVector &pos)
 	eLevelName level;
 
 	level = CTheZones::GetLevelFromPosition(&pos);
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	BetaBuskers::Reset();
+#endif
 	debug("Start load scene\n");
 	for(si = ms_endRequestedList.m_prev; si != &ms_startRequestedList; si = prev){
 		prev = si->m_prev;
@@ -2714,6 +2766,10 @@ CStreaming::LoadScene(const CVector &pos)
 			RemoveModel(si - ms_aInfoForModel);
 	}
 	CRenderer::m_loadingPriority = false;
+    if (level != LEVEL_GENERIC) {
+        CGame::currLevel = level;
+        CCollision::SortOutCollisionAfterLoad();
+    }
 	CCullZones::ForceCullZoneCoors(pos);
 	DeleteAllRwObjects();
 	AddModelsToRequestList(pos);

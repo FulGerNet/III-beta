@@ -249,6 +249,13 @@ enum eMenuScreen
 #ifdef DETECT_JOYSTICK_MENU
 	MENUPAGE_DETECT_JOYSTICK,
 #endif
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	MENUPAGE_RE3_OPTIONS,
+	MENUPAGE_RE3_RENDERING,
+	MENUPAGE_RE3BETA_OPTIONS,
+	MENUPAGE_RE3BETA_SKIN,
+	MENUPAGE_RE3BETA_CREDITS,
+#endif
 
 #endif
 	MENUPAGE_UNK, // originally 58. Custom screens are inserted above, because last screen in CMenuScreens should always be empty to make CFO work

@@ -7,6 +7,9 @@
 #include <rpskin.h>
 #include <assert.h>
 #include <string.h>
+#if defined(_WIN32) && defined(RW_D3D9)
+#include "Re3Paths.h"
+#endif
 #ifndef _WIN32
 #include "crossplatform.h"
 #endif
@@ -360,6 +363,11 @@ RwStream *RwStreamOpen(RwStreamType type, RwStreamAccessType accessType, const v
 		StreamFile fakefile;
 		file = rwNewT(StreamFile, 1, 0);
 		memcpy(file, &fakefile, sizeof(StreamFile));
+#if defined(_WIN32) && defined(RW_D3D9)
+		char resourcePath[260];
+		if (accessType == rwSTREAMREAD)
+			pData = Re3ResourcePath((const char*)pData, resourcePath, sizeof(resourcePath));
+#endif
 #ifndef _WIN32
 		char *r = casepath((char*)pData);
 		if (r) {
@@ -371,7 +379,7 @@ RwStream *RwStreamOpen(RwStreamType type, RwStreamAccessType accessType, const v
 		} else
 #endif
 		{
-			if (file->open((char*)pData, mode))
+			if (file->open((const char*)pData, mode))
 				return file;
 		}
 		rwFree(file);

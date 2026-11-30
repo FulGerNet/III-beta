@@ -1,6 +1,7 @@
 #include "common.h"
 
 #include "CivilianPed.h"
+#include "BetaBuskers.h"
 #include "Phones.h"
 #include "General.h"
 #include "PlayerPed.h"
@@ -242,6 +243,11 @@ CCivilianPed::ProcessControl(void)
 
 	if (DyingOrDead())
 		return;
+	// Physics and combat still run in CPed; only idle wandering is suppressed.
+	if (BetaBuskers::IsPerforming(this)) {
+		m_moved = CVector2D(0, 0);
+		return;
+	}
 
 	GetWeapon()->Update(m_audioEntityId);
 	switch (m_nPedState) {

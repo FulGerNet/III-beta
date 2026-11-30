@@ -43,6 +43,7 @@ void DoRWStuffEndOfFrame(void);
 void PreAllocateRwObjects(void);
 void InitialiseGame(void);
 void LoadingScreen(const char *str1, const char *str2, const char *splashscreen);
+bool ShowRe3BetaLoadingScreen();
 void LoadingIslandScreen(const char *levelName);
 CSprite2d *LoadSplash(const char *name);
 void DestroySplashScreen(void);

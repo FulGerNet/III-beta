@@ -6,6 +6,9 @@
 #include "rwcore.h"
 #include "RwHelper.h"
 #include "MemoryMgr.h"
+#if defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 struct CdReadInfo
 {
@@ -16,7 +19,7 @@ struct CdReadInfo
 	bool bLocked;
 	bool bReading;
 	int32 nStatus;
-	HANDLE pDoneSemaphore; // used for CdStreamSync
+	HANDLE hReadDoneEvent; // used for CdStreamSync
 	HANDLE hFile;
 	OVERLAPPED Overlapped;
 };
@@ -53,11 +56,11 @@ CdStreamInitThread(void)
 	{
 		for ( int32 i = 0; i < gNumChannels; i++ )
 		{
-			gpReadInfo[i].pDoneSemaphore = CreateSemaphore(nil, 0, 2, nil);
+			gpReadInfo[i].hReadDoneEvent = CreateEvent(nil, TRUE, TRUE, nil);
 			
-			if ( gpReadInfo[i].pDoneSemaphore == nil )
+			if ( gpReadInfo[i].hReadDoneEvent == nil )
 			{
-				printf("%s: failed to create sync semaphore\n", "cdvd_stream");
+				printf("%s: failed to create read completion event\n", "cdvd_stream");
 				ASSERT(0);
 				return;
 			}
@@ -183,7 +186,7 @@ CdStreamShutdown(void)
 		CloseHandle(_gCdStreamThread);
 		
 		for ( int32 i = 0; i < gNumChannels; i++ )
-			CloseHandle(gpReadInfo[i].pDoneSemaphore);
+			CloseHandle(gpReadInfo[i].hReadDoneEvent);
 	}
 	
 	LocalFree(gpReadInfo);
@@ -207,15 +210,16 @@ CdStreamRead(int32 channel, void *buffer, uint32 offset, uint32 size)
 	CdReadInfo *pChannel = &gpReadInfo[channel];
 	ASSERT( pChannel != nil );
 	
-	pChannel->hFile = hImage;
 	
 	SetLastError(0);
 	
 	if ( _gbCdStreamAsync )
 	{
-		if ( pChannel->nSectorsToRead != 0 || pChannel->bReading )
+		if (WaitForSingleObject(pChannel->hReadDoneEvent, 0) != WAIT_OBJECT_0)
 			return STREAM_NONE;
 		
+		ResetEvent(pChannel->hReadDoneEvent);
+		pChannel->hFile = hImage;
 		pChannel->nStatus = STREAM_NONE;
 		pChannel->nSectorOffset = _GET_OFFSET(offset);
 		pChannel->nSectorsToRead = size;
@@ -230,6 +234,7 @@ CdStreamRead(int32 channel, void *buffer, uint32 offset, uint32 size)
 		return STREAM_SUCCESS;
 	}
 	
+	pChannel->hFile = hImage;
 	if ( _gbCdStreamOverlapped )
 	{
 		ASSERT( channel < gNumChannels );
@@ -271,11 +276,8 @@ CdStreamGetStatus(int32 channel)
 	
 	if ( _gbCdStreamAsync )
 	{
-		if ( pChannel->bReading )
+		if (WaitForSingleObject(pChannel->hReadDoneEvent, 0) != WAIT_OBJECT_0)
 			return STREAM_READING;
-		
-		if ( pChannel->nSectorsToRead != 0 )
-			return STREAM_WAITING;
 		
 		if ( pChannel->nStatus != STREAM_NONE )
 		{
@@ -316,30 +318,14 @@ CdStreamSync(int32 channel)
 	ASSERT( pChannel != nil );
 	
 	if ( _gbCdStreamAsync )
-	{
-		if ( pChannel->nSectorsToRead != 0 )
-		{
-			pChannel->bLocked = true;
+    {
+        // Completion is persistent, so the reader cannot miss a wakeup when
+        // the worker finishes between the state check and the wait.
+        if (WaitForSingleObject(pChannel->hReadDoneEvent, INFINITE) != WAIT_OBJECT_0)
+            return STREAM_ERROR;
+        return pChannel->nStatus;
+    }
 
-			ASSERT( pChannel->pDoneSemaphore != nil );
-
-			// Deadlock fix 1
-#ifdef FIX_BUGS
-			// This is while loop on Posix streamer, for spurious wakeups
-			if (pChannel->bLocked && pChannel->nSectorsToRead != 0){
-				WaitForSingleObject(pChannel->pDoneSemaphore, INFINITE);
-			}
-			pChannel->bLocked = false;
-#else
-			WaitForSingleObject(pChannel->pDoneSemaphore, INFINITE);
-#endif
-		}
-
-		pChannel->bReading = false;
-		
-		return pChannel->nStatus;
-	}
-	
 	DWORD NumberOfBytesTransferred;
 
 	if ( _gbCdStreamOverlapped && pChannel->hFile )
@@ -420,24 +406,12 @@ WINAPI CdStreamThread(LPVOID lpThreadParameter)
 				
 				DWORD NumberOfBytesTransferred;
 				
-				if ( ReadFile(pChannel->hFile,
-						pChannel->pBuffer,
-						pChannel->nSectorsToRead * CDSTREAM_SECTOR_SIZE,
-						NULL,
-						&pChannel->Overlapped) )
-				{
-					pChannel->nStatus = STREAM_NONE;
-				}
-				// Beware: This is blocking call (because of last parameter)
-				else if ( GetLastError() == ERROR_IO_PENDING
-						&& GetOverlappedResult(pChannel->hFile, &pChannel->Overlapped, &NumberOfBytesTransferred, TRUE) )
-				{
-					pChannel->nStatus = STREAM_NONE;
-				}
-				else
-				{
-					pChannel->nStatus = STREAM_ERROR;
-				}
+                DWORD expected = pChannel->nSectorsToRead * CDSTREAM_SECTOR_SIZE;
+                BOOL submitted = ReadFile(pChannel->hFile, pChannel->pBuffer,
+                    expected, NULL, &pChannel->Overlapped);
+                bool completed = (submitted || GetLastError() == ERROR_IO_PENDING) &&
+                    GetOverlappedResult(pChannel->hFile, &pChannel->Overlapped, &NumberOfBytesTransferred, TRUE);
+                pChannel->nStatus = completed && NumberOfBytesTransferred == expected ? STREAM_NONE : STREAM_ERROR;
 			}
 			else
 			{
@@ -447,14 +421,9 @@ WINAPI CdStreamThread(LPVOID lpThreadParameter)
 				SetFilePointer(pChannel->hFile, pChannel->nSectorOffset * CDSTREAM_SECTOR_SIZE, nil, FILE_BEGIN);
 
 				DWORD NumberOfBytesRead;
-				if ( ReadFile(pChannel->hFile,
-						pChannel->pBuffer,
-						pChannel->nSectorsToRead * CDSTREAM_SECTOR_SIZE,
-						&NumberOfBytesRead,
-						NULL) )
-				{
-					pChannel->nStatus = STREAM_NONE;
-				}
+                DWORD expected = pChannel->nSectorsToRead * CDSTREAM_SECTOR_SIZE;
+                pChannel->nStatus = ReadFile(pChannel->hFile, pChannel->pBuffer,
+                    expected, &NumberOfBytesRead, NULL) && NumberOfBytesRead == expected ? STREAM_NONE : STREAM_ERROR;
 			}
 		}
 		
@@ -462,17 +431,9 @@ WINAPI CdStreamThread(LPVOID lpThreadParameter)
 		
 		pChannel->nSectorsToRead = 0;
 		
-		if ( pChannel->bLocked )
-		{
-			ASSERT( pChannel->pDoneSemaphore != nil );
-			// Deadlock fix 2
-#ifdef FIX_BUGS
-			pChannel->bLocked = 0;
-#endif
-			ReleaseSemaphore(pChannel->pDoneSemaphore, 1, NULL);
-		}
-		
-		pChannel->bReading = false;
+        pChannel->bReading = false;
+        // Publish all result fields before releasing the channel for reuse.
+        SetEvent(pChannel->hReadDoneEvent);
 	}
 }
 
@@ -484,7 +445,12 @@ CdStreamAddImage(char const *path)
 	
 	SetLastError(0);
 	
-	gImgFiles[gNumImages] = CreateFile(path,
+	const char *imagePath = path;
+#if defined(RW_D3D9) && defined(LIBRW)
+	char resourcePath[MAX_PATH];
+	imagePath = Re3ResourcePath(path, resourcePath, sizeof(resourcePath));
+#endif
+	gImgFiles[gNumImages] = CreateFile(imagePath,
 	                                   GENERIC_READ,
 	                                   FILE_SHARE_READ,
 	                                   nil,
@@ -492,9 +458,10 @@ CdStreamAddImage(char const *path)
 	                                   _gdwCdStreamFlags | FILE_FLAG_RANDOM_ACCESS | FILE_ATTRIBUTE_READONLY,
 	                                   nil);
 	
-	ASSERT( gImgFiles[gNumImages] != nil );
-	if ( gImgFiles[gNumImages] == NULL )
+	if ( gImgFiles[gNumImages] == INVALID_HANDLE_VALUE ) {
+		gImgFiles[gNumImages] = nil;
 		return false;
+	}
 	
 	strcpy(gCdImageNames[gNumImages], path);
 	

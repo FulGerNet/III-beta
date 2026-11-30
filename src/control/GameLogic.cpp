@@ -1,6 +1,7 @@
 #include "common.h"
 
 #include "GameLogic.h"
+#include "startoptions.h"
 #include "Clock.h"
 #include "Stats.h"
 #include "Pickups.h"
@@ -54,12 +55,16 @@ CGameLogic::PassTime(uint32 time)
 void 
 CGameLogic::SortOutStreamingAndMemory(const CVector &pos)
 {
+	StartOptions::TraceStreamingTest("resurrection streaming begin");
 	CTimer::Stop();
 	CStreaming::FlushRequestList();
+	StartOptions::TraceStreamingTest("requests flushed");
 	CStreaming::DeleteRwObjectsAfterDeath(pos);
+	StartOptions::TraceStreamingTest("death objects deleted");
 	CStreaming::RemoveUnusedModelsInLoadedList();
 	CGame::DrasticTidyUpMemory(true);
 	CStreaming::LoadScene(pos);
+	StartOptions::TraceStreamingTest("resurrection streaming end");
 	CTimer::Update();
 }
 
@@ -128,7 +133,9 @@ CGameLogic::Update()
 			CRestart::OverrideHospitalLevel = LEVEL_GENERIC;
 			CRestart::OverridePoliceStationLevel = LEVEL_GENERIC;
 			PassTime(720);
+			StartOptions::TraceStreamingTest("restoring player");
 			RestorePlayerStuffDuringResurrection(pPlayerInfo.m_pPed, vecRestartPos, fRestartFloat);
+			StartOptions::TraceStreamingTest("player restored");
 			SortOutStreamingAndMemory(pPlayerInfo.GetPos());
 			TheCamera.m_fCamShakeForce = 0.0f;
 			TheCamera.SetMotionBlur(0, 0, 0, 0, MOTION_BLUR_NONE);
@@ -210,7 +217,9 @@ CGameLogic::Update()
 			CRestart::OverrideHospitalLevel = LEVEL_GENERIC;
 			CRestart::OverridePoliceStationLevel = LEVEL_GENERIC;
 			PassTime(720);
+			StartOptions::TraceStreamingTest("restoring player");
 			RestorePlayerStuffDuringResurrection(pPlayerInfo.m_pPed, vecRestartPos, fRestartFloat);
+			StartOptions::TraceStreamingTest("player restored");
 			pPlayerInfo.m_pPed->ClearWeapons();
 			SortOutStreamingAndMemory(pPlayerInfo.GetPos());
 			TheCamera.m_fCamShakeForce = 0.0f;
@@ -261,7 +270,9 @@ CGameLogic::Update()
 			CRestart::FindClosestPoliceRestartPoint(pPlayerInfo.GetPos(), &vecRestartPos, &fRestartFloat);
 			CRestart::OverridePoliceStationLevel = LEVEL_GENERIC;
 			CRestart::OverrideHospitalLevel = LEVEL_GENERIC;
+			StartOptions::TraceStreamingTest("restoring player");
 			RestorePlayerStuffDuringResurrection(pPlayerInfo.m_pPed, vecRestartPos, fRestartFloat);
+			StartOptions::TraceStreamingTest("player restored");
 			SortOutStreamingAndMemory(pPlayerInfo.GetPos());
 			TheCamera.m_fCamShakeForce = 0.0f;
 			TheCamera.SetMotionBlur(0, 0, 0, 0, MOTION_BLUR_NONE);

@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""Assemble the main re3beta build's overlay from the supplied local mods."""
+
+import argparse
+from io import BytesIO
+from pathlib import Path
+import re
+from shutil import copytree
+from struct import Struct
+import struct
+from tempfile import TemporaryDirectory
+
+from PIL import Image, ImageOps
+
+from prepare_school_bus import COL_HEADER, COL_NAME_SIZE, DIR_ENTRY, SECTOR_SIZE
+from prepare_buskers import prepare_buskers
+
+
+RW_HEADER = Struct("<III")
+GXT_HEADER = Struct("<4sI")
+GXT_KEY = Struct("<I8s")
+MISSION_MODELS = (
+    "police", "enforcer", "hachura", "school", "luton", "beamer", "panto",
+    "buggys", "dyablo", "novy", "xmags",
+)
+INFERNUS = (
+    "INFERNUS 1600.0 2.0 4.4 1.1 0.0 0.0 -0.3 70 1.2 0.86 0.42 "
+    "5 240.0 25.0 R P 11.0 0.52 0 30.0 2.2 0.1 0.30 0.9 95000 "
+    "0.25 -0.14 0.5 8181 0 1"
+)
+RE3BETA_TEXT = {
+    "RB_OPT": "III Beta Options",
+    "RB_LOGO": "On screen logo",
+    "R3_OPT": "re3 Options",
+    "R3_GFX": "Rendering options",
+    "RB_ON": "re3 Beta",
+    "RB_RST": "Restart re3beta to apply On / Off.",
+    "RB_TRA": "Traffic density",
+    "RB_SKIN": "Player skin",
+    "RB_INFO": "Info and credits",
+    "RB_DEF": "Claude Default",
+    "RB_ALP": "Claude Alpha",
+    "RB_BET": "Claude Beta",
+    "RB_SEL": "Selected",
+    "RB_NA": "Unavailable",
+    "RB_APL": "If a game is already running, restart re3beta to apply.",
+    "RB_ERR": "Could not save re3betamod.ini.",
+    "RB_C00": "GTA 3 - Beta Cars in Action - Maru89",
+    "RB_C01": "School Bus - X2X123",
+    "RB_C02": "Panto and Luton - qwerty213",
+    "RB_C03": "Beamer and Hachura - Surya386",
+    "RB_C04": "Beta Police and Enforcer - GTA Beta Version Mod Team",
+    "RB_C05": "PS2 Mod (HUD and icons) - Daser",
+    "RB_C06": "Beta Bobcat - Nikey Laykov",
+    "RB_C07": "Beta Taxi - v5 voltage, SanAndreasFan1992, Nikey Laykov",
+    "RB_C08": "Beta Cheetah - Author unverified",
+    "RB_C09": "Beta Infernus - Author unverified",
+    "RB_C10": "Face of Liberty sculpture - B_Smiles",
+    "RB_C11": "Street Musicians from Beta Version - Rockstar Games, Voider Dev",
+    "RB_C12": "Beta Timecycle - Rockstar Games, Filipcreate",
+    "RB_C13": "Beta Intro - Jordan15",
+    "RB_C14": "Promotion Loading Screens - Author unverified",
+    "RB_C15": "Claude Alpha - Author unverified",
+    "RB_C16": "Cleo Cheat Menu - Birds",
+    "RB_C17": "GTA III BUSKERS MOD for SA (poses and music) - Author unverified",
+    "RB_THX": "Special thanks to",
+    "RB_T01": "Everyone who believes in this project and helps make it real.",
+    "RB_T02": "re3beta was created with help from ChatGPT.",
+}
+
+
+def read_models(models):
+    wanted = {f"{name}.{ext}" for name in MISSION_MODELS for ext in ("dff", "txd")}
+    assets = {}
+    with (models / "gta3.img").open("rb") as archive:
+        for sector, count, raw_name in DIR_ENTRY.iter_unpack((models / "gta3.dir").read_bytes()):
+            name = raw_name.rstrip(b"\0").decode("ascii").lower()
+            if name in wanted:
+                archive.seek(sector * SECTOR_SIZE)
+                assets[name] = archive.read(count * SECTOR_SIZE)
+    if missing := wanted - assets.keys():
+        raise ValueError(f"Modelli mancanti nel pacchetto Darkel: {sorted(missing)}")
+    return assets
+
+
+def write_models(output, stem, models):
+    directory = bytearray()
+    with (output / f"models/re3beta/{stem}.img").open("wb") as archive:
+        for name, data in sorted(models.items()):
+            kind, size, _ = RW_HEADER.unpack_from(data)
+            if kind != (16 if name.endswith(".dff") else 22) or size + RW_HEADER.size > len(data):
+                raise ValueError(f"Risorsa RenderWare non valida: {name}")
+            padded = data + bytes(-len(data) % SECTOR_SIZE)
+            directory.extend(DIR_ENTRY.pack(
+                archive.tell() // SECTOR_SIZE, len(padded) // SECTOR_SIZE, name.encode("ascii")
+            ))
+            archive.write(padded)
+    write(output, f"models/re3beta/{stem}.dir", directory)
+
+
+def collision_records(path):
+    data = path.read_bytes()
+    records = {}
+    offset = 0
+    while offset < len(data):
+        magic, size = COL_HEADER.unpack_from(data, offset)
+        start = offset + COL_HEADER.size
+        end = start + size
+        name = data[start:start + COL_NAME_SIZE].split(b"\0")[0].lower()
+        if magic != b"COLL" or size < COL_NAME_SIZE or end > len(data) or name in records:
+            raise ValueError(f"Collisione non valida in {path}: {name!r}")
+        records[name] = data[offset:end]
+        offset = end
+    return records
+
+
+def patch_rows(path, replacements):
+    changed = set()
+    lines = path.read_text(encoding="latin-1").splitlines()
+    for i, line in enumerate(lines):
+        parts = re.split(r"[,\s]+", line.strip(), maxsplit=1)
+        if parts[0] in replacements:
+            lines[i] = replacements[parts[0]]
+            changed.add(parts[0])
+    if changed != replacements.keys():
+        raise ValueError(f"Righe mancanti in {path}: {replacements.keys() - changed}")
+    return ("\n".join(lines) + "\n").encode("latin-1")
+
+
+def patch_peds(output, base, darkel):
+    ide = (darkel / "data/default.ide").read_text(encoding="latin-1")
+    original = (base / "data/default.ide").read_text(encoding="latin-1")
+    buskers = []
+    for number in range(1, 5):
+        entry = re.search(rf"^#\d+, busker{number},[^\n]+", original, re.MULTILINE)
+        if entry is None:
+            raise ValueError(f"Definizione busker{number} mancante nel default.ide originale")
+        buskers.append(f"{84 + number}," + entry.group().split(",", 1)[1])
+    prefix, peds = ide.split("\npeds\n", 1)
+    rows, suffix = peds.split("\nend", 1)
+    write(output, "data/default.ide", f"{prefix}\npeds\n{rows}\n" + "\n".join(buskers) + "\nend" + suffix)
+
+    # Keep every original entry and its weighting. Darkel's extra NPCs are
+    # appended, never substituted; buskers have their own ambient script.
+    original_groups = {}
+    for line in (base / "data/pedgrp.dat").read_text(encoding="latin-1").splitlines():
+        row, _, comment = line.partition("#")
+        if row.strip():
+            original_groups[comment.strip()] = re.findall(r"[^,\s]+", row)
+    lines = (darkel / "data/pedgrp.dat").read_text(encoding="latin-1").splitlines()
+    for i, line in enumerate(lines):
+        row, _, comment = line.partition("#")
+        if row.strip():
+            names = original_groups[comment.strip()].copy()
+            for name in re.findall(r"[^,\s]+", row):
+                if name not in names:
+                    names.append(name)
+            if not 8 <= len(names) <= 16:
+                raise ValueError(f"Gruppo pedoni non valido: {comment}")
+            lines[i] = ", ".join(names) + " # " + comment.strip()
+    write(output, "data/pedgrp.dat", "\n".join(lines) + "\n")
+
+
+def read_gxt(path):
+    with path.open("rb") as file:
+        tag, size = GXT_HEADER.unpack(file.read(GXT_HEADER.size))
+        keys = file.read(size)
+        data_tag, data_size = GXT_HEADER.unpack(file.read(GXT_HEADER.size))
+        pool = file.read(data_size)
+    if tag != b"TKEY" or data_tag != b"TDAT" or len(pool) != data_size:
+        raise ValueError(f"GXT non valido: {path}")
+    strings = {}
+    for offset, key in GXT_KEY.iter_unpack(keys):
+        end = offset
+        while pool[end:end + 2] != b"\0\0":
+            end += 2
+            if end >= len(pool):
+                raise ValueError(f"Testo GXT troncato: {path}")
+        strings[key] = pool[offset:end + 2]
+    return strings
+
+
+def write_gxt(output, name, strings):
+    keys = BytesIO()
+    pool = BytesIO()
+    for key, value in sorted(strings.items()):
+        keys.write(GXT_KEY.pack(pool.tell(), key))
+        pool.write(value)
+    data = (GXT_HEADER.pack(b"TKEY", keys.tell()) + keys.getvalue()
+            + GXT_HEADER.pack(b"TDAT", pool.tell()) + pool.getvalue())
+    if len(data) > 0x40000:
+        raise ValueError(f"GXT troppo grande per il loader: {name}")
+    write(output, f"TEXT/{name}", data)
+
+
+def write(output, name, data):
+    path = output / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(data, str):
+        data = data.encode("latin-1")
+    path.write_bytes(data)
+
+
+def prepare_logos(packs, base, output):
+    """Replace both standalone GTA menu logos, retaining all other textures."""
+    logo = Image.open(packs / "re3betaedition.png").convert("RGBA")
+    logo = logo.crop(logo.getbbox())
+    canvas = Image.new("RGBA", (1024, 512))
+    fitted = ImageOps.contain(logo, canvas.size, Image.Resampling.LANCZOS)
+    canvas.paste(fitted, ((canvas.width - fitted.width) // 2,
+                        (canvas.height - fitted.height) // 2))
+    pixels = canvas.tobytes("raw", "BGRA")
+
+    def chunk(kind, payload, version):
+        return RW_HEADER.pack(kind, len(payload), version) + payload
+
+    data = (base / "models/menu.txd").read_bytes()
+    kind, size, version = RW_HEADER.unpack_from(data)
+    if kind != 22 or size != len(data) - 12:
+        raise ValueError("Dizionario menu.txd non valido")
+    parts = []
+    changed = set()
+    offset = 12
+    while offset < len(data):
+        kind, size, child_version = RW_HEADER.unpack_from(data, offset)
+        end = offset + 12 + size
+        part = data[offset:end]
+        if kind == 21:
+            name = data[offset + 32:offset + 64].split(b"\0")[0]
+            if name.lower() in (b"gta3logo256", b"gtalogo128"):
+                # D3D8 native raster: RGBA8888, alpha, one uncompressed level.
+                header = (Struct("<II").pack(8, 0x1102)
+                          + name.ljust(32, b"\0") + bytes(32)
+                          + Struct("<IIHHBBBBI").pack(
+                              0x500, 1, canvas.width, canvas.height, 32, 1, 4, 0, len(pixels)))
+                part = chunk(21, chunk(1, header + pixels, child_version)
+                             + chunk(3, b"", child_version), child_version)
+                changed.add(name.lower())
+        parts.append(part)
+        offset = end
+    if changed != {b"gta3logo256", b"gtalogo128"}:
+        raise ValueError("Loghi GTA mancanti in menu.txd")
+    write(output, "models/menu.txd", chunk(22, b"".join(parts), version))
+
+
+def prepare_on_screen_logo(packs, output):
+    """Package the supplied RGBA PNG as a dedicated HUD overlay texture."""
+    image = Image.open(packs / "gta3betalogo.png").convert("RGBA")
+    # Power-of-two raster for the native GTA III texture format. The HUD draw
+    # rectangle restores the original PNG aspect ratio rather than stretching it.
+    image = image.resize((512, 256), Image.Resampling.LANCZOS)
+    pixels = image.tobytes("raw", "BGRA")
+    version = 0x0C02FFFF
+    def chunk(kind, payload):
+        return RW_HEADER.pack(kind, len(payload), version) + payload
+    native = (struct.pack("<II", 8, 0x1102) + b"gta3betalogo".ljust(32, b"\0") + bytes(32)
+              + struct.pack("<IIHHBBBBI", 0x500, 1, image.width, image.height, 32, 1, 4, 0, len(pixels))
+              + pixels)
+    dictionary = chunk(22, chunk(1, struct.pack("<HH", 1, 0)) + chunk(21, chunk(1, native) + chunk(3, b"")) + chunk(3, b""))
+    write(output, "models/re3beta/logo.txd", dictionary)
+    # The overlay switch also works when the separate Beta content switch is Off.
+    write(output, "classic/models/re3beta/logo.txd", dictionary)
+
+
+def prepare_cop_texture(packs, base):
+    """Retain the original TXD and texture identity; replace only copnu."""
+    directory = (base / "models/gta3.dir").read_bytes()
+    sector, count, _ = next(row for row in DIR_ENTRY.iter_unpack(directory)
+                            if row[2].rstrip(b"\0").lower() == b"cop.txd")
+    with (base / "models/gta3.img").open("rb") as archive:
+        archive.seek(sector * SECTOR_SIZE)
+        data = archive.read(count * SECTOR_SIZE)
+    image = Image.open(packs / "beta policeman texture/Beta-GTAIII-Characters-COP2Texture.webp").convert("RGBA")
+    def chunk(kind, payload, version):
+        return RW_HEADER.pack(kind, len(payload), version) + payload
+    _, size, version = RW_HEADER.unpack_from(data)
+    parts, changed, offset = [], False, 12
+    while offset < size + 12:
+        kind, length, child_version = RW_HEADER.unpack_from(data, offset)
+        end = offset + 12 + length
+        part = data[offset:end]
+        if kind == 21 and data[offset + 32:offset + 64].split(b"\0")[0].lower() == b"copnu":
+            # D3D8 native raster, full mip chain, original texture/mask names.
+            levels, mip = [], image
+            while True:
+                pixels = mip.tobytes("raw", "BGRA")
+                levels.append(struct.pack("<I", len(pixels)) + pixels)
+                if mip.size == (1, 1): break
+                mip = mip.resize((max(1, mip.width // 2), max(1, mip.height // 2)), Image.Resampling.LANCZOS)
+            header = (struct.pack("<II", 8, 0x1106) + data[offset + 32:offset + 96]
+                      + struct.pack("<IIHHBBBB", 0x8500, 1, image.width, image.height, 32, len(levels), 4, 0))
+            part = chunk(21, chunk(1, header + b"".join(levels), child_version)
+                         + chunk(3, b"", child_version), child_version)
+            changed = True
+        parts.append(part)
+        offset = end
+    if not changed: raise ValueError("Texture copnu assente")
+    return chunk(22, b"".join(parts), version)
+
+
+def prepare(packs, base, output):
+    prepare_logos(packs, base, output)
+    prepare_on_screen_logo(packs, output)
+    prepare_buskers(packs, output)
+    darkel = packs / "GTA3 Beta Cars and missions"
+    ps2 = packs / "ps2 mod (not to use completely for re3beta)/ps2 mod by daser"
+    write(output, "models/re3beta/HUD.TXD", (ps2 / "models/hud.txd").read_bytes())
+
+    for movie in (packs / "beta intro/movies").glob("*.mpg"):
+        write(output, f"movies/{movie.name}", movie.read_bytes())
+    for screen in (packs / "beta loading screens/Promotion Loading Screens GTA 3").glob("*.TXD"):
+        write(output, f"txd/{screen.name}", screen.read_bytes())
+    write(output, "data/TIMECYC.DAT", (packs / "timecycle beta/TIMECYC.DAT").read_bytes())
+
+    models = read_models(darkel / "models")
+    files = {
+        "bobcat.dff": "beta bobcat car/bobcat.dff",
+        "cheetah.dff": "beta cetaah car/cheetah.DFF",
+        "cheetah.txd": "beta cetaah car/Cheetah.TXD",
+        "infernus.dff": "beta infernus car/infernus.dff",
+        "infernus.txd": "beta infernus car/INFERNUS.TXD",
+        "taxi.dff": "beta police car and beta taxi/Beta Taxi/taxi.DFF",
+        "taxi.txd": "beta police car and beta taxi/Beta Taxi/taxi.txd",
+        "kb_scrap_6.dff": "face of liberty statue sculpture/kb_scrap_6.dff",
+        "avery.txd": "face of liberty statue sculpture/avery.txd",
+    }
+    for number in range(1, 5):
+        files[f"busker{number}.dff"] = f"musicians npcs/busker{number}(pc).dff"
+        files[f"busker{number}.txd"] = f"musicians npcs/BUSKER{number}.TXD"
+    models.update({name: (packs / path).read_bytes() for name, path in files.items()})
+    bug = packs / "beta maggiolino/BUG"
+    models["bug.dff"] = (bug / "Modloader/Vehicle models/idaho.dff").read_bytes()
+    models["bug.txd"] = (bug / "Modloader/Vehicle models/idaho.txd").read_bytes()
+    models["cop.txd"] = prepare_cop_texture(packs, base)
+    write_models(output, "beta", models)
+    alpha = packs / "alphaclaude"
+    write_models(output, "alpha", {
+        "player.dff": (alpha / "player.DFF").read_bytes(),
+        "player.txd": (alpha / "PLAYER.TXD").read_bytes(),
+    })
+
+    vehicles = collision_records(darkel / "models/Coll/vehicles.col")
+    vehicles.pop(b"policeoriginal")
+    vehicles.pop(b"enforceroriginal")
+    vehicles.update(collision_records(packs / "beta infernus car/infernus.col"))
+    bug_col = bytearray(collision_records(bug / "COL - EDIT/idaho.col")[b"idaho"])
+    bug_col[8:30] = b"bug".ljust(22, b"\0")
+    vehicles[b"bug"] = bytes(bug_col)
+    write(output, "models/Coll/vehicles.col", b"".join(vehicles.values()))
+
+    city_collision = "data/maps/comnbtm/comNbtm.col"
+    city = collision_records(base / city_collision)
+    city.update(collision_records(packs / "face of liberty statue sculpture/kb_scrap_6.col"))
+    write(output, city_collision, b"".join(city.values()))
+
+    patch_peds(output, base, darkel)
+    ide = (output / "data/default.ide").read_text(encoding="latin-1")
+    if re.search(r"^155\s*,", ide, re.MULTILINE): raise ValueError("Slot Bug 155 occupato")
+    ide = ide.replace("\ncars\n", "\ncars\n155, bug, bug, car, BUG, BUG, poorfamily, 10, 7, 0, 163, 0.64\n")
+    write(output, "data/default.ide", ide)
+    handling = patch_rows(darkel / "data/handling.cfg", {"INFERNUS": INFERNUS}).decode("latin-1")
+    bug_handling = (bug / "bug handling.txt").read_text().strip().replace("IDAHO", "BUG", 1)
+    write(output, "data/handling.cfg", handling.replace(";the end", bug_handling + "\n;the end"))
+    colours = {
+        "cheetah": "cheetah, 1,0, 49,0, 67,0, 53,0, 3,0, 6,0, 71,0, 74,0",
+        "infernus": "infernus, 3,3, 6,6, 57,57, 1,1, 60,60, 74,74, 70,70, 26,26",
+        "taxi": "taxi, 6,75, 6,73, 6,76, 6,6",
+    }
+    carcols = patch_rows(darkel / "data/carcols.dat", colours).decode("latin-1")
+    bug_colours = next(line for line in (bug / "Data/carcols.dat").read_text().splitlines() if line.startswith("idaho,"))
+    carcols = carcols.replace("\ncar\n", "\ncar\n" + bug_colours.replace("idaho,", "bug,", 1) + "\n")
+    write(output, "data/carcols.dat", carcols)
+    write(output, "data/main.scm", (darkel / "data/main.scm").read_bytes())
+    write(output, "data/RE3BETA-DARKEL", "Beta Cars in Action\n")
+
+    mod_text = read_gxt(darkel / "TEXT/american.gxt")
+    original_text = read_gxt(base / "TEXT/american.gxt")
+    new_text = {key: value for key, value in mod_text.items() if key not in original_text}
+    new_text[b"BUG\0\0\0\0\0"] = "Bug\0".encode("utf-16-le")
+    changed_text = {key: value for key, value in mod_text.items() if original_text.get(key) != value}
+    changed_text[b"BUG\0\0\0\0\0"] = "Bug\0".encode("utf-16-le")
+    bundled_text = Path(__file__).resolve().parents[1] / "gamefiles/TEXT"
+    for path in bundled_text.glob("*.gxt"):
+        strings = read_gxt(path)
+        menu_text = {key.encode("ascii").ljust(8, b"\0"): value.encode("utf-16-le") + b"\0\0"
+                     for key, value in RE3BETA_TEXT.items()}
+        classic = dict(strings)
+        classic.update(menu_text)
+        write_gxt(output / "classic", path.name, classic)
+        strings.update(changed_text if path.stem in ("american", "english") else new_text)
+        strings.update({
+            key.encode("ascii").ljust(8, b"\0"): value.encode("utf-16-le") + b"\0\0"
+            for key, value in RE3BETA_TEXT.items()
+        })
+        write_gxt(output, path.name, strings)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packs", type=Path)
+    parser.add_argument("base", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    try:
+        with TemporaryDirectory() as temp:
+            staging = Path(temp)
+            prepare(args.packs, args.base, staging)
+            copytree(staging, args.output, dirs_exist_ok=True)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"{error}\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -73,6 +73,10 @@
 #include "custompipes.h"
 #include "screendroplets.h"
 #include "MemoryHeap.h"
+#include "BirdsMenu.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 #ifdef USE_OUR_VERSIONING
 #include "GitSHA1.h"
 #endif
@@ -626,7 +630,8 @@ GetRandomSplashScreen(void)
 		15, 6, 8, 20
 	};
 
-	index = splashIndex[4*index2 + CGeneral::GetRandomNumberInRange(0, 3)];
+	int choice = CGeneral::GetRandomNumberInRange(0, index2 == 0 ? 5 : 4);
+	index = choice == 4 ? 24 : splashIndex[4*index2 + choice];
 	index2++;
 	if(index2 == 6)
 		index2 = 0;
@@ -653,25 +658,9 @@ ResetLoadingScreenBar()
 	NumberOfChunksLoaded = 0.0f;
 }
 
-void
-LoadingScreen(const char *str1, const char *str2, const char *splashscreen)
+static void
+DrawLoadingScreen(const char *str1, const char *str2, CSprite2d *splash)
 {
-	CSprite2d *splash;
-
-#ifdef DISABLE_LOADING_SCREEN
-	if (str1 && str2)
-		return;
-#endif
-
-#ifndef RANDOMSPLASH
-	if(CGame::frenchGame || CGame::germanGame || !CGame::nastyGame)
-		splashscreen = "mainsc2";
-	else
-		splashscreen = "mainsc1";
-#endif
-
-	splash = LoadSplash(splashscreen);
-
 #ifndef GTA_PS2
 	if(RsGlobal.quit)
 		return;
@@ -731,6 +720,42 @@ LoadingScreen(const char *str1, const char *str2, const char *splashscreen)
 		CFont::DrawFonts();
  		DoRWStuffEndOfFrame();
 	}
+}
+
+void
+LoadingScreen(const char *str1, const char *str2, const char *splashscreen)
+{
+#ifdef DISABLE_LOADING_SCREEN
+	if (str1 && str2)
+		return;
+#endif
+#ifndef RANDOMSPLASH
+	splashscreen = CGame::frenchGame || CGame::germanGame || !CGame::nastyGame ? "mainsc2" : "mainsc1";
+#endif
+	DrawLoadingScreen(str1, str2, LoadSplash(splashscreen));
+}
+
+bool
+ShowRe3BetaLoadingScreen()
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	static const char *const names[] = { "loadsc4", "loadsc11", "loadsc14", "loadsc17", "loadsc18", "loadsc21", "loadsc24" };
+	static unsigned int next = RsTimer() % ARRAY_SIZE(names);
+	for (unsigned int i = 0; i < ARRAY_SIZE(names); i++) {
+		const char *name = names[next];
+		next = (next + 1) % ARRAY_SIZE(names);
+		char path[32], packagedPath[260];
+		snprintf(path, sizeof(path), "TXD\\%s.TXD", name);
+		if (Re3ResourcePath(path, packagedPath, sizeof(packagedPath)) == path)
+			continue;
+		CSprite2d *image = LoadSplash(name);
+		if (image->m_pTexture) {
+			DrawLoadingScreen(nil, nil, image);
+			return true;
+		}
+	}
+#endif
+	return false;
 }
 
 void
@@ -1533,6 +1558,8 @@ Render2dStuffAfterFade(void)
 #endif
 
 	CHud::DrawAfterFade();
+	CHud::DrawBetaLogo();
+	BirdsMenu::Draw();
 	CFont::DrawFonts();
 	POP_RENDERGROUP();
 }
@@ -2013,7 +2040,8 @@ FrontendIdle(void)
 void
 InitialiseGame(void)
 {
-	LoadingScreen(nil, nil, "loadsc0");
+	if (!ShowRe3BetaLoadingScreen())
+		LoadingScreen(nil, nil, "loadsc0");
 	CGame::Initialise("DATA\\GTA3.DAT");
 }
 

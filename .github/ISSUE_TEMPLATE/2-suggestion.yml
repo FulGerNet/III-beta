@@ -1,31 +1,15 @@
-name: Suggestion
-description: An idea for something new or better.
-labels: [enhancement]
+name: Proposta
+description: Proponi un miglioramento per III Beta.
 body:
-  - type: markdown
-    attributes:
-      value: |
-        **One suggestion per issue.** Have more than one? Open a new issue for each.
-  - type: dropdown
-    id: game
-    attributes:
-      label: Game
-      description: Pick each game the suggestion is for.
-      multiple: true
-      options:
-        - GTA III
-        - GTA Vice City
-        - GTA Liberty City Stories
-    validations:
-      required: true
   - type: textarea
     id: idea
     attributes:
-      label: Suggestion
+      label: Proposta
+      description: Descrivi il cambiamento e il suo legame con III Beta.
     validations:
       required: true
   - type: textarea
-    id: why
+    id: sources
     attributes:
-      label: Why
-      description: What this would make better for you.
+      label: Fonti e crediti
+      description: Per contenuti beta o mod, indica fonti, autori e condizioni conosciute.

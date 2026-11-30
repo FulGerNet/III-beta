@@ -14,6 +14,7 @@
 #include "Pad.h"
 #include "Particle.h"
 #include "Ped.h"
+#include "BetaBuskers.h"
 #include "PlayerPed.h"
 #include "Stats.h"
 #include "TempColModels.h"
@@ -2417,6 +2418,7 @@ CPed::InflictDamage(CEntity *damagedBy, eWeaponType method, float damage, ePedPi
 	}
 
 	if (healthImpact != 0.0f) {
+		BetaBuskers::OnPedDamaged(this, damagedBy);
 		if (player == this)
 			CWorld::Players[CWorld::PlayerInFocus].m_nTimeLastHealthLoss = CTimer::GetTimeInMilliseconds();
 

@@ -7,6 +7,9 @@
 #include "crossplatform.h"
 
 #include "FileMgr.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 const char *_psGetUserFilesFolder();
 
@@ -62,6 +65,11 @@ myfopen(const char *filename, const char *mode)
 	return 0;	// no free fd
 found:
 	myfiles[fd].isText = strchr(mode, 'b') == nil;
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	char resourcePath[MAX_PATH];
+	if (mode[0] == 'r' && !strchr(mode, '+'))
+		filename = Re3ResourcePath(filename, resourcePath, sizeof(resourcePath));
+#endif
 	p = realmode;
 	while(*mode)
 		if(*mode != 't' && *mode != 'b')

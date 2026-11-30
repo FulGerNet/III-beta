@@ -16,6 +16,7 @@ class CObject;
 struct PedGroup
 {
 	int32 models[NUMMODELSPERPEDGROUP];
+	int32 count;
 };
 
 // Don't know the original name

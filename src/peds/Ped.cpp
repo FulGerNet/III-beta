@@ -6,6 +6,7 @@
 #include "RpAnimBlend.h"
 #include "Bones.h"
 #include "Ped.h"
+#include "BetaBuskers.h"
 #include "AnimBlendAssociation.h"
 #include "Fire.h"
 #include "DMAudio.h"
@@ -287,6 +288,7 @@ CPed::CPed(uint32 pedType) : m_pedIK(this)
 
 CPed::~CPed(void)
 {
+	BetaBuskers::OnPedDeleted(this);
 	CWorld::Remove(this);
 	CRadar::ClearBlipForEntity(BLIP_CHAR, CPools::GetPedPool()->GetIndex(this));
 	if (InVehicle()){
@@ -520,6 +522,7 @@ CPed::SetMoveState(eMoveState state)
 void
 CPed::SetMoveAnim(void)
 {
+	if (BetaBuskers::IsPerforming(this)) return;
 	if (m_nStoredMoveState == m_nMoveState || !IsPedInControl())
 		return;
 
@@ -2710,7 +2713,10 @@ CPed::ProcessControl(void)
 				AimGun();
 			}
 
-			if (bIsLooking) {
+			if (BetaBuskers::IsPerforming(this)) {
+				bIsLooking = false;
+				bIsRestoringLook = false;
+			} else if (bIsLooking) {
 				MoveHeadToLook();
 			} else if (bIsRestoringLook) {
 				RestoreHeadPosition();
@@ -5020,6 +5026,8 @@ CPed::SetIdle(void)
 void
 CPed::Idle(void)
 {
+	// Keep the performance out of the civilian idle/fidget animation mixer.
+	if (BetaBuskers::IsPerforming(this)) return;
 	CVehicle *veh = m_pMyVehicle;
 	if (veh && veh->m_nGettingOutFlags && m_vehDoor) {
 

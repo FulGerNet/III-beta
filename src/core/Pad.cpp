@@ -1239,6 +1239,16 @@ void CPad::ProcessPCSpecificStuff(void)
 	;
 }
 
+// Keep the physical L3 separate from keyboard keys mapped to the car horn.
+static bool burpJoystickHeld[2];
+static bool burpJoystickPressed[2];
+
+bool CPad::BurpJustDown()
+{
+	return !ArePlayerControlsDisabled() &&
+		(GetCharJustDown('B') || burpJoystickPressed[this == GetPad(1) ? 1 : 0]);
+}
+
 void CPad::Update(int16 pad)
 {
 	OldState = NewState;
@@ -1508,6 +1518,11 @@ void CPad::Update(int16 pad)
 		NewState = ReconcileTwoControllersInput(PCTempMouseState, NewState);
 	}
 
+	if (pad >= 0 && pad < 2) {
+		bool held = PCTempJoyState.LeftShock != 0;
+		burpJoystickPressed[pad] = held && !burpJoystickHeld[pad];
+		burpJoystickHeld[pad] = held;
+	}
 	PCTempJoyState.Clear();
 	PCTempKeyState.Clear();
 	PCTempMouseState.Clear();
@@ -1908,7 +1923,7 @@ bool CPad::GetLookBehindForPed(void)
 	if ( ArePlayerControlsDisabled() )
 		return false;
 
-	return !!NewState.RightShock;
+	return GetCapsLock() || !!NewState.RightShock;
 }
 
 bool CPad::GetHorn(void)

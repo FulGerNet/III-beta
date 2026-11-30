@@ -1789,6 +1789,7 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 				case MI_INFERNUS:
 				case MI_BLISTA:
 				case MI_PONY:
+				case MI_LUTON:
 				case MI_CHEETAH:
 				case MI_MOONBEAM:
 				case MI_ESPERANT:

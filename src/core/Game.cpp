@@ -41,6 +41,8 @@
 #include "MBlur.h"
 #include "Messages.h"
 #include "MemoryCard.h"
+#include "ModelIndices.h"
+#include "ModelInfo.h"
 #include "Pad.h"
 #include "Particle.h"
 #include "ParticleObject.h"
@@ -91,6 +93,11 @@
 #include "TexturePools.h"
 #endif
 #include "startoptions.h"
+#include "BirdsMenu.h"
+#include "BetaBuskers.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 eLevelName CGame::currLevel;
 bool CGame::bDemoMode = true;
@@ -106,6 +113,56 @@ bool CGame::japaneseGame = false;
 #endif
 
 int gameTxdSlot;
+
+#ifdef GTA_PC
+static void
+LoadBetaModels(void)
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (!Re3BetaEnabled()) return;
+#endif
+	int fd = CFileMgr::OpenFile("MODELS\\RE3BETA\\BETA.DIR", "rb");
+	if (fd <= 0)
+		return;
+	CFileMgr::CloseFile(fd);
+	if (CdStreamGetNumImages() < MAX_CDIMAGES)
+		CdStreamAddImage("MODELS\\RE3BETA\\BETA.IMG");
+}
+
+static void
+LoadSchoolBus(void)
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (!Re3BetaEnabled()) return;
+#endif
+	const char *files[] = {
+		"MODELS\\RE3BETA\\SCHOOL.IMG",
+		"MODELS\\RE3BETA\\SCHOOL.DIR",
+		"MODELS\\RE3BETA\\SCHOOL.COL"
+	};
+	for (const char *path : files) {
+		int fd = CFileMgr::OpenFile(path, "rb");
+		if (fd <= 0)
+			return;
+		CFileMgr::CloseFile(fd);
+	}
+
+	CBaseModelInfo *bus = CModelInfo::GetModelInfo(MI_BUS);
+	if (!bus || strcasecmp(bus->GetModelName(), "bus") != 0 || bus->GetRwObject())
+		return;
+
+	// Keep a slot free for the texture cache added by streaming.
+	if (CdStreamGetNumImages() >= MAX_CDIMAGES - 1 || !CdStreamAddImage(files[0]))
+		return;
+
+	bus->SetTexDictionary("re3school");
+	bus->DeleteCollisionModel();
+	eLevelName savedLevel = CGame::currLevel;
+	CGame::currLevel = LEVEL_GENERIC;
+	CFileLoader::LoadCollisionFile(files[2]);
+	CGame::currLevel = savedLevel;
+}
+#endif
 
 
 bool DoRWStuffStartOfFrame(int16 TopRed, int16 TopGreen, int16 TopBlue, int16 BottomRed, int16 BottomGreen, int16 BottomBlue, int16 Alpha);
@@ -508,6 +565,15 @@ bool CGame::Initialise(const char* datFile)
 
 	CFileLoader::LoadLevel("DATA\\DEFAULT.DAT");
 	CFileLoader::LoadLevel(datFile);
+#ifdef GTA_PC
+	if (!CModelInfo::GetModelInfo("school", nil))
+		LoadSchoolBus();
+	LoadBetaModels();
+	BetaBuskers::LoadModels();
+#endif
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	CPlayerSkin::LoadSelectedModel();
+#endif
 #else
 	CPedStats::Initialise();	// InitialiseOnceAfterRW
 
@@ -668,6 +734,7 @@ bool CGame::Initialise(const char* datFile)
 
 bool CGame::ShutDown(void)
 {
+	BetaBuskers::Shutdown();
 	CReplay::FinishPlayback();
 	CPlane::Shutdown();
 	CTrain::Shutdown();
@@ -836,6 +903,8 @@ void CGame::ReloadIPLs(void)
 
 void CGame::ShutDownForRestart(void)
 {
+	BetaBuskers::Reset();
+	BirdsMenu::Reset();
 	CReplay::FinishPlayback();
 	CReplay::EmptyReplayBuffer();
 	DMAudio.DestroyAllGameCreatedEntities();
@@ -897,6 +966,7 @@ void CGame::InitialiseWhenRestarting(void)
 #else
 	if ( FrontEndMenuManager.m_bWantToLoad == true )
 	{
+		ShowRe3BetaLoadingScreen();
 		RestoreForStartLoad();
 		CStreaming::LoadScene(TheCamera.GetPosition());
 	}
@@ -1016,6 +1086,7 @@ void CGame::Process(void)
 	// frame instead, see Idle(), so the menu is as smooth as the game
 	if (!FrontEndMenuManager.m_bMenuActive) {
 		CPad::UpdatePads();
+		BirdsMenu::Process();
 		StartOptions::Apply();
 	}
 #ifdef USE_CUSTOM_ALLOCATOR
@@ -1035,6 +1106,7 @@ void CGame::Process(void)
 	POP_MEMID();
 
 	CStreaming::Update();
+	BetaBuskers::Process();
 	if (!CTimer::GetIsPaused())
 	{
 		CTheZones::Update();

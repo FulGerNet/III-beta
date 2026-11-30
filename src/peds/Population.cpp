@@ -4,6 +4,7 @@
 #include "General.h"
 #include "World.h"
 #include "Population.h"
+#include "BetaBuskers.h"
 #include "CopPed.h"
 #include "Wanted.h"
 #include "FileMgr.h"
@@ -125,7 +126,8 @@ CPopulation::RemovePed(CPed *ent)
 int32
 CPopulation::ChooseCivilianOccupation(int32 group)
 {
-	return ms_pPedGroups[group].models[CGeneral::GetRandomNumberInRange(0, NUMMODELSPERPEDGROUP)];
+	const PedGroup &peds = ms_pPedGroups[group];
+	return peds.count > 0 ? peds.models[CGeneral::GetRandomNumberInRange(0, peds.count)] : MI_MALE01;
 }
 
 // returns eCopType
@@ -142,6 +144,11 @@ CPopulation::LoadPedGroups()
 	int fd;
 	char line[1024];
 	int nextPedGroup = 0;
+	for (int g = 0; g < NUMPEDGROUPS; g++) {
+		ms_pPedGroups[g].count = 0;
+		for (int i = 0; i < NUMMODELSPERPEDGROUP; i++)
+			ms_pPedGroups[g].models[i] = -1;
+	}
 	// char unused[16]; // non-existence of that in mobile kinda verifies that
 	char modelName[256];
 
@@ -181,8 +188,12 @@ CPopulation::LoadPedGroups()
 			CModelInfo::GetModelInfo(modelName, &ms_pPedGroups[nextPedGroup].models[i]);
 			cursor = nextWhitespace;
 		}
-		if (i == NUMMODELSPERPEDGROUP)
+		if (i > 0 && nextPedGroup < NUMPEDGROUPS) {
+			ms_pPedGroups[nextPedGroup].count = i;
 			nextPedGroup++;
+			if (nextPedGroup == NUMPEDGROUPS)
+				break;
+		}
 	}
 	CFileMgr::CloseFile(fd);
 }
@@ -1115,7 +1126,7 @@ CPopulation::ManagePopulation(void)
 #endif
 		CPed *ped = CPools::GetPedPool()->GetSlot(poolIndex);
 
-		if (ped && !ped->IsPlayer() && ped->CanBeDeleted() && !ped->bInVehicle) {
+		if (ped && !ped->IsPlayer() && ped->CanBeDeleted() && !ped->bInVehicle && !BetaBuskers::OwnsPed(ped)) {
 			if (ped->m_nPedState == PED_DEAD && CTimer::GetTimeInMilliseconds() - ped->m_bloodyFootprintCountOrDeathTime > 60000)
 				ped->bFadeOut = true;
 

@@ -622,6 +622,7 @@ cAudioManager::SetupSuspectLastSeenReport()
 					case MI_PANLANT:
 #endif
 					case MI_PONY:
+					case MI_LUTON:
 					case MI_MULE:
 					case MI_MOONBEAM:
 					case MI_ENFORCER:

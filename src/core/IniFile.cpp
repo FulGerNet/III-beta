@@ -8,7 +8,7 @@
 #include "Population.h"
 
 float CIniFile::PedNumberMultiplier = 1.0f;
-float CIniFile::CarNumberMultiplier = 1.0f;
+float CIniFile::CarNumberMultiplier = 3.0f;
 
 void CIniFile::LoadIniFile()
 {

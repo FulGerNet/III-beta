@@ -11,12 +11,15 @@
 #include "Game.h"
 #include "ModelInfo.h"
 #include "Pad.h"
+#include "Pools.h"
 #include "PathFind.h"
 #include "PlayerPed.h"
 #include "Streaming.h"
 #include "Timer.h"
 #include "World.h"
 #include "Zones.h"
+#include "skeleton.h"
+#include "PlayerInfo.h"
 
 #define CHEATS_SIZE 64
 #define CAR_NAME_SIZE 32
@@ -106,9 +109,73 @@ SpawnCarForPlayer(void)
 	carName[0] = '\0';
 }
 
+// Explicit regression mode, never enabled by normal launches. Does not save.
+static bool streamingTest;
+void StartOptions::EnableStreamingTest() { streamingTest = true; }
+static void StreamingTestLog(const char *message, int step) {
+    FILE *file = fopen("streaming-regression.log", step == 0 ? "w" : "a");
+    if (file) { fprintf(file, "%d %s\n", step, message); fclose(file); }
+}
+void StartOptions::TraceStreamingTest(const char *event, int id) {
+ if (streamingTest) StreamingTestLog(event, id == 0 ? -1 : id);
+}
+static void ProcessStreamingTest() {
+    static int phase, island;
+    static uint32 next;
+    static const CVector destinations[] = {
+        CVector(103.0f, -478.5f, 14.9322f), CVector(-666.75f, -1.75f, 17.8614f),
+        CVector(888.5625f, -308.375f, 7.6157f)
+    };
+    if (!streamingTest) return;
+    static uint32 lastReport;
+    if (RsTimer() - lastReport > 5000 && FindPlayerPed()) {
+        lastReport = RsTimer();
+        FILE *f = fopen("streaming-regression.log", "a");
+        if (f) {
+            fprintf(f, "state phase=%d time=%u health=%.1f wb=%d fade=%d controls=%d\n", phase,
+                CTimer::GetTimeInMilliseconds(), FindPlayerPed()->m_fHealth,
+                FindPlayerPed()->GetPlayerInfoForThisPlayerPed()->m_WBState,
+                TheCamera.GetScreenFadeStatus(), CPad::GetPad(0)->ArePlayerControlsDisabled());
+            fclose(f);
+        }
+    }
+    if (!IsPlayerInControl() || CTimer::GetTimeInMilliseconds() < next) return;
+    CPlayerPed *ped = FindPlayerPed();
+    if (phase == 0) {
+        StreamingTestLog("starting teleport", island * 4);
+        TeleportPlayer(destinations[island], true);
+        StreamingTestLog("teleport returned", island * 4 + 1);
+        phase = 1;
+        // Allow the ambient performer to load and find a sidewalk after LoadScene.
+        next = CTimer::GetTimeInMilliseconds() + 20000;
+    } else if (phase == 1) {
+        CVehicle *testCar = SpawnCarInFrontOfPlayer(155);
+        if (testCar) {
+            CVector offset = testCar->GetPosition() - FindPlayerEntity()->GetPosition();
+            StreamingTestLog(DotProduct(offset, FindPlayerEntity()->GetForward()) > 3.0f
+                ? "PASS: Bug loaded and spawned in front" : "FAIL: vehicle spawn direction", 155);
+            CWorld::Remove(testCar);
+            delete testCar;
+        } else StreamingTestLog("FAIL: Bug could not load or spawn", 155);
+        StreamingTestLog("triggering death", island * 4 + 2);
+        ped->m_fHealth = 0.0f;
+        phase = 2;
+        next = CTimer::GetTimeInMilliseconds() + 15000;
+    } else if (ped->m_fHealth > 0.0f && ped->GetPlayerInfoForThisPlayerPed()->m_WBState == WBSTATE_PLAYING) {
+        StreamingTestLog("respawn and fade-in completed", island * 4 + 3);
+        phase = 0;
+        if (++island == ARRAY_SIZE(destinations)) {
+            StreamingTestLog("PASS: three island teleports and three hospital respawns", 12);
+            streamingTest = false;
+            RsGlobal.quit = TRUE;
+        }
+    }
+}
+
 void
 StartOptions::Apply(void)
 {
+    ProcessStreamingTest();
 	if ( !HasWaitingOptions() || !IsPlayerInControl() )
 		return;
 
@@ -157,20 +224,59 @@ SpawnCarOnNearestRoad(int32 modelId)
 	return vehicle;
 }
 
+CVehicle *
+SpawnCarInFrontOfPlayer(int32 modelId)
+{
+	CEntity *player = FindPlayerEntity();
+	if (!player || CPools::GetVehiclePool()->GetNoOfFreeSpaces() < 1)
+		return nil;
+	CStreaming::RequestModel(modelId, STREAMFLAGS_DEPENDENCY);
+	CStreaming::LoadAllRequestedModels(false);
+	if (!CStreaming::HasModelLoaded(modelId))
+		return nil;
+	bool boat = CModelInfo::IsBoatModel(modelId);
+	CVehicle *vehicle = boat ? static_cast<CVehicle *>(new CBoat(modelId, RANDOM_VEHICLE))
+		: static_cast<CVehicle *>(new CAutomobile(modelId, RANDOM_VEHICLE));
+	CPlayerPed *ped = FindPlayerPed();
+	CVector forward = ped && !ped->bInVehicle ? ped->GetForward() : player->GetForward();
+	forward.z = 0.0f;
+	if (forward.MagnitudeSqr() < 0.001f) forward = CVector(0, 1, 0);
+	forward.Normalise();
+	// Keep the full length of both vehicles clear when the player is driving.
+	float distance = Max(5.0f, vehicle->GetColModel()->boundingBox.max.y + 2.5f);
+	if (player->IsVehicle()) distance += player->GetColModel()->boundingBox.max.y;
+	CVector position = player->GetPosition() + forward * distance;
+	bool groundFound;
+	float ground = CWorld::FindGroundZFor3DCoord(position.x, position.y, position.z + 3.0f, &groundFound);
+	// Preserve the player height if there is no surface ahead (roofs and map edges).
+	if (!groundFound) ground = player->GetPosition().z - player->GetDistanceFromCentreOfMassToBaseOfModel();
+	if (!boat) position.z = Max(ground, player->GetPosition().z - player->GetDistanceFromCentreOfMassToBaseOfModel()) + vehicle->GetDistanceFromCentreOfMassToBaseOfModel() + 0.25f;
+	vehicle->SetOrientation(0.0f, 0.0f, forward.Heading());
+	vehicle->SetPosition(position);
+	vehicle->UpdateRwFrame();
+	vehicle->bHasBeenOwnedByPlayer = true;
+	vehicle->SetStatus(STATUS_ABANDONED);
+	vehicle->m_nDoorLock = CARLOCK_UNLOCKED;
+	CWorld::Add(vehicle);
+	CStreaming::SetModelIsDeletable(modelId);
+	CStreaming::SetModelTxdIsDeletable(modelId);
+	return vehicle;
+}
+
 void
 TeleportPlayer(CVector position, bool hasHeight)
 {
 	CEntity *player = FindPlayerEntity();
-	// A spot between the islands belongs to no level, so the loaded one stays
-	eLevelName level = CTheZones::GetLevelFromPosition(&position);
-	if ( level != LEVEL_GENERIC ) {
-		CGame::currLevel = level;
-		CCollision::SortOutCollisionAfterLoad();
-	}
-	CStreaming::LoadScene(position);
+    if (!player) return;
+    CTimer::Stop();
+    CStreaming::FlushRequestList();
+    CStreaming::LoadScene(position);
 	if ( !hasHeight )
 		position.z = CWorld::FindGroundZForCoord(position.x, position.y) + player->GetDistanceFromCentreOfMassToBaseOfModel();
 	player->Teleport(position);
+    TheCamera.RestoreWithJumpCut();
+    TheCamera.Process();
+    CTimer::Update();
 }
 
 #ifdef DEBUG

@@ -811,6 +811,8 @@ CMenuManager::BuildStatLine(Const char *text, void *stat, bool itsFloat, void *s
 void
 CMenuManager::CentreMousePointer()
 {
+	if (!IsForegroundApp())
+		return;
 	if (SCREEN_WIDTH * 0.5f != 0.0f && 0.0f != SCREEN_HEIGHT * 0.5f) {
 #if defined RW_D3D9 || defined RWLIBS
 		tagPOINT Point;
@@ -1107,6 +1109,47 @@ CMenuManager::Draw()
 		case MENUPAGE_MAP:
 			PrintMap();
 			break;
+#endif
+#if defined(CUSTOM_FRONTEND_OPTIONS) && defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+		case MENUPAGE_RE3BETA_CREDITS:
+		case MENUPAGE_RE3BETA_SKIN: {
+			const float centre = SCREEN_WIDTH * 0.5f;
+			CFont::SetCentreOn();
+			CFont::SetCentreSize(MENU_X(600.0f));
+			CFont::SetFontStyle(FONT_LOCALE(FONT_BANK));
+			CFont::SetScale(MENU_X(0.6f), MENU_Y(0.68f));
+			CFont::SetDropColor(CRGBA(0, 0, 0, FadeIn(255)));
+			CFont::SetDropShadowPosition(1);
+			CFont::SetColor(CRGBA(255, 225, 167, FadeIn(255)));
+
+			if (m_nCurrScreen == MENUPAGE_RE3BETA_CREDITS) {
+				const char *credits[] = {
+					"RB_C00", "RB_C01", "RB_C02", "RB_C03", "RB_C04", "RB_C05",
+					"RB_C06", "RB_C07", "RB_C08", "RB_C09", "RB_C10", "RB_C11",
+					"RB_C12", "RB_C13", "RB_C14", "RB_C15", "RB_C16", "RB_C17", "RB_THX", "RB_T01", "RB_T02",
+				};
+                static float scroll = 0.0f;
+                CPad *pad = CPad::GetPad(0);
+                if (pad->GetDown()) scroll += 2.0f;
+                if (pad->GetUp()) scroll -= 2.0f;
+                if (pad->GetMouseWheelDownJustDown()) scroll += 35.0f;
+                if (pad->GetMouseWheelUpJustDown()) scroll -= 35.0f;
+                scroll = Clamp(scroll, 0.0f, 304.0f);
+                float y = 98.0f - scroll;
+                for (const char *key : credits) {
+                    if (y >= 88.0f && y <= 352.0f)
+                        CFont::PrintString(centre, MENU_Y(y), TheText.Get(key));
+                    y += 24.0f;
+                }
+			} else {
+				extern bool Re3BetaSkinSaveFailed();
+				CFont::PrintString(centre, MENU_Y(245.0f),
+				    TheText.Get(Re3BetaSkinSaveFailed() ? "RB_ERR" : "RB_APL"));
+			}
+			CFont::SetDropShadowPosition(0);
+			CFont::SetCentreOff();
+			break;
+		}
 #endif
 	}
 
@@ -1666,6 +1709,10 @@ CMenuManager::Draw()
 						break;
 #endif
 
+					// Labels do not consume a drawn row; they must not consume a
+					// mouse hit-test row either (e.g. the Beta restart notice).
+					if (aScreens[m_nCurrScreen].m_aEntries[rowToCheck].m_Action == MENUACTION_LABEL)
+						continue;
 					int extraOffset = 0;
 					if (aScreens[m_nCurrScreen].m_aEntries[rowToCheck].m_Action == MENUACTION_RADIO)
 						extraOffset = MENURADIO_ICON_SCALE;
@@ -3013,7 +3060,7 @@ CMenuManager::DrawFrontEndNormal()
 		if (CGame::frenchGame || CGame::germanGame || !CGame::nastyGame)
 			m_aMenuSprites[MENUSPRITE_GTA3LOGO].Draw(CRect(MENU_X_LEFT_ALIGNED(205.0f), MENU_Y(70.0f), MENU_X_LEFT_ALIGNED(435.0f), MENU_Y(180.0f)), CRGBA(255, 255, 255, FadeIn(255)));
 		else
-			m_aMenuSprites[MENUSPRITE_GTALOGO].Draw(CRect(MENU_X_LEFT_ALIGNED(225.0f), MENU_Y(40.0f), MENU_X_LEFT_ALIGNED(415.0f), MENU_Y(210.0f)), CRGBA(255, 255, 255, FadeIn(255)));
+			m_aMenuSprites[MENUSPRITE_GTALOGO].Draw(CRect(MENU_X_LEFT_ALIGNED(205.0f), MENU_Y(70.0f), MENU_X_LEFT_ALIGNED(435.0f), MENU_Y(180.0f)), CRGBA(255, 255, 255, FadeIn(255)));
 	}
 
 	RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void*)rwFILTERNEAREST);

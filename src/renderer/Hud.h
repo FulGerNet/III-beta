@@ -93,6 +93,7 @@ public:
 	static void SetVehicleName(wchar *name);
 	static void Draw();
 	static void DrawAfterFade();
+	static void DrawBetaLogo();
 	static void SetMessage(wchar *message);
 	static void SetBigMessage(wchar *message, uint16 style);
 	static void SetPagerMessage(wchar *message);

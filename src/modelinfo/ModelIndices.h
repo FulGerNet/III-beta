@@ -249,7 +249,7 @@ enum
 	MI_STUD_WOM,
 	MI_CAS_MAN,
 	MI_CAS_WOM,
-	MI_BUSKER1,
+	MI_BUSKER1 = 85, // 83 and 84 are novy and xmags in the beta IDE.
 	MI_BUSKER2,
 	MI_BUSKER3,
 	MI_BUSKER4,
@@ -301,7 +301,7 @@ enum
 	MI_RUMPO,
 	MI_RCBANDIT,
 	MI_BELLYUP,
-	MI_MRWONGS,
+	MI_LUTON, // Darkel's model 133; keep mission-script IDs unchanged
 	MI_MAFIA,
 	MI_YARDIE,
 	MI_YAKUZA,
@@ -320,10 +320,12 @@ enum
 	MI_TOYZ,
 	MI_GHOST,
 
-	// leftovers on PC
-	MI_MIAMI_RCBARON = 154,
-	MI_MIAMI_RCRAIDER = 155,
-	MI_MIAMI_SPARROW = 159,
+	MI_BUG = 155,
+	MI_MRWONGS = 154, // original van retained separately from Luton
+	// Unused Vice City leftovers must not alias restored GTA III vehicles.
+	MI_MIAMI_RCBARON = -154,
+	MI_MIAMI_RCRAIDER = -155,
+	MI_MIAMI_SPARROW = -159,
 
 	MI_GRENADE = 170,
 	MI_AK47,

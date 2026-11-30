@@ -361,3 +361,13 @@ codewarrior/Release/
 codewarrior/Debug/
 
 src/extras/GitSHA1.cpp
+# III Beta: local game data, settings and generated assets
+/gta3pcdata/
+/gta3pc/
+/Things to add/
+/userfiles/
+/userfiles-darkel/
+/re3.ini
+/re3betamod.ini
+__pycache__/
+*.pyc

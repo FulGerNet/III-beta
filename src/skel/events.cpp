@@ -1,5 +1,6 @@
 #include "common.h"
 #include "Pad.h"
+#include "BirdsMenu.h"
 #include "ControllerConfig.h"
 #include "Frontend.h"
 #include "Camera.h"
@@ -19,6 +20,7 @@ HandleKeyDown(RsKeyStatus *keyStatus)
 	CPad *pad1 = CPad::GetPad(1);
 	
 	RwInt32 c = keyStatus->keyCharCode;
+	BirdsMenu::RecordKey(c);
 	
 	if ( c != rsNULL )
 	{

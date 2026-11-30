@@ -66,7 +66,8 @@ const char VehicleNames[NUMHANDLINGS][14] = {
 	"PANLANT",
 	"FLATBED",
 	"YANKEE",
-	"BORGNINE"
+	"BORGNINE",
+	"BUG"
 };
 
 cHandlingDataMgr::cHandlingDataMgr(void)
@@ -102,7 +103,6 @@ cHandlingDataMgr::LoadHandlingData(void)
 
 	start = (char*)work_buff;
 	end = start+1;
-	handling = nil;
 	keepGoing = 1;
 
 	while(keepGoing){
@@ -119,17 +119,22 @@ cHandlingDataMgr::LoadHandlingData(void)
 		if(strcmp(line, ";the end") == 0)
 			keepGoing = 0;
 		else if(line[0] != ';'){
-			field = 0;
 			strcpy(delim, " \t");
-			// FIX: game seems to use a do-while loop here
-			for(word = strtok(line, delim); word; word = strtok(nil, delim)){
+			word = strtok(line, delim);
+			if (!word)
+				continue;
+
+			handlingId = FindExactWord(word, (const char*)VehicleNames, 14, NUMHANDLINGS);
+			if (handlingId == NUMHANDLINGS) {
+				debug("Skipping unknown handling profile %s\n", word);
+				continue;
+			}
+
+			handling = &HandlingData[handlingId];
+			handling->nIdentifier = (tVehicleType)handlingId;
+			field = 1;
+			for(word = strtok(nil, delim); word; word = strtok(nil, delim)){
 				switch(field){
-				case  0:
-					handlingId = FindExactWord(word, (const char*)VehicleNames, 14, NUMHANDLINGS);
-					assert(handlingId >= 0 && handlingId < NUMHANDLINGS);
-					handling = &HandlingData[handlingId];
-					handling->nIdentifier = (tVehicleType)handlingId;
-					break;
 				case  1: handling->fMass = strtod(word, nil); break;
 				case  2: handling->Dimension.x = strtod(word, nil); break;
 				case  3: handling->Dimension.y = strtod(word, nil); break;

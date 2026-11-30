@@ -78,7 +78,7 @@ int32 CCarCtrl::NumRandomCars;
 int32 CCarCtrl::NumParkedCars;
 int32 CCarCtrl::NumPermanentCars;
 int8 CCarCtrl::CountDownToCarsAtStart;
-int32 CCarCtrl::MaxNumberOfCarsInUse = DEFAULT_MAX_NUMBER_OF_CARS;
+int32 CCarCtrl::MaxNumberOfCarsInUse = DEFAULT_MAX_NUMBER_OF_CARS * 3;
 uint32 CCarCtrl::LastTimeLawEnforcerCreated;
 uint32 CCarCtrl::LastTimeFireTruckCreated;
 uint32 CCarCtrl::LastTimeAmbulanceCreated;
@@ -93,7 +93,9 @@ CCarCtrl::GenerateRandomCars()
 {
 	if (CCutsceneMgr::IsRunning())
 		return;
-	if (NumRandomCars < 30){
+	// Scale the old hard ceiling too; otherwise the density slider saturates.
+	const int32 trafficLimit = Min(NUMVEHICLES - 20, Max(30, int32(30 * CIniFile::CarNumberMultiplier)));
+	if (NumRandomCars < trafficLimit){
 		if (CountDownToCarsAtStart == 0){
 			GenerateOneRandomCar();
 		}

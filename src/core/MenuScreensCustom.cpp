@@ -33,12 +33,73 @@
 #include "SpecialFX.h"
 #include "screendroplets.h"
 #include "Hud.h"
+#include "PlayerSkin.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 // Menu screens array is at the bottom of the file.
 
 #ifdef PC_MENU
 
 #ifdef CUSTOM_FRONTEND_OPTIONS
+
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+static bool skinSaveFailed;
+static wchar *DrawBetaEnabled(bool *, bool) { return TheText.Get(skinSaveFailed ? "RB_ERR" : Re3BetaSelected() ? "FEM_ON" : "FEM_OFF"); }
+static void ToggleBeta(int8 action) {
+ if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT)
+  skinSaveFailed = !Re3SaveBetaPreference(!Re3BetaSelected());
+}
+
+static bool logoSaveFailed;
+static wchar *DrawOnScreenLogo(bool *, bool)
+{
+	return TheText.Get(logoSaveFailed ? "RB_ERR" : Re3OnScreenLogoEnabled() ? "FEM_ON" : "FEM_OFF");
+}
+static void ToggleOnScreenLogo(int8 action)
+{
+	if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT)
+		logoSaveFailed = !Re3SaveOnScreenLogoPreference(!Re3OnScreenLogoEnabled());
+}
+
+static void
+SelectClaudeSkin(bool alpha, int8 action)
+{
+	if (action == FEOPTION_ACTION_SELECT && (!alpha || CPlayerSkin::IsAlphaAvailable()))
+		skinSaveFailed = !CPlayerSkin::SetAlphaSelected(alpha);
+}
+
+static wchar *
+DrawDefaultClaude(bool *, bool)
+{
+	return !CPlayerSkin::IsAlphaSelected() ? TheText.Get("RB_SEL") : nil;
+}
+
+static wchar *
+DrawAlphaClaude(bool *disabled, bool)
+{
+	*disabled = !CPlayerSkin::IsAlphaAvailable();
+	if (*disabled)
+		return TheText.Get("RB_NA");
+	return CPlayerSkin::IsAlphaSelected() ? TheText.Get("RB_SEL") : nil;
+}
+
+static wchar *
+DrawBetaClaude(bool *disabled, bool)
+{
+	*disabled = true;
+	return TheText.Get("RB_NA");
+}
+
+static void
+LeaveClaudeSkinPage()
+{
+	skinSaveFailed = false;
+}
+
+bool Re3BetaSkinSaveFailed() { return skinSaveFailed; }
+#endif
 
 #if defined(IMPROVED_VIDEOMODE) && !defined(GTA_HANDHELD)
 	#define VIDEOMODE_SELECTOR MENUACTION_CFO_SELECT, "FEM_SCF", { new CCFOSelect((int8*)&FrontEndMenuManager.m_nPrefsWindowed, "VideoMode", "Windowed", screenModes, 2, true, ScreenModeAfterChange, true) },
@@ -75,7 +136,7 @@
 	// 0.2f - 3.4f makes it possible to have 1.0f somewhere inbetween
 	#define DENSITY_SLIDERS \
 		MENUACTION_CFO_SLIDER, "FEM_PED", { new CCFOSlider(&CIniFile::PedNumberMultiplier, "Display", "PedDensity", 0.2f, 3.4f, PedDensityChange) }, \
-		MENUACTION_CFO_SLIDER, "FEM_CAR", { new CCFOSlider(&CIniFile::CarNumberMultiplier, "Display", "CarDensity", 0.2f, 3.4f, CarDensityChange) }, 
+		MENUACTION_CFO_SLIDER, "RB_TRA", { new CCFOSlider(&CIniFile::CarNumberMultiplier, "Display", "CarDensity", 0.2f, 3.4f, CarDensityChange) },
 #else
 	#define DENSITY_SLIDERS 
 #endif
@@ -125,15 +186,11 @@ extern int32 numFrameLimits;
 void IslandLoadingAfterChange(int8 before, int8 after);
 void DropletsAfterChange(int8 before, int8 after);
 
-void RestoreDefGraphics(int8 action) {
-	if (action != FEOPTION_ACTION_SELECT)
-		return;
-
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+void RestoreDefRe3(int8 action) {
+    if (action != FEOPTION_ACTION_SELECT) return;
 	#ifdef PS2_ALPHA_TEST
 		gPS2alphaTest = false;
-	#endif
-	#ifdef MULTISAMPLING
-		FrontEndMenuManager.m_nPrefsMSAALevel = FrontEndMenuManager.m_nDisplayMSAALevel = 0;
 	#endif
 	#ifdef NO_ISLAND_LOADING
 		int8 islandLoading = FrontEndMenuManager.m_PrefsIslandLoading;
@@ -141,13 +198,6 @@ void RestoreDefGraphics(int8 action) {
 		if (!FrontEndMenuManager.m_bGameNotLoaded)
 			IslandLoadingAfterChange(islandLoading, FrontEndMenuManager.m_PrefsIslandLoading);
 	#endif
-	#ifdef GRAPHICS_MENU_OPTIONS // otherwise Frontend will handle those
-		CMenuManager::m_PrefsFrameLimiter = 0;
-		CMenuManager::m_PrefsVsyncDisp = true;
-		CMenuManager::m_PrefsVsync = true;
-		CMenuManager::m_PrefsUseWideScreen = false;
-		FrontEndMenuManager.m_nDisplayVideoMode = FrontEndMenuManager.m_nPrefsVideoMode;
-		CBrightLights::bLightCubes = false;
 		#ifdef EXTENDED_COLOURFILTER
 			CPostFX::MotionBlur = CPostFX::MBLUR_FAINT;
 		#endif
@@ -156,6 +206,34 @@ void RestoreDefGraphics(int8 action) {
 			CPostFX::Droplets = CPostFX::DefaultDroplets;
 			DropletsAfterChange(dropletsBefore, CPostFX::Droplets);
 		#endif
+	#ifdef CUTSCENE_BORDERS_SWITCH
+		CMenuManager::m_PrefsCutsceneBorders = true;
+	#endif
+	#ifdef FREE_CAM
+		TheCamera.bFreeCam = false;
+		TheCamera.bHighVehicleCamera = false;
+	#endif
+    CBrightLights::bLightCubes = false;
+    CDraw::ms_bExtendHud = false;
+    CHud::HudPosition = HUD_POSITION_PC;
+    CMenuManager::m_PrefsSmoothAnims = true;
+    FrontEndMenuManager.SaveSettings();
+}
+#endif
+
+void RestoreDefGraphics(int8 action) {
+	if (action != FEOPTION_ACTION_SELECT)
+		return;
+
+	#ifdef MULTISAMPLING
+		FrontEndMenuManager.m_nPrefsMSAALevel = FrontEndMenuManager.m_nDisplayMSAALevel = 0;
+	#endif
+	#ifdef GRAPHICS_MENU_OPTIONS // otherwise Frontend will handle those
+		CMenuManager::m_PrefsFrameLimiter = 0;
+		CMenuManager::m_PrefsVsyncDisp = true;
+		CMenuManager::m_PrefsVsync = true;
+		CMenuManager::m_PrefsUseWideScreen = false;
+		FrontEndMenuManager.m_nDisplayVideoMode = FrontEndMenuManager.m_nPrefsVideoMode;
 		#if GTA_VERSION >= GTA3_PC_11
 			if (_dwOperatingSystemVersion == OS_WIN98) {
 				CMBlur::BlurOn = false;
@@ -175,13 +253,6 @@ void RestoreDefDisplay(int8 action) {
 	if (action != FEOPTION_ACTION_SELECT)
 		return;
 
-	#ifdef CUTSCENE_BORDERS_SWITCH
-		CMenuManager::m_PrefsCutsceneBorders = true;
-	#endif
-	#ifdef FREE_CAM
-		TheCamera.bFreeCam = false;
-		TheCamera.bHighVehicleCamera = false;
-	#endif
 	#ifdef PED_CAR_DENSITY_SLIDERS
 		CIniFile::LoadIniFile();
 	#endif
@@ -190,8 +261,6 @@ void RestoreDefDisplay(int8 action) {
 		CMenuManager::m_PrefsLOD = 1.8f;
 		CRenderer::ms_lodDistScale = 1.8f;
 		CMenuManager::m_PrefsShowSubtitles = true;
-		CDraw::ms_bExtendHud = false;
-		CHud::HudPosition = HUD_POSITION_PC;
 		FrontEndMenuManager.SaveSettings();
 	#endif
 }
@@ -555,11 +624,7 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 		MENUACTION_BRIGHTNESS,	"FED_BRI", { nil, SAVESLOT_NONE, MENUPAGE_DISPLAY_SETTINGS },
 		MENUACTION_DRAWDIST,	"FEM_LOD", { nil, SAVESLOT_NONE, MENUPAGE_DISPLAY_SETTINGS },
 		DENSITY_SLIDERS
-		CUTSCENE_BORDERS_TOGGLE
-		FREE_CAM_TOGGLE
 		MENUACTION_SUBTITLES,	"FED_SUB", { nil, SAVESLOT_NONE, MENUPAGE_DISPLAY_SETTINGS },
-		MENUACTION_CFO_SELECT,	"FEM_EHU", { new CCFOSelect((int8*)&CDraw::ms_bExtendHud, "Display", "ExtendHud", off_on, 2, false) },
-		MENUACTION_CFO_SELECT,	"FED_HUP", { new CCFOSelect(&CHud::HudPosition, "Display", "HudPosition", hudPositionTexts, ARRAY_SIZE(hudPositionTexts), false) },
 		MENUACTION_CFO_DYNAMIC,	"FET_DEF", { new CCFODynamic(nil, nil, nil, nil, RestoreDefDisplay) },
 		MENUACTION_CHANGEMENU,	"FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 	},
@@ -846,6 +911,10 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 #endif
 		MENUACTION_CHANGEMENU,		"FET_LAN", { nil, SAVESLOT_NONE, MENUPAGE_LANGUAGE_SETTINGS },
 		MENUACTION_PLAYERSETUP,		"FET_PSU", { nil, SAVESLOT_NONE, MENUPAGE_SKIN_SELECT },
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+		MENUACTION_CHANGEMENU, "R3_OPT", { nil, SAVESLOT_NONE, MENUPAGE_RE3_OPTIONS },
+		MENUACTION_CHANGEMENU,		"RB_OPT", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_OPTIONS },
+#endif
 		MENUACTION_CHANGEMENU,		"FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
    },
 
@@ -979,19 +1048,7 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 		VIDEOMODE_SELECTOR
 		MENUACTION_FRAMESYNC,	"FEM_VSC", { nil, SAVESLOT_NONE, MENUPAGE_DISPLAY_SETTINGS },
 		MENUACTION_CFO_SELECT,	"FEM_FRM", { new CCFOSelect((int8*)&CMenuManager::m_PrefsFrameLimiter, "Graphics", "FrameLimiter", frameLimitTexts, numFrameLimits, false) },
-		MENUACTION_CFO_SELECT,	"FEM_SMA", { new CCFOSelect(&CMenuManager::m_PrefsSmoothAnims, "Graphics", "SmoothAnimations", off_on, 2, false) },
 		MULTISAMPLING_SELECTOR
-		ISLAND_LOADING_SELECTOR
-		DUALPASS_SELECTOR
-#ifdef EXTENDED_COLOURFILTER
-		POSTFX_SELECTORS
-#else
-		MENUACTION_TRAILS,		"FED_TRA", { nil, SAVESLOT_NONE, MENUPAGE_DISPLAY_SETTINGS },
-#endif
-		MENUACTION_CFO_SELECT,	"FED_LCU", { new CCFOSelect((int8*)&CBrightLights::bLightCubes, "Graphics", "LightCubes", off_on, 2, false) },
-#ifdef SCREEN_DROPLETS
-		MENUACTION_CFO_SELECT,	"FED_DRP", { new CCFOSelect(&CPostFX::Droplets, "Graphics", "Droplets", dropletsTexts, ARRAY_SIZE(dropletsTexts), false, DropletsAfterChange) },
-#endif
 		// re3.cpp inserts here pipeline selectors if neo/neo.txd exists and EXTENDED_PIPELINES defined
 		MENUACTION_CFO_DYNAMIC,	"FET_DEF", { new CCFODynamic(nil, nil, nil, nil, RestoreDefGraphics) },
 		MENUACTION_CHANGEMENU,	"FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
@@ -1006,6 +1063,55 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 		MENUACTION_LABEL,	"FEC_JPR", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 		MENUACTION_CFO_DYNAMIC,	"FEC_JDE", { new CCFODynamic(nil, nil, nil, DetectJoystickDraw, nil) },
 		MENUACTION_CHANGEMENU,	"FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+	},
+#endif
+
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	{ "R3_OPT", MENUPAGE_OPTIONS, MENUPAGE_OPTIONS,
+        new CCustomScreenLayout({MENUSPRITE_MAINMENU, 50, 0, 20, FONT_HEADING, FESCREEN_LEFT_ALIGN, true, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+		CUTSCENE_BORDERS_TOGGLE
+		FREE_CAM_TOGGLE
+		MENUACTION_CFO_SELECT,	"FEM_EHU", { new CCFOSelect((int8*)&CDraw::ms_bExtendHud, "Display", "ExtendHud", off_on, 2, false) },
+		MENUACTION_CFO_SELECT,	"FED_HUP", { new CCFOSelect(&CHud::HudPosition, "Display", "HudPosition", hudPositionTexts, ARRAY_SIZE(hudPositionTexts), false) },
+		MENUACTION_CFO_SELECT,	"FEM_SMA", { new CCFOSelect(&CMenuManager::m_PrefsSmoothAnims, "Graphics", "SmoothAnimations", off_on, 2, false) },
+        MENUACTION_CHANGEMENU, "R3_GFX", { nil, SAVESLOT_NONE, MENUPAGE_RE3_RENDERING },
+        MENUACTION_CFO_DYNAMIC, "FET_DEF", { new CCFODynamic(nil, nil, nil, nil, RestoreDefRe3) },
+        MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+    },
+    { "R3_GFX", MENUPAGE_RE3_OPTIONS, MENUPAGE_RE3_OPTIONS,
+        new CCustomScreenLayout({MENUSPRITE_MAINMENU, 50, 0, 20, FONT_HEADING, FESCREEN_LEFT_ALIGN, true, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+		ISLAND_LOADING_SELECTOR
+		DUALPASS_SELECTOR
+#ifdef EXTENDED_COLOURFILTER
+		POSTFX_SELECTORS
+#else
+		MENUACTION_TRAILS,		"FED_TRA", { nil, SAVESLOT_NONE, MENUPAGE_DISPLAY_SETTINGS },
+#endif
+		MENUACTION_CFO_SELECT,	"FED_LCU", { new CCFOSelect((int8*)&CBrightLights::bLightCubes, "Graphics", "LightCubes", off_on, 2, false) },
+#ifdef SCREEN_DROPLETS
+		MENUACTION_CFO_SELECT,	"FED_DRP", { new CCFOSelect(&CPostFX::Droplets, "Graphics", "Droplets", dropletsTexts, ARRAY_SIZE(dropletsTexts), false, DropletsAfterChange) },
+#endif
+        MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+    },
+	{ "RB_OPT", MENUPAGE_OPTIONS, MENUPAGE_OPTIONS,
+		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+        MENUACTION_CFO_DYNAMIC, "RB_ON", { new CCFODynamic(nil, nil, nil, DrawBetaEnabled, ToggleBeta) },
+        MENUACTION_LABEL, "RB_RST", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+		MENUACTION_CFO_DYNAMIC, "RB_LOGO", { new CCFODynamic(nil, nil, nil, DrawOnScreenLogo, ToggleOnScreenLogo) },
+		MENUACTION_CHANGEMENU, "RB_SKIN", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_SKIN },
+		MENUACTION_CHANGEMENU, "RB_INFO", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_CREDITS },
+		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+	},
+	{ "RB_SKIN", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,
+		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 90, 40, 24, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), LeaveClaudeSkinPage,
+		MENUACTION_CFO_DYNAMIC, "RB_DEF", { new CCFODynamic(nil, nil, nil, DrawDefaultClaude, [](int8 action) { SelectClaudeSkin(false, action); }) },
+		MENUACTION_CFO_DYNAMIC, "RB_ALP", { new CCFODynamic(nil, nil, nil, DrawAlphaClaude, [](int8 action) { SelectClaudeSkin(true, action); }) },
+		MENUACTION_CFO_DYNAMIC, "RB_BET", { new CCFODynamic(nil, nil, nil, DrawBetaClaude, nil) },
+		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+	},
+	{ "RB_INFO", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,
+		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 320, 304, 24, FONT_HEADING, FESCREEN_CENTER, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 	},
 #endif
 

@@ -15,6 +15,48 @@
 #include "Timer.h"
 #include "Lights.h"
 #include "MemoryMgr.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+
+static const char *const alphaImage = "MODELS\\RE3BETA\\ALPHA.IMG";
+static const char *const alphaDirectory = "MODELS\\RE3BETA\\ALPHA.DIR";
+static bool alphaAvailable;
+static bool alphaSelected;
+static bool alphaActive;
+
+static bool
+HasAlphaAssets()
+{
+	const char *paths[] = { alphaImage, alphaDirectory };
+	for (const char *path : paths) {
+		int file = CFileMgr::OpenFile(path, "rb");
+		if (!file)
+			return false;
+		CFileMgr::CloseFile(file);
+	}
+	return true;
+}
+
+bool CPlayerSkin::IsAlphaAvailable() { return alphaAvailable; }
+bool CPlayerSkin::IsAlphaSelected() { return alphaSelected; }
+bool CPlayerSkin::IsAlphaActive() { return alphaActive; }
+
+bool
+CPlayerSkin::SetAlphaSelected(bool alpha)
+{
+	if ((alpha && !alphaAvailable) || !Re3SaveAlphaClaudePreference(alpha))
+		return false;
+	alphaSelected = alpha;
+	return true;
+}
+
+void
+CPlayerSkin::LoadSelectedModel()
+{
+	alphaActive = Re3BetaEnabled() && alphaSelected && HasAlphaAssets() && CdStreamGetNumImages() < MAX_CDIMAGES
+	    && CdStreamAddImage(alphaImage);
+}
+#endif
 
 RpClump *gpPlayerClump;
 float gOldFov;
@@ -74,6 +116,11 @@ LoadPlayerDff(void)
 void
 CPlayerSkin::Initialise(void)
 {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	alphaAvailable = HasAlphaAssets();
+	alphaSelected = alphaAvailable && Re3LoadAlphaClaudePreference();
+	alphaActive = false;
+#endif
 	m_txdSlot = CTxdStore::AddTxdSlot("skin");
 	CTxdStore::Create(m_txdSlot);
 	CTxdStore::AddRef(m_txdSlot);

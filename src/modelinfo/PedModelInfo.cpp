@@ -9,6 +9,9 @@
 #include "VisibilityPlugins.h"
 #include "ModelInfo.h"
 #include "custompipes.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "PlayerSkin.h"
+#endif
 
 void
 CPedModelInfo::DeleteRwObject(void)
@@ -92,12 +95,16 @@ CPedModelInfo::findLimbsCb(RpAtomic *atomic, void *data)
 void
 CPedModelInfo::SetClump(RpClump *clump)
 {
+	bool usePlayerTexture = strcmp(GetModelName(), "player") == 0;
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	usePlayerTexture = usePlayerTexture && !CPlayerSkin::IsAlphaActive();
+#endif
 #ifdef EXTENDED_PIPELINES
 	CustomPipes::AttachRimPipe(clump);
 #endif
 #ifdef PED_SKIN
 	// CB has to be set here before atomics are detached from clump
-	if(strcmp(GetModelName(), "player") == 0)
+	if(usePlayerTexture)
 		RpClumpForAllAtomics(clump, SetAtomicRendererCB, (void*)CVisibilityPlugins::RenderPlayerCB);
 	if(IsClumpSkinned(clump)){
 		LimbCBarg limbs = { this, clump, { 0, 0, 0 } };
@@ -108,7 +115,7 @@ CPedModelInfo::SetClump(RpClump *clump)
 	if(m_hitColModel == nil && !IsClumpSkinned(clump))
 		CreateHitColModel();
 	// And again because CClumpModelInfo resets it
-	if(strcmp(GetModelName(), "player") == 0)
+	if(usePlayerTexture)
 		RpClumpForAllAtomics(m_clump, SetAtomicRendererCB, (void*)CVisibilityPlugins::RenderPlayerCB);
 	else if(IsClumpSkinned(clump))
 		// skinned peds have no low detail version, so they don't have the right render Cb
@@ -118,7 +125,7 @@ CPedModelInfo::SetClump(RpClump *clump)
 	SetFrameIds(m_pPedIds);
 	if(m_hitColModel == nil)
 		CreateHitColModel();
-	if(strcmp(GetModelName(), "player") == 0)
+	if(usePlayerTexture)
 		RpClumpForAllAtomics(m_clump, SetAtomicRendererCB, (void*)CVisibilityPlugins::RenderPlayerCB);
 #endif
 }

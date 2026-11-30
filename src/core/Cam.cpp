@@ -1691,7 +1691,7 @@ CCam::Process_FollowPedWithMouse(const CVector &CameraTarget, float TargetOrient
 
 	GetVectorsReadyForRW();
 
-	if(((CPed*)CamTargetEntity)->CanStrafeOrMouseControl() && CDraw::FadeValue < 250 &&
+	if(((CPed*)CamTargetEntity)->CanStrafeOrMouseControl() && !CPad::GetPad(0)->GetLookBehindForPed() && CDraw::FadeValue < 250 &&
 	   (TheCamera.GetFadingDirection() != FADE_OUT || CDraw::FadeValue <= 100)){
 		float Heading = Front.Heading();
 		((CPed*)TheCamera.pTargetEntity)->m_fRotationCur = Heading;
@@ -3712,7 +3712,7 @@ CCam::Process_Fixed(const CVector &CameraTarget, float, float, float)
 #ifdef PC_PLAYER_CONTROLS
 	if(CMenuManager::m_ControlMethod == CONTROL_STANDARD && Using3rdPersonMouseCam()){
 		CPed *player = FindPlayerPed();
-		if(player && player->CanStrafeOrMouseControl()){
+		if(player && player->CanStrafeOrMouseControl() && !CPad::GetPad(0)->GetLookBehindForPed()){
 			float Heading = Front.Heading();
 			((CPed*)TheCamera.pTargetEntity)->m_fRotationCur = Heading;
 			((CPed*)TheCamera.pTargetEntity)->m_fRotationDest = Heading;

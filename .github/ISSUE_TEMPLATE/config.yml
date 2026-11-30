@@ -1,5 +1,1 @@
-blank_issues_enabled: false
-contact_links:
-  - name: Question
-    url: https://github.com/Hezkore/hez-gta-re3/discussions
-    about: Ask how something works or how to set up the game.
+blank_issues_enabled: true

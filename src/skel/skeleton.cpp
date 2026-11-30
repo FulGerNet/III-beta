@@ -15,6 +15,7 @@
 #include "Frontend.h"
 #include "GenericGameStorage.h"
 #include "startoptions.h"
+#include "BetaBuskers.h"
 
 static RwBool               DefaultVideoMode = TRUE;
 
@@ -186,6 +187,7 @@ rsPreInitCommandLine(RwChar *arg)
 		optionTakingValue = nil;
 		return TRUE;
 	}
+	if (!strcmp(arg, "-streamtest")) { StartOptions::EnableStreamingTest(); return TRUE; }
 	if( !strcmp(arg, OPTION_LOAD_SAVE) )
 	{
 		optionTakingValue = OPTION_LOAD_SAVE;
