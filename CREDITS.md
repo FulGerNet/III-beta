@@ -24,6 +24,7 @@ III Beta è curato da **FulGerNet**. L'integrazione riunisce contributi di autor
 | Beta Bobcat | **Nikey Laykov** | [Pagina del pacchetto](https://libertycity.net/files/gta-3/150289-gta-3-beta-bobcat-normal-and-lowered.html), già citata nelle note di integrazione |
 | Beta Taxi | **v5 voltage, SanAndreasFan1992, Nikey Laykov** | Crediti integrati nello script delle risorse |
 | Beta Cheetah | **Autore da confermare** | Pacchetto locale `beta cetaah car` |
+| Texture del poliziotto beta | **Autore da confermare** | `beta policeman texture/Beta-GTAIII-Characters-COP2Texture.webp`; integrata tramite patch del TXD originale |
 | Beta Infernus | **Autore da confermare** | Pacchetto locale `beta infernus car` |
 | Bug / maggiolino | **Autore della ricostruzione da confermare**; modello basato su *Hurby* di **boesher gta freaks** (2002) | `beta maggiolino/BUG/Readme.txt`; l'autore del modello di base non è presentato come autore del pacchetto |
 | Face of Liberty: scultura di Newport | **B_Smiles** | Readme locale e [B_Smiles' Workshop](https://gtaforums.com/topic/892452-b_smiles-workshop/page/2/#comment-1070244611) |

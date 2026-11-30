@@ -1,4 +1,6 @@
-# re3beta
+# III Beta — note tecniche
+
+> Le risorse integrate sono ora in `beta-assets/`. Per la procedura corrente senza pacchetti esterni, vedi [README.md](README.md). La sezione Rigenerazione descrive il percorso dei manutentori con le mod sorgenti locali.
 
 Prima integrazione sperimentale su hez-gta-re3 `54e32e6b`.
 

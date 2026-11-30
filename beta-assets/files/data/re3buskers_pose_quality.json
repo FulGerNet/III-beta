@@ -1,0 +1,622 @@
+{
+  "format": 1,
+  "source": "UV/Kabsch adaptation of supplied SA poses; no original clips",
+  "performers": [
+    {
+      "id": 1,
+      "pedOriginZ": 0.9920053207346899,
+      "groundCorrection": -0.10404583104898546,
+      "frames": [
+        {
+          "index": 0,
+          "name": "busker1",
+          "parent": -1,
+          "fitted": false
+        },
+        {
+          "index": 1,
+          "name": "Swaist",
+          "parent": 0,
+          "fitted": true
+        },
+        {
+          "index": 2,
+          "name": "Smid",
+          "parent": 1,
+          "fitted": true,
+          "matches": 30,
+          "candidates": 52,
+          "rms": 0.01169554219066478
+        },
+        {
+          "index": 3,
+          "name": "supperlegl",
+          "parent": 1,
+          "fitted": true,
+          "matches": 74,
+          "candidates": 127,
+          "rms": 0.014653769782636512
+        },
+        {
+          "index": 4,
+          "name": "supperlegr",
+          "parent": 1,
+          "fitted": true,
+          "matches": 74,
+          "candidates": 127,
+          "rms": 0.014653769782636512
+        },
+        {
+          "index": 5,
+          "name": "slowerlegl",
+          "parent": 3,
+          "fitted": true,
+          "matches": 33,
+          "candidates": 66,
+          "rms": 0.013424327240717794
+        },
+        {
+          "index": 6,
+          "name": "storso",
+          "parent": 2,
+          "fitted": true,
+          "matches": 129,
+          "candidates": 129,
+          "rms": 0.014116673644860214
+        },
+        {
+          "index": 7,
+          "name": "slowerlegr",
+          "parent": 4,
+          "fitted": true,
+          "matches": 33,
+          "candidates": 66,
+          "rms": 0.013424327240717794
+        },
+        {
+          "index": 8,
+          "name": "sfootl",
+          "parent": 5,
+          "fitted": true,
+          "matches": 49,
+          "candidates": 98,
+          "rms": 0.0044098909931406475
+        },
+        {
+          "index": 9,
+          "name": "supperarml",
+          "parent": 6,
+          "fitted": true,
+          "matches": 21,
+          "candidates": 21,
+          "rms": 0.004967327936749246
+        },
+        {
+          "index": 10,
+          "name": "supperarmr",
+          "parent": 6,
+          "fitted": true,
+          "matches": 19,
+          "candidates": 19,
+          "rms": 0.004438276644656445
+        },
+        {
+          "index": 11,
+          "name": "Shead",
+          "parent": 6,
+          "fitted": true,
+          "matches": 139,
+          "candidates": 248,
+          "rms": 0.00582623697960011
+        },
+        {
+          "index": 12,
+          "name": "sfootr",
+          "parent": 7,
+          "fitted": true,
+          "matches": 49,
+          "candidates": 98,
+          "rms": 0.0044098909931406475
+        },
+        {
+          "index": 13,
+          "name": "slowerarmr",
+          "parent": 10,
+          "fitted": true,
+          "matches": 12,
+          "candidates": 12,
+          "rms": 0.008303020841246903
+        },
+        {
+          "index": 14,
+          "name": "slowerarml",
+          "parent": 9,
+          "fitted": true,
+          "matches": 12,
+          "candidates": 12,
+          "rms": 0.008226513349524102
+        },
+        {
+          "index": 15,
+          "name": "SRhand",
+          "parent": 13,
+          "fitted": true,
+          "matches": 43,
+          "candidates": 47,
+          "rms": 0.0031936026386920127
+        },
+        {
+          "index": 16,
+          "name": "SLhand",
+          "parent": 14,
+          "fitted": true,
+          "matches": 24,
+          "candidates": 24,
+          "rms": 0.0031916276247697913
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "pedOriginZ": 0.9920053207346899,
+      "groundCorrection": -0.1023022888084022,
+      "frames": [
+        {
+          "index": 0,
+          "name": "busker2",
+          "parent": -1,
+          "fitted": false
+        },
+        {
+          "index": 1,
+          "name": "Swaist",
+          "parent": 0,
+          "fitted": true
+        },
+        {
+          "index": 2,
+          "name": "Smid",
+          "parent": 1,
+          "fitted": true,
+          "matches": 30,
+          "candidates": 52,
+          "rms": 0.02413601309794053
+        },
+        {
+          "index": 3,
+          "name": "supperlegl",
+          "parent": 1,
+          "fitted": true,
+          "matches": 74,
+          "candidates": 127,
+          "rms": 0.01465373336554275
+        },
+        {
+          "index": 4,
+          "name": "supperlegr",
+          "parent": 1,
+          "fitted": true,
+          "matches": 74,
+          "candidates": 127,
+          "rms": 0.01465373336554275
+        },
+        {
+          "index": 5,
+          "name": "slowerlegl",
+          "parent": 3,
+          "fitted": true,
+          "matches": 33,
+          "candidates": 66,
+          "rms": 0.013424285403010614
+        },
+        {
+          "index": 6,
+          "name": "storso",
+          "parent": 2,
+          "fitted": true,
+          "matches": 129,
+          "candidates": 129,
+          "rms": 0.02568155937710027
+        },
+        {
+          "index": 7,
+          "name": "slowerlegr",
+          "parent": 4,
+          "fitted": true,
+          "matches": 33,
+          "candidates": 66,
+          "rms": 0.013424285403010614
+        },
+        {
+          "index": 8,
+          "name": "sfootl",
+          "parent": 5,
+          "fitted": true,
+          "matches": 49,
+          "candidates": 98,
+          "rms": 0.0044098693625894015
+        },
+        {
+          "index": 9,
+          "name": "supperarml",
+          "parent": 6,
+          "fitted": true,
+          "matches": 21,
+          "candidates": 21,
+          "rms": 0.008153538892918349
+        },
+        {
+          "index": 10,
+          "name": "supperarmr",
+          "parent": 6,
+          "fitted": true,
+          "matches": 19,
+          "candidates": 19,
+          "rms": 0.010554422517743125
+        },
+        {
+          "index": 11,
+          "name": "Shead",
+          "parent": 6,
+          "fitted": true,
+          "matches": 139,
+          "candidates": 248,
+          "rms": 0.006165436597089748
+        },
+        {
+          "index": 12,
+          "name": "sfootr",
+          "parent": 7,
+          "fitted": true,
+          "matches": 49,
+          "candidates": 98,
+          "rms": 0.0044098693625894015
+        },
+        {
+          "index": 13,
+          "name": "slowerarmr",
+          "parent": 10,
+          "fitted": true,
+          "matches": 12,
+          "candidates": 12,
+          "rms": 0.005482063101616902
+        },
+        {
+          "index": 14,
+          "name": "slowerarml",
+          "parent": 9,
+          "fitted": true,
+          "matches": 12,
+          "candidates": 12,
+          "rms": 0.00519246055670997
+        },
+        {
+          "index": 15,
+          "name": "SRhand",
+          "parent": 13,
+          "fitted": true,
+          "matches": 19,
+          "candidates": 19,
+          "rms": 0.00391860333196656
+        },
+        {
+          "index": 16,
+          "name": "SLhand",
+          "parent": 14,
+          "fitted": true,
+          "matches": 65,
+          "candidates": 89,
+          "rms": 0.007622530200326656
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "pedOriginZ": 1.0239130075062568,
+      "groundCorrection": -0.17564899950419166,
+      "frames": [
+        {
+          "index": 0,
+          "name": "busker3",
+          "parent": -1,
+          "fitted": false
+        },
+        {
+          "index": 1,
+          "name": "Swaist",
+          "parent": 0,
+          "fitted": true
+        },
+        {
+          "index": 2,
+          "name": "Smid",
+          "parent": 1,
+          "fitted": true,
+          "matches": 21,
+          "candidates": 21,
+          "rms": 0.02410142928319658
+        },
+        {
+          "index": 3,
+          "name": "supperlegl",
+          "parent": 1,
+          "fitted": true,
+          "matches": 30,
+          "candidates": 30,
+          "rms": 0.021280935652572306
+        },
+        {
+          "index": 4,
+          "name": "supperlegr",
+          "parent": 1,
+          "fitted": true,
+          "matches": 30,
+          "candidates": 30,
+          "rms": 0.021280935652572306
+        },
+        {
+          "index": 5,
+          "name": "slowerlegl",
+          "parent": 3,
+          "fitted": true,
+          "matches": 13,
+          "candidates": 31,
+          "rms": 0.024447486236634605
+        },
+        {
+          "index": 6,
+          "name": "storso",
+          "parent": 2,
+          "fitted": true,
+          "matches": 127,
+          "candidates": 129,
+          "rms": 0.020986845855702742
+        },
+        {
+          "index": 7,
+          "name": "slowerlegr",
+          "parent": 4,
+          "fitted": true,
+          "matches": 13,
+          "candidates": 31,
+          "rms": 0.024447486236634605
+        },
+        {
+          "index": 8,
+          "name": "sfootl",
+          "parent": 5,
+          "fitted": true,
+          "matches": 45,
+          "candidates": 45,
+          "rms": 0.021861824700064827
+        },
+        {
+          "index": 9,
+          "name": "supperarml",
+          "parent": 6,
+          "fitted": true,
+          "matches": 16,
+          "candidates": 21,
+          "rms": 0.016335525350916598
+        },
+        {
+          "index": 10,
+          "name": "supperarmr",
+          "parent": 6,
+          "fitted": true,
+          "matches": 17,
+          "candidates": 21,
+          "rms": 0.02502687857339112
+        },
+        {
+          "index": 11,
+          "name": "Shead",
+          "parent": 6,
+          "fitted": true,
+          "matches": 139,
+          "candidates": 207,
+          "rms": 0.013689036265350563
+        },
+        {
+          "index": 12,
+          "name": "sfootr",
+          "parent": 7,
+          "fitted": true,
+          "matches": 45,
+          "candidates": 45,
+          "rms": 0.021861824700064827
+        },
+        {
+          "index": 13,
+          "name": "slowerarmr",
+          "parent": 10,
+          "fitted": true,
+          "matches": 12,
+          "candidates": 12,
+          "rms": 0.015012725031441826
+        },
+        {
+          "index": 14,
+          "name": "slowerarml",
+          "parent": 9,
+          "fitted": true,
+          "matches": 12,
+          "candidates": 12,
+          "rms": 0.017456944477802383
+        },
+        {
+          "index": 15,
+          "name": "SRhand",
+          "parent": 13,
+          "fitted": true,
+          "matches": 19,
+          "candidates": 19,
+          "rms": 0.00875374412341128
+        },
+        {
+          "index": 16,
+          "name": "SLhand",
+          "parent": 14,
+          "fitted": true,
+          "matches": 28,
+          "candidates": 28,
+          "rms": 0.00922035988459191
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "pedOriginZ": 0.9947296988574823,
+      "groundCorrection": -0.08386364698528193,
+      "frames": [
+        {
+          "index": 0,
+          "name": "busker4",
+          "parent": -1,
+          "fitted": false
+        },
+        {
+          "index": 1,
+          "name": "Swaist",
+          "parent": 0,
+          "fitted": true
+        },
+        {
+          "index": 2,
+          "name": "Smid",
+          "parent": 1,
+          "fitted": true,
+          "matches": 26,
+          "candidates": 52,
+          "rms": 0.009906757536167234
+        },
+        {
+          "index": 3,
+          "name": "supperlegl",
+          "parent": 1,
+          "fitted": true,
+          "matches": 50,
+          "candidates": 93,
+          "rms": 0.013889029709311315
+        },
+        {
+          "index": 4,
+          "name": "supperlegr",
+          "parent": 1,
+          "fitted": true,
+          "matches": 50,
+          "candidates": 93,
+          "rms": 0.013889029709311315
+        },
+        {
+          "index": 5,
+          "name": "slowerlegl",
+          "parent": 3,
+          "fitted": true,
+          "matches": 41,
+          "candidates": 91,
+          "rms": 0.015770448805970075
+        },
+        {
+          "index": 6,
+          "name": "storso",
+          "parent": 2,
+          "fitted": true,
+          "matches": 110,
+          "candidates": 115,
+          "rms": 0.023808603590829674
+        },
+        {
+          "index": 7,
+          "name": "slowerlegr",
+          "parent": 4,
+          "fitted": true,
+          "matches": 41,
+          "candidates": 91,
+          "rms": 0.015770448805970075
+        },
+        {
+          "index": 8,
+          "name": "sfootl",
+          "parent": 5,
+          "fitted": true,
+          "matches": 45,
+          "candidates": 45,
+          "rms": 0.005742588243419677
+        },
+        {
+          "index": 9,
+          "name": "supperarml",
+          "parent": 6,
+          "fitted": true,
+          "matches": 27,
+          "candidates": 27,
+          "rms": 0.00883532006087767
+        },
+        {
+          "index": 10,
+          "name": "supperarmr",
+          "parent": 6,
+          "fitted": true,
+          "matches": 24,
+          "candidates": 24,
+          "rms": 0.029293680162554854
+        },
+        {
+          "index": 11,
+          "name": "Shead",
+          "parent": 6,
+          "fitted": true,
+          "matches": 165,
+          "candidates": 269,
+          "rms": 0.005128279350324396
+        },
+        {
+          "index": 12,
+          "name": "sfootr",
+          "parent": 7,
+          "fitted": true,
+          "matches": 45,
+          "candidates": 45,
+          "rms": 0.005742588243419677
+        },
+        {
+          "index": 13,
+          "name": "slowerarmr",
+          "parent": 10,
+          "fitted": true,
+          "matches": 12,
+          "candidates": 12,
+          "rms": 0.005405272100090909
+        },
+        {
+          "index": 14,
+          "name": "slowerarml",
+          "parent": 9,
+          "fitted": true,
+          "matches": 12,
+          "candidates": 12,
+          "rms": 0.004170467421057335
+        },
+        {
+          "index": 15,
+          "name": "SRhand",
+          "parent": 13,
+          "fitted": true,
+          "matches": 49,
+          "candidates": 88,
+          "rms": 0.019468130357663798
+        },
+        {
+          "index": 16,
+          "name": "SLhand",
+          "parent": 14,
+          "fitted": true,
+          "matches": 28,
+          "candidates": 28,
+          "rms": 0.003323477865819723
+        }
+      ]
+    }
+  ]
+}

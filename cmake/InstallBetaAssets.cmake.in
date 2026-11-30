@@ -1,0 +1,9 @@
+# Reconstruct mixed game/mod files only on the user's machine.
+execute_process(
+    COMMAND "@Python3_EXECUTABLE@" "@PROJECT_SOURCE_DIR@/utils/beta_bundle.py"
+        install "@RE3_GAME_DATA_DIR@" "${CMAKE_INSTALL_PREFIX}"
+    RESULT_VARIABLE beta_assets_result
+)
+if(NOT beta_assets_result EQUAL 0)
+    message(FATAL_ERROR "III Beta mod preparation failed; see the data validation error above")
+endif()

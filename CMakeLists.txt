@@ -30,6 +30,7 @@ endif()
 set(${PROJECT}_AUDIO "OAL" CACHE STRING "Audio")
 
 option(${PROJECT}_INSTALL "Enable installation of ${EXECUTABLE} + gamefiles" OFF)
+set(RE3_GAME_DATA_DIR "" CACHE PATH "Local GTA III data used to reconstruct the bundled III Beta mods")
 option(${PROJECT}_WITH_OPUS "Build ${EXECUTABLE} with opus support" OFF)
 option(${PROJECT}_WITH_LIBSNDFILE "Build ${EXECUTABLE} with libsndfile (instead of internal decoder)" OFF)
 
@@ -50,6 +51,14 @@ add_subdirectory(src)
 
 if(${PROJECT}_INSTALL)
     install(DIRECTORY gamefiles/ DESTINATION ".")
+    if(RE3_GAME_DATA_DIR)
+        find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+        configure_file(cmake/InstallBetaAssets.cmake.in
+            "${CMAKE_CURRENT_BINARY_DIR}/InstallBetaAssets.cmake" @ONLY)
+        install(SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/InstallBetaAssets.cmake")
+    else()
+        message(STATUS "III Beta assets: set RE3_GAME_DATA_DIR or run utils/beta_bundle.py install after installation")
+    endif()
     if(LIBRW_PLATFORM_NULL)
         set(platform "-null")
     elseif(LIBRW_PLATFORM_PS2)

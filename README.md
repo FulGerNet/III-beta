@@ -27,7 +27,7 @@ La configurazione di riferimento dell'integrazione è **Windows x64, Direct3D 9 
 
 ## Requisiti e installazione
 
-Serve una propria copia di **Grand Theft Auto III classico per PC**, con i dati originali completi. La Definitive Edition non è la versione prevista. Il solo clone dei sorgenti non contiene tutti i pacchetti mod esterni necessari per ricostruire l'esperienza beta.
+Serve una propria copia di **Grand Theft Auto III classico per PC**, con i dati originali completi. La Definitive Edition non è la versione prevista. Le mod usate da III Beta sono incluse nel repository in `beta-assets/`, già adattate all'integrazione. I file che contengono anche parti originali vengono ricostruiti dalla propria copia del gioco, senza pubblicare tali parti come file completi.
 
 Se è disponibile una release di III Beta:
 
@@ -78,33 +78,30 @@ git clone --recurse-submodules https://github.com/FulGerNet/III-beta.git
 cd III-beta
 ```
 
-Su Windows servono Git, CMake 3.14 o successivo, Visual Studio con strumenti C++ e Windows SDK, e le dipendenze Direct3D 9 richieste da librw. OpenAL e mpg123 sono nei percorsi `vendor` usati qui sotto. Seleziona un generatore Visual Studio installato; nell'esempio viene usato Visual Studio 2022:
+Su Windows servono Git, CMake 3.14 o successivo, Visual Studio con strumenti C++ e Windows SDK, e le dipendenze Direct3D 9 richieste da librw. Serve anche Python 3.10 o successivo per installare le risorse integrate. OpenAL e mpg123 sono nei percorsi `vendor` usati qui sotto. Seleziona un generatore Visual Studio installato; nell'esempio viene usato Visual Studio 2022:
 
 ```powershell
-cmake -S . -B build/re3beta -G "Visual Studio 17 2022" -A x64 -DRE3_INSTALL=ON -DLIBRW_PLATFORM=D3D9 -DRE3_AUDIO=OAL -DOPENAL_INCLUDE_DIR="$PWD/vendor/openal-soft/include" -DOPENAL_LIBRARY="$PWD/vendor/openal-soft/libs/Win64/OpenAL32.lib" -Dmpg123_INCLUDE_DIR="$PWD/vendor/mpg123/include" -Dmpg123_LIBRARIES="$PWD/vendor/mpg123/lib/Win64/libmpg123-0.lib"
+cmake -S . -B build/re3beta -G "Visual Studio 17 2022" -A x64 -DRE3_INSTALL=ON -DRE3_GAME_DATA_DIR="C:/percorso/GTA III" -DLIBRW_PLATFORM=D3D9 -DRE3_AUDIO=OAL -DOPENAL_INCLUDE_DIR="$PWD/vendor/openal-soft/include" -DOPENAL_LIBRARY="$PWD/vendor/openal-soft/libs/Win64/OpenAL32.lib" -Dmpg123_INCLUDE_DIR="$PWD/vendor/mpg123/include" -Dmpg123_LIBRARIES="$PWD/vendor/mpg123/lib/Win64/libmpg123-0.lib"
 cmake --build build/re3beta --config Release --parallel 4
 cmake --install build/re3beta --config Release --prefix artifacts/re3beta-win64-selettore
 ```
 
-Questi comandi installano il motore e i `gamefiles` di base; **non assemblano le mod beta**. Per preparare l'overlay servono Python 3.10 o successivo, Pillow, NumPy e i pacchetti locali nella struttura attesa dallo script:
+Con `RE3_GAME_DATA_DIR` impostato alla propria cartella GTA III, `cmake --install` installa anche le mod integrate da **[beta-assets/](beta-assets/README.md)**. Non occorre più recuperare `Things to add`, né installare Pillow o NumPy per preparare il pacchetto. Il programma di installazione verifica gli hash dei dati richiesti e ricostruisce localmente i file misti. Se i dati non corrispondono alla versione attesa, segnala il file incompatibile senza installare un overlay parziale.
 
-```text
-gta3betaedition/
-├── III-beta/          # questo repository (localmente può chiamarsi re3beta)
-├── Things to add/    # pacchetti mod esterni e immagini sorgente
-└── gta3pcdata/       # dati della propria copia di GTA III
-```
-
-Dalla cartella del repository:
+In alternativa, dopo aver installato il motore senza `RE3_GAME_DATA_DIR`, esegui:
 
 ```powershell
-py -3 -m pip install -r requirements-assets.txt
-py -3 utils/prepare_beta_assets.py "../Things to add" ../gta3pcdata artifacts/re3beta-win64-selettore
+py -3 utils/beta_bundle.py install "C:/percorso/GTA III" artifacts/re3beta-win64-selettore
+```
+
+Completa il pacchetto Windows con le librerie audio:
+
+```powershell
 Copy-Item vendor/openal-soft/dist/Win64/OpenAL32.dll artifacts/re3beta-win64-selettore/
 Copy-Item vendor/mpg123/dist/Win64/libmpg123-0.dll artifacts/re3beta-win64-selettore/
 ```
 
-Lo script legge i dati originali e i pacchetti esterni e scrive l'overlay nella destinazione. I nomi delle cartelle e dei file dei pacchetti devono corrispondere a quelli in [prepare_beta_assets.py](utils/prepare_beta_assets.py); i soli collegamenti alle pagine delle mod non sostituiscono tali file. Non puntare la destinazione alla propria installazione originale.
+La destinazione deve essere esterna alla cartella originale di GTA III. I file in `beta-assets/files/` sono risorse delle mod; quelli in `beta-assets/patches/` conservano le modifiche e i riferimenti necessari a ricostruire i file misti. Il manifesto elenca tutti i file e i relativi hash. I pacchetti sorgenti esterni restano necessari soltanto ai manutentori che vogliono rigenerare il bundle con `utils/beta_bundle.py export`; quel percorso usa `requirements-assets.txt` e gli script storici.
 
 Per il dettaglio dei contenuti e delle implementazioni consulta le [note tecniche di III Beta](README.re3beta.md). La [documentazione storica di re3](docs/upstream/README.re3.md) è conservata come riferimento: istruzioni, release e politiche lì descritte appartengono al progetto di origine.
 

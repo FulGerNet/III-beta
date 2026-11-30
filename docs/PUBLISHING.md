@@ -14,4 +14,4 @@ Controllare la cronologia del repository remoto prima di integrare eventuali com
 
 `README.md`, `CREDITS.md` e `re3betaedition.png` devono trovarsi nella radice del repository pubblicato. Le istruzioni di preparazione dei pacchetti sono nel README. Le build generate non entrano nei commit: eventuali release vanno preparate separatamente, controllando prima le condizioni delle risorse incluse e conservando i crediti degli autori.
 
-Questa preparazione aggiorna i file locali; non esegue commit, modifiche dei remote, push o pubblicazioni di release.
+Il repository ora include anche `beta-assets/`: pubblicare questa cartella insieme ai sorgenti e al manifesto. I dati originali restano esterni; non sostituire le patch con i file ricostruiti in `artifacts/`. Il remote `origin` punta a FulGerNet/III-beta e `upstream` conserva il fork Hezkore.

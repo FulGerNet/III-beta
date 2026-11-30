@@ -1,0 +1,796 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "archive-members/beta/avery.txd",
+      "sha256": "4b4f6c6946cb766f8448c32da674d6031047d67e4a2bfb3ba0953a4e702b25db",
+      "size": 137216,
+      "asset": "files/archive-members/beta/avery.txd"
+    },
+    {
+      "path": "archive-members/beta/beamer.dff",
+      "sha256": "ebf1276e840e5449c1765ef1787fbb3b1f6bf55cadd04bd3fb288b53e814f33c",
+      "size": 153600,
+      "asset": "files/archive-members/beta/beamer.dff"
+    },
+    {
+      "path": "archive-members/beta/beamer.txd",
+      "sha256": "58d48eba6601f1facd61151b83579a514ac719241578a20f80ed980b1ca4dbd8",
+      "size": 198656,
+      "asset": "files/archive-members/beta/beamer.txd"
+    },
+    {
+      "path": "archive-members/beta/bobcat.dff",
+      "sha256": "a481195cbaf5cad5d020fecf6a53d14939fa4ab453137bc4643c7f93405322ca",
+      "size": 155648,
+      "asset": "files/archive-members/beta/bobcat.dff"
+    },
+    {
+      "path": "archive-members/beta/bug.dff",
+      "sha256": "fcfb2f92be708192b521edd8e8dee8ecb4de6adec1b099ae512b13c58f79ee5d",
+      "size": 481280,
+      "asset": "files/archive-members/beta/bug.dff"
+    },
+    {
+      "path": "archive-members/beta/bug.txd",
+      "sha256": "abf44e7c877c370d655a9114e6b40af373cdecfa7b1dee2f54fc62944682918a",
+      "size": 3192832,
+      "asset": "files/archive-members/beta/bug.txd"
+    },
+    {
+      "path": "archive-members/beta/buggys.dff",
+      "sha256": "a18af4ab09bf702347f79e479c6ed0019aae457dc91025b8373af53973c48ab9",
+      "size": 86016,
+      "asset": "files/archive-members/beta/buggys.dff"
+    },
+    {
+      "path": "archive-members/beta/buggys.txd",
+      "sha256": "6c83cccd44e0b12a80f1979a1ecf26205859c896356b14d4a70c587d29e5ce20",
+      "size": 26624,
+      "asset": "files/archive-members/beta/buggys.txd"
+    },
+    {
+      "path": "archive-members/beta/busker1.dff",
+      "sha256": "89d1122d11d312de7d990bf7a07ffc61ab3d8b9f9854fe535095d34ed79f2ded",
+      "size": 49152,
+      "asset": "files/archive-members/beta/busker1.dff"
+    },
+    {
+      "path": "archive-members/beta/busker1.txd",
+      "sha256": "4ebeb225dd224ff5c96120f1c614bdfc95248b27fda46a2c6bfadb8a22c442aa",
+      "size": 18432,
+      "asset": "files/archive-members/beta/busker1.txd"
+    },
+    {
+      "path": "archive-members/beta/busker2.dff",
+      "sha256": "9339d6e47fd24d76b2fc4ab4889b9e28ae6f6904fc7e97475dface5282ece093",
+      "size": 53248,
+      "asset": "files/archive-members/beta/busker2.dff"
+    },
+    {
+      "path": "archive-members/beta/busker2.txd",
+      "sha256": "682bb51c3925f7da018c235b7db08e546645ea868d22aafc87116cc4a0f572a0",
+      "size": 18432,
+      "asset": "files/archive-members/beta/busker2.txd"
+    },
+    {
+      "path": "archive-members/beta/busker3.dff",
+      "sha256": "d25ac07e52be68a6b80c8d2cb66c4babbd0efda8647d96df7ca97d2d2a3b8d69",
+      "size": 49152,
+      "asset": "files/archive-members/beta/busker3.dff"
+    },
+    {
+      "path": "archive-members/beta/busker3.txd",
+      "sha256": "666aacc31a7a97c348b522c2aebd3de287cd52a417337acb19406de02f4b7dcd",
+      "size": 18432,
+      "asset": "files/archive-members/beta/busker3.txd"
+    },
+    {
+      "path": "archive-members/beta/busker4.dff",
+      "sha256": "310a199ab97d545145ef954da775eae40ed8329ae2a07fb5ab444b6e85768c83",
+      "size": 49152,
+      "asset": "files/archive-members/beta/busker4.dff"
+    },
+    {
+      "path": "archive-members/beta/busker4.txd",
+      "sha256": "29ef324e5ad5a2099cb179b70aa57616bbd16eec9dbdaa1fa36aef4188c4aea7",
+      "size": 18432,
+      "asset": "files/archive-members/beta/busker4.txd"
+    },
+    {
+      "path": "archive-members/beta/cheetah.dff",
+      "sha256": "63ba2d968d35fc048ddd193c7ed377c2bc19168e85c62b29ac5571eb70266703",
+      "size": 137216,
+      "asset": "files/archive-members/beta/cheetah.dff"
+    },
+    {
+      "path": "archive-members/beta/cheetah.txd",
+      "sha256": "c9946c1c565e5121edcf26fa8d601879de3cf0114926dfe3a001bb2167e76012",
+      "size": 165888,
+      "asset": "files/archive-members/beta/cheetah.txd"
+    },
+    {
+      "path": "archive-members/beta/cop.txd",
+      "sha256": "c120e8fc4a59a25de0f576daa85c28c43574551e162dd1fb190ebbf2f40aa1bd",
+      "size": 88064,
+      "base": "img:cop.txd",
+      "base_sha256": "0bc62db92346c23073c5c7ec8a632d959e5df85721f2391cb87d8ad939f10aa3",
+      "asset": "patches/archive-members/beta/cop.txd.json.gz"
+    },
+    {
+      "path": "archive-members/beta/dyablo.dff",
+      "sha256": "ca1e92a6e73bfb1bc653e5ac49edadf252d44e383af8a5bbcacdfbc78c19b067",
+      "size": 137216,
+      "asset": "files/archive-members/beta/dyablo.dff"
+    },
+    {
+      "path": "archive-members/beta/dyablo.txd",
+      "sha256": "6fb96f7946a745babb19466a5fa6fb34dc072850a1c203a8ad84ceac91cc6493",
+      "size": 231424,
+      "asset": "files/archive-members/beta/dyablo.txd"
+    },
+    {
+      "path": "archive-members/beta/enforcer.dff",
+      "sha256": "d353c24fc15b9f978d2a9be2b2fd2f3a0ce36eaaf7c3c99b592eb6bf87c86c98",
+      "size": 172032,
+      "asset": "files/archive-members/beta/enforcer.dff"
+    },
+    {
+      "path": "archive-members/beta/enforcer.txd",
+      "sha256": "a47d5d769fa2527f9199aa2e21f6538efca063807a85fbeda3deebe1d1b6e366",
+      "size": 79872,
+      "asset": "files/archive-members/beta/enforcer.txd"
+    },
+    {
+      "path": "archive-members/beta/hachura.dff",
+      "sha256": "0d47c89df2c195672201ed1d294f073059e4cd6a560846f63e6235f75f5bb07c",
+      "size": 139264,
+      "asset": "files/archive-members/beta/hachura.dff"
+    },
+    {
+      "path": "archive-members/beta/hachura.txd",
+      "sha256": "04e40a344f253ca371076b6236d963203f4ff0de54d9813a47ad789e70cbfab3",
+      "size": 264192,
+      "asset": "files/archive-members/beta/hachura.txd"
+    },
+    {
+      "path": "archive-members/beta/infernus.dff",
+      "sha256": "9101c02da07075b4b493fcfb29e9c62514073859942e5065d84575e53ae125ff",
+      "size": 153600,
+      "asset": "files/archive-members/beta/infernus.dff"
+    },
+    {
+      "path": "archive-members/beta/infernus.txd",
+      "sha256": "363acacb0156dc781cc37dec17e5ed1f2185cd23e92e7789231d81473cacb255",
+      "size": 198656,
+      "asset": "files/archive-members/beta/infernus.txd"
+    },
+    {
+      "path": "archive-members/beta/kb_scrap_6.dff",
+      "sha256": "6795ad3766fe2111fbfa8676da1fb4af123a01cb395f956951273eec757fbc08",
+      "size": 368640,
+      "asset": "files/archive-members/beta/kb_scrap_6.dff"
+    },
+    {
+      "path": "archive-members/beta/luton.dff",
+      "sha256": "b6fedf8c3f4130d5945ac117d32108f03c5b69d58641d68ed2e3d74f960cef61",
+      "size": 104448,
+      "asset": "files/archive-members/beta/luton.dff"
+    },
+    {
+      "path": "archive-members/beta/luton.txd",
+      "sha256": "9ba660ad39f12afda32ebeb268d36ca8019d40d50c8a1404a86631f05c1a0816",
+      "size": 509952,
+      "asset": "files/archive-members/beta/luton.txd"
+    },
+    {
+      "path": "archive-members/beta/novy.dff",
+      "sha256": "714ddaacde5ae8a6a11d4e0c6051db7688943937ff28e6e13652b4c97ecd53a2",
+      "size": 61440,
+      "asset": "files/archive-members/beta/novy.dff"
+    },
+    {
+      "path": "archive-members/beta/novy.txd",
+      "sha256": "c3b83e9fe78bc46ff1dadca1e68e9cb2080d644efb0a347095364f392107976d",
+      "size": 67584,
+      "asset": "files/archive-members/beta/novy.txd"
+    },
+    {
+      "path": "archive-members/beta/panto.dff",
+      "sha256": "e36128ee16bdadd456b5acb77629a1a4422fbcdf529243ca39c25822eb95f6b1",
+      "size": 126976,
+      "asset": "files/archive-members/beta/panto.dff"
+    },
+    {
+      "path": "archive-members/beta/panto.txd",
+      "sha256": "aac6df272af86de05a1a9952d166d9e5dd4f9437b4e4d688bb886a9767cfdf22",
+      "size": 739328,
+      "asset": "files/archive-members/beta/panto.txd"
+    },
+    {
+      "path": "archive-members/beta/police.dff",
+      "sha256": "638c032e8ad2c34377d1f5bcccf027bf596d14ffd97746824a40e1aeea261659",
+      "size": 184320,
+      "asset": "files/archive-members/beta/police.dff"
+    },
+    {
+      "path": "archive-members/beta/police.txd",
+      "sha256": "74e2e4ea36b3157ae84bcd000952569b97a77b77ec45dac7e21c98a6496e9e17",
+      "size": 542720,
+      "asset": "files/archive-members/beta/police.txd"
+    },
+    {
+      "path": "archive-members/beta/school.dff",
+      "sha256": "15ecf6bcae10facce17354751829273661c78ec4e56ee1a5dfe5b46ed8fe47e5",
+      "size": 180224,
+      "asset": "files/archive-members/beta/school.dff"
+    },
+    {
+      "path": "archive-members/beta/school.txd",
+      "sha256": "2d246da90a5425fec53ffc0b94a3fabcc2c240688402a99e63515e830732420b",
+      "size": 122880,
+      "asset": "files/archive-members/beta/school.txd"
+    },
+    {
+      "path": "archive-members/beta/taxi.dff",
+      "sha256": "fcdcfdc63ef5a2cef6d0eeb0e3e459c723205950c498016b5408f63f650d5a0d",
+      "size": 157696,
+      "asset": "files/archive-members/beta/taxi.dff"
+    },
+    {
+      "path": "archive-members/beta/taxi.txd",
+      "sha256": "c1be7068d6163dccb4cc1bf61b974050ff1e39ccb4f166f18d4464a223bfb173",
+      "size": 471040,
+      "asset": "files/archive-members/beta/taxi.txd"
+    },
+    {
+      "path": "archive-members/beta/xmags.dff",
+      "sha256": "83b09caf5e95179e9d45db893558c1f0ac21dae83d08067c827e5e2eff650b58",
+      "size": 63488,
+      "asset": "files/archive-members/beta/xmags.dff"
+    },
+    {
+      "path": "archive-members/beta/xmags.txd",
+      "sha256": "cea25df16258d05fd9f483318fdf689532b3be5e9bcbb926de3585da629b5bb2",
+      "size": 18432,
+      "asset": "files/archive-members/beta/xmags.txd"
+    },
+    {
+      "path": "audio/re3beta/buskers.mp3",
+      "sha256": "00dadfd2222392c2a20d200e19ddb614f535993f4ef8adc15019d4320b19f40d",
+      "size": 17009162,
+      "asset": "files/audio/re3beta/buskers.mp3"
+    },
+    {
+      "path": "classic/models/re3beta/logo.txd",
+      "sha256": "06dc0e957d5f8ead27c4f7f5e725512266375f6c51a4ac4fd44e0d4cb3ab0403",
+      "size": 524456,
+      "asset": "files/classic/models/re3beta/logo.txd"
+    },
+    {
+      "path": "classic/TEXT/american.gxt",
+      "sha256": "95cb3f5656e499197a8766f7d4d1c5acbebc5362ff1187412fbf5d2f67b2ae63",
+      "size": 223966,
+      "base": "TEXT/american.gxt",
+      "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
+      "asset": "patches/classic/TEXT/american.gxt.json.gz"
+    },
+    {
+      "path": "classic/TEXT/english.gxt",
+      "sha256": "8a5b2cd18735f26f08dc7451a1cf9a0c13e2a812d4fd168a72c0abe1d6fc553e",
+      "size": 207218,
+      "base": "TEXT/english.gxt",
+      "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
+      "asset": "patches/classic/TEXT/english.gxt.json.gz"
+    },
+    {
+      "path": "classic/TEXT/french.gxt",
+      "sha256": "866f4a2eba0b95626fc34a17084cd9aed3029dadd9968f12cd32b64f46d8f704",
+      "size": 249708,
+      "base": "TEXT/french.gxt",
+      "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
+      "asset": "patches/classic/TEXT/french.gxt.json.gz"
+    },
+    {
+      "path": "classic/TEXT/german.gxt",
+      "sha256": "15874090c3c2741c61deee87bdc373f479ff3030e54431cbd6f75e2500dcfd00",
+      "size": 245742,
+      "base": "TEXT/german.gxt",
+      "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
+      "asset": "patches/classic/TEXT/german.gxt.json.gz"
+    },
+    {
+      "path": "classic/TEXT/italian.gxt",
+      "sha256": "4045765b34b66c41a2dd921e5e1f15ac29d03f95d9b06a4a7154015fcfc35c81",
+      "size": 245120,
+      "base": "TEXT/italian.gxt",
+      "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
+      "asset": "patches/classic/TEXT/italian.gxt.json.gz"
+    },
+    {
+      "path": "classic/TEXT/JAPANESE.gxt",
+      "sha256": "0c4ecf1720412a2a977c7cd834248eb3f279feee663807f6f434eccfdca370c8",
+      "size": 124684,
+      "asset": "files/classic/TEXT/JAPANESE.gxt"
+    },
+    {
+      "path": "classic/TEXT/polish.gxt",
+      "sha256": "374250c55de0a51d46818909e1c37dbb1acf0f7d21a8a55f0d1619b03f3e77ae",
+      "size": 244758,
+      "asset": "files/classic/TEXT/polish.gxt"
+    },
+    {
+      "path": "classic/TEXT/russian.gxt",
+      "sha256": "722d015ac9c2c4eb4bd2798adc8d604193702104b8720f303d26fde1dae82dfc",
+      "size": 225554,
+      "asset": "files/classic/TEXT/russian.gxt"
+    },
+    {
+      "path": "classic/TEXT/spanish.gxt",
+      "sha256": "56a0013760adf3ff71f2fb05bef1e1645e0a786110086447ee6fdf66ccd63826",
+      "size": 238712,
+      "base": "TEXT/spanish.gxt",
+      "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
+      "asset": "patches/classic/TEXT/spanish.gxt.json.gz"
+    },
+    {
+      "path": "data/carcols.dat",
+      "sha256": "2b7eb84141e510c6671e1c2fc0ace253b6ee6c7a960f2ac490ec9c443a97b14c",
+      "size": 6162,
+      "base": "data/carcols.dat",
+      "base_sha256": "5d4e036d82c8a9e72ebd28f3c8bdb397be135cc329b91795f73b8a024fad7aac",
+      "asset": "patches/data/carcols.dat.json.gz"
+    },
+    {
+      "path": "data/default.ide",
+      "sha256": "e81dba10c906874da4a7977995edf7076146987707d890362bf58f78fb70ade4",
+      "size": 12252,
+      "base": "data/default.ide",
+      "base_sha256": "a0de7cf099779858b0a52968e9d687c3fdec91029c6b6ed0d76a2db6e45ed7e8",
+      "asset": "patches/data/default.ide.json.gz"
+    },
+    {
+      "path": "data/handling.cfg",
+      "sha256": "25de2a52863c3c0baefd24b1d1d4880ee60fe569b108fa5bbe2a2f52356c0d89",
+      "size": 12498,
+      "base": "data/handling.cfg",
+      "base_sha256": "edb090005461c04776a72bbab2108ca9452a3ea36d56322b0e7a40b09439428a",
+      "asset": "patches/data/handling.cfg.json.gz"
+    },
+    {
+      "path": "data/main.scm",
+      "sha256": "9a6078e6a1c26ca8e4483c8bb8fc062cdd77580a5d205c416c92df847e6869a4",
+      "size": 662055,
+      "base": "data/main.scm",
+      "base_sha256": "e4f809e770418842565c86d133edf88f42c85d61a4825d1322cd70c584d17e96",
+      "asset": "patches/data/main.scm.json.gz"
+    },
+    {
+      "path": "data/maps/comnbtm/comNbtm.col",
+      "sha256": "103d5e664e264845c15e170402f2829f896e9eaea1331efdf7a24270b018fdea",
+      "size": 328984,
+      "base": "data/maps/comnbtm/comNbtm.col",
+      "base_sha256": "ce482de7ce305380e61bc1df234e9d73ae7eeb838685c935aa3fbf8635443541",
+      "asset": "patches/data/maps/comnbtm/comNbtm.col.json.gz"
+    },
+    {
+      "path": "data/pedgrp.dat",
+      "sha256": "c8c5a643ee26d573091661e9df546229aef5f903146fbbddc7a3c0a99de68bf4",
+      "size": 3110,
+      "base": "data/pedgrp.dat",
+      "base_sha256": "45177ec3889dcacfed3460cc494a6cb8cee8ea3b5e723ed423db2908d8630a6e",
+      "asset": "patches/data/pedgrp.dat.json.gz"
+    },
+    {
+      "path": "data/RE3BETA-DARKEL",
+      "sha256": "d9721f4cfff1fdd82bcc73727b4d1b081369f45b8971398b394f0d3f68490c91",
+      "size": 20,
+      "asset": "files/data/RE3BETA-DARKEL"
+    },
+    {
+      "path": "data/re3buskers.ide",
+      "sha256": "29de66c86913805c4433355fda4f1361a56c82c3e8cc37ce61cb74da5700d5c2",
+      "size": 175,
+      "asset": "files/data/re3buskers.ide"
+    },
+    {
+      "path": "data/re3buskers_pose.dat",
+      "sha256": "e2a70fa745a902f4dad519a791376635381b5dea8bd86fdf8a7662a44835a4fa",
+      "size": 11664,
+      "asset": "files/data/re3buskers_pose.dat"
+    },
+    {
+      "path": "data/re3buskers_pose_quality.json",
+      "sha256": "8b94518a7efdde3a406cc0e927b9caa5fe6fff9c20f083447e944f443ebd6c3b",
+      "size": 15094,
+      "asset": "files/data/re3buskers_pose_quality.json"
+    },
+    {
+      "path": "data/TIMECYC.DAT",
+      "sha256": "a7b078c279b21b2ede4056c4676383782e77cbbaa6752a66d2b110177ff01588",
+      "size": 22194,
+      "base": "data/TIMECYC.DAT",
+      "base_sha256": "1dfcf54f387ff31347ba996f4b91a912f83f2377c0bb969a55a4d7857637891e",
+      "asset": "patches/data/TIMECYC.DAT.json.gz"
+    },
+    {
+      "path": "models/Coll/vehicles.col",
+      "sha256": "4309fae13b29e023fe3cfe66b2187fa251dd1385eec8601e587bb2983f18ab12",
+      "size": 64304,
+      "base": "models/Coll/vehicles.col",
+      "base_sha256": "a26bd18eb3e1e0fc90462d97514c8ad14fc85a64882b73d19f6a50ac24a71599",
+      "asset": "patches/models/Coll/vehicles.col.json.gz"
+    },
+    {
+      "path": "models/menu.txd",
+      "sha256": "0f5f84c2eaad1c7a1abe32da976221cf9983c89534eedd19e704a57efa795d92",
+      "size": 11685288,
+      "base": "models/menu.txd",
+      "base_sha256": "5e20cf54cf569421f75e0896dee3da6e4ec00f905527d794b9d393e371afbc3f",
+      "asset": "patches/models/menu.txd.json.gz"
+    },
+    {
+      "path": "models/re3beta/alpha.dir",
+      "sha256": "2ef5f50adad40e373c9d376966843338966c48f1d003cb4f9aecec72b7f3effd",
+      "size": 64,
+      "asset": "files/models/re3beta/alpha.dir"
+    },
+    {
+      "path": "models/re3beta/alpha.img",
+      "sha256": "383cb6329b323b54dc8bd2297ba5dd72085c116ccf37a04136bde1e13ec611c2",
+      "size": 131072,
+      "asset": "files/models/re3beta/alpha.img"
+    },
+    {
+      "path": "models/re3beta/buskers.col",
+      "sha256": "03a02d054654574a65b1208fda89b773f13673a8754d1c94a4a532e65c032e1d",
+      "size": 448,
+      "asset": "files/models/re3beta/buskers.col"
+    },
+    {
+      "path": "models/re3beta/buskers.dir",
+      "sha256": "27b4ed2864be6a7483d84498d20432e639febbb771427aa17bb0311a9a674397",
+      "size": 160,
+      "asset": "files/models/re3beta/buskers.dir"
+    },
+    {
+      "path": "models/re3beta/buskers.img",
+      "sha256": "f692f7f5286dcd615b93c17a9d21dd6ad2d92028aca73a332e5043923a42a81d",
+      "size": 231424,
+      "asset": "files/models/re3beta/buskers.img"
+    },
+    {
+      "path": "models/re3beta/HUD.TXD",
+      "sha256": "32912cf0a21540296d54ae151440a7130bb934ac232dfbd67c8c9c06af66d64c",
+      "size": 316968,
+      "asset": "files/models/re3beta/HUD.TXD"
+    },
+    {
+      "path": "models/re3beta/logo.txd",
+      "sha256": "06dc0e957d5f8ead27c4f7f5e725512266375f6c51a4ac4fd44e0d4cb3ab0403",
+      "size": 524456,
+      "asset": "files/models/re3beta/logo.txd"
+    },
+    {
+      "path": "movies/GTAtitles.mpg",
+      "sha256": "296dd45ce3763347e5390b9265ee4f0caac7a4a70ae2390cbe8933f7c007d1be",
+      "size": 8724480,
+      "base": "movies/GTAtitles.mpg",
+      "base_sha256": "aefb2d466bd9572963879b4b2a1a95f0f721097efd0efef5530f1fce76da6192",
+      "asset": "patches/movies/GTAtitles.mpg.json.gz"
+    },
+    {
+      "path": "movies/GTAtitlesGER.mpg",
+      "sha256": "d085d75b268d35092d72ddf92d949c19d25d448bae73f24d8f63f19576e80e43",
+      "size": 16207876,
+      "base": "movies/GTAtitlesGER.mpg",
+      "base_sha256": "d085d75b268d35092d72ddf92d949c19d25d448bae73f24d8f63f19576e80e43",
+      "asset": "patches/movies/GTAtitlesGER.mpg.json.gz"
+    },
+    {
+      "path": "movies/Logo.mpg",
+      "sha256": "2bf5d0ff07a164e841a5ad8054ce57ae3bcac59b1f847fb8efbc85514da12ff1",
+      "size": 1966080,
+      "base": "movies/Logo.mpg",
+      "base_sha256": "fb8f08eeae4a1cf4ff05f31a7e6b2959eea80fb2f583554d2b7c2142acd11665",
+      "asset": "patches/movies/Logo.mpg.json.gz"
+    },
+    {
+      "path": "TEXT/american.gxt",
+      "sha256": "1fcfce09ea66d42b3f6c34bd60fda707ae614ea3aa8226d092e617b97f06059b",
+      "size": 232606,
+      "base": "TEXT/american.gxt",
+      "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
+      "asset": "patches/TEXT/american.gxt.json.gz"
+    },
+    {
+      "path": "TEXT/english.gxt",
+      "sha256": "1c6ff9bde3901856aa8e77bc886f47e69d9d69ccc461c785a0bedcbd03af493e",
+      "size": 215858,
+      "base": "TEXT/english.gxt",
+      "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
+      "asset": "patches/TEXT/english.gxt.json.gz"
+    },
+    {
+      "path": "TEXT/french.gxt",
+      "sha256": "dcfa1a97e98469bd9b60ff956fa55378598530976ffe7a9edcffcc7c3c6e51d6",
+      "size": 257898,
+      "base": "TEXT/french.gxt",
+      "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
+      "asset": "patches/TEXT/french.gxt.json.gz"
+    },
+    {
+      "path": "TEXT/german.gxt",
+      "sha256": "803c290da22ac931cb9fe2bd5aa1d4bb6ea77a38e19b358ff13bcb8c4e66c778",
+      "size": 253932,
+      "base": "TEXT/german.gxt",
+      "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
+      "asset": "patches/TEXT/german.gxt.json.gz"
+    },
+    {
+      "path": "TEXT/italian.gxt",
+      "sha256": "bf8c580cd36072ad8bbdaf76600172984ee59b8df6854c15916f4bfc4fe00517",
+      "size": 253310,
+      "base": "TEXT/italian.gxt",
+      "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
+      "asset": "patches/TEXT/italian.gxt.json.gz"
+    },
+    {
+      "path": "TEXT/JAPANESE.gxt",
+      "sha256": "336835965d52f0be569c3d6fd479c3f43c246c92ab26a6cd8fb55db39080f39b",
+      "size": 132874,
+      "asset": "files/TEXT/JAPANESE.gxt"
+    },
+    {
+      "path": "TEXT/polish.gxt",
+      "sha256": "255eaf77fd55ef1caffc7d6c588741e8714c5fc528e42eedace59bf863395e72",
+      "size": 252948,
+      "asset": "files/TEXT/polish.gxt"
+    },
+    {
+      "path": "TEXT/russian.gxt",
+      "sha256": "528a0b19f3955c243597873bbc9840570b43cb8feed4a1e493228d801a7212de",
+      "size": 233744,
+      "asset": "files/TEXT/russian.gxt"
+    },
+    {
+      "path": "TEXT/spanish.gxt",
+      "sha256": "266033773dbb39d53b9c0c36e915460c03e74a96516d854b9ea27a21b6ac5a62",
+      "size": 246902,
+      "base": "TEXT/spanish.gxt",
+      "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
+      "asset": "patches/TEXT/spanish.gxt.json.gz"
+    },
+    {
+      "path": "txd/LOADSC11.TXD",
+      "sha256": "9ceb6f479025ad16cd858117f851f044ed3f867a57ae4857491ff03973248496",
+      "size": 8294568,
+      "base": "txd/LOADSC11.TXD",
+      "base_sha256": "ae44089800bf8809ad93c1ff15a379887e6369f0d85e013280ceafba1d329b15",
+      "asset": "patches/txd/LOADSC11.TXD.json.gz"
+    },
+    {
+      "path": "txd/LOADSC14.TXD",
+      "sha256": "0d8a655e8f777341b967713d7692fe8ef98da7c5a10249107f2b945837facc8e",
+      "size": 8294568,
+      "base": "txd/LOADSC14.TXD",
+      "base_sha256": "d8fb31e7dcbe01d815018d71ac59d2f3eea611d05a6f9b9fe15b0d17a3699027",
+      "asset": "patches/txd/LOADSC14.TXD.json.gz"
+    },
+    {
+      "path": "txd/LOADSC17.TXD",
+      "sha256": "26f3246a42145f24d23e8899ba8fc56ca3a73df26e8d1744e81f218019557afa",
+      "size": 8294568,
+      "base": "txd/LOADSC17.TXD",
+      "base_sha256": "bf444e04d4a4ffe5200e391aab7a1f26a8670dbdead64f31b8396ebb25932563",
+      "asset": "patches/txd/LOADSC17.TXD.json.gz"
+    },
+    {
+      "path": "txd/LOADSC18.TXD",
+      "sha256": "73127bdf775c18afdca39cf253f84a7771e0cdff911481e827b3de21b0d18161",
+      "size": 8294568,
+      "base": "txd/LOADSC18.TXD",
+      "base_sha256": "e05793dfd5b31db47fb2c5d4c2f001a7cdd5038572832b89454ec966dead536e",
+      "asset": "patches/txd/LOADSC18.TXD.json.gz"
+    },
+    {
+      "path": "txd/LOADSC21.TXD",
+      "sha256": "8e1d2da9ce1191f224bc0abf89ffd051249d9acd0baf6364e1d6a6778fcccfa6",
+      "size": 8294568,
+      "base": "txd/LOADSC21.TXD",
+      "base_sha256": "5690b036c2cd6c3b1737c972213f0d6ea0492a0a5384d3fc139b1a6d5f66bf62",
+      "asset": "patches/txd/LOADSC21.TXD.json.gz"
+    },
+    {
+      "path": "txd/LOADSC24.TXD",
+      "sha256": "bcdecf4411169a02d4cd215659490c989ee3fb174f53c83ae52bda9c80e2068a",
+      "size": 8294568,
+      "base": "txd/LOADSC24.TXD",
+      "base_sha256": "7a7fa3e41461d330aafe3891075b1dc1f98eb96c802ed8f2a39c696695616c46",
+      "asset": "patches/txd/LOADSC24.TXD.json.gz"
+    },
+    {
+      "path": "txd/LOADSC4.TXD",
+      "sha256": "88e364fc2b0c18cc1e983955b4009484fef43fdbd2a8cd369f444fa684943474",
+      "size": 8294568,
+      "base": "txd/LOADSC4.TXD",
+      "base_sha256": "59a2607b78b8cad08f129f7e2aca89bb558f4c9db0c77cece6d03f7a8ddc0bbb",
+      "asset": "patches/txd/LOADSC4.TXD.json.gz"
+    }
+  ],
+  "archives": [
+    {
+      "path": "models/re3beta/beta",
+      "members": [
+        {
+          "name": "avery.txd",
+          "path": "archive-members/beta/avery.txd"
+        },
+        {
+          "name": "beamer.dff",
+          "path": "archive-members/beta/beamer.dff"
+        },
+        {
+          "name": "beamer.txd",
+          "path": "archive-members/beta/beamer.txd"
+        },
+        {
+          "name": "bobcat.dff",
+          "path": "archive-members/beta/bobcat.dff"
+        },
+        {
+          "name": "bug.dff",
+          "path": "archive-members/beta/bug.dff"
+        },
+        {
+          "name": "bug.txd",
+          "path": "archive-members/beta/bug.txd"
+        },
+        {
+          "name": "buggys.dff",
+          "path": "archive-members/beta/buggys.dff"
+        },
+        {
+          "name": "buggys.txd",
+          "path": "archive-members/beta/buggys.txd"
+        },
+        {
+          "name": "busker1.dff",
+          "path": "archive-members/beta/busker1.dff"
+        },
+        {
+          "name": "busker1.txd",
+          "path": "archive-members/beta/busker1.txd"
+        },
+        {
+          "name": "busker2.dff",
+          "path": "archive-members/beta/busker2.dff"
+        },
+        {
+          "name": "busker2.txd",
+          "path": "archive-members/beta/busker2.txd"
+        },
+        {
+          "name": "busker3.dff",
+          "path": "archive-members/beta/busker3.dff"
+        },
+        {
+          "name": "busker3.txd",
+          "path": "archive-members/beta/busker3.txd"
+        },
+        {
+          "name": "busker4.dff",
+          "path": "archive-members/beta/busker4.dff"
+        },
+        {
+          "name": "busker4.txd",
+          "path": "archive-members/beta/busker4.txd"
+        },
+        {
+          "name": "cheetah.dff",
+          "path": "archive-members/beta/cheetah.dff"
+        },
+        {
+          "name": "cheetah.txd",
+          "path": "archive-members/beta/cheetah.txd"
+        },
+        {
+          "name": "cop.txd",
+          "path": "archive-members/beta/cop.txd"
+        },
+        {
+          "name": "dyablo.dff",
+          "path": "archive-members/beta/dyablo.dff"
+        },
+        {
+          "name": "dyablo.txd",
+          "path": "archive-members/beta/dyablo.txd"
+        },
+        {
+          "name": "enforcer.dff",
+          "path": "archive-members/beta/enforcer.dff"
+        },
+        {
+          "name": "enforcer.txd",
+          "path": "archive-members/beta/enforcer.txd"
+        },
+        {
+          "name": "hachura.dff",
+          "path": "archive-members/beta/hachura.dff"
+        },
+        {
+          "name": "hachura.txd",
+          "path": "archive-members/beta/hachura.txd"
+        },
+        {
+          "name": "infernus.dff",
+          "path": "archive-members/beta/infernus.dff"
+        },
+        {
+          "name": "infernus.txd",
+          "path": "archive-members/beta/infernus.txd"
+        },
+        {
+          "name": "kb_scrap_6.dff",
+          "path": "archive-members/beta/kb_scrap_6.dff"
+        },
+        {
+          "name": "luton.dff",
+          "path": "archive-members/beta/luton.dff"
+        },
+        {
+          "name": "luton.txd",
+          "path": "archive-members/beta/luton.txd"
+        },
+        {
+          "name": "novy.dff",
+          "path": "archive-members/beta/novy.dff"
+        },
+        {
+          "name": "novy.txd",
+          "path": "archive-members/beta/novy.txd"
+        },
+        {
+          "name": "panto.dff",
+          "path": "archive-members/beta/panto.dff"
+        },
+        {
+          "name": "panto.txd",
+          "path": "archive-members/beta/panto.txd"
+        },
+        {
+          "name": "police.dff",
+          "path": "archive-members/beta/police.dff"
+        },
+        {
+          "name": "police.txd",
+          "path": "archive-members/beta/police.txd"
+        },
+        {
+          "name": "school.dff",
+          "path": "archive-members/beta/school.dff"
+        },
+        {
+          "name": "school.txd",
+          "path": "archive-members/beta/school.txd"
+        },
+        {
+          "name": "taxi.dff",
+          "path": "archive-members/beta/taxi.dff"
+        },
+        {
+          "name": "taxi.txd",
+          "path": "archive-members/beta/taxi.txd"
+        },
+        {
+          "name": "xmags.dff",
+          "path": "archive-members/beta/xmags.dff"
+        },
+        {
+          "name": "xmags.txd",
+          "path": "archive-members/beta/xmags.txd"
+        }
+      ]
+    }
+  ]
+}

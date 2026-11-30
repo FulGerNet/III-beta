@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""Bundle integrated mods; reconstruct mixed files using the user's GTA III data."""
+
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import struct
+from tempfile import TemporaryDirectory
+
+DIR = struct.Struct('<II24s')
+SECTOR = 2048
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def game_file(base, relative):
+    # Game installations and mod packages use inconsistent capitalization.
+    current = base
+    for part in Path(relative).parts:
+        current = next((p for p in current.iterdir() if p.name.lower() == part.lower()), current / part) if current.is_dir() else current / part
+    return current
+
+
+def original(base, reference):
+    if reference.startswith('img:'):
+        name = reference[4:].encode('ascii')
+        for sector, count, raw in DIR.iter_unpack(game_file(base, 'models/gta3.dir').read_bytes()):
+            if raw.rstrip(b'\0').lower() == name:
+                with game_file(base, 'models/gta3.img').open('rb') as stream:
+                    stream.seek(sector * SECTOR)
+                    data = stream.read(count * SECTOR)
+                # Remove archive padding for stable comparison and reconstruction.
+                size = struct.unpack_from('<I', data, 4)[0] + 12
+                return data[:size]
+        raise ValueError(f'Modello originale mancante: {name!r}')
+    return game_file(base, reference).read_bytes()
+
+
+def delta(source, target):
+    """Copy unchanged byte ranges; include only changed bytes as literals."""
+    anchors = {}
+    for offset in range(0, max(0, len(source) - 31), 16):
+        key = source[offset:offset + 32]
+        candidates = anchors.setdefault(key, [])
+        if len(candidates) < 8:
+            candidates.append(offset)
+    operations, pending = [], bytearray()
+
+    def flush():
+        if pending:
+            operations.append(base64.b64encode(pending).decode('ascii'))
+            pending.clear()
+
+    cursor = 0
+    while cursor < len(target):
+        best_offset, best_length = 0, 0
+        for offset in anchors.get(target[cursor:cursor + 32], ()):
+            length = 32
+            limit = min(len(source) - offset, len(target) - cursor)
+            while length + 1024 <= limit and source[offset + length:offset + length + 1024] == target[cursor + length:cursor + length + 1024]:
+                length += 1024
+            while length < limit and source[offset + length] == target[cursor + length]:
+                length += 1
+            if length > best_length:
+                best_offset, best_length = offset, length
+        if best_length:
+            flush()
+            operations.append([best_offset, best_length])
+            cursor += best_length
+        else:
+            pending.append(target[cursor])
+            cursor += 1
+    flush()
+    return operations
+
+
+def restore(source, operations):
+    return b''.join(source[op[0]:op[0] + op[1]] if isinstance(op, list)
+                    else base64.b64decode(op, validate=True) for op in operations)
+
+
+def export_bundle(packs, base, destination):
+    from prepare_beta_assets import prepare
+
+    if destination.exists():
+        raise ValueError('La destinazione del bundle deve essere nuova.')
+    destination.mkdir(parents=True)
+    manifest = {'version': 1, 'files': [], 'archives': []}
+
+    def store(relative, data, reference=None):
+        entry = {'path': relative, 'sha256': digest(data), 'size': len(data)}
+        source = original(base, reference) if reference else None
+        if source is not None:
+            entry['base'] = reference
+            entry['base_sha256'] = digest(source)
+            entry['operations'] = delta(source, data)
+            if restore(source, entry['operations']) != data:
+                raise ValueError(f'Patch non valida: {relative}')
+            payload = gzip.compress(json.dumps(entry).encode('utf-8'), mtime=0)
+            asset = 'patches/' + relative + '.json.gz'
+        else:
+            asset, payload = 'files/' + relative, data
+        entry = {k: v for k, v in entry.items() if k != 'operations'}
+        entry['asset'] = asset
+        path = destination / asset
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+        manifest['files'].append(entry)
+
+    with TemporaryDirectory() as temporary:
+        overlay = Path(temporary)
+        prepare(packs, base, overlay)
+        # Store archive members individually, never the full original gta3.img.
+        directory = overlay / 'models/re3beta/beta.dir'
+        with directory.with_suffix('.img').open('rb') as stream:
+            members = []
+            for sector, count, raw in DIR.iter_unpack(directory.read_bytes()):
+                name = raw.rstrip(b'\0').decode('ascii')
+                stream.seek(sector * SECTOR)
+                data = stream.read(count * SECTOR)
+                relative = 'archive-members/beta/' + name
+                # A modified original TXD retains other Rockstar textures.
+                store(relative, data, 'img:cop.txd' if name == 'cop.txd' else None)
+                members.append({'name': name, 'path': relative})
+            manifest['archives'].append({'path': 'models/re3beta/beta', 'members': members})
+        for path in sorted(overlay.rglob('*')):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(overlay).as_posix()
+            if relative in ('models/re3beta/beta.dir', 'models/re3beta/beta.img'):
+                continue
+            base_relative = relative.removeprefix('classic/')
+            reference = base_relative if game_file(base, base_relative).is_file() else None
+            store(relative, path.read_bytes(), reference)
+
+    (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    # Preserve the supplied authors' notices without copying unused mod assets.
+    for path in packs.rglob('*'):
+        if path.is_file() and any(word in path.name.lower() for word in ('readme', 'license', 'credit')):
+            target = destination / 'credits' / path.relative_to(packs)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
+    return manifest
+
+
+def install_bundle(bundle, base, output):
+    manifest = json.loads((bundle / 'manifest.json').read_text(encoding='utf-8'))
+    if manifest['version'] != 1:
+        raise ValueError('Versione bundle non supportata')
+    if output.resolve() == base.resolve() or base.resolve() in output.resolve().parents:
+        raise ValueError('La destinazione deve essere esterna ai dati originali GTA III.')
+    # Validate and reconstruct everything before changing the package.
+    with TemporaryDirectory() as temporary:
+        staging = Path(temporary)
+        for entry in manifest['files']:
+            payload = (bundle / entry['asset']).read_bytes()
+            if 'base' in entry:
+                source = original(base, entry['base'])
+                if digest(source) != entry['base_sha256']:
+                    raise ValueError(f"Dati originali diversi dalla versione attesa: {entry['base']}. Nessun file installato.")
+                patch = json.loads(gzip.decompress(payload))
+                data = restore(source, patch['operations'])
+            else:
+                data = payload
+            if digest(data) != entry['sha256'] or len(data) != entry['size']:
+                raise ValueError(f"Risorsa corrotta: {entry['path']}")
+            target = staging / entry['path']
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        for archive in manifest['archives']:
+            target = staging / archive['path']
+            target.parent.mkdir(parents=True, exist_ok=True)
+            index = bytearray()
+            with target.with_suffix('.img').open('wb') as stream:
+                for member in archive['members']:
+                    data = (staging / member['path']).read_bytes()
+                    data += bytes(-len(data) % SECTOR)
+                    index.extend(DIR.pack(stream.tell() // SECTOR, len(data) // SECTOR, member['name'].encode('ascii')))
+                    stream.write(data)
+            target.with_suffix('.dir').write_bytes(index)
+        for path in staging.rglob('*'):
+            if path.is_file() and 'archive-members' not in path.relative_to(staging).parts:
+                target = output / path.relative_to(staging)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, target)
+    print(f"III Beta: {len(manifest['files'])} risorse verificate e installate in {output}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    export = commands.add_parser('export', help='Maintainer: create bundle from local mod sources')
+    export.add_argument('packs', type=Path)
+    export.add_argument('base', type=Path)
+    export.add_argument('destination', type=Path)
+    install = commands.add_parser('install', help='Install bundled mods using your own GTA III data')
+    install.add_argument('base', type=Path)
+    install.add_argument('output', type=Path)
+    install.add_argument('--bundle', type=Path, default=Path(__file__).resolve().parents[1] / 'beta-assets')
+    args = parser.parse_args()
+    try:
+        if args.command == 'export':
+            export_bundle(args.packs, args.base, args.destination)
+        else:
+            install_bundle(args.bundle, args.base, args.output)
+    except (OSError, ValueError, KeyError) as error:
+        parser.exit(1, f'{error}\n')
+
+
+if __name__ == '__main__':
+    main()
