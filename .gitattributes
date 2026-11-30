@@ -1,2 +1,6 @@
 sdk/* linguist-vendored
 vendor/* linguist-vendored
+
+# Mod payloads must stay byte-identical to manifest hashes on every platform.
+beta-assets/files/** -text
+beta-assets/patches/** -text
