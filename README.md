@@ -16,10 +16,11 @@ The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re
 
 - **Six Darkel missions** from *GTA 3 - Beta Cars in Action*, with changes to traffic, pedestrians and parked vehicles.
 - **Beta and reconstructed vehicles**: School Bus, Hachura, Beamer, Panto, Luton, Dyablo, Buggys, Police and Enforcer, plus Bobcat, Cheetah, Infernus, Taxi and Bug from dedicated packs.
-- **26 additional vehicle models** from the supplied *Vehicles.dff Files* pack, covering cars, utility and emergency vehicles, buses, a boat, helicopter, plane and subway train. Seven existing replacements are preserved. The pack is intentionally distributed as DFF-only models. See the [vehicle integration notes](docs/vehicle-pack.md) before testing.
+- **26 additional vehicle models** from the supplied *Vehicles.dff Files* pack, covering cars, utility and emergency vehicles, buses, a boat, helicopter, plane and subway train. Seven existing replacements are preserved. Derrick Keno's texture reconstructions supply 49 previously unresolved names. See the [vehicle integration notes](docs/vehicle-pack.md) before testing.
 - **Claude Beta** by default, with **Claude Alpha** and Claude Final available as alternatives. Claude Beta also replaces the prison outfit in the first mission.
 - **Street musicians**: groups of 2–4 NPCs in front of a wall, facing the street, with rigs compatible with civilian animations, reconstructed poses, positional music and reactions to attacks; automatic spawning or manual spawning from the F5 menu.
 - **VillageIdiot's GTA 3 Audio Restoration**: PS2 Asuka and Catalina dialogue, a restored Double Clef FM track and police radio from the supplied pack; the English subtitle is merged into the existing text.
+- **GTA 3 Beta Radios (Lite)** by **Pedro Alvarez / Pedro1601 / PedroAlvarez1601**: Head Radio and Lips 106, copied without resampling or re-encoding and active with Beta On.
 - **PS2 HUD and icons**, a red money counter in beta mode, the Newport sculpture with collision, a beta timecycle, intro movies and seven promotional loading screens.
 - **Native FirstPersonIII adaptation by GeniusZ**: on-foot and vehicle views, mouse/controller look, custom weapon animation assets and native settings; select the view through the normal camera cycle (keyboard camera binding or controller Back), retaining the selected first-person view across vehicle entry and exit. [Details and limits](docs/native-mods.md).
 - **Ambient traffic passengers**, a native adaptation inspired by Fire_Head's III Passengers, enabled with Beta On.
@@ -117,7 +118,7 @@ See the [III Beta technical notes](README.re3beta.md) for implementation details
 
 This project is experimental. The new Darkel mission strings are in English. Maru89's pack readme reports possible temporary missing roads and buildings in Portland during those missions. The musicians' animations are reconstructed, not recovered original clips; the supplied music is one group track without separate instrument stems. Musician diagnostics are written to `buskers.log` in the data folder.
 
-The additional vehicle pack is intended to work as DFF-only models; unmatched historical texture names are not treated as missing required assets. Window materials are tinted and reflections are capped separately for paint, glass, matte panels and trim across the imported pack. Cabbie also has corrected additive vertex lighting. Original handling and collision behavior are retained for these slots; no Hum Vee handling file was supplied. These vehicles require in-game testing, including moving parts, passengers, damage, train and aircraft behavior. See [the complete mapping and material corrections](docs/vehicle-pack.md).
+The additional vehicle pack includes reconstructed textures for 49 previously unresolved names. Three references remain unavailable: `tankbits64` for Rhino and `weath_board64hv` / `wood02` for Predator. Window materials are tinted and reflections are capped separately for paint, glass, matte panels and trim across the imported pack. Cabbie also has corrected additive vertex lighting. Original handling and collision behavior are retained for these slots; no Hum Vee handling file was supplied. These vehicles and the two beta radio stations require in-game testing. See [the complete mapping and material corrections](docs/vehicle-pack.md).
 
 ## Contributing
 

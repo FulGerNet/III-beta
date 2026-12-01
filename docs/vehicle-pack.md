@@ -1,6 +1,6 @@
 # Additional beta vehicle pack
 
-The supplied pack contains 33 DFF models. The integration adds 26 models to the separate beta archive and preserves seven existing replacements. The pack is intentionally DFF-only: historical texture-name references are an inventory, not a list of required missing assets. Model appearance has been tested by FulGerNet; the current material corrections remain pending in-game testing.
+The supplied pack contains 33 DFF models. The integration adds 26 models to the separate beta archive and preserves seven existing replacements. Recovered community texture reconstructions now supply 49 previously unresolved texture names across 14 vehicle dictionaries. Model appearance has been tested by FulGerNet; the current material and texture corrections remain pending in-game testing.
 
 ## Vehicle mapping and material corrections
 
@@ -48,7 +48,9 @@ Cabbie additionally contains constant RGB (70,70,70) prelighting on 8,996 vertic
 
 The normalizer is `utils/fix_beta_vehicle_materials.py`; `vehicle-material-fixes.json` records before/after hashes and edit counts. Original download hashes remain in `vehicle-pack.json`; `packaged_sha256` identifies corrected models. The bundled model assets are the distribution source of truth and survive source regeneration.
 
-Existing exact-name texture reuse from earlier integration is retained. The unresolved-name inventory is not interpreted as a visual defect and no additional texture pack is required solely on that basis. No TXD or handling files accompanied the download; GeneralSteve93's Hum Vee handling credit is preserved without applying an absent handling file.
+Existing exact-name texture reuse from earlier integration is retained. Derrick Keno's reconstructed TXD/TGA textures from [page 54](https://gtaforums.com/topic/709116-wipiii-gta-3-beta-cars/page/54/#comment-1070143836) and [page 55](https://gtaforums.com/topic/709116-wipiii-gta-3-beta-cars/page/55/#comment-1070146055) supply the recovered textures. Only names required by the 26 added models are appended, preserving existing texture payloads. TGA images are converted to native D3D8 BGRA textures with mipmaps; Esperanto uses matching native entries from `eldorado.txd`. `recovered-vehicle-textures.json` records additions per dictionary.
+
+Three references remain unresolved because the reconstruction pack explicitly excludes Tank and Police Boat: `tankbits64` (Rhino), `weath_board64hv` and `wood02` (Predator). No substitutes are invented. The downloaded `testeros.txd` is not installed because the existing Cheetah replacement is preserved. These are community reconstructions, not recovered official beta TXDs. No handling files accompanied the DFF download; GeneralSteve93's Hum Vee handling credit is preserved without applying an absent handling file.
 
 ## Testing
 

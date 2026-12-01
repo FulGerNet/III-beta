@@ -51,6 +51,8 @@ add_subdirectory(src)
 
 if(${PROJECT}_INSTALL)
     install(DIRECTORY gamefiles/ DESTINATION ".")
+    install(FILES README.md CREDITS.md DESTINATION ".")
+    install(DIRECTORY beta-assets/credits/ DESTINATION "credits")
     if(RE3_GAME_DATA_DIR)
         find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
         configure_file(cmake/InstallBetaAssets.cmake.in

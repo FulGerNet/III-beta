@@ -1,0 +1,18 @@
+[
+  {
+    "path": "audio/head.wav",
+    "sha256": "dab69a3736951e657ca285383415e8d243b7fa1aad38678cbb25a619e733dc63",
+    "size": 245718560,
+    "channels": 2,
+    "sample_rate": 32000,
+    "frames": 61429629
+  },
+  {
+    "path": "audio/lips.wav",
+    "sha256": "8ac6e3da9253e0c52f1b4efa78b59b7334f3d17d6937e3bb142aa0110c9ff323",
+    "size": 194166464,
+    "channels": 2,
+    "sample_rate": 32000,
+    "frames": 48541605
+  }
+]

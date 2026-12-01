@@ -1,0 +1,202 @@
+[
+  {
+    "model": "barracks.dff",
+    "dictionary": "barracks.txd",
+    "added": [
+      "kerosene64",
+      "vangrill64"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "cabbie.dff",
+    "dictionary": "cabbie.txd",
+    "added": [
+      "cabbie256",
+      "crackedglass128",
+      "enginetopa64",
+      "scratch128"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "chopper.dff",
+    "dictionary": "chopper.txd",
+    "added": [
+      "chopper128",
+      "rotor64"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "coach.dff",
+    "dictionary": "coach.txd",
+    "added": [
+      "coach128"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "dodo.dff",
+    "dictionary": "dodo.txd",
+    "added": [
+      "dodo128"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "esperant.dff",
+    "dictionary": "esperant.txd",
+    "added": [
+      "enginetopa64",
+      "esper128",
+      "handles64"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "firetruk.dff",
+    "dictionary": "firetruk.txd",
+    "added": [
+      "shutter_64hv"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "mrwhoop.dff",
+    "dictionary": "mrwhoop.txd",
+    "added": [
+      "icecream64"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "peren.dff",
+    "dictionary": "peren.txd",
+    "added": [
+      "boota64",
+      "borders64",
+      "bordersb64",
+      "dashes64",
+      "doorinner64",
+      "enginetopa64",
+      "estateback64",
+      "floornov64",
+      "gearcolumn64",
+      "grillsb64",
+      "handles64",
+      "knackereda64",
+      "leather_seatback",
+      "leather_seatrear",
+      "lightseldo64",
+      "longblackseat",
+      "roofmidbrown64",
+      "stickers64",
+      "strips64",
+      "testlites64",
+      "wheelarch64",
+      "wheelarchb64",
+      "wheelhousing64"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "predator.dff",
+    "dictionary": "predator.txd",
+    "added": [
+      "lcpd64a"
+    ],
+    "unresolved": [
+      "weath_board64hv",
+      "wood02"
+    ]
+  },
+  {
+    "model": "manana.dff",
+    "dictionary": "manana.txd",
+    "added": [
+      "bigrearlights64",
+      "boota64",
+      "borders64",
+      "carbits64",
+      "dashes64",
+      "doorinner64",
+      "emergencylightsb64",
+      "enginetopa64",
+      "gearcolumn64",
+      "grills64",
+      "handles64",
+      "knackereda64",
+      "leather_seatback",
+      "relfloor64",
+      "stickers64",
+      "strips64",
+      "testlites64",
+      "testroof64",
+      "wheelarch64",
+      "wheelarchb64"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "idaho.dff",
+    "dictionary": "idaho.txd",
+    "added": [
+      "boota64",
+      "bordersb64",
+      "dashes64",
+      "doorinner64",
+      "emergencylightsb64",
+      "enginetopa64",
+      "floorriv64",
+      "gearcolumn64",
+      "grillsb64",
+      "knackereda64",
+      "leather_seatback",
+      "leather_seatrear",
+      "lightseldo64",
+      "longblackseat",
+      "roofeldo64",
+      "stickers64",
+      "wheelarch64",
+      "wheelarchb64"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "train.dff",
+    "dictionary": "train.txd",
+    "added": [
+      "borders64",
+      "emergencylights64"
+    ],
+    "unresolved": []
+  },
+  {
+    "model": "rumpo.dff",
+    "dictionary": "rumpo.txd",
+    "added": [
+      "boot64",
+      "borders64",
+      "bordersb64",
+      "dashes64",
+      "doorinner64",
+      "emergencylightsb64",
+      "enginetopa64",
+      "floorvan64",
+      "grillsb64",
+      "handles64",
+      "knackereda64",
+      "leather_seatback",
+      "lightseldo64",
+      "stickers64",
+      "testlites64",
+      "vandoorinners64",
+      "vanwallinner64",
+      "wheelarch64",
+      "wheelarchb64",
+      "wheelhousing64"
+    ],
+    "unresolved": []
+  }
+]

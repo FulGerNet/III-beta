@@ -1,0 +1,28 @@
+Mod hecho por 
+Mod made by
+
+Pedro Alvarez
+Pedro1601
+PedroAlvarez1601
+
+Como instalar:
+1. Abre la carpeta AUDIO dentro del archivo rar
+2. Abre la carpeta AUDIO de tu GTA III
+3. Copia los archivos de la carpeta AUDIO del mod, y pegalos dentro de la carpeta AUDIO de tu juego
+
+How to Install:
+1. Open the AUDIO folder inside the rar file
+2. Open your GTA III AUDIO folder
+3. Copy the files from AUDIO folder of the mod, and Paste it into your game AUDIO folder
+
+
+
+Special thanks to:
+• ITRAVIC - For the Edited version of Carry Me Off
+• ZomBear – For Lips 106 with Grand Theft Auto III Soundtrack Sampler
+• Nikey Laykov - For the mod GTA 3 Beta Radiostations V2, which inspired me to create a HD version
+• Vadim M – For the army adverstising
+• Rockstar Games - For the website GTA 3, where you can found all the fragments on the radio (site currently unavailable)
+
+made a backup in case if doesn´t works
+hacer copia en caso de que no funcione

@@ -84,16 +84,17 @@
       "slats64",
       "vangrill64"
     ],
-    "unresolved_texture_names": [
-      "kerosene64",
-      "vangrill64"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "cc27237227ac9c893b3a000f2d8da982d55864096b6be3565741864fb00a7ada",
     "material_corrections": {
       "glass_materials": 3,
       "reflection_materials": 103,
       "prelit_vertices": 0,
       "material_modulation_geometries": 0
+    },
+    "recovered_textures": {
+      "kerosene64": "Derrick Keno - beta texture reconstruction",
+      "vangrill64": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -217,18 +218,19 @@
       "enginetopa64",
       "scratch128"
     ],
-    "unresolved_texture_names": [
-      "cabbie256",
-      "crackedglass128",
-      "enginetopa64",
-      "scratch128"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "3c593430064eea0f67acb65209543753081c99427872e53bf2db250a652eb76d",
     "material_corrections": {
       "glass_materials": 16,
       "reflection_materials": 145,
       "prelit_vertices": 8996,
       "material_modulation_geometries": 2
+    },
+    "recovered_textures": {
+      "cabbie256": "Derrick Keno - beta texture reconstruction",
+      "crackedglass128": "Derrick Keno - beta texture reconstruction",
+      "enginetopa64": "Derrick Keno - beta texture reconstruction",
+      "scratch128": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -271,16 +273,17 @@
       "chopper128",
       "rotor64"
     ],
-    "unresolved_texture_names": [
-      "chopper128",
-      "rotor64"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "5f4f5e9f9cb4cb6fa97f146f609181b402f175457fcd3a75671829295c638f47",
     "material_corrections": {
       "glass_materials": 0,
       "reflection_materials": 11,
       "prelit_vertices": 0,
       "material_modulation_geometries": 2
+    },
+    "recovered_textures": {
+      "chopper128": "Derrick Keno - beta texture reconstruction",
+      "rotor64": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -295,15 +298,16 @@
       "carundera64",
       "coach128"
     ],
-    "unresolved_texture_names": [
-      "coach128"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "6b9a5a077d655920018131236395e258d657f5a33a458c2352c6d79c9daa43c4",
     "material_corrections": {
       "glass_materials": 0,
       "reflection_materials": 115,
       "prelit_vertices": 0,
       "material_modulation_geometries": 0
+    },
+    "recovered_textures": {
+      "coach128": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -315,15 +319,16 @@
     "referenced_texture_names": [
       "dodo128"
     ],
-    "unresolved_texture_names": [
-      "dodo128"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "4c51a84c2b3c1f8e3683ffe1befa5af2333a3847c2d983033ca97fc7c72ffc0b",
     "material_corrections": {
       "glass_materials": 11,
       "reflection_materials": 68,
       "prelit_vertices": 0,
       "material_modulation_geometries": 12
+    },
+    "recovered_textures": {
+      "dodo128": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -342,17 +347,18 @@
       "esper128",
       "handles64"
     ],
-    "unresolved_texture_names": [
-      "enginetopa64",
-      "esper128",
-      "handles64"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "fb139707eb361e75c0c4e3737e84ef1f6baba8c1bb4e82d9109fe4fc06119418",
     "material_corrections": {
       "glass_materials": 12,
       "reflection_materials": 120,
       "prelit_vertices": 0,
       "material_modulation_geometries": 0
+    },
+    "recovered_textures": {
+      "enginetopa64": "Derrick Keno - beta texture reconstruction",
+      "esper128": "Derrick Keno - beta texture reconstruction",
+      "handles64": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -379,15 +385,16 @@
       "platesa64",
       "shutter_64hv"
     ],
-    "unresolved_texture_names": [
-      "shutter_64hv"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "9c4d7926231b070a937101f80233333745cbe590dff1430de7e6a37d8208cd9f",
     "material_corrections": {
       "glass_materials": 10,
       "reflection_materials": 174,
       "prelit_vertices": 0,
       "material_modulation_geometries": 0
+    },
+    "recovered_textures": {
+      "shutter_64hv": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -509,15 +516,16 @@
       "icecream64",
       "platesa64"
     ],
-    "unresolved_texture_names": [
-      "icecream64"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "11ba2dfe6963dfe6b19d920452e241b04433f911063939736c68aba34c6d228b",
     "material_corrections": {
       "glass_materials": 24,
       "reflection_materials": 71,
       "prelit_vertices": 0,
       "material_modulation_geometries": 0
+    },
+    "recovered_textures": {
+      "icecream64": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -638,37 +646,38 @@
       "wheelarchb64",
       "wheelhousing64"
     ],
-    "unresolved_texture_names": [
-      "boota64",
-      "borders64",
-      "bordersb64",
-      "dashes64",
-      "doorinner64",
-      "enginetopa64",
-      "estateback64",
-      "floornov64",
-      "gearcolumn64",
-      "grillsb64",
-      "handles64",
-      "knackereda64",
-      "leather_seatback",
-      "leather_seatrear",
-      "lightseldo64",
-      "longblackseat",
-      "roofmidbrown64",
-      "stickers64",
-      "strips64",
-      "testlites64",
-      "wheelarch64",
-      "wheelarchb64",
-      "wheelhousing64"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "1e445d4b8904f0a493cfe5dbb1d9a7e660dbf24ff000fae2582b19a3c6dab77f",
     "material_corrections": {
       "glass_materials": 23,
       "reflection_materials": 234,
       "prelit_vertices": 0,
       "material_modulation_geometries": 0
+    },
+    "recovered_textures": {
+      "boota64": "Derrick Keno - beta texture reconstruction",
+      "borders64": "Derrick Keno - beta texture reconstruction",
+      "bordersb64": "Derrick Keno - beta texture reconstruction",
+      "dashes64": "Derrick Keno - beta texture reconstruction",
+      "doorinner64": "Derrick Keno - beta texture reconstruction",
+      "enginetopa64": "Derrick Keno - beta texture reconstruction",
+      "estateback64": "Derrick Keno - beta texture reconstruction",
+      "floornov64": "Derrick Keno - beta texture reconstruction",
+      "gearcolumn64": "Derrick Keno - beta texture reconstruction",
+      "grillsb64": "Derrick Keno - beta texture reconstruction",
+      "handles64": "Derrick Keno - beta texture reconstruction",
+      "knackereda64": "Derrick Keno - beta texture reconstruction",
+      "leather_seatback": "Derrick Keno - beta texture reconstruction",
+      "leather_seatrear": "Derrick Keno - beta texture reconstruction",
+      "lightseldo64": "Derrick Keno - beta texture reconstruction",
+      "longblackseat": "Derrick Keno - beta texture reconstruction",
+      "roofmidbrown64": "Derrick Keno - beta texture reconstruction",
+      "stickers64": "Derrick Keno - beta texture reconstruction",
+      "strips64": "Derrick Keno - beta texture reconstruction",
+      "testlites64": "Derrick Keno - beta texture reconstruction",
+      "wheelarch64": "Derrick Keno - beta texture reconstruction",
+      "wheelarchb64": "Derrick Keno - beta texture reconstruction",
+      "wheelhousing64": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -701,7 +710,6 @@
       "wood02"
     ],
     "unresolved_texture_names": [
-      "lcpd64a",
       "weath_board64hv",
       "wood02"
     ],
@@ -711,6 +719,9 @@
       "reflection_materials": 24,
       "prelit_vertices": 0,
       "material_modulation_geometries": 0
+    },
+    "recovered_textures": {
+      "lcpd64a": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -784,34 +795,35 @@
       "wheelarch64",
       "wheelarchb64"
     ],
-    "unresolved_texture_names": [
-      "bigrearlights64",
-      "boota64",
-      "borders64",
-      "carbits64",
-      "dashes64",
-      "doorinner64",
-      "emergencylightsb64",
-      "enginetopa64",
-      "gearcolumn64",
-      "grills64",
-      "handles64",
-      "knackereda64",
-      "leather_seatback",
-      "relfloor64",
-      "stickers64",
-      "strips64",
-      "testlites64",
-      "testroof64",
-      "wheelarch64",
-      "wheelarchb64"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "4d453689146c37884195aa40f17ce815ffe62f2b1400cfcc7118821acf55c161",
     "material_corrections": {
       "glass_materials": 10,
       "reflection_materials": 169,
       "prelit_vertices": 0,
       "material_modulation_geometries": 8
+    },
+    "recovered_textures": {
+      "bigrearlights64": "Derrick Keno - beta texture reconstruction",
+      "boota64": "Derrick Keno - beta texture reconstruction",
+      "borders64": "Derrick Keno - beta texture reconstruction",
+      "carbits64": "Derrick Keno - beta texture reconstruction",
+      "dashes64": "Derrick Keno - beta texture reconstruction",
+      "doorinner64": "Derrick Keno - beta texture reconstruction",
+      "emergencylightsb64": "Derrick Keno - beta texture reconstruction",
+      "enginetopa64": "Derrick Keno - beta texture reconstruction",
+      "gearcolumn64": "Derrick Keno - beta texture reconstruction",
+      "grills64": "Derrick Keno - beta texture reconstruction",
+      "handles64": "Derrick Keno - beta texture reconstruction",
+      "knackereda64": "Derrick Keno - beta texture reconstruction",
+      "leather_seatback": "Derrick Keno - beta texture reconstruction",
+      "relfloor64": "Derrick Keno - beta texture reconstruction",
+      "stickers64": "Derrick Keno - beta texture reconstruction",
+      "strips64": "Derrick Keno - beta texture reconstruction",
+      "testlites64": "Derrick Keno - beta texture reconstruction",
+      "testroof64": "Derrick Keno - beta texture reconstruction",
+      "wheelarch64": "Derrick Keno - beta texture reconstruction",
+      "wheelarchb64": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -849,32 +861,33 @@
       "wheelarch64",
       "wheelarchb64"
     ],
-    "unresolved_texture_names": [
-      "boota64",
-      "bordersb64",
-      "dashes64",
-      "doorinner64",
-      "emergencylightsb64",
-      "enginetopa64",
-      "floorriv64",
-      "gearcolumn64",
-      "grillsb64",
-      "knackereda64",
-      "leather_seatback",
-      "leather_seatrear",
-      "lightseldo64",
-      "longblackseat",
-      "roofeldo64",
-      "stickers64",
-      "wheelarch64",
-      "wheelarchb64"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "e6bd601aaa38458fe0c0a5c4bc097c43234bba88e736f5c32587d34a75b44275",
     "material_corrections": {
       "glass_materials": 10,
       "reflection_materials": 176,
       "prelit_vertices": 0,
       "material_modulation_geometries": 4
+    },
+    "recovered_textures": {
+      "boota64": "Derrick Keno - beta texture reconstruction",
+      "bordersb64": "Derrick Keno - beta texture reconstruction",
+      "dashes64": "Derrick Keno - beta texture reconstruction",
+      "doorinner64": "Derrick Keno - beta texture reconstruction",
+      "emergencylightsb64": "Derrick Keno - beta texture reconstruction",
+      "enginetopa64": "Derrick Keno - beta texture reconstruction",
+      "floorriv64": "Derrick Keno - beta texture reconstruction",
+      "gearcolumn64": "Derrick Keno - beta texture reconstruction",
+      "grillsb64": "Derrick Keno - beta texture reconstruction",
+      "knackereda64": "Derrick Keno - beta texture reconstruction",
+      "leather_seatback": "Derrick Keno - beta texture reconstruction",
+      "leather_seatrear": "Derrick Keno - beta texture reconstruction",
+      "lightseldo64": "Derrick Keno - beta texture reconstruction",
+      "longblackseat": "Derrick Keno - beta texture reconstruction",
+      "roofeldo64": "Derrick Keno - beta texture reconstruction",
+      "stickers64": "Derrick Keno - beta texture reconstruction",
+      "wheelarch64": "Derrick Keno - beta texture reconstruction",
+      "wheelarchb64": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -901,16 +914,17 @@
       "subunder64",
       "wheelarch64"
     ],
-    "unresolved_texture_names": [
-      "borders64",
-      "emergencylights64"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "3dd3d271963431a37142267006d88266ae1cb0a2d6821f7bf9f088ee0d306f4b",
     "material_corrections": {
       "glass_materials": 0,
       "reflection_materials": 18,
       "prelit_vertices": 0,
       "material_modulation_geometries": 0
+    },
+    "recovered_textures": {
+      "borders64": "Derrick Keno - beta texture reconstruction",
+      "emergencylights64": "Derrick Keno - beta texture reconstruction"
     }
   },
   {
@@ -1046,34 +1060,35 @@
       "wheelarchb64",
       "wheelhousing64"
     ],
-    "unresolved_texture_names": [
-      "boot64",
-      "borders64",
-      "bordersb64",
-      "dashes64",
-      "doorinner64",
-      "emergencylightsb64",
-      "enginetopa64",
-      "floorvan64",
-      "grillsb64",
-      "handles64",
-      "knackereda64",
-      "leather_seatback",
-      "lightseldo64",
-      "stickers64",
-      "testlites64",
-      "vandoorinners64",
-      "vanwallinner64",
-      "wheelarch64",
-      "wheelarchb64",
-      "wheelhousing64"
-    ],
+    "unresolved_texture_names": [],
     "packaged_sha256": "58102ea6f3c7e31e66ab42836004efae7f008d5252e475699c2f814b97da3559",
     "material_corrections": {
       "glass_materials": 18,
       "reflection_materials": 209,
       "prelit_vertices": 0,
       "material_modulation_geometries": 8
+    },
+    "recovered_textures": {
+      "boot64": "Derrick Keno - beta texture reconstruction",
+      "borders64": "Derrick Keno - beta texture reconstruction",
+      "bordersb64": "Derrick Keno - beta texture reconstruction",
+      "dashes64": "Derrick Keno - beta texture reconstruction",
+      "doorinner64": "Derrick Keno - beta texture reconstruction",
+      "emergencylightsb64": "Derrick Keno - beta texture reconstruction",
+      "enginetopa64": "Derrick Keno - beta texture reconstruction",
+      "floorvan64": "Derrick Keno - beta texture reconstruction",
+      "grillsb64": "Derrick Keno - beta texture reconstruction",
+      "handles64": "Derrick Keno - beta texture reconstruction",
+      "knackereda64": "Derrick Keno - beta texture reconstruction",
+      "leather_seatback": "Derrick Keno - beta texture reconstruction",
+      "lightseldo64": "Derrick Keno - beta texture reconstruction",
+      "stickers64": "Derrick Keno - beta texture reconstruction",
+      "testlites64": "Derrick Keno - beta texture reconstruction",
+      "vandoorinners64": "Derrick Keno - beta texture reconstruction",
+      "vanwallinner64": "Derrick Keno - beta texture reconstruction",
+      "wheelarch64": "Derrick Keno - beta texture reconstruction",
+      "wheelarchb64": "Derrick Keno - beta texture reconstruction",
+      "wheelhousing64": "Derrick Keno - beta texture reconstruction"
     }
   }
 ]

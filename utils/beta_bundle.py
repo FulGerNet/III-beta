@@ -173,13 +173,17 @@ def export_bundle(packs, base, destination):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
     bundled = Path(__file__).resolve().parents[1] / 'beta-assets'
-    for name in ('FirstPersonIII', 'IIIPassengers'):
+    for name in ('FirstPersonIII', 'IIIPassengers', 'GTA 3 Beta Radios (Lite)', 'Beta Vehicle Textures'):
         source = bundled / 'credits' / name
         if source.exists():
             shutil.copytree(source, destination / 'credits' / name, dirs_exist_ok=True)
     inventory = bundled / 'credits/extra-mods-source-files.json'
     if inventory.exists():
         shutil.copyfile(inventory, destination / 'credits' / inventory.name)
+    for name in ('recovered-vehicle-textures.json', 'beta-radios.json'):
+        source = bundled / name
+        if source.exists():
+            shutil.copyfile(source, destination / name)
     report = bundled / 'vehicle-pack.json'
     if report.exists():
         shutil.copyfile(report, destination / report.name)

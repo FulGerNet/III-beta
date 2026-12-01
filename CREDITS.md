@@ -57,9 +57,16 @@ Credits supplied by FulGerNet for the additional beta vehicle pack:
 | **TheN00ster** | Texturing |
 | **Son Of Big Boss** | Modelling |
 
-The supplied folder contains only DFF models. Its texture-editing and handling credits are retained as supplied; no matching TXD dictionaries or handling file were supplied. No Hum Vee handling edit is applied by this integration. Exact-name textures already present in the previously credited mod assets are reused where available, without replacing existing vehicle dictionaries. The models are intentionally DFF-only; historical texture-name references do not imply missing required assets. Glass and Cabbie lighting corrections are recorded in [the vehicle integration notes](docs/vehicle-pack.md). Original Rockstar assets remain credited above. The existing seven replacements keep their original pack attributions.
+The supplied folder contains only DFF models. Its texture-editing and handling credits are retained as supplied; no handling file was supplied and no Hum Vee handling edit is applied. Existing textures are preserved, with reconstructed textures appended as described below. Glass, Cabbie lighting and texture corrections are recorded in [the vehicle integration notes](docs/vehicle-pack.md). Original Rockstar assets remain credited above. The existing seven replacements keep their original pack attributions.
 
 The supplied notice is preserved in `beta-assets/credits/Vehicles.dff Files/README.txt`. All eight contributors and roles also appear in the in-game credits.
+
+## Recovered vehicle textures and beta radios
+
+- **Derrick Keno / Derrick_Keno** — beta vehicle texture reconstructions, including matching native Esperanto textures and the Beta Texture Targa Pack. Sources: [TXD post](https://gtaforums.com/topic/709116-wipiii-gta-3-beta-cars/page/54/#comment-1070143836), [TGA post](https://gtaforums.com/topic/709116-wipiii-gta-3-beta-cars/page/55/#comment-1070146055). The integration adds 49 previously unresolved names to 14 dictionaries, preserving existing textures and seven existing vehicle replacements. These are community reconstructions; three Tank/Police Boat references remain unavailable.
+- **Pedro Alvarez / Pedro1601 / PedroAlvarez1601** — **GTA 3 Beta Radios (Lite)**: Head Radio and Lips 106. The supplied WAV files are copied without re-encoding. The author's acknowledgments credit **ITRAVIC** (edited Carry Me Off), **ZomBear** (Lips 106 with GTA III Soundtrack Sampler), **Nikey Laykov** (GTA 3 Beta Radiostations V2 inspiration), **Vadim M** (army advertisement) and **Rockstar Games** (radio fragments).
+
+Original notices and source links are preserved under `beta-assets/credits/GTA 3 Beta Radios (Lite)/` and `beta-assets/credits/Beta Vehicle Textures/`. Both authors appear in the in-game credits. Radio modifications apply with Beta On.
 
 ## FirstPersonIII and III Passengers
 

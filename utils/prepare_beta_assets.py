@@ -65,6 +65,8 @@ RE3BETA_TEXT = {
     "RB_C16": "Cleo Cheat Menu - Birds",
     "RB_C17": "GTA III BUSKERS MOD for SA (poses and music) - Author unverified",
     "RB_C18": "GTA 3 Audio Restoration - VillageIdiot",
+    "RB_C19": "GTA 3 Beta Radios (Lite) - Pedro Alvarez / Pedro1601",
+    "RB_C20": "Beta vehicle textures - Derrick Keno",
     "RB_V00": "Vehicles.dff Files - beta vehicle pack",
     "RB_V01": "darthvader20011 - texture editing",
     "RB_V02": "Jeansowaty - texture editing, model provider",
@@ -365,6 +367,19 @@ def prepare_cut_audio(packs, output):
     return {key: text[key] for key in CUT_AUDIO_TEXT_KEYS}
 
 
+def prepare_beta_radios(output):
+    """Retain the integrated radio assets after the maintainer sources are removed."""
+    from beta_bundle import digest
+    bundle = Path(__file__).resolve().parents[1] / "beta-assets"
+    manifest = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
+    for entry in manifest["files"]:
+        if entry["path"] in ("audio/head.wav", "audio/lips.wav"):
+            data = b"".join((bundle / asset).read_bytes() for asset in entry.get("assets", [entry.get("asset")]))
+            if digest(data) != entry["sha256"] or len(data) != entry["size"]:
+                raise ValueError(f"Invalid bundled beta radio: {entry['path']}")
+            write(output, entry["path"], data)
+
+
 def prepare(packs, base, output):
     # Native FirstPersonIII assets are distributed with the bundle, rather than
     # requiring an ASI loader or the original external download folder.
@@ -372,6 +387,7 @@ def prepare(packs, base, output):
     for relative in ("anim/fps.ifp", "fp_weapons.dat"):
         write(output, relative, (bundled / relative).read_bytes())
     cut_audio_text = prepare_cut_audio(packs, output)
+    prepare_beta_radios(output)
     prepare_logos(packs, base, output)
     prepare_on_screen_logo(packs, output)
     prepare_buskers(packs, output)
