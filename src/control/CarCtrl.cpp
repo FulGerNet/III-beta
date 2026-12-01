@@ -32,6 +32,9 @@
 #include "Fire.h"
 #include "World.h"
 #include "Zones.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #define DISTANCE_TO_SPAWN_ROADBLOCK_PEDS 51.0f
 #define DISTANCE_TO_SCAN_FOR_DANGER 11.0f
@@ -584,8 +587,27 @@ CCarCtrl::GenerateOneRandomCar()
 	CWorld::Add(pVehicle);
 	if (carClass == COPS)
 		CCarAI::AddPoliceCarOccupants(pVehicle);
-	else
-		pVehicle->SetUpDriver();
+	else {
+		CPed *driver = pVehicle->SetUpDriver();
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+		// Native adaptation of Fire_Head's IIIPassengers: give some ambient
+		// civilian cars passengers, without touching scripted or police crews.
+		if (Re3BetaEnabled() && driver && pVehicle->VehicleCreatedBy == RANDOM_VEHICLE &&
+		    pVehicle->IsCar() && !pVehicle->bIsBus && !pVehicle->bIsLawEnforcer &&
+		    (driver->m_nPedType == PEDTYPE_CIVMALE || driver->m_nPedType == PEDTYPE_CIVFEMALE) &&
+		    pVehicle->m_nNumPassengers == 0 && CGeneral::GetRandomNumberInRange(0, 100) < 35) {
+			int seats = Min(2, (int)pVehicle->m_nNumMaxPassengers);
+			int passengers = seats > 0 ? CGeneral::GetRandomNumberInRange(1, seats + 1) : 0;
+			for (int seat = 0; seat < passengers; ++seat) {
+				if (CPopulation::ms_nTotalPeds >= (uint32)CPopulation::MaxNumberOfPedsInUse ||
+				    !CPopulation::HasPedPoolRoomForRandomSpawn())
+					break;
+				if (!pVehicle->SetupPassenger(seat, true))
+					break;
+			}
+		}
+#endif
+	}
 	if ((CGeneral::GetRandomNumber() & 0x3F) == 0){ /* 1/64 probability */
 		pVehicle->SetStatus(STATUS_PHYSICS);
 		pVehicle->AutoPilot.m_nDrivingStyle = DRIVINGSTYLE_AVOID_CARS;

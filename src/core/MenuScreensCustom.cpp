@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaFirstPerson.h"
 #if defined DETECT_JOYSTICK_MENU && defined XINPUT
 #include <windows.h>
 #include <xinput.h>
@@ -1099,6 +1100,7 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
         MENUACTION_CFO_DYNAMIC, "RB_ON", { new CCFODynamic(nil, nil, nil, DrawBetaEnabled, ToggleBeta) },
 		MENUACTION_CFO_DYNAMIC, "RB_LOGO", { new CCFODynamic(nil, nil, nil, DrawOnScreenLogo, ToggleOnScreenLogo) },
 		MENUACTION_CHANGEMENU, "RB_SKIN", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_SKIN },
+		MENUACTION_CHANGEMENU, "RB_FP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_FIRSTPERSON },
 		MENUACTION_CHANGEMENU, "RB_INFO", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_CREDITS },
 		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 	},
@@ -1111,6 +1113,12 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 	},
 	{ "RB_INFO", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,
 		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 320, 304, 24, FONT_HEADING, FESCREEN_CENTER, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+	},
+	{ "RB_FP", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,
+		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+		MENUACTION_CFO_SLIDER, "RB_FOV", { new CCFOSlider(&BetaFirstPersonFOV, "FirstPerson", "FOV", 50.0f, 110.0f, nil) },
+		MENUACTION_CFO_SELECT, "RB_FPB", { new CCFOSelect(&BetaFirstPersonHeadBob, "FirstPerson", "HeadBob", off_on, 2, false) },
 		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 	},
 #endif

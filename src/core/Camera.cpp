@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaFirstPerson.h"
 
 #include "main.h"
 #include "Draw.h"
@@ -92,6 +93,7 @@ CCamera::CCamera(float)
 void
 CCamera::Init(void)
 {
+	BetaFirstPersonReset();
 #if GTA_VERSION >= GTA3_PC_11 || defined(FIX_BUGS)
 	float fMouseAccelHorzntl = m_fMouseAccelHorzntl;
 	float fMouseAccelVertical = m_fMouseAccelVertical;
@@ -294,6 +296,7 @@ CCamera::Process(void)
 		Cams[(ActiveCam+1)%2].CamTargetEntity = pTargetEntity;
 
 	CamControl();
+	BetaFirstPersonUpdateState();
 	if(m_bFading)
 		ProcessFade();
 	if(m_bMusicFading)
@@ -977,7 +980,7 @@ CCamera::CamControl(void)
 				// Car zoom value
 				if(CarZoomIndicator == CAM_ZOOM_1STPRS && !m_bPlayerIsInGarage){
 					CarZoomValue = 0.0f;
-					ReqMode = CCam::MODE_1STPERSON;
+					ReqMode = BetaFirstPersonAvailable() ? CCam::MODE_BETA_FIRSTPERSON : CCam::MODE_1STPERSON;
 				}
 #ifdef FREE_CAM
 				else if (bFreeCam) {
@@ -1057,7 +1060,7 @@ CCamera::CamControl(void)
 			if(m_bCycleCamModeUp && !CReplay::IsPlayingBack() &&
 			   (m_bLookingAtPlayer || WhoIsInControlOfTheCamera == CAMCONTROL_OBBE) &&
 			   !m_WideScreenOn && !m_bFailedCullZoneTestPreviously){
-				if(FrontEndMenuManager.m_ControlMethod == CONTROL_STANDARD){
+				if(FrontEndMenuManager.m_ControlMethod == CONTROL_STANDARD && !BetaFirstPersonAvailable()){
 					if(PedZoomIndicator == CAM_ZOOM_TOPDOWN)
 						PedZoomIndicator = CAM_ZOOM_1;
 					else
@@ -1068,7 +1071,7 @@ CCamera::CamControl(void)
 			if(m_bCycleCamModeDown && !CReplay::IsPlayingBack() &&
 			   (m_bLookingAtPlayer || WhoIsInControlOfTheCamera == CAMCONTROL_OBBE) &&
 			   !m_WideScreenOn && !m_bFailedCullZoneTestPreviously){
-				if(FrontEndMenuManager.m_ControlMethod == CONTROL_STANDARD){
+				if(FrontEndMenuManager.m_ControlMethod == CONTROL_STANDARD && !BetaFirstPersonAvailable()){
 					if(PedZoomIndicator == CAM_ZOOM_TOPDOWN)
 						PedZoomIndicator = CAM_ZOOM_1;
 					else
@@ -1077,13 +1080,14 @@ CCamera::CamControl(void)
 					PedZoomIndicator++;
 			}
 			// disabled obbe's cam here
-			if(PedZoomIndicator < CAM_ZOOM_1) PedZoomIndicator = CAM_ZOOM_TOPDOWN;
-			else if(PedZoomIndicator > CAM_ZOOM_TOPDOWN) PedZoomIndicator = CAM_ZOOM_1;
+			int firstPedZoom = BetaFirstPersonAvailable() ? CAM_ZOOM_1STPRS : CAM_ZOOM_1;
+			if(PedZoomIndicator < firstPedZoom) PedZoomIndicator = CAM_ZOOM_TOPDOWN;
+			else if(PedZoomIndicator > CAM_ZOOM_TOPDOWN) PedZoomIndicator = firstPedZoom;
 
 			ReqMode = CCam::MODE_FOLLOWPED;
 
 			// Check 1st person mode
-			if(m_bLookingAtPlayer && pTargetEntity->IsPed() && !m_WideScreenOn && !Cams[0].Using3rdPersonMouseCam()
+			if(PedZoomIndicator != CAM_ZOOM_1STPRS && m_bLookingAtPlayer && pTargetEntity->IsPed() && !m_WideScreenOn && !Cams[0].Using3rdPersonMouseCam()
 #ifdef FREE_CAM
 			   && !CCamera::bFreeCam
 #endif
@@ -1281,6 +1285,12 @@ CCamera::CamControl(void)
 			   !m_bFirstPersonBeingUsed &&
 			   !m_bPlayerIsInGarage)
 				ReqMode = CCam::MODE_TOP_DOWN_PED;
+
+			// The selectable walking first-person camera shares the normal cycle.
+			// Let the weapon/script/death logic below override it when necessary.
+			if (BetaFirstPersonAvailable() && PedZoomIndicator == CAM_ZOOM_1STPRS &&
+			    (ReqMode == CCam::MODE_FOLLOWPED || ReqMode == CCam::MODE_FIGHT_CAM))
+				ReqMode = CCam::MODE_BETA_FIRSTPERSON;
 
 			// Weapon mode
 			if(!CPad::GetPad(0)->GetTarget() && PlayerWeaponMode.Mode != CCam::MODE_HELICANNON_1STPERSON)
@@ -1616,6 +1626,9 @@ CCamera::CamControl(void)
 			ReqMode = CCam::MODE_EDITOR;
 #endif
 
+		// Enter/leave the head camera directly; never interpolate through Claude.
+		if (ReqMode == CCam::MODE_BETA_FIRSTPERSON || Cams[ActiveCam].Mode == CCam::MODE_BETA_FIRSTPERSON)
+			switchByJumpCut = true;
 		if((m_uiTransitionState == 0 || switchByJumpCut) && ReqMode != Cams[ActiveCam].Mode){
 			if(switchByJumpCut){
 				// PS2 just sets m_bCamDirectlyBehind here
@@ -1749,6 +1762,9 @@ CCamera::UpdateTargetEntity(void)
 {
 	bool enteringCar = false;	// not on PS2 but only used as && !enteringCar so we can keep it
 	bool obbeCam = false;
+	bool hadTarget = pTargetEntity != nil;
+	bool wasVehicleTarget = hadTarget && pTargetEntity->IsVehicle();
+	bool wasFirstPersonSelected = wasVehicleTarget ? CarZoomIndicator == CAM_ZOOM_1STPRS : PedZoomIndicator == CAM_ZOOM_1STPRS;
 
 	if(WhoIsInControlOfTheCamera == CAMCONTROL_OBBE){
 		obbeCam = true;
@@ -1814,6 +1830,19 @@ CCamera::UpdateTargetEntity(void)
 			pTargetEntity = FindPlayerPed();
 		if(pTargetEntity->IsVehicle() && CarZoomIndicator == CAM_ZOOM_1STPRS && FindPlayerPed()->GetPedState() == PED_ARRESTED)
 			pTargetEntity = FindPlayerPed();
+	}
+	// Carry the selected view across the target change, including the exit
+	// animation (which targets the ped before bInVehicle becomes false).
+	if (BetaFirstPersonAvailable() && hadTarget && pTargetEntity &&
+	    WhoIsInControlOfTheCamera != CAMCONTROL_SCRIPT &&
+	    wasVehicleTarget != pTargetEntity->IsVehicle()) {
+		if (pTargetEntity->IsVehicle()) {
+			if (wasFirstPersonSelected) CarZoomIndicator = CAM_ZOOM_1STPRS;
+			else if (CarZoomIndicator == CAM_ZOOM_1STPRS) CarZoomIndicator = CAM_ZOOM_2;
+		} else {
+			if (wasFirstPersonSelected) PedZoomIndicator = CAM_ZOOM_1STPRS;
+			else if (PedZoomIndicator == CAM_ZOOM_1STPRS) PedZoomIndicator = CAM_ZOOM_2;
+		}
 	}
 }
 

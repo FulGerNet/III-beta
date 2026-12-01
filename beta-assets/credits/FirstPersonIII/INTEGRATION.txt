@@ -1,0 +1,18 @@
+FirstPersonIII / The First Person View for III
+Author: GeniusZ (GitHub: GenisZ)
+Original source: https://github.com/GenisZ/FirstPerssonIII
+
+Original acknowledgments, preserved from the supplied English readme:
+kenking - reverse engineering GTA III
+Shagg_E - animation framework and demo animations
+ilufir - logo design
+DK and others - Plugin SDK
+
+III Beta uses a native adaptation of the first-person camera and the supplied
+fps.ifp/fp_weapons.dat assets. Original ASI executable hooks are not loaded.
+The original readmes are preserved beside this notice.
+The native adaptation retains original weapon gameplay timing, with custom
+presentation overlays. DAT loop boundaries do not replace gameplay timing.
+Select the view through the normal camera-change command (controller Back).
+FOV/head bob settings use III Beta Options > First person view.
+Original ASI GUI, assembly hooks and per-car offset editor are not ported.

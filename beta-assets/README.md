@@ -1,26 +1,29 @@
-# Risorse integrate di III Beta
+# III Beta integrated assets
 
-Questa cartella contiene le risorse delle mod usate dall'integrazione, i readme degli autori in `credits/` e un manifesto con dimensioni, provenienza tecnica e hash SHA-256.
+This folder contains the mod assets used by the integration, author notices under `credits/`, and a manifest recording file sizes, reconstruction references and SHA-256 hashes.
 
-- `files/`: risorse delle mod che non richiedono un file originale esterno.
-- `patches/`: sole modifiche e riferimenti a intervalli dei file originali. Non contiene copie complete dei file originali usati come base.
-- `manifest.json`: elenco completo dei file da ricostruire e degli archivi mod da assemblare.
-- `sources/`: pacchetti sorgenti dei manutentori, solo locali ed esclusi da Git. Sostituisce la vecchia cartella esterna `Things to add`; non serve per compilare o installare il bundle.
+- `files/`: mod assets that do not require an external original file.
+- `patches/`: modifications and references to original byte ranges, without complete copies of the original base files.
+- `manifest.json`: the full list of files to reconstruct and mod archives to assemble.
+- `vehicle-pack.json`: imported DFF source-to-slot mapping, preservation status, source/package hashes and material corrections.
+- `sources/`: maintainer source packs, local only and excluded from Git. Replaces the old external `Things to add` folder; not required to build or install the bundle.
 
-Il manifesto versione 2 conserva le risorse grandi in parti da massimo 48 MiB (`.part000`, `.part001`, ecc.), adatte a GitHub. L'installer le riunisce nell'ordine indicato e verifica dimensione e SHA-256 del file completo prima dell'installazione: l'audio non viene ricampionato o ricodificato. Sono ancora supportati i manifesti versione 1.
+Manifest version 2 stores large assets in parts no larger than 48 MiB (`.part000`, `.part001`, etc.), suitable for GitHub. The installer joins them in order and verifies complete file size and SHA-256 before installation. Audio is not resampled or re-encoded. Version 1 manifests remain supported.
 
-Per rigenerare il bundle dai pacchetti sorgenti locali, dalla radice del repository:
-
-```powershell
-py -3 utils/beta_bundle.py export beta-assets/sources "C:/percorso/GTA III" build/beta-assets-export
-```
-
-I file misti (missioni, definizioni, testi, collisioni, menu, texture del poliziotto e altri sostituti di file esistenti) vengono ricostruiti dalla copia locale di GTA III. La versione dei dati deve corrispondere agli hash del manifesto; in caso contrario l'installazione si interrompe prima di copiare le risorse. Non viene modificata la cartella originale.
+To regenerate the bundle from local source packs, run from the repository root:
 
 ```powershell
-py -3 utils/beta_bundle.py install "C:/percorso/GTA III" artifacts/re3beta-win64-selettore
+py -3 utils/beta_bundle.py export beta-assets/sources "C:/path/to/GTA III" build/beta-assets-export
 ```
 
-L'installazione del bundle usa solo la libreria standard di Python 3.10 o successivo: non richiede Pillow, NumPy o i pacchetti esterni. Questi ultimi servono soltanto ai manutentori che rigenerano il bundle con il comando `export`.
+Mixed files (missions, definitions, text, collisions, menus, police textures and other replacements) are reconstructed from the local GTA III copy. Game data must match the manifest hashes; otherwise installation stops before copying assets. The original folder is not modified.
 
-Il bundle comprende le risorse prodotte dall'attuale integrazione; non comprende pacchetti inutilizzati, alternative non selezionate, salvataggi, impostazioni personali o l'archivio originale `gta3.img`. Non è un gioco autonomo. Crediti in [CREDITS.md](../CREDITS.md).
+```powershell
+py -3 utils/beta_bundle.py install "C:/path/to/GTA III" artifacts/re3beta-win64-selettore
+```
+
+Installing the bundle requires only Python 3.10 or newer's standard library. Pillow, NumPy and external source packs are only required for maintainer regeneration with `export`.
+
+The bundle includes assets used by the current integration. It excludes unused packs, unselected alternatives, saves, personal preferences and the original `gta3.img`. The initial distributable preference preset is kept separately at `gamefiles/re3-defaults.ini`. This is not a standalone game. See [CREDITS.md](../CREDITS.md).
+
+The additional vehicle pack contains DFF models only, with no supplied TXD dictionaries or handling files. The pack is intentionally DFF-only; referenced names are retained as an inventory, without treating unmatched names as missing required assets. Glass and Cabbie lighting corrections are documented in [the vehicle notes](../docs/vehicle-pack.md). Existing bundled vehicle replacements are preserved. Their original credits remain separate from the new pack's credits.

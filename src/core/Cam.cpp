@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaFirstPerson.h"
 
 #include "main.h"
 #include "Draw.h"
@@ -166,6 +167,10 @@ CCam::Process(void)
 	}
 
 	switch(Mode){
+	case MODE_BETA_FIRSTPERSON:
+		if (!BetaFirstPersonProcess(*this))
+			Process_FollowPed(CameraTarget, TargetOrientation, SpeedVar, TargetSpeedVar);
+		break;
 	case MODE_TOPDOWN:
 	case MODE_GTACLASSIC:
 		Process_TopDown(CameraTarget, TargetOrientation, SpeedVar, TargetSpeedVar);
@@ -356,8 +361,8 @@ CCam::Process(void)
 		}
 	}
 
-	if(Mode == MODE_SNIPER || Mode == MODE_ROCKETLAUNCHER || Mode == MODE_M16_1STPERSON ||
-	   Mode == MODE_1STPERSON || Mode == MODE_HELICANNON_1STPERSON || GetWeaponFirstPersonOn())
+	if(Mode != MODE_BETA_FIRSTPERSON && (Mode == MODE_SNIPER || Mode == MODE_ROCKETLAUNCHER || Mode == MODE_M16_1STPERSON ||
+	   Mode == MODE_1STPERSON || Mode == MODE_HELICANNON_1STPERSON || GetWeaponFirstPersonOn()))
 		ClipIfPedInFrontOfPlayer();
 }
 
@@ -892,7 +897,8 @@ bool
 CCam::Using3rdPersonMouseCam(void) 
 {
 	return CCamera::m_bUseMouse3rdPerson &&
-		(Mode == MODE_FOLLOWPED ||
+		// The walking first-person camera shares mouse aiming and strafing.
+		(Mode == MODE_FOLLOWPED || Mode == MODE_BETA_FIRSTPERSON ||
 			TheCamera.m_bPlayerIsInGarage &&
 			FindPlayerPed() && FindPlayerPed()->m_nPedState != PED_DRIVING &&
 			Mode != MODE_TOPDOWN && CamTargetEntity == FindPlayerPed());

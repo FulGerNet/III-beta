@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaFirstPerson.h"
 
 #include "main.h"
 #include "Pools.h"
@@ -1395,7 +1396,7 @@ CPed::CalculateNewVelocity(void)
 		m_moved = m_moved * (1 / 100.0f);
 	}
 
-	if ((!TheCamera.Cams[TheCamera.ActiveCam].GetWeaponFirstPersonOn() && !TheCamera.Cams[0].Using3rdPersonMouseCam())
+	if ((!BetaFirstPersonActive() && !TheCamera.Cams[TheCamera.ActiveCam].GetWeaponFirstPersonOn() && !TheCamera.Cams[0].Using3rdPersonMouseCam())
 		|| FindPlayerPed() != this || !CanStrafeOrMouseControl())
 		return;
 
@@ -4148,7 +4149,7 @@ bool
 CPed::CanStrafeOrMouseControl(void)
 {
 #ifdef FREE_CAM
-	if (CCamera::bFreeCam)
+	if (CCamera::bFreeCam && !(IsPlayer() && BetaFirstPersonActive()))
 		return false;
 #endif
 	return m_nPedState == PED_NONE || m_nPedState == PED_IDLE || m_nPedState == PED_FLEE_POS || m_nPedState == PED_FLEE_ENTITY ||
@@ -4953,11 +4954,37 @@ CPed::Render(void)
 			return;
 	}
 
+	// Keep the first-person body and weapon visible, but never render through
+	// Claude's own head. Restore the frame immediately after this draw.
+	bool hideHead = this == FindPlayerPed() && BetaFirstPersonActive();
+	RwFrame *headFrame = hideHead && m_pFrames[PED_HEAD] ? m_pFrames[PED_HEAD]->frame : nil;
+	RwMatrix *skinHead = nil;
+#ifdef PED_SKIN
+	if (hideHead && m_pFrames[PED_HEAD] && IsClumpSkinned(GetClump())) {
+		headFrame = nil; // m_pFrames stores an interpolation frame for skinned peds.
+		RpHAnimHierarchy *hier = GetAnimHierarchyFromSkinClump(GetClump());
+		int idx = RpHAnimIDGetIndex(hier, m_pFrames[PED_HEAD]->nodeID);
+		if (idx >= 0) skinHead = &RpHAnimHierarchyGetMatrixArray(hier)[idx];
+	}
+#endif
+	RwMatrix savedHead;
+	RwMatrix savedSkinHead;
+	if (skinHead) {
+		savedSkinHead = *skinHead;
+		RwV3d scale = {0.001f, 0.001f, 0.001f};
+		RwMatrixScale(skinHead, &scale, rwCOMBINEPRECONCAT);
+	}
+	if (headFrame) {
+		savedHead = *RwFrameGetMatrix(headFrame);
+		RwV3d scale = {0.001f, 0.001f, 0.001f};
+		RwFrameScale(headFrame, &scale, rwCOMBINEPRECONCAT);
+		RwFrameUpdateObjects(headFrame);
+	}
 	CEntity::Render();
 
 #ifdef PED_SKIN
 	if(IsClumpSkinned(GetClump())){
-		renderLimb(PED_HEAD);
+		if (!hideHead) renderLimb(PED_HEAD);
 		renderLimb(PED_HANDL);
 		renderLimb(PED_HANDR);
 	}
@@ -4971,6 +4998,12 @@ CPed::Render(void)
 		RpAtomicRender(m_pWeaponModel);
 	}
 #endif
+	if (headFrame) {
+		*RwFrameGetMatrix(headFrame) = savedHead;
+		RwMatrixUpdate(RwFrameGetMatrix(headFrame));
+		RwFrameUpdateObjects(headFrame);
+	}
+	if (skinHead) *skinHead = savedSkinHead;
 }
 
 void

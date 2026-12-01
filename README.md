@@ -4,121 +4,129 @@
 
 # III Beta
 
-**Liberty City, ripensata attraverso i contenuti e l'atmosfera delle prime versioni di GTA III.**
+**Liberty City, reimagined through the content and atmosphere of early GTA III builds.**
 
-III Beta, precedentemente chiamato **re3beta / re3 Beta Edition**, è un progetto amatoriale sperimentale che integra in re3 missioni, veicoli, personaggi e dettagli visivi ispirati allo sviluppo di Grand Theft Auto III. Riunisce il lavoro di diversi modder e lo adatta al motore, con opzioni dedicate e una modalità classica separata.
+III Beta, previously known as **re3beta / re3 Beta Edition**, is an experimental fan project that brings missions, vehicles, characters and visual details inspired by the development of Grand Theft Auto III to re3. It combines work by several modders and adapts it to the engine, with dedicated options and a separate classic mode.
 
-Il progetto è curato da **FulGerNet** e deriva dal fork [hez-gta-re3 di Hezkore](https://github.com/Hezkore/hez-gta-re3), con base d'integrazione `54e32e6b`. Non è una beta ufficiale recuperata: comprende restauri della community, ricostruzioni e adattamenti originali. Il gioco e le risorse originali appartengono ai rispettivi titolari.
+The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re3 fork](https://github.com/Hezkore/hez-gta-re3), starting from integration base `54e32e6b`. This is not a recovered official beta: it includes community restorations, reconstructions and original adaptations. The original game and assets belong to their respective owners.
 
-[Repository](https://github.com/FulGerNet/III-beta) · [Release](https://github.com/FulGerNet/III-beta/releases) · [Segnalazioni](https://github.com/FulGerNet/III-beta/issues) · [Crediti completi](CREDITS.md)
+[Repository](https://github.com/FulGerNet/III-beta) · [Releases](https://github.com/FulGerNet/III-beta/releases) · [Issues](https://github.com/FulGerNet/III-beta/issues) · [Full credits](CREDITS.md)
 
-## Cosa include
+## Features
 
-- **Sei missioni di Darkel**, dal pacchetto *GTA 3 - Beta Cars in Action*, con modifiche a traffico, pedoni e veicoli parcheggiati.
-- **Veicoli beta e ricostruiti**: School Bus, Hachura, Beamer, Panto, Luton, Dyablo, Buggys, polizia ed Enforcer, oltre a Bobcat, Cheetah, Infernus, taxi e Bug dai pacchetti dedicati.
-- **Claude Beta** predefinito e **Claude Alpha**, selezionabili insieme a Claude Final. Claude Beta sostituisce anche l’abito carcerario della prima missione.
-- **Musicisti di strada**: gruppi di 2–4 NPC davanti a un muro e rivolti verso la strada, con rig compatibili con le animazioni civili, pose ricostruite, musica posizionale e reazioni alle aggressioni; comparsa automatica o dal menu F5.
-- **GTA 3 Audio Restoration di VillageIdiot**: dialoghi PS2 di Asuka e Catalina, brano su Double Clef FM e radio della polizia dal pacchetto fornito; sottotitolo inglese integrato nei testi esistenti.
-- **HUD e icone PS2**, contatore dei soldi rosso in modalità beta, scultura di Newport con collisione, timecycle beta, intro e sette schermate promozionali di caricamento.
-- **III Beta Options**, selettore Beta On/Off, logo opzionale sullo schermo e crediti nel gioco.
-- **Nomi beta dei veicoli** in tutte le lingue con Beta On, volti beta di Tony e delle due varianti di Eightball, comprese le teste dei filmati.
-- **Menu ispirato al Cleo Cheat Menu di Birds**, integrato nel codice, e gesto del dito medio con B/L3.
-- Miglioramenti ereditati da re3 e dal fork Hezkore: supporto widescreen e controller, opzioni di rendering, animazioni interpolate e varie correzioni.
+- **Six Darkel missions** from *GTA 3 - Beta Cars in Action*, with changes to traffic, pedestrians and parked vehicles.
+- **Beta and reconstructed vehicles**: School Bus, Hachura, Beamer, Panto, Luton, Dyablo, Buggys, Police and Enforcer, plus Bobcat, Cheetah, Infernus, Taxi and Bug from dedicated packs.
+- **26 additional vehicle models** from the supplied *Vehicles.dff Files* pack, covering cars, utility and emergency vehicles, buses, a boat, helicopter, plane and subway train. Seven existing replacements are preserved. The pack is intentionally distributed as DFF-only models. See the [vehicle integration notes](docs/vehicle-pack.md) before testing.
+- **Claude Beta** by default, with **Claude Alpha** and Claude Final available as alternatives. Claude Beta also replaces the prison outfit in the first mission.
+- **Street musicians**: groups of 2–4 NPCs in front of a wall, facing the street, with rigs compatible with civilian animations, reconstructed poses, positional music and reactions to attacks; automatic spawning or manual spawning from the F5 menu.
+- **VillageIdiot's GTA 3 Audio Restoration**: PS2 Asuka and Catalina dialogue, a restored Double Clef FM track and police radio from the supplied pack; the English subtitle is merged into the existing text.
+- **PS2 HUD and icons**, a red money counter in beta mode, the Newport sculpture with collision, a beta timecycle, intro movies and seven promotional loading screens.
+- **Native FirstPersonIII adaptation by GeniusZ**: on-foot and vehicle views, mouse/controller look, custom weapon animation assets and native settings; select the view through the normal camera cycle (keyboard camera binding or controller Back), retaining the selected first-person view across vehicle entry and exit. [Details and limits](docs/native-mods.md).
+- **Ambient traffic passengers**, a native adaptation inspired by Fire_Head's III Passengers, enabled with Beta On.
+- **III Beta Options**, a Beta On/Off switch, an optional on-screen logo and in-game credits.
+- **Beta vehicle names** in every language with Beta On, and beta faces for Tony and both Eightball variants, including their cutscene heads.
+- **A menu inspired by Birds' Cleo Cheat Menu**, integrated into the engine, and a middle-finger gesture on B/L3.
+- Improvements inherited from re3 and Hezkore's fork: widescreen and controller support, rendering options, interpolated animations and various fixes.
 
-La configurazione di riferimento dell'integrazione è **Windows x64, Direct3D 9 e OpenAL**. Il motore di origine supporta altre piattaforme, ma questo non equivale a una verifica di III Beta su tutte quelle piattaforme.
+The integration's reference configuration is **Windows x64, Direct3D 9 and OpenAL**. The upstream engine supports other platforms; this does not mean III Beta has been verified on all of them.
 
-## Requisiti e installazione
+## Requirements and installation
 
-Serve una propria copia di **Grand Theft Auto III classico per PC**, con i dati originali completi. La Definitive Edition non è la versione prevista. Le mod usate da III Beta sono incluse nel repository in `beta-assets/`, già adattate all'integrazione. I file che contengono anche parti originali vengono ricostruiti dalla propria copia del gioco, senza pubblicare tali parti come file completi.
+You need your own copy of **classic Grand Theft Auto III for PC**, with the complete original game data. The Definitive Edition is not the intended version. The mods used by III Beta are included in `beta-assets/`, already adapted for the integration. Files that also contain original game content are reconstructed from your own copy rather than distributing those original portions as complete files.
 
-Se è disponibile una release di III Beta:
+When a III Beta release is available:
 
-1. Estrai il pacchetto in una cartella scrivibile dedicata.
-2. Avvia `re3.exe` e seleziona la cartella principale del tuo GTA III classico.
-3. Avvia una **nuova partita** per le missioni di Darkel.
+1. Extract the package into a dedicated writable folder.
+2. Launch `re3.exe` and select the root folder of your classic GTA III installation.
+3. Start a **new game** for the Darkel missions.
 
-Il selettore salva il percorso in `re3betamod.ini`, accanto all'eseguibile, sotto `[Game] DataPath`. Se il percorso non è più valido, viene richiesto nuovamente. Non usare le release di Hezkore come pacchetti III Beta: sono build del progetto di origine.
+The selector saves the path in `re3betamod.ini`, next to the executable, under `[Game] DataPath`. If the path becomes invalid, it asks again. Do not use Hezkore's releases as III Beta packages: those are builds of the upstream project.
 
-Nell'ambiente di sviluppo locale, il pacchetto corrente si trova in `artifacts/re3beta-win64-selettore`; questa cartella generata non è inclusa nel repository.
+In the local development setup, the current package is in `artifacts/re3beta-win64-selettore`; this generated folder is not included in the repository.
 
-## Modalità, impostazioni e salvataggi
+## Modes, settings and saves
 
-Apri **Impostazioni → III Beta Options**:
+Open **Settings → III Beta Options**:
 
-| Opzione | Comportamento |
+| Option | Behavior |
 | --- | --- |
-| re3 Beta | On abilita le risorse beta; Off usa quelle della cartella GTA III selezionata. Richiede il riavvio. |
-| Player skin | Claude Beta (predefinito), Claude Alpha o Claude Final. Riavvia per applicare un cambio durante una partita. |
-| On screen logo | Mostra o nasconde immediatamente il logo re3beta in piccolo sotto la mappa, in basso a sinistra; inizialmente Off. |
-| Info and credits | Attribuzioni dei pacchetti e ringraziamenti. |
+| re3 Beta | On enables beta assets; Off uses the selected GTA III folder's assets. Requires a restart. |
+| Player skin | Claude Beta (default), Claude Alpha or Claude Final. Restart to apply a change made during a game. |
+| On screen logo | Immediately shows or hides the small re3beta logo below the map, at the bottom left; On by default. |
+| Info and credits | Pack attributions and acknowledgments. |
 
-Le preferenze beta sono in `re3betamod.ini`; le impostazioni ordinarie del motore in `re3.ini`. **re3 Options** raccoglie le estensioni del motore, con un sottomenu per il rendering. Il traffico iniziale è impostato a 3x; il cursore Traffic density resta regolabile da 0.2x a 3.4x.
+Beta preferences are stored in `re3betamod.ini`; ordinary engine settings are stored in `re3.ini`. **re3 Options** contains engine extensions, with a separate rendering submenu.
 
-I salvataggi sono sotto la cartella dati selezionata: **`userfiles-darkel` con Beta On**, **`userfiles` con Beta Off**. I due copioni `main.scm` sono differenti: non trasferire i salvataggi fra le modalità. Beta Off non ripristina i file originali se altre mod li hanno già sovrascritti nella cartella esterna. Conserva una copia pulita dei dati.
+Fresh installations without `re3.ini` load the distributed `re3-defaults.ini`, captured from FulGerNet's current setup: 1920×1080 fullscreen, VSync on, frame limiter off, draw distance 1.8, traffic and pedestrian density 3.4×, subtitles on, Italian language, and the included controller, audio and rendering preferences. Existing personal settings take precedence. Resolution availability still depends on the display. The on-screen logo defaults to On; Claude Beta and Beta mode remain the defaults. The selected game path and saves are not distributed. Traffic density remains adjustable from 0.2× to 3.4×. The menu's restore actions retain their engine behavior; the distributed preset is the initial configuration.
 
-## Comandi aggiunti
+Saves are stored under the selected data folder: **`userfiles-darkel` with Beta On**, **`userfiles` with Beta Off**. The two `main.scm` scripts differ: do not move saves between modes. Beta Off cannot restore original files that other mods have already overwritten in the external folder. Keep a clean copy of the game data.
 
-| Comando | Azione |
+## Additional controls
+
+| Control | Action |
 | --- | --- |
-| F5 | Apre/chiude il menu integrato di Birds. |
-| Numpad 8 / 2 | Sposta la selezione. |
-| Numpad 5 | Conferma. |
-| Numpad 4 / 6 | Modifica i valori. |
-| Backspace | Torna indietro. |
-| F5 → Pedestrians → Spawn buskers | Cerca un marciapiede libero e crea una band lontano dai rifugi. |
-| B / L3 | Gesto del dito medio, fermo a piedi e disarmato. L3 conserva il clacson in auto. |
-| Caps Lock / R3 a piedi | Visuale posteriore senza ruotare Claude. |
+| Camera-change binding / controller Back | Cycles views, including first person with Beta On. |
+| F5 | Opens/closes the integrated Birds menu. |
+| Numpad 8 / 2 | Moves the selection. |
+| Numpad 5 | Confirms. |
+| Numpad 4 / 6 | Changes values. |
+| Backspace | Goes back. |
+| F5 → Pedestrians → Spawn buskers | Finds a clear sidewalk and spawns a band away from safehouses. |
+| B / L3 | Middle-finger gesture while standing still, on foot and unarmed. L3 still operates the horn in vehicles. |
+| Caps Lock / R3 on foot | Rear view without rotating Claude. |
 
-Il menu è un'integrazione nativa: non occorre installare CLEO per queste funzioni. DLL/ASI e mod che modificano l'eseguibile GTA III originale non sono automaticamente compatibili con re3.
+The menu is a native integration: CLEO is not required for these features. DLL/ASI mods and modifications targeting the original GTA III executable are not automatically compatible with re3.
 
-## Compilazione da sorgenti
+## Building from source
 
-Clona questo repository con i sottomoduli:
+Clone this repository with its submodules:
 
 ```powershell
 git clone --recurse-submodules https://github.com/FulGerNet/III-beta.git
 cd III-beta
 ```
 
-Su Windows servono Git, CMake 3.14 o successivo, Visual Studio con strumenti C++ e Windows SDK, e le dipendenze Direct3D 9 richieste da librw. Serve anche Python 3.10 o successivo per installare le risorse integrate. OpenAL e mpg123 sono nei percorsi `vendor` usati qui sotto. Seleziona un generatore Visual Studio installato; nell'esempio viene usato Visual Studio 2022:
+On Windows you need Git, CMake 3.14 or newer, Visual Studio with C++ tools and the Windows SDK, and the Direct3D 9 dependencies required by librw. Python 3.10 or newer is also required to install the integrated assets. OpenAL and mpg123 are in the `vendor` paths used below. Choose an installed Visual Studio generator; this example uses Visual Studio 2022:
 
 ```powershell
-cmake -S . -B build/re3beta -G "Visual Studio 17 2022" -A x64 -DRE3_INSTALL=ON -DRE3_GAME_DATA_DIR="C:/percorso/GTA III" -DLIBRW_PLATFORM=D3D9 -DRE3_AUDIO=OAL -DOPENAL_INCLUDE_DIR="$PWD/vendor/openal-soft/include" -DOPENAL_LIBRARY="$PWD/vendor/openal-soft/libs/Win64/OpenAL32.lib" -Dmpg123_INCLUDE_DIR="$PWD/vendor/mpg123/include" -Dmpg123_LIBRARIES="$PWD/vendor/mpg123/lib/Win64/libmpg123-0.lib"
+cmake -S . -B build/re3beta -G "Visual Studio 17 2022" -A x64 -DRE3_INSTALL=ON -DRE3_GAME_DATA_DIR="C:/path/to/GTA III" -DLIBRW_PLATFORM=D3D9 -DRE3_AUDIO=OAL -DOPENAL_INCLUDE_DIR="$PWD/vendor/openal-soft/include" -DOPENAL_LIBRARY="$PWD/vendor/openal-soft/libs/Win64/OpenAL32.lib" -Dmpg123_INCLUDE_DIR="$PWD/vendor/mpg123/include" -Dmpg123_LIBRARIES="$PWD/vendor/mpg123/lib/Win64/libmpg123-0.lib"
 cmake --build build/re3beta --config Release --parallel 4
 cmake --install build/re3beta --config Release --prefix artifacts/re3beta-win64-selettore
 ```
 
-Con `RE3_GAME_DATA_DIR` impostato alla propria cartella GTA III, `cmake --install` installa anche le mod integrate da **[beta-assets/](beta-assets/README.md)**. Non occorre più recuperare `beta-assets/sources`, né installare Pillow o NumPy per preparare il pacchetto. Il programma di installazione verifica gli hash dei dati richiesti e ricostruisce localmente i file misti. Se i dati non corrispondono alla versione attesa, segnala il file incompatibile senza installare un overlay parziale.
+With `RE3_GAME_DATA_DIR` pointing to your GTA III folder, `cmake --install` also installs the integrated mods from **[beta-assets/](beta-assets/README.md)**. You no longer need to obtain `beta-assets/sources`, or install Pillow or NumPy to prepare the package. The installer checks the hashes of required data and reconstructs mixed files locally. If the data does not match the expected version, it reports the incompatible file without installing a partial overlay.
 
-In alternativa, dopo aver installato il motore senza `RE3_GAME_DATA_DIR`, esegui:
+Alternatively, after installing the engine without `RE3_GAME_DATA_DIR`, run:
 
 ```powershell
-py -3 utils/beta_bundle.py install "C:/percorso/GTA III" artifacts/re3beta-win64-selettore
+py -3 utils/beta_bundle.py install "C:/path/to/GTA III" artifacts/re3beta-win64-selettore
 ```
 
-Completa il pacchetto Windows con le librerie audio:
+Complete the Windows package with the audio libraries:
 
 ```powershell
 Copy-Item vendor/openal-soft/dist/Win64/OpenAL32.dll artifacts/re3beta-win64-selettore/
 Copy-Item vendor/mpg123/dist/Win64/libmpg123-0.dll artifacts/re3beta-win64-selettore/
 ```
 
-La destinazione deve essere esterna alla cartella originale di GTA III. I file in `beta-assets/files/` sono risorse delle mod; quelli in `beta-assets/patches/` conservano le modifiche e i riferimenti necessari a ricostruire i file misti. Il manifesto elenca tutti i file e i relativi hash. I pacchetti sorgenti esterni restano necessari soltanto ai manutentori che vogliono rigenerare il bundle con `utils/beta_bundle.py export`; quel percorso usa `requirements-assets.txt` e gli script storici.
+The destination must be outside the original GTA III folder. Files in `beta-assets/files/` are mod assets; `beta-assets/patches/` stores the changes and references needed to reconstruct mixed files. The manifest lists all files and their hashes. External source packs are only needed by maintainers regenerating the bundle with `utils/beta_bundle.py export`; that workflow uses `requirements-assets.txt` and the historical scripts. The additional DFF models are retained from the bundled vehicle assets during regeneration.
 
-Per il dettaglio dei contenuti e delle implementazioni consulta le [note tecniche di III Beta](README.re3beta.md). La [documentazione storica di re3](docs/upstream/README.re3.md) è conservata come riferimento: istruzioni, release e politiche lì descritte appartengono al progetto di origine.
+See the [III Beta technical notes](README.re3beta.md) for implementation details. The [historical re3 documentation](docs/upstream/README.re3.md) is preserved for reference: its instructions, releases and policies belong to the upstream project.
 
-## Stato e limiti conosciuti
+## Status and known limitations
 
-Il progetto è sperimentale. Le nuove stringhe delle missioni Darkel sono in inglese. Il readme del pacchetto di Maru89 segnala possibili mancanze temporanee di strade ed edifici a Portland durante quelle missioni. Le animazioni dei musicisti sono ricostruite, non clip originali recuperate; la musica fornita è una traccia di gruppo, senza strumenti separati. La diagnostica dei musicisti viene scritta in `buskers.log` nella cartella dati.
+This project is experimental. The new Darkel mission strings are in English. Maru89's pack readme reports possible temporary missing roads and buildings in Portland during those missions. The musicians' animations are reconstructed, not recovered original clips; the supplied music is one group track without separate instrument stems. Musician diagnostics are written to `buskers.log` in the data folder.
 
-## Contribuire
+The additional vehicle pack is intended to work as DFF-only models; unmatched historical texture names are not treated as missing required assets. Window materials are tinted and reflections are capped separately for paint, glass, matte panels and trim across the imported pack. Cabbie also has corrected additive vertex lighting. Original handling and collision behavior are retained for these slots; no Hum Vee handling file was supplied. These vehicles require in-game testing, including moving parts, passengers, damage, train and aircraft behavior. See [the complete mapping and material corrections](docs/vehicle-pack.md).
 
-Apri una [issue](https://github.com/FulGerNet/III-beta/issues) indicando versione o commit, sistema operativo, modalità Beta On/Off, passaggi per riprodurre il problema ed eventuali mod esterne. Non allegare dati del gioco o percorsi personali non necessari. Per il codice consulta [CODING_STYLE.md](CODING_STYLE.md); accompagna le modifiche con una descrizione e le verifiche realmente eseguite.
+## Contributing
 
-Le vecchie automazioni nightly del fork di origine sono archiviate in `docs/upstream/` e non sono attive: costruivano anche Vice City e Liberty City Stories e non preparavano i pacchetti esterni di III Beta. Non è prevista una pubblicazione automatica di release da questo repository.
+Open an [issue](https://github.com/FulGerNet/III-beta/issues) with your version or commit, operating system, Beta On/Off mode, reproduction steps and any external mods. Do not attach game data or unnecessary personal paths. See [CODING_STYLE.md](CODING_STYLE.md) for code conventions; describe changes and the checks actually performed.
 
-## Crediti e condizioni d'uso
+The upstream fork's old nightly workflows are archived under `docs/upstream/` and are inactive: they also built Vice City and Liberty City Stories and did not prepare III Beta's external packages. This repository does not publish releases automatically.
 
-Il progetto si basa sul lavoro del team re3, di Hezkore e degli autori delle mod elencati in **[CREDITS.md](CREDITS.md)**. Grazie anche a chi sostiene e prova III Beta. Lo sviluppo dell'integrazione è stato assistito da ChatGPT.
+## Credits and terms of use
 
-Il progetto di origine non assegna una licenza generale al codice e ne indica l'uso per studio, documentazione e modding, scoraggiando pirateria e uso commerciale. Questa preparazione non introduce una nuova licenza per il codice ereditato o per le mod. Le dipendenze mantengono le rispettive licenze; i crediti non sostituiscono i permessi di ridistribuzione dei pacchetti esterni. III Beta non è affiliato a Rockstar Games o Take-Two Interactive.
+The project builds on work by the re3 team, Hezkore and the mod authors listed in **[CREDITS.md](CREDITS.md)**. The additional vehicle pack credits **darthvader20011, Jeansowaty, Aztecas_5, CasualSergiu, ToyGT_one, GeneralSteve93, TheN00ster and Son Of Big Boss**; their individual roles are preserved in the full credits and in-game menu. Thanks to everyone supporting and testing III Beta. Integration development was assisted by ChatGPT.
+
+The upstream project does not assign a general license to the code and describes its use for study, documentation and modding, discouraging piracy and commercial use. This preparation introduces no new license for inherited code or mods. Dependencies retain their respective licenses; credits do not replace redistribution permission for external packs. III Beta is not affiliated with Rockstar Games or Take-Two Interactive.

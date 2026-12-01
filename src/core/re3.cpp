@@ -479,8 +479,18 @@ void SaveINIControllerSettings()
 
 bool LoadINISettings()
 {
-	if (!ini.read(cfg))
-		return false;
+	if (!ini.read(cfg)) {
+		// Seed a new installation from the distributed preferences. Personal
+		// settings still take precedence and continue to save to re3.ini.
+		const char *defaultsPath = "re3-defaults.ini";
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+		char defaultsBuffer[MAX_PATH];
+		defaultsPath = Re3DefaultSettingsPath(defaultsBuffer, sizeof(defaultsBuffer));
+#endif
+		mINI::INIFile defaults(defaultsPath);
+		if (!defaults.read(cfg))
+			return false;
+	}
 
 #ifdef IMPROVED_VIDEOMODE
 	ReadIniIfExists("VideoMode", "Width", &FrontEndMenuManager.m_nPrefsWidth);

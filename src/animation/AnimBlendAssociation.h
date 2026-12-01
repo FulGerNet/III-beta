@@ -18,6 +18,8 @@ enum {
 	ASSOC_BLOCK = 0x400,	// unused in assoc description, blocks other anims from being played
 	ASSOC_FRONTAL = 0x800, // anims that we fall to front
 	ASSOC_HAS_X_TRANSLATION = 0x1000,	// for 2d velocity extraction
+	ASSOC_FIRSTPERSON = 0x2000, // presentation overlay; exclude from gameplay partial queries
+	ASSOC_FP_SUPPRESSED = 0x4000, // source nodes temporarily overridden by the FP overlay
 };
 
 // Anim hierarchy associated with a clump

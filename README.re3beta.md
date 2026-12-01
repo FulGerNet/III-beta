@@ -1,71 +1,72 @@
-# III Beta — note tecniche
+# III Beta — technical notes
 
-> Le risorse integrate sono ora in `beta-assets/`. Per la procedura corrente senza pacchetti esterni, vedi [README.md](README.md). La sezione Rigenerazione descrive il percorso dei manutentori con le mod sorgenti locali.
+> Integrated assets are stored in `beta-assets/`. See [README.md](README.md) for the current installation workflow without external packs. The regeneration section describes the maintainer workflow using local source mods.
 
-Prima integrazione sperimentale su hez-gta-re3 `54e32e6b`.
+Initial experimental integration on hez-gta-re3 `54e32e6b`.
 
-## Avvio su Windows
+## Starting on Windows
 
-Apri `re3.exe` in `artifacts/re3beta-win64-selettore`. Al primo avvio scegli la cartella principale di GTA III classico per PC. Dopo la conferma, la build scrive `re3betamod.ini` accanto all'eseguibile, nella sezione `[Game]` con la chiave `DataPath`. Il file può ospitare altre sezioni per le future impostazioni di re3beta.
+Open `re3.exe` in `artifacts/re3beta-win64-selettore`. On first launch, select the root folder of classic GTA III for PC. The build writes `re3betamod.ini` next to the executable, storing the path as `[Game] DataPath`. Other sections hold beta preferences.
 
-Agli avvii successivi il gioco usa il percorso salvato finché trova i file richiesti. Se la cartella viene spostata o manca un file essenziale, il selettore si riapre. La conferma aggiorna solo `DataPath`. Il selettore propone `gta3pcdata` o `gta3pc` quando trova una di queste cartelle risalendo dalla posizione dell'eseguibile e segnala il primo file richiesto mancante o vuoto nella cartella scelta.
+Subsequent launches use that path while the required files remain available. Moving the folder or removing an essential file reopens the selector. Confirmation only updates `DataPath`. The selector suggests `gta3pcdata` or `gta3pc` when it finds either folder above the executable, and reports the first required missing or empty file.
 
-`artifacts/re3beta-win64-selettore` è l'unica build corrente. Le prime due build Windows e il pacchetto sperimentale dello School Bus si trovano in `build/artifacts-archivio`.
+`artifacts/re3beta-win64-selettore` is the current build. The first two Windows builds and the experimental School Bus package are archived in `build/artifacts-archivio`.
 
-## Opzioni III Beta
+## III Beta options
 
-In **Impostazioni → III Beta Options**, **Player skin** permette di scegliere **Claude Beta** (predefinito), **Claude Final** o **Claude Alpha**. L'opzione viene salvata in `re3betamod.ini` nella sezione `[Player]` con la chiave `Skin`. Se cambi la variante durante una partita, riavvia re3beta per applicarla. Claude Beta sostituisce anche il modello carcerario playerp.
+Under **Settings → III Beta Options**, **Player skin** selects **Claude Beta** (default), **Claude Final** or **Claude Alpha**. This is saved to `[Player] Skin` in `re3betamod.ini`. Restart to apply a skin change made during a game. Claude Beta also replaces the first mission's prison model, `playerp`.
 
-La prima voce è **re3 Beta: On / Off**. Salva `[Beta] Enabled=1/0` in `re3betamod.ini`. Per applicare la scelta occorre chiudere e riaprire il gioco: lo stesso avvio deve usare un insieme coerente di missioni, definizioni dei modelli, collisioni e archivi. Off usa le risorse della cartella GTA III selezionata, disattiva Claude Alpha, School Bus, modelli beta, musicisti, gesto B/L3 e Birds' Cheat Menu. I testi dei menu di re3 restano disponibili anche con Beta Off, senza i testi delle missioni Darkel. On ripristina le risorse beta e la preferenza della skin. Le impostazioni ordinarie scelte dal giocatore, comprese le densità, restano impostazioni personali.
+The first option is **re3 Beta: On / Off**, saved as `[Beta] Enabled=1/0`. Close and reopen the game to apply it: each session must use a consistent set of missions, model definitions, collisions and archives. Off uses the selected GTA III folder's assets and disables Claude Alpha, School Bus, beta models, street musicians, the B/L3 gesture and Birds' Cheat Menu. Engine menu translations remain available with Beta Off, without Darkel mission text. On restores beta assets and the selected skin. Ordinary user preferences, including density, remain personal settings.
 
-I salvataggi rimangono separati: `userfiles-darkel` per Beta On, `userfiles` per Beta Off. Non trasferire un salvataggio Darkel alla modalità classica: i due `main.scm` sono differenti. Off non può ripristinare risorse originali che siano già state sostituite direttamente nella cartella GTA III esterna.
+Saves are separated: `userfiles-darkel` for Beta On, `userfiles` for Beta Off. Do not load a Darkel save in classic mode: the two `main.scm` files differ. Off cannot restore original assets already replaced directly in the external GTA III folder.
 
-**re3 Options** precede **III Beta Options**. Graphics e Display/video conservano risoluzione, proporzioni, modalità schermo, VSync, limite fotogrammi, antialiasing, luminosità, distanza visiva, sottotitoli e densità. Le estensioni del motore sono in re3 Options; quelle di rendering sono nel relativo sottomenu. Il ripristino delle impostazioni ordinarie e quello delle estensioni sono separati.
+**re3 Options** comes before **III Beta Options**. Graphics and Display/video retain resolution, aspect ratio, screen mode, VSync, frame limit, antialiasing, brightness, draw distance, subtitles and densities. Engine extensions are under re3 Options; rendering extensions have their own submenu. Ordinary settings and extension settings have separate restore actions.
 
-| Opzione re3 | Significato |
+| re3 option | Meaning |
 | --- | --- |
-| PS2 alpha test | Riproduce il trattamento delle trasparenze della PS2 tramite due passaggi di disegno. Riguarda bordi e sovrapposizioni di texture trasparenti; non seleziona contenuti beta. |
-| Island loading | Decide se tenere in memoria solo l'isola corrente, le collisioni delle altre isole, oppure anche gli edifici delle altre isole. Più memoria può ridurre le pause ai passaggi fra isole. |
-| Colour filter | Sceglie il trattamento finale dei colori, fra resa semplice, normale e variante mobile. |
-| Motion blur | Intensità delle scie e della sfocatura del filtro finale. |
-| Light cubes | Attiva una diversa resa delle luci luminose del mondo. |
-| Droplets | Gocce sullo schermo nello stile Xbox. |
-| Vehicle pipeline | Sceglie la tecnica con cui il motore disegna i veicoli, inclusa la variante Neo quando le risorse sono disponibili. |
-| Neo rim light / lightmaps / road gloss | Luce sui bordi dei modelli, mappe d'illuminazione e lucentezza delle strade. |
-| Free camera / vehicle camera height | Movimento della camera più libero e altezza della camera dei veicoli. |
-| Extended HUD / HUD position | Adattamento dell'HUD allo schermo e posizione nello stile PC o PS2. |
-| Smooth animations | Interpolazione delle animazioni fra gli aggiornamenti della simulazione. |
-| Cutscene borders | Bande nere dei filmati. |
+| PS2 alpha test | Reproduces PS2 transparency handling using two drawing passes. Affects transparent edges and overlaps; does not select beta content. |
+| Island loading | Keeps only the current island, other islands' collisions, or their buildings too. Higher memory use can reduce island transition pauses. |
+| Colour filter | Selects the final color treatment, including simple, normal and mobile variants. |
+| Motion blur | Controls trails and blur in the final filter. |
+| Light cubes | Enables an alternative rendering of bright world lights. |
+| Droplets | Xbox-style screen droplets. |
+| Vehicle pipeline | Selects vehicle rendering, including Neo when its assets are available. |
+| Neo rim light / lightmaps / road gloss | Model edge lighting, lightmaps and road gloss. |
+| Free camera / vehicle camera height | Freer camera movement and vehicle camera height. |
+| Extended HUD / HUD position | HUD screen adaptation and PC/PS2-style positioning. |
+| Smooth animations | Interpolates animations between simulation updates. |
+| Cutscene borders | Cutscene letterboxing. |
 
-**Info and credits** raccoglie le attribuzioni dei pacchetti e i ringraziamenti. Per i pacchetti senza un'attribuzione verificabile è indicato che l'autore è da confermare.
+**Info and credits** lists pack attributions and acknowledgments. Unverified authors are explicitly marked as such.
 
-- Beta Bobcat di Nikey Laykov, musicisti ripristinati da Voider Dev da risorse Rockstar Games e Beta Intro di Jordan15. [Beta Bobcat](https://libertycity.net/files/gta-3/150289-gta-3-beta-bobcat-normal-and-lowered.html) · [Street Musicians from Beta Version](https://libertycity.net/files/gta-3/222554-street-musicians-from-beta-version.html) · [Beta Intro](https://pl.libertycity.net/files/gta-3/170130-beta-intro.html)
-- Il readme della scultura attribuisce il lavoro al progetto di B_Smiles. Beta Timecycle è attribuito a Rockstar Games e Filipcreate nella scheda del pacchetto. [B_Smiles' Workshop](https://gtaforums.com/topic/892452-b_smiles-workshop/page/2/#comment-1070244611) · [Beta Timecycle](https://gamemodding.com/en/gta-3/others/65395-beta-timecycle.html)
+- Beta Bobcat by Nikey Laykov; street musicians restored by Voider Dev from Rockstar Games assets; Beta Intro by Jordan15. [Beta Bobcat](https://libertycity.net/files/gta-3/150289-gta-3-beta-bobcat-normal-and-lowered.html) · [Street Musicians from Beta Version](https://libertycity.net/files/gta-3/222554-street-musicians-from-beta-version.html) · [Beta Intro](https://pl.libertycity.net/files/gta-3/170130-beta-intro.html)
+- The sculpture readme attributes the work to B_Smiles' project. The Beta Timecycle listing credits Rockstar Games and Filipcreate. [B_Smiles' Workshop](https://gtaforums.com/topic/892452-b_smiles-workshop/page/2/#comment-1070244611) · [Beta Timecycle](https://gamemodding.com/en/gta-3/others/65395-beta-timecycle.html)
 
-## Contenuti
+## Contents
 
-- Tony usa `betatonyface.png`; entrambe le varianti di Eightball usano `betaeightballface.jpg` da `beta-assets/sources/betaeightandtony`. Aggiornate anche le rispettive teste dei filmati, conservando le altre texture.
-- Con Beta On e Claude Beta selezionato, anche `playerp` (Claude carcerario della prima missione) usa modello e texture di Claude beta. L'archivio della skin contiene entrambi gli slot; Beta Off conserva le risorse originali.
-- I due loghi GTA del menu usano `beta-assets/sources/gta3betalogo.png`, con trasparenza e proporzioni conservate.
-- Comando **Burp / dito medio**: premi **B** oppure **L3** (pressione della levetta sinistra) con Claude fermo, a piedi e disarmato. Riutilizza l'animazione `FUCKU` e il modello della mano del gioco; una pressione produce un gesto e occorre attendere che finisca per ripeterlo. L3 conserva il clacson in auto. Il comando non aggiunge suoni di rutto o nuove reazioni dei pedoni. I tasti sono fissi; B e L3 non sono rimappabili dal menu.
-- HUD in partita e icone delle armi da *PS2 Mod* di Daser, inclusi radar, pager e mirini.
-- Sei missioni di Darkel e i relativi cambiamenti a traffico e pedoni da *GTA 3 - Beta Cars in Action* di Maru89. La build usa l'auto blu della polizia e l'Enforcer del pacchetto, lo School Bus giallo nello slot 152, Hachura, Beamer, Panto, Luton, Dyablo e Buggys. Il pacchetto accredita X2X123 per lo School Bus, qwerty213 per Panto e Luton, Surya386 per Beamer e Hachura e il team GTA Beta Version Mod per polizia ed Enforcer.
-- Bobcat, Cheetah, Infernus e taxi beta dai pacchetti dedicati.
-- Novy e Xmags si aggiungono alle presenze originali delle zone: i gruppi supportano fino a sedici voci, senza eliminare gli otto inserimenti originali. Sono conservate anche le presenze aggiunte dal pacchetto Darkel.
-- Luton (133) e Mr. Wongs (154) sono riconosciuti separatamente dal motore. Gli ID di Darkel e `main.scm` restano invariati. Eliminata la sovrapposizione con gli ID inutilizzati dei radiocomandati di Vice City, che faceva interpretare Mr. Wongs come un RC Baron.
-- Busker gestiti da `src/extras/BetaBuskers.cpp`, come veri pedoni civili (`CCivilianPed`, modelli 85-88) con collisione, salute, danni e IA. Gli strumenti sono gia nelle mesh delle mani e del bacino originali di `musicians npcs`: non vengono creati oggetti per rappresentare i musicisti.
-- Band di 2-4 persone sullo stesso marciapiede, distanziate di 1,9 metri. Lo spawn e atomico: se non c'e spazio per almeno due, il sistema riprova. Sono esclusi i passaggi pedonali attraverso la strada, terreni irregolari, ostacoli e tutte le posizioni entro 70 metri dalle tre safehouse; sono protetti anche i garage dei rifugi registrati dal copione, con un margine di 45 metri. Il controllo si applica anche al comando manuale.
-- Armonica, tamburello, bonghi e sax usano cicli articolati nel motore AnimBlend, ricostruiti dalle pose del pacchetto SA e dalle gerarchie originali NPC. Non sono clip originali recuperate: i pacchetti non ne contengono. Il percussionista resta seduto con i bonghi fermi e le braccia alternate; le mani che contengono armonica e sax restano stabili. Il converter genera `data/re3buskers_pose.dat` e il relativo manifesto di qualita.
-- La traccia e quella fornita in `beta-assets/sources/GTA III BUSKERS MOD/Buskers song/buskers.mp3`. Il gruppo la riproduce in loop, con provenienza locale, volume pieno entro 12 metri e attenuazione graduale fino a 65 metri, volume legato agli effetti sonori e pausa durante menu, filmati e replay. Non sono fornite tracce separate per ogni strumento. Un'aggressione interrompe l'esecuzione e la musica: i pedoni riprendono l'IA civile e fuggono dall'aggressore, mentre danni, cadute e morte restano gestiti normalmente dal gioco.
-- Traffico iniziale a **3x**. Il cursore esistente in **Impostazioni → Display/video → Traffic density** resta regolabile da 0.2x a 3.4x e salva la scelta in `re3.ini`. L'aggiornamento imposta 3x una sola volta anche nelle installazioni esistenti (`[re3beta] TrafficVersion=1`); poi conserva le modifiche del giocatore. Il numero reale di veicoli dipende anche da zona, missioni, spazio e limiti delle pool.
-- Restauro della scultura a Newport con la relativa collisione.
-- Timecycle beta, filmati introduttivi e sette schermate promozionali di caricamento.
+- Tony uses `betatonyface.png`; both Eightball variants use `betaeightballface.jpg` from `beta-assets/sources/betaeightandtony`. Their cutscene heads are updated while retaining the other textures.
+- With Beta On and Claude Beta selected, `playerp` also uses Claude Beta's model and textures. The skin archive contains both slots; Beta Off retains the original assets.
+- Both menu GTA logos use `beta-assets/sources/gta3betalogo.png`, preserving transparency and aspect ratio.
+- **Burp / middle-finger gesture**: press **B** or **L3** while standing still, on foot and unarmed. It reuses the game's `FUCKU` animation and hand model. Each press triggers one gesture; wait for it to finish before repeating. L3 still operates the vehicle horn. No burp sounds or new pedestrian reactions are added. B and L3 are fixed bindings for this feature.
+- In-game HUD and weapon icons from Daser's *PS2 Mod*, including radar, pager and crosshairs.
+- Six Darkel missions and their traffic/pedestrian changes from Maru89's *GTA 3 - Beta Cars in Action*. The build uses the pack's blue Police and Enforcer, yellow School Bus in slot 152, Hachura, Beamer, Panto, Luton, Dyablo and Buggys. The pack credits X2X123 for School Bus, qwerty213 for Panto and Luton, Surya386 for Beamer and Hachura, and GTA Beta Version Mod Team for Police and Enforcer.
+- Beta Bobcat, Cheetah, Infernus and Taxi from their dedicated packs.
+- Novy and Xmags supplement the original zone populations: groups support sixteen entries without removing the eight original entries. Darkel's added entries are also retained.
+- Luton (133) and Mr. Wongs (154) are recognized separately. Darkel IDs and `main.scm` are unchanged. The overlap with Vice City's unused RC vehicle IDs, which caused Mr. Wongs to be treated as an RC Baron, is removed.
+- Buskers are managed by `src/extras/BetaBuskers.cpp` as actual civilian pedestrians (`CCivilianPed`, models 85–88), with collision, health, damage and AI. Instruments are already part of the original `musicians npcs` hand and pelvis meshes; separate objects do not represent the musicians.
+- Bands contain 2–4 people on one sidewalk, spaced 1.9 meters apart. Spawning is atomic: if fewer than two fit, it retries. Crosswalks, uneven ground, obstacles and locations within 70 meters of the three safehouses are excluded. Script-registered safehouse garages are protected with a 45-meter margin. Manual spawning uses the same checks.
+- Harmonica, tambourine, bongos and saxophone use articulated AnimBlend cycles reconstructed from the SA pack's poses and the original NPC hierarchies. These are not recovered original clips; the packs contain none. The percussionist sits with stationary bongos and alternating arms; hands holding harmonica and saxophone remain stable. The converter produces `data/re3buskers_pose.dat` and its quality manifest.
+- Music comes from `beta-assets/sources/GTA III BUSKERS MOD/Buskers song/buskers.mp3`. Each band loops this positional track at full volume within 12 meters, fading to silence at 65 meters. Volume follows effects settings; menus, cutscenes and replays pause it. No separate instrument stems are supplied. Attacks interrupt the performance and music: pedestrians resume civilian AI and flee, while normal damage, falling and death remain active.
+- The distributed initial preset now uses **3.4× traffic and pedestrians**, adjustable from 0.2× to 3.4×. The earlier traffic migration set 3× once for existing installations without `[re3beta] TrafficVersion=1`; later personal changes remain saved. Actual traffic also depends on zone, missions, space and pool limits.
+- Newport sculpture restoration with collision.
+- Beta timecycle, intro movies and seven promotional loading screens.
+- 26 additional DFF vehicle models; seven existing replacements are preserved. See [vehicle-pack.md](docs/vehicle-pack.md) for slots, material corrections and pack credits. No TXD or handling files were supplied.
 
-Per Darkel serve una nuova partita. I salvataggi di questa build su Windows sono in `userfiles-darkel` sotto la cartella dati selezionata. Le stringhe nuove del pacchetto appaiono in inglese. Il readme di Maru89 segnala possibili mancanze temporanee di strade ed edifici di Portland durante le missioni di Darkel.
+Darkel requires a new game. Windows saves for Beta On are under `userfiles-darkel` in the selected data folder. New pack strings are in English. Maru89's readme reports possible temporary missing Portland roads and buildings during Darkel missions.
 
-## Rigenerazione
+## Regeneration
 
-Dalla cartella `re3beta`, installa prima la build, poi applica le risorse locali. Lo script delle risorse richiede Python con Pillow e NumPy (`py -3 -m pip install Pillow numpy`).
+For the maintainer workflow, install the build and then apply local source assets from the repository root. Asset preparation requires Python with Pillow and NumPy (`py -3 -m pip install Pillow numpy`).
 
 ```powershell
 cmake --build build/re3beta --config Release --parallel 4
@@ -73,42 +74,52 @@ cmake --install build/re3beta --config Release --prefix artifacts/re3beta-win64-
 py -3 utils/prepare_beta_assets.py "beta-assets/sources" ../gta3pcdata artifacts/re3beta-win64-selettore
 ```
 
-## Menu e comandi aggiornati
+The additional vehicle models are read from the bundled assets listed as additions in `beta-assets/vehicle-pack.json`, so regeneration retains them without needing the original external DFF folder. `utils/import_beta_vehicles.py` is the initial import tool and refuses to replace archive members already present.
 
-F5 apre e chiude il menu CLEO. Numpad 8/2 spostano la selezione, 5 conferma, 4/6 diminuiscono/aumentano i valori. Backspace torna alla pagina precedente. I numeri della fila superiore non attivano le voci.
+## Updated menu and controls
 
-Caps Lock e il comando guarda indietro del controller (R3) a piedi mantengono Claude in idle senza ruotare corpo o testa e gira solo la visuale. Lo spawner mantiene il veicolo davanti al giocatore anche su tetti o dove manca terreno nel punto di destinazione.
+F5 opens/closes the integrated CLEO-style menu. Numpad 8/2 moves, 5 confirms, 4/6 decreases/increases values. Backspace returns to the previous page. Top-row numbers do not activate entries.
 
-**F5 → Pedestrians → Spawn buskers** crea una band di 2-4 NPC sul marciapiede libero piu vicino fuori dalle aree delle safehouse (ricerca fino a 160 metri). Conferma con numpad 5. Il messaggio indica il numero effettivamente creato; non serve una nuova partita.
+Caps Lock and the controller look-behind action (R3) on foot keep Claude idle without rotating his body or head; only the view turns. The vehicle spawner keeps vehicles in front of the player on roofs and where the destination has no ground.
 
-La comparsa automatica cerca gruppi a 20-95 metri. Il gruppo viene rimosso quando il giocatore e lontano e non lo vede piu; dopo un'aggressione non ricompare immediatamente nello stesso punto. I pedoni ambientali non vengono salvati. La pulizia e lo streaming generici non cancellano le istanze mentre il sistema le gestisce.
+**F5 → Pedestrians → Spawn buskers** creates a band of 2–4 NPCs on the nearest clear sidewalk outside safehouse areas, searching up to 160 meters. Confirm with numpad 5. The message reports the actual number created; no new game is required.
 
-Diagnostica ordinaria in `buskers.log`, nella cartella dati selezionata. La vecchia modalita `-buskertest` per gli oggetti statici e stata rimossa: non rappresentava i nuovi NPC animati. Nessun test in gioco e stato eseguito per questo aggiornamento.
+Automatic spawning searches at 20–95 meters. Bands are removed when distant and out of sight; after an attack, the same location does not immediately repopulate. Ambient pedestrians are not saved. Generic cleanup and streaming do not delete instances while the busker system manages them.
 
-## Logo in partita
+Normal diagnostics go to `buskers.log` in the selected data folder. The old static-object `-buskertest` mode was removed because it did not represent the animated NPC implementation. No in-game testing has been performed for the current vehicle update; FulGerNet will perform those checks.
 
-In **Impostazioni → III Beta Options → On screen logo**, On mostra `beta-assets/sources/re3beta.png` in piccolo, in basso a sinistra sotto la mappa, con trasparenza e proporzioni originali, anche quando l'HUD normale è nascosto. Off lo nasconde. La modifica è immediata e viene salvata in `re3betamod.ini`, sezione `[Beta]`, chiave `OnScreenLogo=1/0`; il valore iniziale è Off. Funziona anche con la selezione separata re3 Beta su Off. Il menu III Beta usa etichette a sinistra e valori a destra per evitare sovrapposizioni.
+## In-game logo
 
-Le pressioni brevi di F5 e dei tasti numpad del menu CLEO sono conservate fino al successivo aggiornamento logico, senza ripetere le azioni mentre il tasto resta premuto.
+**Settings → III Beta Options → On screen logo** displays `beta-assets/sources/re3beta.png` below the map at the bottom left, preserving transparency and proportions even with the ordinary HUD hidden. Off hides it. Changes are immediate and saved to `[Beta] OnScreenLogo=1/0` in `re3betamod.ini`. The default is now On, matching FulGerNet's current setting. It also works with re3 Beta Off. Labels appear on the left and values on the right to avoid overlap.
 
-## Cursore delle III Beta Options
+Short F5 and numpad presses are retained until the next logical update, without repeating while held.
 
-Il controllo del mouse ora ignora le righe informative (`MENUACTION_LABEL`), come fa il disegno delle opzioni: la riga invisibile del promemoria sul riavvio non sposta piu la selezione rispetto al cursore.
+## III Beta Options cursor
 
-Le animazioni dei busker escludono i normali idle e i movimenti automatici della testa durante la performance. I colpi delle percussioni sollevano le mani rispetto alla posa di contatto, con fasi alternate; le mani degli strumenti a fiato restano ferme. Tab conserva le normali funzioni senza attivare la visuale posteriore aggiunta.
+Mouse navigation ignores informational `MENUACTION_LABEL` rows, matching option rendering. The invisible restart reminder no longer offsets selection relative to the cursor.
 
-## Audio ripristinato, HUD e musicisti
+Busker performances suppress normal idle animations and automatic head movements. Percussion strokes lift the hands above their contact poses with alternating phases; wind instrument hands stay still. Tab retains normal behavior without triggering the added rear view.
 
-Integrato localmente **GTA 3 Audio Restoration** di **VillageIdiot**: `a3_ss.wav`, `c1_tex.wav`, `class.wav` e `police.wav`, senza ricampionamento. Include i dialoghi PS2 di Asuka e Catalina, il brano ripristinato su Double Clef FM e la variante PS2 della radio della polizia. Il sottotitolo inglese `CAT2_D` viene unito ai testi della mod; i testi Darkel, i menu e le altre traduzioni vengono conservati. Il resolver audio dà precedenza ai WAV del pacchetto anche quando la tabella PC indica un MP3 e usa gli stessi percorsi per calcolare la durata degli stream. Con Beta Off torna ai dati esterni originali. Credito nel menu e in `CREDITS.md`; fonte e readme in `beta-assets/credits/cut audio to restore/`.
+## Restored audio, HUD and musicians
 
-Il contatore dei soldi usa rosso scuro `(180, 32, 32)` con Beta On; Beta Off conserva il colore PC.
+**VillageIdiot's GTA 3 Audio Restoration** integrates `a3_ss.wav`, `c1_tex.wav`, `class.wav` and `police.wav` without resampling. These include PS2 Asuka/Catalina dialogue, the restored Double Clef FM track and PS2 police radio. English subtitle `CAT2_D` is merged into the mod text, preserving Darkel strings, menus and other translations. The audio resolver prioritizes packaged WAVs even where the PC table specifies MP3 and uses the same paths for stream duration. Beta Off uses original external data. Credits appear in-game and in `CREDITS.md`; source notices are under `beta-assets/credits/cut audio to restore/`.
 
-Lo spawn automatico e quello manuale richiedono ora una parete reale dietro ciascun musicista, verificata a due altezze, e spazio libero per 2,2 metri davanti. La normale della parete determina l'orientamento; il gruppo deve guardare verso il percorso stradale più vicino. Le pareti devono essere a portata del marciapiede e non valgono auto parcheggiate, pedoni o piccoli oggetti. Se non c'è spazio per almeno due musicisti davanti allo stesso muro, la ricerca riprova senza creare una band parziale. Le esclusioni delle safehouse restano attive. `buskers.log` riporta posizione e direzione del gruppo.
+The money counter uses dark red `(180, 32, 32)` with Beta On; Beta Off retains the PC color.
 
-L'ordine dei frame nei DFF dei busker viene adattato a quello dei pedoni originali: re3 clona le associazioni delle animazioni civili per indice di visita, e il diverso ordine assegnava movimenti alle articolazioni sbagliate durante camminata e fuga. I frame riflessi vengono convertiti in basi destre, trasferendo la riflessione nei vertici e nelle normali delle mesh senza cambiare la forma visibile a riposo: le quaternion del motore non possono rappresentare una riflessione. La ricostruzione delle gambe evita inoltre le ambiguità delle UV identiche: posa nativa per i musicisti in piedi, cosce aperte e ginocchia rilassate per il percussionista. I due bonghi originali sono componenti della mesh `Smid` e restano fra le gambe, sotto le mani. Le performance usano un ciclo da 0,8 secondi e colpi delle percussioni più ampi e alternati; restano animazioni ricostruite dai riferimenti disponibili.
+Automatic and manual busker spawning require a real wall behind every musician, checked at two heights, with 2.2 meters of clear space in front. The wall normal sets orientation; the band must face the nearest street path. Walls must be within sidewalk reach; parked cars, pedestrians and small objects do not qualify. If fewer than two musicians fit in front of the same wall, the search retries without spawning a partial band. Safehouse exclusions remain active. `buskers.log` records band position and orientation.
 
-La posa del percussionista recupera ora la flessione delle gambe dal riferimento seduto della mod SA: ginocchia sollevate, tibie rivolte verso terra e piedi vicini al corpo. Le UV della gamba destra nel riferimento sono diverse; la flessione viene ricostruita dalla sinistra nelle coordinate anatomiche del rig. Eliminata la precedente posa con gambe distese in avanti. Gli altri tre musicisti restano invariati.
+Busker DFF frame order is adapted to original pedestrians: re3 clones civilian animation associations by traversal index, so a different order assigned movements to incorrect joints during walking and fleeing. Reflected frames are converted to right-handed bases, transferring reflection into mesh vertices and normals without changing the visible rest pose; engine quaternions cannot represent reflections. Leg reconstruction avoids ambiguous identical UVs: native standing poses for standing musicians, open thighs and relaxed knees for the percussionist. Both original bongos remain in the `Smid` mesh between the legs, below the hands. Performances use a 0.8-second cycle and wider alternating percussion strokes; these remain reconstructed animations.
 
-## Nomi beta e menu aggiornati
+The percussionist's leg bend is recovered from the SA mod's seated reference: raised knees, downward shins and feet near the body. Right-leg UVs differ in the reference; its bend is reconstructed from the left leg in the rig's anatomical coordinates. The former legs-stretched-forward pose is removed. The other three musicians are unchanged.
 
-Con Beta On, i nomi dei veicoli della lista beta sono applicati alle chiavi GXT in tutte le lingue, compresi i nomi visualizzati entrando nei veicoli. Per i nomi alternativi sono usati Cop Car, Hum Vee, Ice Creamer, PHUQ-2 e U-Jerk Truck. Beta Off conserva i nomi retail. Rimossa la riga invisibile RB_RST dalle III Beta Options, che veniva selezionata dal controller tra re3 Beta e On screen logo. Il vecchio logo re3betaedition.png è stato eliminato; gta3betalogo.png è ora il logo del menu e re3beta.png il logo sotto il radar.
+## Beta names and updated menus
+
+With Beta On, beta vehicle names are applied to GXT keys in every language, including vehicle entry labels. Alternate names include Cop Car, Hum Vee, Ice Creamer, PHUQ-2 and U-Jerk Truck. Beta Off retains retail names. The invisible RB_RST row, previously selectable by controller between re3 Beta and On screen logo, is removed. The old `re3betaedition.png` logo is removed; `gta3betalogo.png` is the menu logo and `re3beta.png` appears below the radar.
+
+## Initial preferences
+
+`gamefiles/re3-defaults.ini` captures the current development setup without a personal game path or saves. On first load without a readable `re3.ini`, the engine loads this distributed preset; subsequent preference writes still target the user's `re3.ini`. On Windows the preset is resolved next to the executable regardless of the selected data directory, including Beta Off. Existing preference files take precedence. Controller bindings are included. Restore-menu actions keep their existing engine defaults.
+
+## Native first-person view and ambient passengers
+
+See [native-mods.md](docs/native-mods.md) for FirstPersonIII (GeniusZ) and III Passengers (Fire_Head), controls, source acknowledgments and adaptation limits. Both are implemented in the engine; their original 32-bit ASIs are not loaded. The first-person animation assets are included in the bundle. Select first person with the normal camera-change binding (controller Back). FOV and head bob settings are under III Beta Options → First person view. Ambient passengers are generated with Beta On.

@@ -2,6 +2,7 @@
 """Assemble the main re3beta build's overlay from the supplied local mods."""
 
 import argparse
+import json
 from io import BytesIO
 from pathlib import Path
 import re
@@ -64,6 +65,23 @@ RE3BETA_TEXT = {
     "RB_C16": "Cleo Cheat Menu - Birds",
     "RB_C17": "GTA III BUSKERS MOD for SA (poses and music) - Author unverified",
     "RB_C18": "GTA 3 Audio Restoration - VillageIdiot",
+    "RB_V00": "Vehicles.dff Files - beta vehicle pack",
+    "RB_V01": "darthvader20011 - texture editing",
+    "RB_V02": "Jeansowaty - texture editing, model provider",
+    "RB_V03": "Aztecas_5 - modelling",
+    "RB_V04": "CasualSergiu - texturing",
+    "RB_V05": "ToyGT_one - for video",
+    "RB_V06": "GeneralSteve93 - Hum Vee handling edit",
+    "RB_V07": "TheN00ster - texturing",
+    "RB_V08": "Son Of Big Boss - modelling",
+    "RB_FP": "First person view",
+    "RB_FPON": "First person",
+    "RB_FOV": "Field of view",
+    "RB_FPB": "Head bob",
+    "RB_FPC0": "The First Person View for III - GeniusZ",
+    "RB_FPC1": "kenking - GTA III research; Shagg_E - animations",
+    "RB_FPC2": "ilufir - logo; DK and others - Plugin SDK",
+    "RB_PASC": "III Passengers - Fire_Head",
     "RB_THX": "Special thanks to",
     "RB_T01": "Everyone who believes in this project and helps make it real.",
     "RB_T02": "re3beta was created with help from ChatGPT.",
@@ -348,6 +366,11 @@ def prepare_cut_audio(packs, output):
 
 
 def prepare(packs, base, output):
+    # Native FirstPersonIII assets are distributed with the bundle, rather than
+    # requiring an ASI loader or the original external download folder.
+    bundled = Path(__file__).resolve().parents[1] / "beta-assets/files"
+    for relative in ("anim/fps.ifp", "fp_weapons.dat"):
+        write(output, relative, (bundled / relative).read_bytes())
     cut_audio_text = prepare_cut_audio(packs, output)
     prepare_logos(packs, base, output)
     prepare_on_screen_logo(packs, output)
@@ -395,6 +418,33 @@ def prepare(packs, base, output):
         image = image.resize((128, 128), Image.Resampling.LANCZOS)
         for name in dictionaries:
             models[name] = replace_native_texture(base, name, texture, image)
+    # Keep the DFF-only additions available when maintainers regenerate assets.
+    bundle = Path(__file__).resolve().parents[1] / "beta-assets"
+    vehicle_report = bundle / "vehicle-pack.json"
+    if vehicle_report.exists():
+        import gzip
+        from beta_bundle import original, restore, digest
+        entries = {entry["path"]: entry for entry in json.loads(
+            (bundle / "manifest.json").read_text(encoding="utf-8"))["files"]}
+        for entry in json.loads(vehicle_report.read_text(encoding="utf-8")):
+            if entry["status"] == "added":
+                name = entry["target"]
+                if name in models:
+                    raise ValueError(f"Vehicle pack would replace an existing model: {name}")
+                models[name] = (bundle / "files/archive-members/beta" / name).read_bytes()
+                # Restore dictionaries extended with exact-name textures from
+                # existing mod assets; retain the user's original base textures.
+                txd = str(Path(name).with_suffix(".txd"))
+                texture = entries.get("archive-members/beta/" + txd)
+                if texture:
+                    source = original(base, texture["base"])
+                    if digest(source) != texture["base_sha256"]:
+                        raise ValueError(f"Unexpected original vehicle dictionary: {txd}")
+                    patch = json.loads(gzip.decompress((bundle / texture["asset"]).read_bytes()))
+                    data = restore(source, patch["operations"])
+                    if digest(data) != texture["sha256"]:
+                        raise ValueError(f"Invalid vehicle texture patch: {txd}")
+                    models[txd] = data
     write_models(output, "beta", models)
     alpha = packs / "alphaclaude"
     write_models(output, "alpha", {

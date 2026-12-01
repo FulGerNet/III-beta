@@ -92,6 +92,7 @@ public:
 		MODE_FIGHT_CAM_RUNABOUT,
 		MODE_EDITOR,
 		MODE_HELICANNON_1STPERSON, // vice city leftover
+		MODE_BETA_FIRSTPERSON,
 	};
 
 	bool    bBelowMinDist; //used for follow ped mode

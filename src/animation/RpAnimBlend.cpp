@@ -66,7 +66,7 @@ RpAnimBlendGetNextAssociation(CAnimBlendAssociation *assoc, uint32 mask)
 	CAnimBlendLink *link;
 	for(link = assoc->link.next; link; link = link->next){
 		assoc = CAnimBlendAssociation::FromLink(link);
-		if(assoc->flags & mask)
+		if((assoc->flags & mask) && !(assoc->flags & ASSOC_FIRSTPERSON))
 			return assoc;
 	}
 	return nil;
@@ -277,7 +277,7 @@ RpAnimBlendClumpGetMainPartialAssociation(RpClump *clump)
 	for(CAnimBlendLink *link = clumpData->link.next; link; link = link->next){
 		CAnimBlendAssociation *assoc = CAnimBlendAssociation::FromLink(link);
 
-		if(!assoc->IsPartial())
+		if(!assoc->IsPartial() || (assoc->flags & ASSOC_FIRSTPERSON))
 			continue;
 
 		if(assoc->blendAmount > mainBlend){
@@ -322,7 +322,7 @@ RpAnimBlendClumpGetMainPartialAssociation_N(RpClump *clump, int n)
 	for(CAnimBlendLink *link = clumpData->link.next; link; link = link->next){
 		CAnimBlendAssociation *assoc = CAnimBlendAssociation::FromLink(link);
 
-		if(!assoc->IsPartial())
+		if(!assoc->IsPartial() || (assoc->flags & ASSOC_FIRSTPERSON))
 			continue;
 
 		if(i == n)
@@ -341,7 +341,7 @@ RpAnimBlendClumpGetFirstAssociation(RpClump *clump, uint32 mask)
 
 	for(CAnimBlendLink *link = clumpData->link.next; link; link = link->next){
 		CAnimBlendAssociation *assoc = CAnimBlendAssociation::FromLink(link);
-		if(assoc->flags & mask)
+		if((assoc->flags & mask) && !(assoc->flags & ASSOC_FIRSTPERSON))
 			return assoc;
 	}
 	return nil;

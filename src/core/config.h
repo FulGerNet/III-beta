@@ -47,8 +47,8 @@ enum Config {
 	NUMAUDIOSCRIPTOBJECTS = 256,
 	NUMCUTSCENEOBJECTS = 50,
 
-	NUMANIMBLOCKS = 2,
-	NUMANIMATIONS = 250,
+	NUMANIMBLOCKS = 3, // ped, first-person weapon poses, current cutscene
+	NUMANIMATIONS = 400,
 
 	NUMTEMPOBJECTS = 30,
 

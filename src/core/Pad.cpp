@@ -1246,7 +1246,7 @@ static bool burpJoystickPressed[2];
 bool CPad::BurpJustDown()
 {
 	return !ArePlayerControlsDisabled() &&
-		(GetCharJustDown('B') || burpJoystickPressed[this == GetPad(1) ? 1 : 0]);
+		((GetCharJustDown('B') && !GetLeftAlt() && !GetRightAlt()) || burpJoystickPressed[this == GetPad(1) ? 1 : 0]);
 }
 
 void CPad::Update(int16 pad)

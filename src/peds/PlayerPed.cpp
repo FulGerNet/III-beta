@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaFirstPerson.h"
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 #include "Re3Paths.h"
 #endif
@@ -963,7 +964,7 @@ CPlayerPed::ProcessAnimGroups(void)
 
 #ifdef PC_PLAYER_CONTROLS
 	if ((m_fWalkAngle <= -DEGTORAD(50.0f) || m_fWalkAngle >= DEGTORAD(50.0f))
-		&& TheCamera.Cams[TheCamera.ActiveCam].Using3rdPersonMouseCam()
+		&& (BetaFirstPersonActive() || TheCamera.Cams[TheCamera.ActiveCam].Using3rdPersonMouseCam())
 		&& CanStrafeOrMouseControl()) {
 
 		if (m_fWalkAngle >= -DEGTORAD(130.0f) && m_fWalkAngle <= DEGTORAD(130.0f)) {
@@ -1420,11 +1421,11 @@ CPlayerPed::ProcessControl(void)
 				break;
 			}
 			if (!RpAnimBlendClumpGetFirstAssociation(GetClump(), ASSOC_BLOCK)) {
-				if (TheCamera.Cams[0].Using3rdPersonMouseCam()
+				if (BetaFirstPersonActive() || (TheCamera.Cams[0].Using3rdPersonMouseCam()
 #ifdef FREE_CAM
 					&& !CCamera::bFreeCam
 #endif
-					) {
+					)) {
 					if (padUsed)
 						PlayerControl1stPersonRunAround(padUsed);
 

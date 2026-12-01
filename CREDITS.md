@@ -1,53 +1,83 @@
-# Crediti di III Beta
+# III Beta credits
 
-III Beta è curato da **FulGerNet**. L'integrazione riunisce contributi di autori diversi: il loro lavoro resta attribuito ai rispettivi creatori. Le attribuzioni seguenti provengono dai readme locali, dalle note di integrazione e dalle stringhe dei crediti in `utils/prepare_beta_assets.py`. Dove manca una conferma viene dichiarato esplicitamente.
+III Beta is maintained by **FulGerNet**. The integration combines contributions from several authors; their work remains credited to its respective creators. The attributions below come from local readmes, integration notes and credit strings in `utils/prepare_beta_assets.py`. Unverified attributions are explicitly identified.
 
-## Motore e progetto di origine
+## Engine and upstream project
 
-- **Rockstar Games e i team originali di GTA III** — gioco, mondo, personaggi e risorse originali.
-- **Team re3 e collaboratori** — reverse engineering e motore: fra gli autori ricordati dalla documentazione originale, aap, Fire_Head, shfil, erorcun, Nick007J e Serge. Per la storia completa si conserva il [README originale](docs/upstream/README.re3.md) e la cronologia Git.
-- **Hezkore e collaboratori di [hez-gta-re3](https://github.com/Hezkore/hez-gta-re3)** — fork di partenza e miglioramenti del motore.
-- **aap e collaboratori di [librw](https://github.com/aap/librw)** — implementazione del rendering.
-- **Autori delle dipendenze in `vendor/`** — librerie audio, video e supporto; conservare i rispettivi avvisi e file di licenza.
+- **Rockstar Games and the original GTA III teams** — original game, world, characters and assets.
+- **The re3 team and contributors** — reverse engineering and engine development, including aap, Fire_Head, shfil, erorcun, Nick007J and Serge as listed in the original documentation. See the preserved [original README](docs/upstream/README.re3.md) and Git history for the complete history.
+- **Hezkore and contributors to [hez-gta-re3](https://github.com/Hezkore/hez-gta-re3)** — starting fork and engine improvements.
+- **aap and contributors to [librw](https://github.com/aap/librw)** — rendering implementation.
+- **Authors of dependencies under `vendor/`** — audio, video and support libraries; retain their respective notices and license files.
 
-## Mod integrate o usate come riferimento
+## Integrated mods and references
 
-| Mod / contenuto | Autori e contributi | Fonte dell'attribuzione |
+| Mod / content | Authors and contributions | Attribution source |
 | --- | --- | --- |
-| GTA 3 - Beta Cars in Action | **Maru89**: missioni Darkel e pacchetto di integrazione | `GTA3 Beta Cars and missions/readme.txt` |
-| Panto e Luton | **qwerty213** | Crediti del pacchetto Maru89 |
-| Beamer e Hachura | **Surya386** | Crediti del pacchetto Maru89 |
-| School Bus | **X2X123** | Crediti del pacchetto Maru89 |
-| Beta Police ed Enforcer | **GTA Beta Version Mod team** | Crediti del pacchetto Maru89 |
-| Aiuto con gli script Sanny Builder del pacchetto Darkel | **ZAZ** | Ringraziamenti del pacchetto Maru89 |
-| PS2 Mod: HUD, radar, pager, mirini e icone armi | **Daser** | Pacchetto locale e crediti integrati; non viene usata l'intera mod |
-| GTA 3 Audio Restoration: dialoghi di Asuka e Catalina, Double Clef FM e radio della polizia PS2 | **VillageIdiot** (account **ViIIageldiot**); audio originale **Rockstar Games** | [Pagina dell'autore](https://www.nexusmods.com/gta3/mods/233), pacchetto locale `cut audio to restore/GTA3` |
-| Beta Bobcat | **Nikey Laykov** | [Pagina del pacchetto](https://libertycity.net/files/gta-3/150289-gta-3-beta-bobcat-normal-and-lowered.html), già citata nelle note di integrazione |
-| Beta Taxi | **v5 voltage, SanAndreasFan1992, Nikey Laykov** | Crediti integrati nello script delle risorse |
-| Beta Cheetah | **Autore da confermare** | Pacchetto locale `beta cetaah car` |
-| Texture del poliziotto beta | **Autore da confermare** | `beta policeman texture/Beta-GTAIII-Characters-COP2Texture.webp`; integrata tramite patch del TXD originale |
-| Beta Infernus | **Autore da confermare** | Pacchetto locale `beta infernus car` |
-| Bug / maggiolino | **Autore della ricostruzione da confermare**; modello basato su *Hurby* di **boesher gta freaks** (2002) | `beta maggiolino/BUG/Readme.txt`; l'autore del modello di base non è presentato come autore del pacchetto |
-| Face of Liberty: scultura di Newport | **B_Smiles** | Readme locale e [B_Smiles' Workshop](https://gtaforums.com/topic/892452-b_smiles-workshop/page/2/#comment-1070244611) |
-| Street Musicians from Beta Version | **Rockstar Games**, risorse originali; **Voider Dev**, ripristino | [Pagina del pacchetto](https://libertycity.net/files/gta-3/222554-street-musicians-from-beta-version.html), già citata nelle note |
-| GTA III BUSKERS MOD per San Andreas: riferimento per pose e traccia musicale | **Autore del pacchetto da confermare**; autore e diritti della traccia non verificati separatamente | Pacchetto locale, incluso `Buskers song/buskers.mp3` |
-| Beta Timecycle | **Rockstar Games, Filipcreate** | [Pagina del pacchetto](https://gamemodding.com/en/gta-3/others/65395-beta-timecycle.html), già citata nelle note |
-| Beta Intro | **Jordan15** | [Pagina del pacchetto](https://pl.libertycity.net/files/gta-3/170130-beta-intro.html), già citata nelle note |
-| Promotion Loading Screens | **Autore da confermare** | Pacchetto locale `beta loading screens` |
-| Claude Alpha | **Autore da confermare** | Pacchetto locale `alphaclaude` |
-| Claude Beta | **Autore del modello fornito da confermare** | Pacchetto locale `claudebetatofix`; adattamento del rig al motore e sostituzione di player/playerp nell'integrazione |
-| Volti beta di Tony ed Eightball | **Attribuzione da confermare** | Texture fornite in `betaeightandtony`; integrate anche nelle teste dei filmati |
-| Cleo Cheat Menu | **Birds** | Crediti integrati e pacchetto locale `cleo`; le funzioni sono adattate al codice di re3 |
-| Logo III Beta / `gta3betalogo.png` e logo in partita | **Attribuzione grafica da confermare** | Immagini fornite con i materiali locali del progetto |
+| GTA 3 - Beta Cars in Action | **Maru89**: Darkel missions and integration pack | `GTA3 Beta Cars and missions/readme.txt` |
+| Panto and Luton | **qwerty213** | Maru89 pack credits |
+| Beamer and Hachura | **Surya386** | Maru89 pack credits |
+| School Bus | **X2X123** | Maru89 pack credits |
+| Beta Police and Enforcer | **GTA Beta Version Mod team** | Maru89 pack credits |
+| Sanny Builder scripting help for the Darkel pack | **ZAZ** | Maru89 acknowledgments |
+| PS2 Mod: HUD, radar, pager, crosshairs and weapon icons | **Daser** | Local pack and integrated credits; the entire mod is not used |
+| GTA 3 Audio Restoration: Asuka/Catalina dialogue, Double Clef FM and PS2 police radio | **VillageIdiot** (account **ViIIageldiot**); original audio by **Rockstar Games** | [Author page](https://www.nexusmods.com/gta3/mods/233), local `cut audio to restore/GTA3` pack |
+| Beta Bobcat | **Nikey Laykov** | [Pack page](https://libertycity.net/files/gta-3/150289-gta-3-beta-bobcat-normal-and-lowered.html), already cited in integration notes |
+| Beta Taxi | **v5 voltage, SanAndreasFan1992, Nikey Laykov** | Integrated asset-script credits |
+| Beta Cheetah | **Author unverified** | Local `beta cetaah car` pack |
+| Beta police officer texture | **Author unverified** | `beta policeman texture/Beta-GTAIII-Characters-COP2Texture.webp`, integrated through a patch to the original TXD |
+| Beta Infernus | **Author unverified** | Local `beta infernus car` pack |
+| Bug / Beetle | **Reconstruction author unverified**; based on *Hurby* by **boesher gta freaks** (2002) | `beta maggiolino/BUG/Readme.txt`; the base model's author is not presented as the pack author |
+| Face of Liberty: Newport sculpture | **B_Smiles** | Local readme and [B_Smiles' Workshop](https://gtaforums.com/topic/892452-b_smiles-workshop/page/2/#comment-1070244611) |
+| Street Musicians from Beta Version | **Rockstar Games**, original assets; **Voider Dev**, restoration | [Pack page](https://libertycity.net/files/gta-3/222554-street-musicians-from-beta-version.html), already cited in the notes |
+| GTA III BUSKERS MOD for San Andreas: pose and music reference | **Pack author unverified**; track authorship and rights not separately verified | Local pack, including `Buskers song/buskers.mp3` |
+| Beta Timecycle | **Rockstar Games, Filipcreate** | [Pack page](https://gamemodding.com/en/gta-3/others/65395-beta-timecycle.html), already cited in the notes |
+| Beta Intro | **Jordan15** | [Pack page](https://pl.libertycity.net/files/gta-3/170130-beta-intro.html), already cited in the notes |
+| Promotion Loading Screens | **Author unverified** | Local `beta loading screens` pack |
+| Claude Alpha | **Author unverified** | Local `alphaclaude` pack |
+| Claude Beta | **Supplied model author unverified** | Local `claudebetatofix` pack; rig adaptation and player/playerp integration |
+| Beta Tony and Eightball faces | **Attribution unverified** | Supplied `betaeightandtony` textures, also integrated into cutscene heads |
+| Cleo Cheat Menu | **Birds** | Integrated credits and local `cleo` pack; functions adapted to re3 source |
+| III Beta logo / `gta3betalogo.png` and in-game logo | **Artwork attribution unverified** | Images supplied with local project materials |
 
-Gli altri contenuti del pacchetto Darkel, inclusi Dyablo, Buggys, Novy e Xmags, sono accreditati al pacchetto come insieme: il suo readme non fornisce un'attribuzione individuale per ciascuno di essi. La presenza di un file nella raccolta locale non implica che sia integrato: l'elenco riguarda le risorse usate dallo script e documentate nelle note.
+Other Darkel pack content, including Dyablo, Buggys, Novy and Xmags, is credited to the pack as a whole: its readme does not identify an individual author for each asset. Presence in the local collection does not imply integration; this list covers assets used by the preparation script and documented in the notes.
 
-## Adattamenti di III Beta
+## Additional Vehicles.dff Files pack
 
-L'integrazione comprende il selettore della cartella dati, la modalità Beta On/Off, le opzioni dedicate, la separazione dei salvataggi, l'adattamento dei pacchetti al motore e il sistema dei musicisti civili animati. Le animazioni dei musicisti sono ricostruzioni a partire dai riferimenti disponibili, non animazioni ufficiali recuperate. Sviluppo assistito da **ChatGPT**.
+Credits supplied by FulGerNet for the additional beta vehicle pack:
 
-Grazie a tutte le persone che credono nel progetto, lo provano e contribuiscono con segnalazioni e correzioni.
+| Contributor | Role |
+| --- | --- |
+| **darthvader20011** | Texture editing |
+| **Jeansowaty** | Texture editing, model provider |
+| **Aztecas_5** | Modelling |
+| **CasualSergiu** | Texturing |
+| **ToyGT_one** | For video |
+| **GeneralSteve93** | Hum Vee handling edit |
+| **TheN00ster** | Texturing |
+| **Son Of Big Boss** | Modelling |
 
-## Conservazione delle attribuzioni
+The supplied folder contains only DFF models. Its texture-editing and handling credits are retained as supplied; no matching TXD dictionaries or handling file were supplied. No Hum Vee handling edit is applied by this integration. Exact-name textures already present in the previously credited mod assets are reused where available, without replacing existing vehicle dictionaries. The models are intentionally DFF-only; historical texture-name references do not imply missing required assets. Glass and Cabbie lighting corrections are recorded in [the vehicle integration notes](docs/vehicle-pack.md). Original Rockstar assets remain credited above. The existing seven replacements keep their original pack attributions.
 
-Il readme di Maru89 dichiara che i modelli del suo pacchetto sono usati con permesso; questa dichiarazione riguarda quel pacchetto e non costituisce un nuovo permesso generale per III Beta. Conservare i readme e le condizioni degli autori quando si prepara una distribuzione. Per correggere o completare un credito, aprire una [segnalazione](https://github.com/FulGerNet/III-beta/issues) indicando la fonte originale.
+The supplied notice is preserved in `beta-assets/credits/Vehicles.dff Files/README.txt`. All eight contributors and roles also appear in the in-game credits.
+
+## FirstPersonIII and III Passengers
+
+- **GeniusZ** (GitHub **GenisZ**) — *The First Person View for III*, original camera concept/source and supplied animation/configuration pack. [Source](https://github.com/GenisZ/FirstPerssonIII). Native camera and animation adaptation in III Beta.
+- **kenking** — GTA III reverse engineering, credited by the FirstPersonIII readme.
+- **Shagg_E** — animation framework and demo animations, credited by the FirstPersonIII readme.
+- **ilufir** — logo design, credited by the FirstPersonIII readme.
+- **DK and other Plugin SDK contributors** — Plugin SDK, credited by the FirstPersonIII readme.
+- **Fire_Head** — *III Passengers / IIIPassengers*. Native ambient-passenger adaptation inspired by the supplied plugin; no claim that its exact internal logic was recovered. [Pack listing](https://libertycity.net/files/gta-3/114854-iiipassengers.html).
+
+Original FirstPersonIII readmes and integration notices are preserved under `beta-assets/credits/FirstPersonIII/`; III Passengers attribution is under `beta-assets/credits/IIIPassengers/`. See [native integration notes](docs/native-mods.md) for scope and differences. The original ASIs are archived locally, excluded from Git and not loaded by the x64 engine.
+
+## III Beta adaptations
+
+The integration includes the data-folder selector, Beta On/Off mode, dedicated options, separate saves, engine adaptations and the animated civilian busker system. Musician animations are reconstructions from available references, not recovered official animations. Development was assisted by **ChatGPT**.
+
+Thanks to everyone who believes in the project, tests it and contributes reports and fixes.
+
+## Preserving attribution
+
+Maru89's readme states that its pack's models are used with permission; that statement applies to that pack and does not provide a new general permission for III Beta. Preserve authors' readmes and terms when preparing a distribution. To correct or complete an attribution, open an [issue](https://github.com/FulGerNet/III-beta/issues) with the original source.

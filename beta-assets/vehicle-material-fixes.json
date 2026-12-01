@@ -1,0 +1,236 @@
+[
+  {
+    "model": "ambulan.dff",
+    "before_sha256": "c2b8c1475675a93dd81e840da3c963d50cc285ea8673ac87b581079f828c209c",
+    "after_sha256": "40c8a5dae3778c2d69f59a236ae1f67684535ab54277ca4a240625d585e00521",
+    "glass_materials": 25,
+    "reflection_materials": 156,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 20
+  },
+  {
+    "model": "securica.dff",
+    "before_sha256": "bf1d237636482823e8a44f5688f89cd3921b67135e5e671178d2ec0c8e56dcb0",
+    "after_sha256": "1f1f2c7307c61a15497935d62bbf77bc5128fb12373f05d7100d2ce39ca81327",
+    "glass_materials": 18,
+    "reflection_materials": 111,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "barracks.dff",
+    "before_sha256": "16fa93c9c6b69d0018bb437ff2bfbe025907bec8aff7cae1e786ef0852270a06",
+    "after_sha256": "cc27237227ac9c893b3a000f2d8da982d55864096b6be3565741864fb00a7ada",
+    "glass_materials": 3,
+    "reflection_materials": 103,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "moonbeam.dff",
+    "before_sha256": "c3ac8d087a072e73f6fe11f4789edbfc09f100185c2da860e1c0661101e22195",
+    "after_sha256": "43c5c973cfd6fad43084075ee7f852e8a17786b7ba261f412a5ea3b8a8618397",
+    "glass_materials": 22,
+    "reflection_materials": 149,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "bfinject.dff",
+    "before_sha256": "d8feccf90d90291aae11fe281938b73ebf335c7de1bcbca81709865fa5c2b78d",
+    "after_sha256": "8a32e2876fb60ea2a50a5b309a8227f34f4585d757d24a0fcf5c5dcc717721ef",
+    "glass_materials": 3,
+    "reflection_materials": 70,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "bus.dff",
+    "before_sha256": "54fb5993a728be6dcc2c06c9c2987dd5806d0c65ac05f3cdfe3b1939afb79618",
+    "after_sha256": "800981ce7c21190a7db5b9cc3ec154ba82d0d283b4492204239c9bd92b2c9c63",
+    "glass_materials": 6,
+    "reflection_materials": 86,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "cabbie.dff",
+    "before_sha256": "6c38bc6622aa925f1064ef8e56fd24b06f53b46ab39a9bc1ebb024788ceb5a66",
+    "after_sha256": "3c593430064eea0f67acb65209543753081c99427872e53bf2db250a652eb76d",
+    "glass_materials": 16,
+    "reflection_materials": 145,
+    "prelit_vertices": 8996,
+    "material_modulation_geometries": 2
+  },
+  {
+    "model": "blista.dff",
+    "before_sha256": "2120b1ebd53aae49f2c35fecd1f978c585c7c81e383f67aa4ed13efef26ce037",
+    "after_sha256": "efafa37b225e2a75f31a36262d9dd8ce7836a292ed3893facde18b6a5917dd8e",
+    "glass_materials": 22,
+    "reflection_materials": 143,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "chopper.dff",
+    "before_sha256": "0cf369b2e43d40c8df4663f89006d1af0da38c229561272f4b91a83e91366a8d",
+    "after_sha256": "5f4f5e9f9cb4cb6fa97f146f609181b402f175457fcd3a75671829295c638f47",
+    "glass_materials": 0,
+    "reflection_materials": 11,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 2
+  },
+  {
+    "model": "coach.dff",
+    "before_sha256": "c175c997060f9f5bed98351ecc2865e8c71696519fb9f88fa5c0ae57ab767b26",
+    "after_sha256": "6b9a5a077d655920018131236395e258d657f5a33a458c2352c6d79c9daa43c4",
+    "glass_materials": 0,
+    "reflection_materials": 115,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "dodo.dff",
+    "before_sha256": "3c693b2d01ecb14cdc8214706aa2b1bf1b8b0f291400f4776cbd377545cc7fd1",
+    "after_sha256": "4c51a84c2b3c1f8e3683ffe1befa5af2333a3847c2d983033ca97fc7c72ffc0b",
+    "glass_materials": 11,
+    "reflection_materials": 68,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 12
+  },
+  {
+    "model": "esperant.dff",
+    "before_sha256": "b4533cbdae15112ce7365c3ed67fbcdfc86f7571591ffe7dd8d0da2e03344423",
+    "after_sha256": "fb139707eb361e75c0c4e3737e84ef1f6baba8c1bb4e82d9109fe4fc06119418",
+    "glass_materials": 12,
+    "reflection_materials": 120,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "firetruk.dff",
+    "before_sha256": "3fb751d15c3a39973774a74b26ab60a1eb914ddbfd372808ae867c5d65d22192",
+    "after_sha256": "9c4d7926231b070a937101f80233333745cbe590dff1430de7e6a37d8208cd9f",
+    "glass_materials": 10,
+    "reflection_materials": 174,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "linerun.dff",
+    "before_sha256": "c024c11327efb068a98682692c27843a907156f6c91743c733d96fc41a18e1e9",
+    "after_sha256": "36b151f4ae1fc39c79b47750c607824aa51857ae21db3fcb95cf073e5312531e",
+    "glass_materials": 10,
+    "reflection_materials": 110,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "trash.dff",
+    "before_sha256": "8c1c741884dc9b1b326e233e9d2d7e56a533b85ce26c35af195ad562f39c223d",
+    "after_sha256": "e0a3583b632f0697d29dae6414df58055e1bca3bb1d0bb8dbfe728c2e7f630b6",
+    "glass_materials": 10,
+    "reflection_materials": 62,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "patriot.dff",
+    "before_sha256": "afddec6e2786e2755771242a90a5f9f28f1b325e5450fe66c92986859cb07cf2",
+    "after_sha256": "8fe9480ab09792180ff1cf2a12fdd99cbe7cdccb38227668f04345275bdb1be1",
+    "glass_materials": 18,
+    "reflection_materials": 139,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "mrwhoop.dff",
+    "before_sha256": "ba1016feefc6b6549d4241ea30f57ad2dde69215547ff873bfc15c5bd3581064",
+    "after_sha256": "11ba2dfe6963dfe6b19d920452e241b04433f911063939736c68aba34c6d228b",
+    "glass_materials": 24,
+    "reflection_materials": 71,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "kuruma.dff",
+    "before_sha256": "84bf41bab4f44afa81e8c62a976761472e1ef50e11b49c951c699edd2d0a8418",
+    "after_sha256": "ed06a4ed4a772425037dd61e15854f96f7192760c472e54f74a00e86e8f01c0e",
+    "glass_materials": 18,
+    "reflection_materials": 135,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "stretch.dff",
+    "before_sha256": "f9e3146b7950ff19b13cd0b71f27c16fcdd867fd9a1a2d3a1a04fcf8057f1f54",
+    "after_sha256": "d021ba1323548ad26e45c32bb0b8949897c7838c5288bc3a93f401a63183c4d0",
+    "glass_materials": 18,
+    "reflection_materials": 170,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "peren.dff",
+    "before_sha256": "78b5f8844af5a02e3fb9f3c6f3dc4700502ca3a42421317a654950310fb985d7",
+    "after_sha256": "1e445d4b8904f0a493cfe5dbb1d9a7e660dbf24ff000fae2582b19a3c6dab77f",
+    "glass_materials": 23,
+    "reflection_materials": 234,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "predator.dff",
+    "before_sha256": "bca0acd91bd8ea7f47ecd57948fb30e9798d62e70b5ccbd5628655e460e37a14",
+    "after_sha256": "acbe5dbc76fd1dc0523eef17192a74b1df90f9858c8006b83c6e5714f9f0b661",
+    "glass_materials": 3,
+    "reflection_materials": 24,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "manana.dff",
+    "before_sha256": "414f624a9870506baa15880de43658e62f974df8720b8a043d6dc9c92fc91700",
+    "after_sha256": "4d453689146c37884195aa40f17ce815ffe62f2b1400cfcc7118821acf55c161",
+    "glass_materials": 10,
+    "reflection_materials": 169,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 8
+  },
+  {
+    "model": "idaho.dff",
+    "before_sha256": "f222eb238aba4936f01772d4871333bd9f03e09f9d6017b84b93d50342f2f597",
+    "after_sha256": "e6bd601aaa38458fe0c0a5c4bc097c43234bba88e736f5c32587d34a75b44275",
+    "glass_materials": 10,
+    "reflection_materials": 176,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 4
+  },
+  {
+    "model": "train.dff",
+    "before_sha256": "c13f44340296dfb579dda6f491cef204ef9180d7060df4b98e891a8ce482f314",
+    "after_sha256": "3dd3d271963431a37142267006d88266ae1cb0a2d6821f7bf9f088ee0d306f4b",
+    "glass_materials": 0,
+    "reflection_materials": 18,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "rhino.dff",
+    "before_sha256": "1f7b61fee778c5605a82f3be35fc7ce78235fc14a70737226185417cb5ec2790",
+    "after_sha256": "571a45b11d6a55661545729763202392272c451d1ac15ae571c342eced8a7ad4",
+    "glass_materials": 2,
+    "reflection_materials": 33,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 0
+  },
+  {
+    "model": "rumpo.dff",
+    "before_sha256": "8927da0318fc5e738d66c00b82a86dcc02d89da8dbcb473039b77873560c6bf3",
+    "after_sha256": "58102ea6f3c7e31e66ab42836004efae7f008d5252e475699c2f814b97da3559",
+    "glass_materials": 18,
+    "reflection_materials": 209,
+    "prelit_vertices": 0,
+    "material_modulation_geometries": 8
+  }
+]

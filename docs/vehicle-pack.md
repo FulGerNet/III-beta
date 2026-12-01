@@ -1,0 +1,67 @@
+# Additional beta vehicle pack
+
+The supplied pack contains 33 DFF models. The integration adds 26 models to the separate beta archive and preserves seven existing replacements. The pack is intentionally DFF-only: historical texture-name references are an inventory, not a list of required missing assets. Model appearance has been tested by FulGerNet; the current material corrections remain pending in-game testing.
+
+## Vehicle mapping and material corrections
+
+| Supplied DFF | Archive slot | Result | Window tints | Reflection corrections | Prelight vertices | Material-colour flags |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ambulan.dff` | `ambulan.dff` | added | 25 | 156 | 0 | 20 |
+| `armour.dff` | `securica.dff` | added | 18 | 111 | 0 | 0 |
+| `armytruk.dff` | `barracks.dff` | added | 3 | 103 | 0 | 0 |
+| `astrovan.dff` | `moonbeam.dff` | added | 22 | 149 | 0 | 0 |
+| `beamer.dff` | `beamer.dff` | preserved existing model | 0 | 0 | 0 | 0 |
+| `buggy.dff` | `bfinject.dff` | added | 3 | 70 | 0 | 0 |
+| `bus.dff` | `bus.dff` | added | 6 | 86 | 0 | 0 |
+| `cabbie.dff` | `cabbie.dff` | added | 16 | 145 | 8996 | 2 |
+| `carrier.dff` | `blista.dff` | added | 22 | 143 | 0 | 0 |
+| `chopper.dff` | `chopper.dff` | added | 0 | 11 | 0 | 2 |
+| `coach.dff` | `coach.dff` | added | 0 | 115 | 0 | 0 |
+| `dodo.dff` | `dodo.dff` | added | 11 | 68 | 0 | 12 |
+| `eldorado.dff` | `esperant.dff` | added | 12 | 120 | 0 | 0 |
+| `firetruk.dff` | `firetruk.dff` | added | 10 | 174 | 0 | 0 |
+| `freight.dff` | `linerun.dff` | added | 10 | 110 | 0 | 0 |
+| `garbage.dff` | `trash.dff` | added | 10 | 62 | 0 | 0 |
+| `humvee.dff` | `patriot.dff` | added | 18 | 139 | 0 | 0 |
+| `icecream.dff` | `mrwhoop.dff` | added | 24 | 71 | 0 | 0 |
+| `intrepid.dff` | `kuruma.dff` | added | 18 | 135 | 0 | 0 |
+| `limo.dff` | `stretch.dff` | added | 18 | 170 | 0 | 0 |
+| `luton.dff` | `luton.dff` | preserved existing model | 0 | 0 | 0 | 0 |
+| `nova.dff` | `peren.dff` | added | 23 | 234 | 0 | 0 |
+| `pickup.dff` | `bobcat.dff` | preserved existing model | 0 | 0 | 0 | 0 |
+| `polboat.dff` | `predator.dff` | added | 3 | 24 | 0 | 0 |
+| `police.dff` | `police.dff` | preserved existing model | 0 | 0 | 0 | 0 |
+| `reliant.dff` | `manana.dff` | added | 10 | 169 | 0 | 8 |
+| `riviera.dff` | `idaho.dff` | added | 10 | 176 | 0 | 4 |
+| `subway.dff` | `train.dff` | added | 0 | 18 | 0 | 0 |
+| `swatvan.dff` | `enforcer.dff` | preserved existing model | 0 | 0 | 0 | 0 |
+| `tank.dff` | `rhino.dff` | added | 2 | 33 | 0 | 0 |
+| `taxi.dff` | `taxi.dff` | preserved existing model | 0 | 0 | 0 | 0 |
+| `testeros.dff` | `cheetah.dff` | preserved existing model | 0 | 0 | 0 | 0 |
+| `transit.dff` | `rumpo.dff` | added | 18 | 209 | 0 | 8 |
+
+## Glass and Cabbie lighting
+
+The early models use maximum reflection coefficients even for transparent white window materials. The integration reduces window reflections and tints neutral white glass while preserving its original alpha. The remaining washed-out bodies, bumpers and wheels also use excessive reflections. The imported pack now uses distinct upper bounds for paint (0.25), windows (0.2), matte textured surfaces (0) and trim (0.12), preserving material colours, paint markers and alpha. Geometry material-colour modulation is explicitly enabled, so removing reflections cannot disable authored panel colours. The seven pre-existing replacements are unchanged.
+
+Cabbie additionally contains constant RGB (70,70,70) prelighting on 8,996 vertices. librw adds this to the dynamic illumination, contributing to the washed-out body. This redundant RGB contribution is cleared while preserving vertex alpha, mesh topology, normals and UVs. The same surface-specific reflection profile is applied throughout the newly imported pack. No geometry, handling or collision is changed.
+
+The normalizer is `utils/fix_beta_vehicle_materials.py`; `vehicle-material-fixes.json` records before/after hashes and edit counts. Original download hashes remain in `vehicle-pack.json`; `packaged_sha256` identifies corrected models. The bundled model assets are the distribution source of truth and survive source regeneration.
+
+Existing exact-name texture reuse from earlier integration is retained. The unresolved-name inventory is not interpreted as a visual defect and no additional texture pack is required solely on that basis. No TXD or handling files accompanied the download; GeneralSteve93's Hum Vee handling credit is preserved without applying an absent handling file.
+
+## Testing
+
+Compilation, bundle reconstruction, material alpha preservation and unchanged mesh data are checked locally. In-game testing of the current fixes is left to FulGerNet. Check glass and Cabbie appearance in daylight and at night, along with moving parts, passengers, damage and collision.
+
+Run `artifacts/re3beta-win64-selettore/re3.exe` with Beta On. Slots retain their existing game names, including beta display-name overrides. New Darkel missions still require a new game.
+
+## Credits
+
+darthvader20011 — texture editing; Jeansowaty — texture editing, model provider; Aztecas_5 — modelling; CasualSergiu — texturing; ToyGT_one — for video; GeneralSteve93 — Hum Vee handling edit; TheN00ster — texturing; Son Of Big Boss — modelling.
+
+See [CREDITS.md](../CREDITS.md) and the [supplied notice](../beta-assets/credits/Vehicles.dff%20Files/README.txt).
+
+## Maintainer workflow
+
+The checked-in bundle includes the model additions and material corrections. Installation does not require the original external DFF folder. `prepare_beta_assets.py` retains the bundled DFFs and dictionaries during regeneration, and `beta_bundle.py export` preserves the vehicle report and pack credit notice. The initial importer refuses to overwrite an existing report or archive members.

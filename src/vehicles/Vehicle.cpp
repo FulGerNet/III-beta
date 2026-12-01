@@ -1080,6 +1080,8 @@ CVehicle::SetUpDriver(void)
 		return nil;
 
 	pDriver = CPopulation::AddPedInCar(this);
+	if (!pDriver)
+		return nil;
 	pDriver->m_pMyVehicle = this;
 	pDriver->m_pMyVehicle->RegisterReference((CEntity**)&pDriver->m_pMyVehicle);
 	pDriver->bInVehicle = true;
@@ -1090,12 +1092,18 @@ CVehicle::SetUpDriver(void)
 }
 
 CPed*
-CVehicle::SetupPassenger(int n)
+CVehicle::SetupPassenger(int n, bool civilianPassenger)
 {
+	if (n < 0 || n >= m_nNumMaxPassengers || n >= ARRAY_SIZE(pPassengers))
+		return nil;
 	if(pPassengers[n])
 		return pPassengers[n];
+	if (civilianPassenger && !CPopulation::HasPedPoolRoomForRandomSpawn())
+		return nil;
 
-	pPassengers[n] = CPopulation::AddPedInCar(this);
+	pPassengers[n] = CPopulation::AddPedInCar(this, civilianPassenger);
+	if (!pPassengers[n])
+		return nil;
 	pPassengers[n]->m_pMyVehicle = this;
 	pPassengers[n]->m_pMyVehicle->RegisterReference((CEntity**)&pPassengers[n]->m_pMyVehicle);
 	pPassengers[n]->bInVehicle = true;
@@ -1103,6 +1111,8 @@ CVehicle::SetupPassenger(int n)
 	if(bIsBus)
 		pPassengers[n]->bRenderPedInCar = false;
 	++m_nNumPassengers;
+	if (civilianPassenger)
+		pPassengers[n]->SetPedPositionInCar();
 	return pPassengers[n];
 }
 

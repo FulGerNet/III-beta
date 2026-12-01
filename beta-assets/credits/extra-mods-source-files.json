@@ -1,0 +1,46 @@
+[
+  {
+    "file": "IIIPassengers_di_Fire_Head.asi",
+    "size": 59392,
+    "sha256": "18d204e9948d76adb1043e0f3d9e2220c83d65392df6a941668342016fe30497",
+    "pe_machine": "0x14c",
+    "integration": "Archived as reference; not loaded by re3beta"
+  },
+  {
+    "file": "1576474112_firstpersoniii/FirstPersonIII.asi",
+    "size": 3502592,
+    "sha256": "0ca6c94841d71a0ae8808cfc9c0e26c40d53e925f7ec132ee80705d9e4e46ee7",
+    "pe_machine": "0x14c",
+    "integration": "Archived as reference; not loaded by re3beta"
+  },
+  {
+    "file": "1576474112_firstpersoniii/fp_weapons.dat",
+    "size": 369,
+    "sha256": "3279d520026c6466e1c9fc72b4800b915d02346de5a3ee3d3d9b23220e8667d1"
+  },
+  {
+    "file": "1576474112_firstpersoniii/LibertyCity.Ru.url",
+    "size": 111,
+    "sha256": "225f04eed1dffadac252514d1643b97486906029dae82601109a29018b79d2f0"
+  },
+  {
+    "file": "1576474112_firstpersoniii/logo.png",
+    "size": 1181516,
+    "sha256": "f3ecd3a564067a336b7af03db9aa6682c06b91580a12d3d9ed297dfaffa974fb"
+  },
+  {
+    "file": "1576474112_firstpersoniii/Readme ENG.txt",
+    "size": 1032,
+    "sha256": "75ce80f0935c194fa21031c9368d31c03b194550179bad5560f8a9cdc3ef2bf1"
+  },
+  {
+    "file": "1576474112_firstpersoniii/Readme RUS.txt",
+    "size": 1231,
+    "sha256": "0b8e34343cc3d97f3c1fd8953c5ff6462a1ea6b65663cfb3bcda36bb6b3d8ba6"
+  },
+  {
+    "file": "1576474112_firstpersoniii/anim/fps.ifp",
+    "size": 260300,
+    "sha256": "8e1b73c53f78ee97fc64422a7d4c1c3e00f087daaac50e4773fc6b13cdb7ed57"
+  }
+]

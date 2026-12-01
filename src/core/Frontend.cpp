@@ -1126,7 +1126,10 @@ CMenuManager::Draw()
 				const char *credits[] = {
 					"RB_C00", "RB_C01", "RB_C02", "RB_C03", "RB_C04", "RB_C05",
 					"RB_C06", "RB_C07", "RB_C08", "RB_C09", "RB_C10", "RB_C11",
-					"RB_C12", "RB_C13", "RB_C14", "RB_C15", "RB_C16", "RB_C17", "RB_C18", "RB_THX", "RB_T01", "RB_T02",
+					"RB_C12", "RB_C13", "RB_C14", "RB_C15", "RB_C16", "RB_C17", "RB_C18",
+					"RB_V00", "RB_V01", "RB_V02", "RB_V03", "RB_V04", "RB_V05", "RB_V06", "RB_V07", "RB_V08",
+					"RB_FPC0", "RB_FPC1", "RB_FPC2", "RB_PASC",
+					"RB_THX", "RB_T01", "RB_T02",
 				};
                 static float scroll = 0.0f;
                 CPad *pad = CPad::GetPad(0);
@@ -1134,7 +1137,7 @@ CMenuManager::Draw()
                 if (pad->GetUp()) scroll -= 2.0f;
                 if (pad->GetMouseWheelDownJustDown()) scroll += 35.0f;
                 if (pad->GetMouseWheelUpJustDown()) scroll -= 35.0f;
-                scroll = Clamp(scroll, 0.0f, 328.0f);
+                scroll = Clamp(scroll, 0.0f, (float)ARRAY_SIZE(credits) * 24.0f - 264.0f);
                 float y = 98.0f - scroll;
                 for (const char *key : credits) {
                     if (y >= 88.0f && y <= 352.0f)

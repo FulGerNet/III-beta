@@ -10,6 +10,7 @@
 #include "AnimBlendAssociation.h"
 #include "AnimBlendAssocGroup.h"
 #include "AnimManager.h"
+#include "BetaFirstPersonAnims.h"
 
 CAnimBlock CAnimManager::ms_aAnimBlocks[NUMANIMBLOCKS];
 CAnimBlendHierarchy CAnimManager::ms_aAnimations[NUMANIMATIONS];
@@ -593,6 +594,7 @@ void
 CAnimManager::Shutdown(void)
 {
 	int i;
+	BetaFirstPersonShutdownAnimations();
 
 	ms_animCache.Shutdown();
 
@@ -783,6 +785,7 @@ CAnimManager::LoadAnimFiles(void)
 #endif
 		RpClumpDestroy(clump);
 	}
+	BetaFirstPersonLoadAnimations();
 }
 
 void

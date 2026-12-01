@@ -392,6 +392,9 @@ CTrain::OpenTrainDoor(float ratio)
 {
 	if(m_rwObject == nil)
 		return;
+	// The early subway model has a single static mesh and no door frames.
+	if(m_aTrainNodes[TRAIN_DOOR_LHS] == nil || m_aTrainNodes[TRAIN_DOOR_RHS] == nil)
+		return;
 
 	CMatrix doorL(RwFrameGetMatrix(m_aTrainNodes[TRAIN_DOOR_LHS]));
 	CMatrix doorR(RwFrameGetMatrix(m_aTrainNodes[TRAIN_DOOR_RHS]));

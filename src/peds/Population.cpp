@@ -756,7 +756,7 @@ CPopulation::AddToPopulation(float minDist, float maxDist, float minDistOffScree
 }
 
 CPed*
-CPopulation::AddPedInCar(CVehicle* car)
+CPopulation::AddPedInCar(CVehicle* car, bool civilianPassenger)
 {
 	int defaultModel = MI_MALE01;
 	bool imSureThatModelIsLoaded = true;
@@ -797,12 +797,13 @@ CPopulation::AddPedInCar(CVehicle* car)
 		case MI_TAXI:
 		case MI_CABBIE:
 		case MI_BORGNINE:
-			if (CGeneral::GetRandomTrueFalse()) {
+			if (!civilianPassenger && CGeneral::GetRandomTrueFalse()) {
 				pedType = PEDTYPE_CIVMALE;
 				preferredModel = MI_TAXI_D;
 				break;
 			}
-			defaultModel = MI_TAXI_D;
+			if (!civilianPassenger)
+				defaultModel = MI_TAXI_D;
 
 			// fall through
 		default:
@@ -838,8 +839,14 @@ CPopulation::AddPedInCar(CVehicle* car)
 		preferredModel = defaultModel;
 		pedType = ((CPedModelInfo*)CModelInfo::GetModelInfo(defaultModel))->m_pedType;
 	}
+	if (civilianPassenger && pedType != PEDTYPE_CIVMALE && pedType != PEDTYPE_CIVFEMALE) {
+		preferredModel = MI_MALE01;
+		pedType = PEDTYPE_CIVMALE;
+	}
 
 	CPed *newPed = CPopulation::AddPed((ePedType)pedType, preferredModel, car->GetPosition());
+	if (!newPed)
+		return nil;
 	newPed->bUsesCollision = false;
 
 	// what??
@@ -856,7 +863,9 @@ CPopulation::AddPedInCar(CVehicle* car)
 	// FIX: Make peds comfortable while driving car/boat
 #ifdef FIX_BUGS
 	{
-		newPed->m_pVehicleAnim = CAnimManager::BlendAnimation(newPed->GetClump(), ASSOCGRP_STD, car->GetDriverAnim(), 100.0f);
+		AnimationId anim = civilianPassenger ?
+			(car->bLowVehicle ? ANIM_STD_CAR_SIT_P_LO : ANIM_STD_CAR_SIT_P) : car->GetDriverAnim();
+		newPed->m_pVehicleAnim = CAnimManager::BlendAnimation(newPed->GetClump(), ASSOCGRP_STD, anim, 100.0f);
 	}
 #else
 	{

@@ -256,7 +256,7 @@ public:
 	bool CanPedExitCar(void);
 	// do these two actually return something?
 	CPed *SetUpDriver(void);
-	CPed *SetupPassenger(int n);
+	CPed *SetupPassenger(int n, bool civilianPassenger = false);
 	void SetDriver(CPed *driver);
 	bool AddPassenger(CPed *passenger);
 	bool AddPassenger(CPed *passenger, uint8 n);

@@ -143,6 +143,12 @@ def export_bundle(packs, base, destination):
                 # A modified original TXD retains other Rockstar textures.
                 original_textures = {'cop.txd', 'tony.txd', 'tonyh.txd',
                                      'eight.txd', 'eight2.txd', 'eighth.txd'}
+                vehicle_report = Path(__file__).resolve().parents[1] / 'beta-assets/vehicle-pack.json'
+                if vehicle_report.exists():
+                    original_textures.update(
+                        str(Path(row['target']).with_suffix('.txd'))
+                        for row in json.loads(vehicle_report.read_text(encoding='utf-8'))
+                        if row['status'] == 'added')
                 store(relative, data, 'img:' + name if name in original_textures else None)
                 members.append({'name': name, 'path': relative})
             manifest['archives'].append({'path': 'models/re3beta/beta', 'members': members})
@@ -166,6 +172,24 @@ def export_bundle(packs, base, destination):
             target = destination / 'credits' / path.relative_to(packs)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
+    bundled = Path(__file__).resolve().parents[1] / 'beta-assets'
+    for name in ('FirstPersonIII', 'IIIPassengers'):
+        source = bundled / 'credits' / name
+        if source.exists():
+            shutil.copytree(source, destination / 'credits' / name, dirs_exist_ok=True)
+    inventory = bundled / 'credits/extra-mods-source-files.json'
+    if inventory.exists():
+        shutil.copyfile(inventory, destination / 'credits' / inventory.name)
+    report = bundled / 'vehicle-pack.json'
+    if report.exists():
+        shutil.copyfile(report, destination / report.name)
+        material_report = bundled / 'vehicle-material-fixes.json'
+        if material_report.exists():
+            shutil.copyfile(material_report, destination / material_report.name)
+        notice = bundled / 'credits/Vehicles.dff Files/README.txt'
+        target = destination / 'credits/Vehicles.dff Files/README.txt'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(notice, target)
     return manifest
 
 

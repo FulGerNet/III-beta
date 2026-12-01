@@ -1861,6 +1861,13 @@ Re3SaveClaudePreference(int skin)
 }
 
 const char *
+Re3DefaultSettingsPath(char *buffer, unsigned int capacity)
+{
+	int written = snprintf(buffer, capacity, "%sre3-defaults.ini", packageDirectory);
+	return written >= 0 && (unsigned int)written < capacity ? buffer : "re3-defaults.ini";
+}
+
+const char *
 Re3ResourcePath(const char *path, char *buffer, unsigned int capacity)
 {
 	if (!*packageDirectory || !*gameDirectory)
@@ -1978,7 +1985,7 @@ SelectGameDirectory(void)
 
 	settingsPath = executableDirectory + L"re3betamod.ini";
 	betaEnabled = betaSelected = GetPrivateProfileIntW(L"Beta", L"Enabled", 1, settingsPath.c_str()) != 0;
-	onScreenLogo = GetPrivateProfileIntW(L"Beta", L"OnScreenLogo", 0, settingsPath.c_str()) != 0;
+	onScreenLogo = GetPrivateProfileIntW(L"Beta", L"OnScreenLogo", 1, settingsPath.c_str()) != 0;
 	wchar_t savedFolder[MAX_PATH];
 	DWORD savedLength = GetPrivateProfileStringW(gameSection, dataPathKey, L"",
 	    savedFolder, ARRAYSIZE(savedFolder), settingsPath.c_str());
