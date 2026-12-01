@@ -64,16 +64,16 @@ static void ToggleOnScreenLogo(int8 action)
 }
 
 static void
-SelectClaudeSkin(bool alpha, int8 action)
+SelectClaudeSkin(int skin, int8 action)
 {
-	if (action == FEOPTION_ACTION_SELECT && (!alpha || CPlayerSkin::IsAlphaAvailable()))
-		skinSaveFailed = !CPlayerSkin::SetAlphaSelected(alpha);
+	if (action == FEOPTION_ACTION_SELECT)
+		skinSaveFailed = !CPlayerSkin::SetSelectedSkin(skin);
 }
 
 static wchar *
-DrawDefaultClaude(bool *, bool)
+DrawFinalClaude(bool *, bool)
 {
-	return !CPlayerSkin::IsAlphaSelected() ? TheText.Get("RB_SEL") : nil;
+	return CPlayerSkin::GetSelectedSkin() == 0 ? TheText.Get("RB_SEL") : nil;
 }
 
 static wchar *
@@ -82,14 +82,15 @@ DrawAlphaClaude(bool *disabled, bool)
 	*disabled = !CPlayerSkin::IsAlphaAvailable();
 	if (*disabled)
 		return TheText.Get("RB_NA");
-	return CPlayerSkin::IsAlphaSelected() ? TheText.Get("RB_SEL") : nil;
+	return CPlayerSkin::GetSelectedSkin() == 1 ? TheText.Get("RB_SEL") : nil;
 }
 
 static wchar *
 DrawBetaClaude(bool *disabled, bool)
 {
-	*disabled = true;
-	return TheText.Get("RB_NA");
+	*disabled = !CPlayerSkin::IsBetaAvailable();
+	if (*disabled) return TheText.Get("RB_NA");
+	return CPlayerSkin::GetSelectedSkin() == 2 ? TheText.Get("RB_SEL") : nil;
 }
 
 static void
@@ -1096,7 +1097,6 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 	{ "RB_OPT", MENUPAGE_OPTIONS, MENUPAGE_OPTIONS,
 		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
         MENUACTION_CFO_DYNAMIC, "RB_ON", { new CCFODynamic(nil, nil, nil, DrawBetaEnabled, ToggleBeta) },
-        MENUACTION_LABEL, "RB_RST", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 		MENUACTION_CFO_DYNAMIC, "RB_LOGO", { new CCFODynamic(nil, nil, nil, DrawOnScreenLogo, ToggleOnScreenLogo) },
 		MENUACTION_CHANGEMENU, "RB_SKIN", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_SKIN },
 		MENUACTION_CHANGEMENU, "RB_INFO", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_CREDITS },
@@ -1104,9 +1104,9 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 	},
 	{ "RB_SKIN", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,
 		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 90, 40, 24, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), LeaveClaudeSkinPage,
-		MENUACTION_CFO_DYNAMIC, "RB_DEF", { new CCFODynamic(nil, nil, nil, DrawDefaultClaude, [](int8 action) { SelectClaudeSkin(false, action); }) },
-		MENUACTION_CFO_DYNAMIC, "RB_ALP", { new CCFODynamic(nil, nil, nil, DrawAlphaClaude, [](int8 action) { SelectClaudeSkin(true, action); }) },
-		MENUACTION_CFO_DYNAMIC, "RB_BET", { new CCFODynamic(nil, nil, nil, DrawBetaClaude, nil) },
+		MENUACTION_CFO_DYNAMIC, "RB_BET", { new CCFODynamic(nil, nil, nil, DrawBetaClaude, [](int8 action) { SelectClaudeSkin(2, action); }) },
+		MENUACTION_CFO_DYNAMIC, "RB_ALP", { new CCFODynamic(nil, nil, nil, DrawAlphaClaude, [](int8 action) { SelectClaudeSkin(1, action); }) },
+		MENUACTION_CFO_DYNAMIC, "RB_DEF", { new CCFODynamic(nil, nil, nil, DrawFinalClaude, [](int8 action) { SelectClaudeSkin(0, action); }) },
 		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 	},
 	{ "RB_INFO", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,

@@ -5,7 +5,7 @@ import argparse
 from io import BytesIO
 from pathlib import Path
 import re
-from shutil import copytree
+from shutil import copyfile, copytree
 from struct import Struct
 import struct
 from tempfile import TemporaryDirectory
@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image, ImageOps
 
 from prepare_school_bus import COL_HEADER, COL_NAME_SIZE, DIR_ENTRY, SECTOR_SIZE
-from prepare_buskers import prepare_buskers
+from prepare_buskers import normalize_busker_model, prepare_buskers
 
 
 RW_HEADER = Struct("<III")
@@ -38,9 +38,9 @@ RE3BETA_TEXT = {
     "RB_TRA": "Traffic density",
     "RB_SKIN": "Player skin",
     "RB_INFO": "Info and credits",
-    "RB_DEF": "Claude Default",
+    "RB_DEF": "Claude Final",
     "RB_ALP": "Claude Alpha",
-    "RB_BET": "Claude Beta",
+    "RB_BET": "Claude Beta (Default)",
     "RB_SEL": "Selected",
     "RB_NA": "Unavailable",
     "RB_APL": "If a game is already running, restart re3beta to apply.",
@@ -63,9 +63,25 @@ RE3BETA_TEXT = {
     "RB_C15": "Claude Alpha - Author unverified",
     "RB_C16": "Cleo Cheat Menu - Birds",
     "RB_C17": "GTA III BUSKERS MOD for SA (poses and music) - Author unverified",
+    "RB_C18": "GTA 3 Audio Restoration - VillageIdiot",
     "RB_THX": "Special thanks to",
     "RB_T01": "Everyone who believes in this project and helps make it real.",
     "RB_T02": "re3beta was created with help from ChatGPT.",
+}
+
+# GXT vehicle display keys: retain model IDs, handling and script references.
+BETA_VEHICLE_NAMES = {
+    "MANANA": "Ariant", "SECURI": "Armored Truck", "BARRCKS": "Army Truck",
+    "MOONBM": "Aster", "SENTINL": "Beamer", "RCBANDT": "Bug",
+    "BFINJC": "Buggy", "POLICAR": "Cop Car", "DIABLCR": "Diablo Car",
+    "INFERNS": "Dyablo", "ESPERAN": "Esparanto", "FIRETRK": "Fire Truck",
+    "REEFER": "Fishing Boat", "TRASHM": "Garbage Truck", "IDAHO": "Hachura",
+    "PATRIOT": "Hum Vee", "WHOOPEE": "Ice Creamer", "MULE": "Luton",
+    "PEREN": "Maurice", "AMBULAN": "Midicar", "RHINO": "PHUQ-2",
+    "PREDATR": "Police Boat", "CHEETAH": "Rocket", "BANSHEE": "Rumbler",
+    "LINERUN": "Semi Cab", "KURUMA": "Sentinal", "STINGER": "Shark",
+    "BLISTA": "Space", "SPEEDER": "Speed boat", "TRAIN": "Subway Train",
+    "ENFORCR": "SWAT Van", "BOBCAT": "U-Jerk Truck",
 }
 
 
@@ -203,7 +219,7 @@ def write(output, name, data):
 
 def prepare_logos(packs, base, output):
     """Replace both standalone GTA menu logos, retaining all other textures."""
-    logo = Image.open(packs / "re3betaedition.png").convert("RGBA")
+    logo = Image.open(packs / "gta3betalogo.png").convert("RGBA")
     logo = logo.crop(logo.getbbox())
     canvas = Image.new("RGBA", (1024, 512))
     fitted = ImageOps.contain(logo, canvas.size, Image.Resampling.LANCZOS)
@@ -245,10 +261,11 @@ def prepare_logos(packs, base, output):
 
 def prepare_on_screen_logo(packs, output):
     """Package the supplied RGBA PNG as a dedicated HUD overlay texture."""
-    image = Image.open(packs / "gta3betalogo.png").convert("RGBA")
+    image = Image.open(packs / "re3beta.png").convert("RGBA")
+    image = image.crop(image.getbbox())
     # Power-of-two raster for the native GTA III texture format. The HUD draw
     # rectangle restores the original PNG aspect ratio rather than stretching it.
-    image = image.resize((512, 256), Image.Resampling.LANCZOS)
+    image = image.resize((512, 128), Image.Resampling.LANCZOS)
     pixels = image.tobytes("raw", "BGRA")
     version = 0x0C02FFFF
     def chunk(kind, payload):
@@ -264,13 +281,18 @@ def prepare_on_screen_logo(packs, output):
 
 def prepare_cop_texture(packs, base):
     """Retain the original TXD and texture identity; replace only copnu."""
+    image = Image.open(packs / "beta policeman texture/Beta-GTAIII-Characters-COP2Texture.webp").convert("RGBA")
+    return replace_native_texture(base, "cop.txd", b"copnu", image)
+
+
+def replace_native_texture(base, archive_name, texture_name, image):
+    """Replace one native raster, preserving every other texture and its identity."""
     directory = (base / "models/gta3.dir").read_bytes()
     sector, count, _ = next(row for row in DIR_ENTRY.iter_unpack(directory)
-                            if row[2].rstrip(b"\0").lower() == b"cop.txd")
+                            if row[2].rstrip(b"\0").lower() == archive_name.encode("ascii"))
     with (base / "models/gta3.img").open("rb") as archive:
         archive.seek(sector * SECTOR_SIZE)
         data = archive.read(count * SECTOR_SIZE)
-    image = Image.open(packs / "beta policeman texture/Beta-GTAIII-Characters-COP2Texture.webp").convert("RGBA")
     def chunk(kind, payload, version):
         return RW_HEADER.pack(kind, len(payload), version) + payload
     _, size, version = RW_HEADER.unpack_from(data)
@@ -279,7 +301,7 @@ def prepare_cop_texture(packs, base):
         kind, length, child_version = RW_HEADER.unpack_from(data, offset)
         end = offset + 12 + length
         part = data[offset:end]
-        if kind == 21 and data[offset + 32:offset + 64].split(b"\0")[0].lower() == b"copnu":
+        if kind == 21 and data[offset + 32:offset + 64].split(b"\0")[0].lower() == texture_name:
             # D3D8 native raster, full mip chain, original texture/mask names.
             levels, mip = [], image
             while True:
@@ -294,11 +316,39 @@ def prepare_cop_texture(packs, base):
             changed = True
         parts.append(part)
         offset = end
-    if not changed: raise ValueError("Texture copnu assente")
+    if not changed: raise ValueError(f"Texture {texture_name!r} assente in {archive_name}")
     return chunk(22, b"".join(parts), version)
 
 
+CUT_AUDIO_FILES = ("a3_ss.wav", "c1_tex.wav", "class.wav", "police.wav")
+CUT_AUDIO_TEXT_KEYS = (b"CAT2_D\0\0",)
+
+
+def prepare_cut_audio(packs, output):
+    """Keep the supplied PCM streams intact; merge only the restored subtitle.
+
+    The mod's american.gxt predates our menus and Darkel text. It is not a
+    replacement text database, and its English line must not overwrite other
+    languages. Its only dialogue edit is Catalina's CAT2_D line.
+    """
+    source = packs / "cut audio to restore/GTA3"
+    audio = output / "audio"
+    audio.mkdir(parents=True, exist_ok=True)
+    for name in CUT_AUDIO_FILES:
+        path = source / "Audio" / name
+        with path.open("rb") as stream:
+            header = stream.read(36)
+        if (len(header) != 36 or header[:4] != b"RIFF" or header[8:16] != b"WAVEfmt "
+                or struct.unpack_from("<HH", header, 20) != (1, 2)
+                or struct.unpack_from("<H", header, 34)[0] != 16):
+            raise ValueError(f"Audio restoration: WAV PCM stereo 16-bit non valido: {path}")
+        copyfile(path, audio / name)
+    text = read_gxt(source / "TEXT/american.gxt")
+    return {key: text[key] for key in CUT_AUDIO_TEXT_KEYS}
+
+
 def prepare(packs, base, output):
+    cut_audio_text = prepare_cut_audio(packs, output)
     prepare_logos(packs, base, output)
     prepare_on_screen_logo(packs, output)
     prepare_buskers(packs, output)
@@ -328,15 +378,36 @@ def prepare(packs, base, output):
         files[f"busker{number}.dff"] = f"musicians npcs/busker{number}(pc).dff"
         files[f"busker{number}.txd"] = f"musicians npcs/BUSKER{number}.TXD"
     models.update({name: (packs / path).read_bytes() for name, path in files.items()})
+    for number in range(1, 5):
+        name = f"busker{number}.dff"
+        models[name] = normalize_busker_model(models[name])
     bug = packs / "beta maggiolino/BUG"
     models["bug.dff"] = (bug / "Modloader/Vehicle models/idaho.dff").read_bytes()
     models["bug.txd"] = (bug / "Modloader/Vehicle models/idaho.txd").read_bytes()
     models["cop.txd"] = prepare_cop_texture(packs, base)
+    for source, texture, dictionaries in (
+        ("betatonyface.png", b"tony128", ("tony.txd", "tonyh.txd")),
+        ("betaeightballface.jpg", b"eight128", ("eight.txd", "eight2.txd", "eighth.txd")),
+    ):
+        # Both supplied images use the original face UV layout. Keep a native
+        # power-of-two raster and generate all mip levels for distant rendering.
+        image = Image.open(packs / "betaeightandtony" / source).convert("RGBA")
+        image = image.resize((128, 128), Image.Resampling.LANCZOS)
+        for name in dictionaries:
+            models[name] = replace_native_texture(base, name, texture, image)
     write_models(output, "beta", models)
     alpha = packs / "alphaclaude"
     write_models(output, "alpha", {
         "player.dff": (alpha / "player.DFF").read_bytes(),
         "player.txd": (alpha / "PLAYER.TXD").read_bytes(),
+    })
+
+    claude_beta = packs / "claudebetatofix/fixed"
+    write_models(output, "claudebeta", {
+        "player.dff": (claude_beta / "player.dff").read_bytes(),
+        "player.txd": (claude_beta / "player.txd").read_bytes(),
+        "playerp.dff": (claude_beta / "player.dff").read_bytes(),
+        "playerp.txd": (claude_beta / "player.txd").read_bytes(),
     })
 
     vehicles = collision_records(darkel / "models/Coll/vehicles.col")
@@ -388,10 +459,14 @@ def prepare(packs, base, output):
         classic.update(menu_text)
         write_gxt(output / "classic", path.name, classic)
         strings.update(changed_text if path.stem in ("american", "english") else new_text)
+        if path.stem in ("american", "english"):
+            strings.update(cut_audio_text)
         strings.update({
             key.encode("ascii").ljust(8, b"\0"): value.encode("utf-16-le") + b"\0\0"
             for key, value in RE3BETA_TEXT.items()
         })
+        strings.update({key.encode("ascii").ljust(8, b"\0"): (value + "\0").encode("utf-16-le")
+                        for key, value in BETA_VEHICLE_NAMES.items()})
         write_gxt(output, path.name, strings)
 
 

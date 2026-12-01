@@ -1,6 +1,9 @@
 """Prepare original busker resources and reconstruct rigid NPC performance poses.
 
-The normal GTA III NPC DFFs stay unchanged. UV correspondences with the supplied
+The normal GTA III NPC shapes, UVs and world bind positions are preserved.
+Reflected bone bases are baked into local vertices/normals, because quaternion
+animation cannot retain mirrors. Frame sibling order is normalized to the native
+pedestrian animation template. UV correspondences with the supplied
 SA tableau reconstruct scale-1 local joint rotations for the native ped system;
 these are adapted poses, not recovered original animation clips. NumPy is used
 for rigid Kabsch fits. The old tableau IMG/IDE/COL remains byte-compatible for
@@ -14,6 +17,116 @@ from shutil import copyfile
 
 VERSION = 0x1803FFFF
 FIRST_MODEL = 5496
+
+# AnimManager clones standard associations by traversal index, not by name.
+# RenderWare inserts siblings at the head, so serialization order matters.
+NATIVE_FRAME_ORDER = (
+    'swaist', 'smid', 'supperlegl', 'supperlegr', 'slowerlegr', 'sfootr',
+    'slowerlegl', 'sfootl', 'storso', 'supperarml', 'supperarmr', 'shead',
+    'slowerarmr', 'srhand', 'slowerarml', 'slhand',
+)
+
+
+def normalize_busker_model(data, reorder=True):
+    """Fix mirrored bind bases and standard locomotion node mapping.
+
+    Quaternion animation cannot encode a determinant-negative bone matrix.
+    Bake each reflected world basis into its geometry, keeping every world
+    vertex unchanged, then serialize a proper rotation hierarchy.
+    """
+    import numpy as np
+    def records(blob):
+        offset = 0
+        while offset < len(blob):
+            kind, size, version = unpack_from('<III', blob, offset)
+            end = offset + 12 + size
+            if end > len(blob):
+                raise ValueError('Truncated RenderWare chunk')
+            yield kind, version, blob[offset + 12:end]
+            offset = end
+
+    def encode(kind, version, payload):
+        return pack('<III', kind, len(payload), version) + payload
+
+    root = list(records(data))
+    if len(root) != 1 or root[0][0] != 16:
+        raise ValueError('Expected a single NPC clump')
+    parts = list(records(root[0][2]))
+    frame_list = next(payload for kind, version, payload in parts if kind == 14)
+    entries = list(records(frame_list))
+    raw = entries[0][2]
+    count = unpack_from('<I', raw)[0]
+    if count != 17 or len(entries) != count + 1:
+        raise ValueError('Expected the original 17 NPC frames')
+    names = [next(p for k, v, p in records(entry[2]) if k == 0x253F2FE)
+             .split(b'\0')[0].decode('ascii').lower() for entry in entries[1:]]
+    order = [0] + [names.index(name) for name in NATIVE_FRAME_ORDER] if reorder else list(range(count))
+    remap = {old: new for new, old in enumerate(order)}
+    originals = [unpack_from('<12fii', raw, 4 + old * 56) for old in range(count)]
+    worlds, proper, bases = [], [], []
+    for values in originals:
+        local = _rw_matrix(values)
+        parent = values[12]
+        world = worlds[parent] @ local if parent >= 0 else local
+        basis = np.eye(4)
+        if np.linalg.det(world[:3, :3]) < 0:
+            basis[2, 2] = -1
+        worlds.append(world)
+        bases.append(basis)
+        proper.append(world @ basis)
+    geometry_bases = {}
+    for kind, version, payload in parts:
+        if kind == 20:
+            atomic = next(p for k, v, p in records(payload) if k == 1)
+            frame, geometry = unpack_from('<2I', atomic)
+            geometry_bases[geometry] = bases[frame]
+    matrices = []
+    for old in order:
+        values = list(originals[old])
+        parent = values[12]
+        if bases[old][2, 2] < 0 or (parent >= 0 and bases[parent][2, 2] < 0):
+            local = np.linalg.inv(proper[parent]) @ proper[old] if parent >= 0 else proper[old]
+            values[:12] = list(local[:3, :3].T.reshape(-1)) + list(local[:3, 3])
+        values[12] = remap[parent] if parent >= 0 else -1
+        matrices.append(pack('<12fii', *values))
+    new_frames = encode(entries[0][0], entries[0][1], pack('<I', count) + b''.join(matrices))
+    new_frames += b''.join(encode(*entries[old + 1]) for old in order)
+    rebuilt = []
+    for kind, version, payload in parts:
+        if kind == 14:
+            payload = new_frames
+        elif kind == 26:
+            geometries = []
+            index = 0
+            for subkind, subversion, subpayload in records(payload):
+                if subkind == 15:
+                    basis = geometry_bases.get(index, np.eye(4))
+                    if basis[2, 2] < 0:
+                        chunks = []
+                        for k, v, p in records(subpayload):
+                            if k == 1:
+                                p = bytearray(p)
+                                flags, triangles, vertices, morphs = unpack_from('<4I', p)
+                                start = 28 + (vertices * 4 if flags & 8 else 0) + vertices * 8 + triangles * 8
+                                if morphs != 1 or unpack_from('<2I', p, start + 16) != (1, 1):
+                                    raise ValueError('Unexpected mirrored NPC geometry')
+                                # Reflect bounds centre, vertices and normals.
+                                for offset in [start + 8] + list(range(start + 24 + 8, start + 24 + vertices * 24, 12)):
+                                    p[offset:offset + 4] = pack('<f', -unpack_from('<f', p, offset)[0])
+                            chunks.append(encode(k, v, p))
+                        subpayload = b''.join(chunks)
+                    index += 1
+                geometries.append(encode(subkind, subversion, subpayload))
+            payload = b''.join(geometries)
+        elif kind == 20:
+            atomic = []
+            for subkind, subversion, subpayload in records(payload):
+                if subkind == 1:
+                    subpayload = pack('<I', remap[unpack_from('<I', subpayload)[0]]) + subpayload[4:]
+                atomic.append(encode(subkind, subversion, subpayload))
+            payload = b''.join(atomic)
+        rebuilt.append(encode(kind, version, payload))
+    return encode(16, root[0][1], b''.join(rebuilt))
 
 
 def chunk(kind, data):
@@ -42,7 +155,8 @@ def _rw_matrix(values):
 
 def _read_npc(path):
     import numpy as np
-    parts = list(children(next(data for kind, data in children(path.read_bytes()) if kind == 16)))
+    data = path if isinstance(path, bytes) else path.read_bytes()
+    parts = list(children(next(data for kind, data in children(data) if kind == 16)))
     frame_parts = list(children(next(data for kind, data in parts if kind == 14)))
     raw = next(data for kind, data in frame_parts if kind == 1)
     count = unpack_from("<I", raw)[0]
@@ -156,6 +270,19 @@ def _fit_frame(geometry, target_vertices, target_uv, target_triangles, prior):
     return matrix, dict(matches=len(chosen), candidates=len(pairs), rms=float(np.sqrt(np.mean(errors ** 2))))
 
 
+def _leg_rotations(frames):
+    """Retain the native standing stance for the three standing musicians."""
+    import numpy as np
+    result = {}
+    for upper, lower, foot, side in ((3, 5, 8, -1), (4, 7, 12, 1)):
+        for index in (upper, lower, foot):
+            # Serialized float bind matrices accumulate small orthogonality
+            # errors. Project onto SO(3), without transferring any scale.
+            u, unused, vt = np.linalg.svd(frames[index]['world'][:3, :3])
+            result[index] = u @ vt
+    return result
+
+
 def prepare_busker_poses(packs, output, vertices, uvs, triangles, owners):
     """Write engine-readable rigid poses while retaining the original NPC DFFs.
 
@@ -168,9 +295,12 @@ def prepare_busker_poses(packs, output, vertices, uvs, triangles, owners):
     target_vertices = np.asarray(vertices)
     target_uv = np.asarray([unpack_from("<2f", value) for value in uvs])
     lines = ["RE3BUSKER_POSES 1"]
-    report = {"format": 1, "source": "UV/Kabsch adaptation of supplied SA poses; no original clips", "performers": []}
+    report = {"format": 1, "source": "UV/Kabsch adaptation of supplied SA poses; original seated drummer reference with mirrored recovery of unmatched right leg; no original clips",
+              "rig": "right-handed quaternion-compatible bones; original local Z mirrors baked into meshes; native locomotion traversal",
+              "performers": []}
     for performer in range(1, 5):
-        frames = _read_npc(packs / "musicians npcs" / f"busker{performer}(pc).dff")
+        source = (packs / "musicians npcs" / f"busker{performer}(pc).dff").read_bytes()
+        frames = _read_npc(normalize_busker_model(source, reorder=False))
         target_triangles = [(a, b, c) for a, b, material, c in triangles if owners[material] == performer]
         used = sorted({index for triangle in target_triangles for index in triangle})
         target_bounds = target_vertices[used]
@@ -191,9 +321,18 @@ def prepare_busker_poses(packs, output, vertices, uvs, triangles, owners):
         order = [6, 2] + [index for index in range(1, 17) if index not in (2, 6)]
         for index in order:
             frame = frames[index]
-            if "geometry" not in frame:
+            leg = index in (3, 4, 5, 7, 8, 12)
+            if "geometry" not in frame or (leg and performer != 3):
                 continue
-            result = _fit_frame(frame["geometry"], target_vertices, target_uv, target_triangles,
+            matches = target_triangles
+            if leg:
+                # The SA reference contains the seated pose; the NPC DFF is
+                # standing. Separate its UV-identical legs spatially before
+                # fitting, so neither limb can steal the opposite leg's pose.
+                side = -1 if index in (3, 5, 8) else 1
+                matches = [tri for tri in target_triangles
+                           if side * (target_vertices[list(tri), 0].mean() - origin[0]) > 0]
+            result = _fit_frame(frame["geometry"], target_vertices, target_uv, matches,
                                 placement @ frame["world"])
             if result is None:
                 continue
@@ -205,7 +344,24 @@ def prepare_busker_poses(packs, output, vertices, uvs, triangles, owners):
             fitted[1] = fitted[2] @ np.linalg.inv(frames[2]["local"])
         elif 6 in fitted:
             fitted[1] = fitted[6] @ np.linalg.inv(frames[6]["world"]) @ frames[1]["world"]
+        if performer == 3:
+            # The SA export changes the right leg's UVs. Recover its bend
+            # from the matching left leg in anatomical bind coordinates,
+            # instead of leaving a standing leg or guessing forward angles.
+            mirror = np.diag((-1.0, 1.0, 1.0))
+            for left, right in ((3, 4), (5, 7), (8, 12)):
+                if left not in fitted:
+                    raise ValueError('Original seated drummer leg could not be recovered')
+                if right not in fitted:
+                    reference = fitted[left][:3, :3]
+                    left_bind = frames[left]['world'][:3, :3]
+                    right_bind = frames[right]['world'][:3, :3]
+                    recovered = np.eye(4)
+                    recovered[:3, :3] = mirror @ reference @ np.linalg.inv(left_bind) @ mirror @ right_bind
+                    fitted[right] = recovered
+                    quality[right] = dict(mirroredFrom=left, reason='right leg UVs changed in SA export')
         rotations = {0: np.eye(3)}
+        legs = _leg_rotations(frames)
         pose_world = [np.eye(4)]
         pose_local = [np.eye(4)]
         for index in range(1, 17):
@@ -214,8 +370,12 @@ def prepare_busker_poses(packs, output, vertices, uvs, triangles, owners):
             desired = fitted.get(index)
             parent_rotation = rotations[parent]
             rotation = desired[:3, :3] if desired is not None else parent_rotation @ frame["local"][:3, :3]
+            if index in legs and performer != 3:
+                rotation = legs[index]
             local = frame["local"].copy()
             local[:3, :3] = parent_rotation.T @ rotation
+            u, unused, vt = np.linalg.svd(local[:3, :3])
+            local[:3, :3] = u @ vt
             if index == 1 and desired is not None:
                 local[:3, 3] = desired[:3, 3] - origin - (0, 0, ped_origin_z)
             world = pose_world[parent] @ local
@@ -239,7 +399,9 @@ def prepare_busker_poses(packs, output, vertices, uvs, triangles, owners):
             frame_report.append(dict(index=index, name=frame["name"], parent=frame["parent"],
                                      fitted=index in fitted, **quality.get(index, {})))
         report["performers"].append(dict(id=performer, pedOriginZ=ped_origin_z,
-                                         groundCorrection=correction, frames=frame_report))
+                                         groundCorrection=correction,
+                                         legPose='original seated SA reference with separated left/right UV matches' if performer == 3 else 'native standing stance',
+                                         frames=frame_report))
     data = output / "data"
     data.mkdir(parents=True, exist_ok=True)
     (data / "re3buskers_pose.dat").write_text("\n".join(lines) + "\n", encoding="ascii")

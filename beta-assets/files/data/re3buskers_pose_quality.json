@@ -1,11 +1,13 @@
 {
   "format": 1,
-  "source": "UV/Kabsch adaptation of supplied SA poses; no original clips",
+  "source": "UV/Kabsch adaptation of supplied SA poses; original seated drummer reference with mirrored recovery of unmatched right leg; no original clips",
+  "rig": "right-handed quaternion-compatible bones; original local Z mirrors baked into meshes; native locomotion traversal",
   "performers": [
     {
       "id": 1,
       "pedOriginZ": 0.9920053207346899,
-      "groundCorrection": -0.10404583104898546,
+      "groundCorrection": -0.10529119742943116,
+      "legPose": "native standing stance",
       "frames": [
         {
           "index": 0,
@@ -32,28 +34,19 @@
           "index": 3,
           "name": "supperlegl",
           "parent": 1,
-          "fitted": true,
-          "matches": 74,
-          "candidates": 127,
-          "rms": 0.014653769782636512
+          "fitted": false
         },
         {
           "index": 4,
           "name": "supperlegr",
           "parent": 1,
-          "fitted": true,
-          "matches": 74,
-          "candidates": 127,
-          "rms": 0.014653769782636512
+          "fitted": false
         },
         {
           "index": 5,
           "name": "slowerlegl",
           "parent": 3,
-          "fitted": true,
-          "matches": 33,
-          "candidates": 66,
-          "rms": 0.013424327240717794
+          "fitted": false
         },
         {
           "index": 6,
@@ -68,19 +61,13 @@
           "index": 7,
           "name": "slowerlegr",
           "parent": 4,
-          "fitted": true,
-          "matches": 33,
-          "candidates": 66,
-          "rms": 0.013424327240717794
+          "fitted": false
         },
         {
           "index": 8,
           "name": "sfootl",
           "parent": 5,
-          "fitted": true,
-          "matches": 49,
-          "candidates": 98,
-          "rms": 0.0044098909931406475
+          "fitted": false
         },
         {
           "index": 9,
@@ -113,10 +100,7 @@
           "index": 12,
           "name": "sfootr",
           "parent": 7,
-          "fitted": true,
-          "matches": 49,
-          "candidates": 98,
-          "rms": 0.0044098909931406475
+          "fitted": false
         },
         {
           "index": 13,
@@ -159,7 +143,8 @@
     {
       "id": 2,
       "pedOriginZ": 0.9920053207346899,
-      "groundCorrection": -0.1023022888084022,
+      "groundCorrection": -0.10354769485447846,
+      "legPose": "native standing stance",
       "frames": [
         {
           "index": 0,
@@ -186,28 +171,19 @@
           "index": 3,
           "name": "supperlegl",
           "parent": 1,
-          "fitted": true,
-          "matches": 74,
-          "candidates": 127,
-          "rms": 0.01465373336554275
+          "fitted": false
         },
         {
           "index": 4,
           "name": "supperlegr",
           "parent": 1,
-          "fitted": true,
-          "matches": 74,
-          "candidates": 127,
-          "rms": 0.01465373336554275
+          "fitted": false
         },
         {
           "index": 5,
           "name": "slowerlegl",
           "parent": 3,
-          "fitted": true,
-          "matches": 33,
-          "candidates": 66,
-          "rms": 0.013424285403010614
+          "fitted": false
         },
         {
           "index": 6,
@@ -222,19 +198,13 @@
           "index": 7,
           "name": "slowerlegr",
           "parent": 4,
-          "fitted": true,
-          "matches": 33,
-          "candidates": 66,
-          "rms": 0.013424285403010614
+          "fitted": false
         },
         {
           "index": 8,
           "name": "sfootl",
           "parent": 5,
-          "fitted": true,
-          "matches": 49,
-          "candidates": 98,
-          "rms": 0.0044098693625894015
+          "fitted": false
         },
         {
           "index": 9,
@@ -267,10 +237,7 @@
           "index": 12,
           "name": "sfootr",
           "parent": 7,
-          "fitted": true,
-          "matches": 49,
-          "candidates": 98,
-          "rms": 0.0044098693625894015
+          "fitted": false
         },
         {
           "index": 13,
@@ -313,7 +280,8 @@
     {
       "id": 3,
       "pedOriginZ": 1.0239130075062568,
-      "groundCorrection": -0.17564899950419166,
+      "groundCorrection": -0.06451890306926733,
+      "legPose": "original seated SA reference with separated left/right UV matches",
       "frames": [
         {
           "index": 0,
@@ -350,18 +318,17 @@
           "name": "supperlegr",
           "parent": 1,
           "fitted": true,
-          "matches": 30,
-          "candidates": 30,
-          "rms": 0.021280935652572306
+          "mirroredFrom": 3,
+          "reason": "right leg UVs changed in SA export"
         },
         {
           "index": 5,
           "name": "slowerlegl",
           "parent": 3,
           "fitted": true,
-          "matches": 13,
+          "matches": 30,
           "candidates": 31,
-          "rms": 0.024447486236634605
+          "rms": 0.02679211224046837
         },
         {
           "index": 6,
@@ -377,9 +344,8 @@
           "name": "slowerlegr",
           "parent": 4,
           "fitted": true,
-          "matches": 13,
-          "candidates": 31,
-          "rms": 0.024447486236634605
+          "mirroredFrom": 5,
+          "reason": "right leg UVs changed in SA export"
         },
         {
           "index": 8,
@@ -422,9 +388,8 @@
           "name": "sfootr",
           "parent": 7,
           "fitted": true,
-          "matches": 45,
-          "candidates": 45,
-          "rms": 0.021861824700064827
+          "mirroredFrom": 8,
+          "reason": "right leg UVs changed in SA export"
         },
         {
           "index": 13,
@@ -467,7 +432,8 @@
     {
       "id": 4,
       "pedOriginZ": 0.9947296988574823,
-      "groundCorrection": -0.08386364698528193,
+      "groundCorrection": -0.08364263400268557,
+      "legPose": "native standing stance",
       "frames": [
         {
           "index": 0,
@@ -494,28 +460,19 @@
           "index": 3,
           "name": "supperlegl",
           "parent": 1,
-          "fitted": true,
-          "matches": 50,
-          "candidates": 93,
-          "rms": 0.013889029709311315
+          "fitted": false
         },
         {
           "index": 4,
           "name": "supperlegr",
           "parent": 1,
-          "fitted": true,
-          "matches": 50,
-          "candidates": 93,
-          "rms": 0.013889029709311315
+          "fitted": false
         },
         {
           "index": 5,
           "name": "slowerlegl",
           "parent": 3,
-          "fitted": true,
-          "matches": 41,
-          "candidates": 91,
-          "rms": 0.015770448805970075
+          "fitted": false
         },
         {
           "index": 6,
@@ -530,19 +487,13 @@
           "index": 7,
           "name": "slowerlegr",
           "parent": 4,
-          "fitted": true,
-          "matches": 41,
-          "candidates": 91,
-          "rms": 0.015770448805970075
+          "fitted": false
         },
         {
           "index": 8,
           "name": "sfootl",
           "parent": 5,
-          "fitted": true,
-          "matches": 45,
-          "candidates": 45,
-          "rms": 0.005742588243419677
+          "fitted": false
         },
         {
           "index": 9,
@@ -575,10 +526,7 @@
           "index": 12,
           "name": "sfootr",
           "parent": 7,
-          "fitted": true,
-          "matches": 45,
-          "candidates": 45,
-          "rms": 0.005742588243419677
+          "fitted": false
         },
         {
           "index": 13,

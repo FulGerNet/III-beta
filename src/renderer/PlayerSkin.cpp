@@ -18,43 +18,44 @@
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 #include "Re3Paths.h"
 
-static const char *const alphaImage = "MODELS\\RE3BETA\\ALPHA.IMG";
-static const char *const alphaDirectory = "MODELS\\RE3BETA\\ALPHA.DIR";
-static bool alphaAvailable;
-static bool alphaSelected;
-static bool alphaActive;
+static const char *const skinImages[] = { nil, "MODELS\\RE3BETA\\ALPHA.IMG", "MODELS\\RE3BETA\\CLAUDEBETA.IMG" };
+static const char *const skinDirectories[] = { nil, "MODELS\\RE3BETA\\ALPHA.DIR", "MODELS\\RE3BETA\\CLAUDEBETA.DIR" };
+static bool skinAvailable[3];
+static int selectedSkin;
+static bool customActive;
 
 static bool
-HasAlphaAssets()
+HasSkinAssets(int skin)
 {
-	const char *paths[] = { alphaImage, alphaDirectory };
+	if (skin < 1 || skin > 2) return skin == 0;
+	const char *paths[] = { skinImages[skin], skinDirectories[skin] };
 	for (const char *path : paths) {
 		int file = CFileMgr::OpenFile(path, "rb");
-		if (!file)
-			return false;
+		if (!file) return false;
 		CFileMgr::CloseFile(file);
 	}
 	return true;
 }
 
-bool CPlayerSkin::IsAlphaAvailable() { return alphaAvailable; }
-bool CPlayerSkin::IsAlphaSelected() { return alphaSelected; }
-bool CPlayerSkin::IsAlphaActive() { return alphaActive; }
+bool CPlayerSkin::IsAlphaAvailable() { return skinAvailable[1]; }
+bool CPlayerSkin::IsBetaAvailable() { return skinAvailable[2]; }
+int CPlayerSkin::GetSelectedSkin() { return selectedSkin; }
+bool CPlayerSkin::IsCustomActive() { return customActive; }
 
 bool
-CPlayerSkin::SetAlphaSelected(bool alpha)
+CPlayerSkin::SetSelectedSkin(int skin)
 {
-	if ((alpha && !alphaAvailable) || !Re3SaveAlphaClaudePreference(alpha))
+	if (skin < 0 || skin > 2 || (skin && !skinAvailable[skin]) || !Re3SaveClaudePreference(skin))
 		return false;
-	alphaSelected = alpha;
+	selectedSkin = skin;
 	return true;
 }
 
 void
 CPlayerSkin::LoadSelectedModel()
 {
-	alphaActive = Re3BetaEnabled() && alphaSelected && HasAlphaAssets() && CdStreamGetNumImages() < MAX_CDIMAGES
-	    && CdStreamAddImage(alphaImage);
+	customActive = Re3BetaEnabled() && selectedSkin != 0 && HasSkinAssets(selectedSkin) && CdStreamGetNumImages() < MAX_CDIMAGES
+	    && CdStreamAddImage(skinImages[selectedSkin]);
 }
 #endif
 
@@ -117,9 +118,11 @@ void
 CPlayerSkin::Initialise(void)
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	alphaAvailable = HasAlphaAssets();
-	alphaSelected = alphaAvailable && Re3LoadAlphaClaudePreference();
-	alphaActive = false;
+	skinAvailable[1] = HasSkinAssets(1);
+	skinAvailable[2] = HasSkinAssets(2);
+	selectedSkin = Re3LoadClaudePreference();
+	if (selectedSkin < 0 || selectedSkin > 2 || (selectedSkin && !skinAvailable[selectedSkin])) selectedSkin = 0;
+	customActive = false;
 #endif
 	m_txdSlot = CTxdStore::AddTxdSlot("skin");
 	CTxdStore::Create(m_txdSlot);

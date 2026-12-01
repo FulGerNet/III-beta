@@ -69,6 +69,7 @@ CHud::Layout(void)
 // Game has colors inlined in code.
 // For easier modification we collect them here:
 CRGBA MONEY_COLOR(89, 115, 150, 255);
+CRGBA BETA_MONEY_COLOR(180, 32, 32, 255);
 CRGBA AMMO_COLOR(0, 0, 0, 255);
 CRGBA HEALTH_COLOR(186, 101, 50, 255);
 CRGBA ARMOUR_COLOR(124, 140, 95, 255);
@@ -273,11 +274,13 @@ void CHud::DrawBetaLogo()
 	if (!Re3OnScreenLogoEnabled() || !betaLogo.m_pTexture ||
 	    FrontEndMenuManager.m_bMenuActive || FrontEndMenuManager.m_bGameNotLoaded)
 		return;
-	// E3-style corner overlay, independent of the normal HUD and cinematic bars.
-	const float width = 132.0f;
-	const float height = width * 255.0f / 331.0f;
-	betaLogo.Draw(CRect(SCREEN_SCALE_FROM_LEFT(16.0f), SCREEN_SCALE_Y(12.0f),
-		SCREEN_SCALE_FROM_LEFT(16.0f + width), SCREEN_SCALE_Y(12.0f + height)), CRGBA(255, 255, 255, 255));
+	// Center the cropped re3beta wordmark beneath the radar in either HUD layout.
+	const float width = 90.0f;
+	const float height = width * 934.0f / 3166.0f;
+	const float left = RADAR_LEFT + (RADAR_WIDTH - width) * 0.5f;
+	const float topFromBottom = Min(Layout().radarBottom - 4.0f, height + 5.0f);
+	betaLogo.Draw(CRect(SCREEN_SCALE_FROM_LEFT(left), SCREEN_SCALE_FROM_BOTTOM(topFromBottom),
+		SCREEN_SCALE_FROM_LEFT(left + width), SCREEN_SCALE_FROM_BOTTOM(topFromBottom - height)), CRGBA(255, 255, 255, 255));
 #endif
 }
 
@@ -552,7 +555,11 @@ void CHud::Draw()
 		CFont::SetPropOff();
 		CFont::SetColor(CRGBA(0, 0, 0, 255));
 		CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(CHud::Layout().moneyX) + SCREEN_SCALE_X_FIX(2.0f), SCREEN_SCALE_Y(43.0f) + SCREEN_SCALE_Y_FIX(2.0f), sPrint);
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+		CFont::SetColor(Re3BetaEnabled() ? BETA_MONEY_COLOR : MONEY_COLOR);
+#else
 		CFont::SetColor(MONEY_COLOR);
+#endif
 		CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(CHud::Layout().moneyX), SCREEN_SCALE_Y(43.0f), sPrint);
 
 		/*

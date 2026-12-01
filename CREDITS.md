@@ -21,6 +21,7 @@ III Beta è curato da **FulGerNet**. L'integrazione riunisce contributi di autor
 | Beta Police ed Enforcer | **GTA Beta Version Mod team** | Crediti del pacchetto Maru89 |
 | Aiuto con gli script Sanny Builder del pacchetto Darkel | **ZAZ** | Ringraziamenti del pacchetto Maru89 |
 | PS2 Mod: HUD, radar, pager, mirini e icone armi | **Daser** | Pacchetto locale e crediti integrati; non viene usata l'intera mod |
+| GTA 3 Audio Restoration: dialoghi di Asuka e Catalina, Double Clef FM e radio della polizia PS2 | **VillageIdiot** (account **ViIIageldiot**); audio originale **Rockstar Games** | [Pagina dell'autore](https://www.nexusmods.com/gta3/mods/233), pacchetto locale `cut audio to restore/GTA3` |
 | Beta Bobcat | **Nikey Laykov** | [Pagina del pacchetto](https://libertycity.net/files/gta-3/150289-gta-3-beta-bobcat-normal-and-lowered.html), già citata nelle note di integrazione |
 | Beta Taxi | **v5 voltage, SanAndreasFan1992, Nikey Laykov** | Crediti integrati nello script delle risorse |
 | Beta Cheetah | **Autore da confermare** | Pacchetto locale `beta cetaah car` |
@@ -34,8 +35,10 @@ III Beta è curato da **FulGerNet**. L'integrazione riunisce contributi di autor
 | Beta Intro | **Jordan15** | [Pagina del pacchetto](https://pl.libertycity.net/files/gta-3/170130-beta-intro.html), già citata nelle note |
 | Promotion Loading Screens | **Autore da confermare** | Pacchetto locale `beta loading screens` |
 | Claude Alpha | **Autore da confermare** | Pacchetto locale `alphaclaude` |
+| Claude Beta | **Autore del modello fornito da confermare** | Pacchetto locale `claudebetatofix`; adattamento del rig al motore e sostituzione di player/playerp nell'integrazione |
+| Volti beta di Tony ed Eightball | **Attribuzione da confermare** | Texture fornite in `betaeightandtony`; integrate anche nelle teste dei filmati |
 | Cleo Cheat Menu | **Birds** | Crediti integrati e pacchetto locale `cleo`; le funzioni sono adattate al codice di re3 |
-| Logo III Beta / `re3betaedition.png` e logo in partita | **Attribuzione grafica da confermare** | Immagini fornite con i materiali locali del progetto |
+| Logo III Beta / `gta3betalogo.png` e logo in partita | **Attribuzione grafica da confermare** | Immagini fornite con i materiali locali del progetto |
 
 Gli altri contenuti del pacchetto Darkel, inclusi Dyablo, Buggys, Novy e Xmags, sono accreditati al pacchetto come insieme: il suo readme non fornisce un'attribuzione individuale per ciascuno di essi. La presenza di un file nella raccolta locale non implica che sia integrato: l'elenco riguarda le risorse usate dallo script e documentate nelle note.
 

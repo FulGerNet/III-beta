@@ -5,8 +5,8 @@ const char *Re3ResourcePath(const char *path, char *buffer, unsigned int capacit
 bool Re3BetaEnabled();
 bool Re3BetaSelected();
 bool Re3SaveBetaPreference(bool enabled);
-bool Re3LoadAlphaClaudePreference();
-bool Re3SaveAlphaClaudePreference(bool alpha);
+int Re3LoadClaudePreference();
+bool Re3SaveClaudePreference(int skin);
 
 bool Re3OnScreenLogoEnabled();
 bool Re3SaveOnScreenLogoPreference(bool enabled);

@@ -78,8 +78,11 @@ RwTexDictionaryGtaStreamRead(RwStream *stream)
 
 	if(!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
 		return nil;
-	if(RwStreamRead(stream, &numTextures, size) != size)
+	if(size != 4 || RwStreamRead(stream, &numTextures, 4) != 4)
 		return nil;
+	// TXD stores a uint16 count followed by a uint16 device id.
+	// D3D9 dictionaries use device 2; it is not part of the count.
+	numTextures &= 0xFFFF;
 
 	texDict = RwTexDictionaryCreate();
 	if(texDict == nil)
@@ -113,8 +116,11 @@ RwTexDictionaryGtaStreamRead1(RwStream *stream)
 	if(!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
 		return nil;
 	assert(size == 4);
-	if(RwStreamRead(stream, &numTextures, size) != size)
+	if(size != 4 || RwStreamRead(stream, &numTextures, 4) != 4)
 		return nil;
+	// TXD stores a uint16 count followed by a uint16 device id.
+	// D3D9 dictionaries use device 2; it is not part of the count.
+	numTextures &= 0xFFFF;
 
 	texDict = RwTexDictionaryCreate();
 	if(texDict == nil)

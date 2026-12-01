@@ -13,6 +13,24 @@ from tempfile import TemporaryDirectory
 
 DIR = struct.Struct('<II24s')
 SECTOR = 2048
+ASSET_PART_SIZE = 48 * 1024 * 1024
+
+
+def store_payload(destination, asset, payload):
+    """Keep every Git blob below GitHub's file limit without changing audio."""
+    if len(payload) <= ASSET_PART_SIZE:
+        path = destination / asset
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+        return {'asset': asset}
+    assets = []
+    for offset in range(0, len(payload), ASSET_PART_SIZE):
+        name = f'{asset}.part{len(assets):03d}'
+        path = destination / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload[offset:offset + ASSET_PART_SIZE])
+        assets.append(name)
+    return {'assets': assets}
 
 
 def digest(data):
@@ -91,7 +109,7 @@ def export_bundle(packs, base, destination):
     if destination.exists():
         raise ValueError('La destinazione del bundle deve essere nuova.')
     destination.mkdir(parents=True)
-    manifest = {'version': 1, 'files': [], 'archives': []}
+    manifest = {'version': 2, 'files': [], 'archives': []}
 
     def store(relative, data, reference=None):
         entry = {'path': relative, 'sha256': digest(data), 'size': len(data)}
@@ -107,10 +125,7 @@ def export_bundle(packs, base, destination):
         else:
             asset, payload = 'files/' + relative, data
         entry = {k: v for k, v in entry.items() if k != 'operations'}
-        entry['asset'] = asset
-        path = destination / asset
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(payload)
+        entry.update(store_payload(destination, asset, payload))
         manifest['files'].append(entry)
 
     with TemporaryDirectory() as temporary:
@@ -126,7 +141,9 @@ def export_bundle(packs, base, destination):
                 data = stream.read(count * SECTOR)
                 relative = 'archive-members/beta/' + name
                 # A modified original TXD retains other Rockstar textures.
-                store(relative, data, 'img:cop.txd' if name == 'cop.txd' else None)
+                original_textures = {'cop.txd', 'tony.txd', 'tonyh.txd',
+                                     'eight.txd', 'eight2.txd', 'eighth.txd'}
+                store(relative, data, 'img:' + name if name in original_textures else None)
                 members.append({'name': name, 'path': relative})
             manifest['archives'].append({'path': 'models/re3beta/beta', 'members': members})
         for path in sorted(overlay.rglob('*')):
@@ -136,13 +153,16 @@ def export_bundle(packs, base, destination):
             if relative in ('models/re3beta/beta.dir', 'models/re3beta/beta.img'):
                 continue
             base_relative = relative.removeprefix('classic/')
-            reference = base_relative if game_file(base, base_relative).is_file() else None
+            # Restored streams are standalone mod files. Avoid a huge byte-range
+            # delta against a radio track (and dependence on its regional edition).
+            reference = (base_relative if not relative.lower().startswith('audio/')
+                         and game_file(base, base_relative).is_file() else None)
             store(relative, path.read_bytes(), reference)
 
     (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     # Preserve the supplied authors' notices without copying unused mod assets.
     for path in packs.rglob('*'):
-        if path.is_file() and any(word in path.name.lower() for word in ('readme', 'license', 'credit')):
+        if path.is_file() and any(word in path.name.lower().replace('.', '') for word in ('readme', 'license', 'credit')):
             target = destination / 'credits' / path.relative_to(packs)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
@@ -151,7 +171,7 @@ def export_bundle(packs, base, destination):
 
 def install_bundle(bundle, base, output):
     manifest = json.loads((bundle / 'manifest.json').read_text(encoding='utf-8'))
-    if manifest['version'] != 1:
+    if manifest['version'] not in (1, 2):
         raise ValueError('Versione bundle non supportata')
     if output.resolve() == base.resolve() or base.resolve() in output.resolve().parents:
         raise ValueError('La destinazione deve essere esterna ai dati originali GTA III.')
@@ -159,7 +179,8 @@ def install_bundle(bundle, base, output):
     with TemporaryDirectory() as temporary:
         staging = Path(temporary)
         for entry in manifest['files']:
-            payload = (bundle / entry['asset']).read_bytes()
+            assets = entry['assets'] if 'assets' in entry else [entry['asset']]
+            payload = b''.join((bundle / asset).read_bytes() for asset in assets)
             if 'base' in entry:
                 source = original(base, entry['base'])
                 if digest(source) != entry['base_sha256']:

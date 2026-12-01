@@ -1845,18 +1845,19 @@ bool Re3SaveOnScreenLogoPreference(bool enabled)
 	return true;
 }
 
-bool
-Re3LoadAlphaClaudePreference()
+int
+Re3LoadClaudePreference()
 {
 	wchar_t skin[16];
 	GetPrivateProfileStringW(L"Player", L"Skin", L"Default", skin, ARRAYSIZE(skin), settingsPath.c_str());
-	return _wcsicmp(skin, L"Alpha") == 0;
+	// Default (including the old Default preference) is Claude Beta.
+	return _wcsicmp(skin, L"Final") == 0 ? 0 : _wcsicmp(skin, L"Alpha") == 0 ? 1 : 2;
 }
 
 bool
-Re3SaveAlphaClaudePreference(bool alpha)
+Re3SaveClaudePreference(int skin)
 {
-	return WritePrivateProfileStringW(L"Player", L"Skin", alpha ? L"Alpha" : L"Default", settingsPath.c_str());
+	return WritePrivateProfileStringW(L"Player", L"Skin", skin == 2 ? L"Default" : skin == 1 ? L"Alpha" : L"Final", settingsPath.c_str());
 }
 
 const char *

@@ -14,9 +14,10 @@ public:
 	static void RenderFrontendSkinEdit();
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 	static bool IsAlphaAvailable();
-	static bool IsAlphaSelected();
-	static bool IsAlphaActive();
-	static bool SetAlphaSelected(bool alpha);
+	static bool IsBetaAvailable();
+	static int GetSelectedSkin();
+	static bool IsCustomActive();
+	static bool SetSelectedSkin(int skin);
 	static void LoadSelectedModel();
 #endif
 };

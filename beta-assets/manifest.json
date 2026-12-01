@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "files": [
     {
       "path": "archive-members/beta/avery.txd",
@@ -51,7 +51,7 @@
     },
     {
       "path": "archive-members/beta/busker1.dff",
-      "sha256": "89d1122d11d312de7d990bf7a07ffc61ab3d8b9f9854fe535095d34ed79f2ded",
+      "sha256": "dad747d76745a366ad917406b9d6e19e110dfed039664d8c1a17bb10308b9e8c",
       "size": 49152,
       "asset": "files/archive-members/beta/busker1.dff"
     },
@@ -63,7 +63,7 @@
     },
     {
       "path": "archive-members/beta/busker2.dff",
-      "sha256": "9339d6e47fd24d76b2fc4ab4889b9e28ae6f6904fc7e97475dface5282ece093",
+      "sha256": "ee7c1572effaa063a661772260f4c0620a1065bb6e47fec0567bf5a11553b58e",
       "size": 53248,
       "asset": "files/archive-members/beta/busker2.dff"
     },
@@ -75,7 +75,7 @@
     },
     {
       "path": "archive-members/beta/busker3.dff",
-      "sha256": "d25ac07e52be68a6b80c8d2cb66c4babbd0efda8647d96df7ca97d2d2a3b8d69",
+      "sha256": "2318254aac9f2792ce2715c65ee5f6c92ca68594ef5f8a04aa3d25128ea6ded1",
       "size": 49152,
       "asset": "files/archive-members/beta/busker3.dff"
     },
@@ -87,7 +87,7 @@
     },
     {
       "path": "archive-members/beta/busker4.dff",
-      "sha256": "310a199ab97d545145ef954da775eae40ed8329ae2a07fb5ab444b6e85768c83",
+      "sha256": "98b9c6bef219f1a667cdabb38ad63c2d68d3e7679d3bd4647243e18e96efb533",
       "size": 49152,
       "asset": "files/archive-members/beta/busker4.dff"
     },
@@ -256,6 +256,39 @@
       "asset": "files/archive-members/beta/xmags.txd"
     },
     {
+      "path": "audio/a3_ss.wav",
+      "sha256": "2e82775d998b96a5db30506374880b54f4b3a4725746671b544057779f74899f",
+      "size": 5280105,
+      "asset": "files/audio/a3_ss.wav"
+    },
+    {
+      "path": "audio/c1_tex.wav",
+      "sha256": "b351d0db37d544e6378ac86d15d53988ff8df2a482902c7aae75ba964dbc9a4b",
+      "size": 11265073,
+      "asset": "files/audio/c1_tex.wav"
+    },
+    {
+      "path": "audio/class.wav",
+      "sha256": "e1443e1c602ac1ac316f5d2cdcda5d956f9ea2f7ad9738185c96956a42ad07ab",
+      "size": 174727273,
+      "assets": [
+        "files/audio/class.wav.part000",
+        "files/audio/class.wav.part001",
+        "files/audio/class.wav.part002",
+        "files/audio/class.wav.part003"
+      ]
+    },
+    {
+      "path": "audio/police.wav",
+      "sha256": "b3482b063b58a48d4b42609526b1d96fb504e6dca204786fc50eb8c4eb800370",
+      "size": 126673001,
+      "assets": [
+        "files/audio/police.wav.part000",
+        "files/audio/police.wav.part001",
+        "files/audio/police.wav.part002"
+      ]
+    },
+    {
       "path": "audio/re3beta/buskers.mp3",
       "sha256": "00dadfd2222392c2a20d200e19ddb614f535993f4ef8adc15019d4320b19f40d",
       "size": 17009162,
@@ -263,72 +296,72 @@
     },
     {
       "path": "classic/models/re3beta/logo.txd",
-      "sha256": "06dc0e957d5f8ead27c4f7f5e725512266375f6c51a4ac4fd44e0d4cb3ab0403",
-      "size": 524456,
+      "sha256": "d27570bfed60cc2a36d495c2993045f6fa0abc1bc7b74e5c059292f3a3f78871",
+      "size": 262312,
       "asset": "files/classic/models/re3beta/logo.txd"
     },
     {
       "path": "classic/TEXT/american.gxt",
-      "sha256": "95cb3f5656e499197a8766f7d4d1c5acbebc5362ff1187412fbf5d2f67b2ae63",
-      "size": 223966,
+      "sha256": "cfaa34f18883df4e74969c5c5dda8967bf68cfcefcf9433cec2a87d07bb7ab4c",
+      "size": 224072,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/classic/TEXT/american.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/english.gxt",
-      "sha256": "8a5b2cd18735f26f08dc7451a1cf9a0c13e2a812d4fd168a72c0abe1d6fc553e",
-      "size": 207218,
+      "sha256": "a7a411fb8547f663dd5f583c151e187de166ad667e4784feb84b643701bfb786",
+      "size": 207324,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/classic/TEXT/english.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/french.gxt",
-      "sha256": "866f4a2eba0b95626fc34a17084cd9aed3029dadd9968f12cd32b64f46d8f704",
-      "size": 249708,
+      "sha256": "8d2e3ccdaa9d19b36b4f505d33bf842d5e4e633ae87ac1373ec974c38e287e69",
+      "size": 249814,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/classic/TEXT/french.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/german.gxt",
-      "sha256": "15874090c3c2741c61deee87bdc373f479ff3030e54431cbd6f75e2500dcfd00",
-      "size": 245742,
+      "sha256": "de6b9836eda0d7fdceb6c284d1ce78b243c1fab0690ec0de64f03d58a9d08eba",
+      "size": 245848,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/classic/TEXT/german.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/italian.gxt",
-      "sha256": "4045765b34b66c41a2dd921e5e1f15ac29d03f95d9b06a4a7154015fcfc35c81",
-      "size": 245120,
+      "sha256": "ec789ad738e9cde517b6f24fc17de98d5390e08479209fc4cd66c1a5b7383903",
+      "size": 245226,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/classic/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/JAPANESE.gxt",
-      "sha256": "0c4ecf1720412a2a977c7cd834248eb3f279feee663807f6f434eccfdca370c8",
-      "size": 124684,
+      "sha256": "3eb36c30df5c81d2bc4058c660e95fca5c53683a6b84eee9a9b7396e1d7268ca",
+      "size": 124790,
       "asset": "files/classic/TEXT/JAPANESE.gxt"
     },
     {
       "path": "classic/TEXT/polish.gxt",
-      "sha256": "374250c55de0a51d46818909e1c37dbb1acf0f7d21a8a55f0d1619b03f3e77ae",
-      "size": 244758,
+      "sha256": "de9b1583008ee9cb92bcf4ea4dd5fdb5d75ecfbd2d93c522b8c3cef1571d498e",
+      "size": 244864,
       "asset": "files/classic/TEXT/polish.gxt"
     },
     {
       "path": "classic/TEXT/russian.gxt",
-      "sha256": "722d015ac9c2c4eb4bd2798adc8d604193702104b8720f303d26fde1dae82dfc",
-      "size": 225554,
+      "sha256": "766ce0dbc4d6154b5c9a986dd89c6765328cc2300dbb68fbbeca4ff0210bb2ed",
+      "size": 225660,
       "asset": "files/classic/TEXT/russian.gxt"
     },
     {
       "path": "classic/TEXT/spanish.gxt",
-      "sha256": "56a0013760adf3ff71f2fb05bef1e1645e0a786110086447ee6fdf66ccd63826",
-      "size": 238712,
+      "sha256": "dad784de364226dffa22a05f5204e394ba9188654b5b26fbbc47007194616323",
+      "size": 238818,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/classic/TEXT/spanish.gxt.json.gz"
@@ -395,14 +428,14 @@
     },
     {
       "path": "data/re3buskers_pose.dat",
-      "sha256": "e2a70fa745a902f4dad519a791376635381b5dea8bd86fdf8a7662a44835a4fa",
-      "size": 11664,
+      "sha256": "e9079a596c27705815ad72eb9ef569ae26792637b9c3b3fd720b04cd70cac150",
+      "size": 11658,
       "asset": "files/data/re3buskers_pose.dat"
     },
     {
       "path": "data/re3buskers_pose_quality.json",
-      "sha256": "8b94518a7efdde3a406cc0e927b9caa5fe6fff9c20f083447e944f443ebd6c3b",
-      "size": 15094,
+      "sha256": "9b262238855b3d06bec589089307baad2982bd1db224783ddf9915ed7a792ddf",
+      "size": 13805,
       "asset": "files/data/re3buskers_pose_quality.json"
     },
     {
@@ -423,7 +456,7 @@
     },
     {
       "path": "models/menu.txd",
-      "sha256": "0f5f84c2eaad1c7a1abe32da976221cf9983c89534eedd19e704a57efa795d92",
+      "sha256": "025e85259ab31f98c68ed6f56405cc31a6411ed5e7decafb5136d926e50caa03",
       "size": 11685288,
       "base": "models/menu.txd",
       "base_sha256": "5e20cf54cf569421f75e0896dee3da6e4ec00f905527d794b9d393e371afbc3f",
@@ -460,6 +493,18 @@
       "asset": "files/models/re3beta/buskers.img"
     },
     {
+      "path": "models/re3beta/claudebeta.dir",
+      "sha256": "991f4d5ba3746f18fa3b0d8b8509d0570a314f37e0e344f62e9827649e111412",
+      "size": 128,
+      "asset": "files/models/re3beta/claudebeta.dir"
+    },
+    {
+      "path": "models/re3beta/claudebeta.img",
+      "sha256": "6c2426591e9a752d6df05952fc32c80fd23163ac6f688e4d89e33885187d4af3",
+      "size": 946176,
+      "asset": "files/models/re3beta/claudebeta.img"
+    },
+    {
       "path": "models/re3beta/HUD.TXD",
       "sha256": "32912cf0a21540296d54ae151440a7130bb934ac232dfbd67c8c9c06af66d64c",
       "size": 316968,
@@ -467,8 +512,8 @@
     },
     {
       "path": "models/re3beta/logo.txd",
-      "sha256": "06dc0e957d5f8ead27c4f7f5e725512266375f6c51a4ac4fd44e0d4cb3ab0403",
-      "size": 524456,
+      "sha256": "d27570bfed60cc2a36d495c2993045f6fa0abc1bc7b74e5c059292f3a3f78871",
+      "size": 262312,
       "asset": "files/models/re3beta/logo.txd"
     },
     {
@@ -497,66 +542,66 @@
     },
     {
       "path": "TEXT/american.gxt",
-      "sha256": "1fcfce09ea66d42b3f6c34bd60fda707ae614ea3aa8226d092e617b97f06059b",
-      "size": 232606,
+      "sha256": "1f0b1c007cae66e2245c2d383f45672942f9ac39b8790684f1f4933aad157192",
+      "size": 232802,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/TEXT/american.gxt.json.gz"
     },
     {
       "path": "TEXT/english.gxt",
-      "sha256": "1c6ff9bde3901856aa8e77bc886f47e69d9d69ccc461c785a0bedcbd03af493e",
-      "size": 215858,
+      "sha256": "22f561879bd2e8ed8b391939a3ec5f35f79d797756321ed003c369b41947f26b",
+      "size": 216054,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/TEXT/english.gxt.json.gz"
     },
     {
       "path": "TEXT/french.gxt",
-      "sha256": "dcfa1a97e98469bd9b60ff956fa55378598530976ffe7a9edcffcc7c3c6e51d6",
-      "size": 257898,
+      "sha256": "19501cc6f78957b8ca5b29f1a46453e35a7cc58cc00383acb6da082e42ef135e",
+      "size": 258010,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/TEXT/french.gxt.json.gz"
     },
     {
       "path": "TEXT/german.gxt",
-      "sha256": "803c290da22ac931cb9fe2bd5aa1d4bb6ea77a38e19b358ff13bcb8c4e66c778",
-      "size": 253932,
+      "sha256": "af0bdf3c0db6a09efaaf13b2b44b078e76be2529cdf2e0f43a543a8e715365b5",
+      "size": 254050,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/TEXT/german.gxt.json.gz"
     },
     {
       "path": "TEXT/italian.gxt",
-      "sha256": "bf8c580cd36072ad8bbdaf76600172984ee59b8df6854c15916f4bfc4fe00517",
-      "size": 253310,
+      "sha256": "c0fb6d4ab34191c17c7b29e6a89c907d40fd075b9126dc5c8299e7ad346bae8b",
+      "size": 253418,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "TEXT/JAPANESE.gxt",
-      "sha256": "336835965d52f0be569c3d6fd479c3f43c246c92ab26a6cd8fb55db39080f39b",
-      "size": 132874,
+      "sha256": "8928515b002331d0c4eaa831f8c0c7d110d9c4dc2fca7460684547f32f481502",
+      "size": 132988,
       "asset": "files/TEXT/JAPANESE.gxt"
     },
     {
       "path": "TEXT/polish.gxt",
-      "sha256": "255eaf77fd55ef1caffc7d6c588741e8714c5fc528e42eedace59bf863395e72",
-      "size": 252948,
+      "sha256": "67d715bc4b4bd14d888c62a372950cac12a3beb9bf8fc0bab33f73f1cb9d0edd",
+      "size": 253030,
       "asset": "files/TEXT/polish.gxt"
     },
     {
       "path": "TEXT/russian.gxt",
-      "sha256": "528a0b19f3955c243597873bbc9840570b43cb8feed4a1e493228d801a7212de",
-      "size": 233744,
+      "sha256": "7b9b0cb0db3388d8162657bb0b347e3ff0864fd97474e54b50edb9f34234f2b4",
+      "size": 233860,
       "asset": "files/TEXT/russian.gxt"
     },
     {
       "path": "TEXT/spanish.gxt",
-      "sha256": "266033773dbb39d53b9c0c36e915460c03e74a96516d854b9ea27a21b6ac5a62",
-      "size": 246902,
+      "sha256": "893ede749fabe882ba506fa30b28f083faccdb427a903d7b0d4fc623ea7ea273",
+      "size": 246964,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/TEXT/spanish.gxt.json.gz"
@@ -616,6 +661,46 @@
       "base": "txd/LOADSC4.TXD",
       "base_sha256": "59a2607b78b8cad08f129f7e2aca89bb558f4c9db0c77cece6d03f7a8ddc0bbb",
       "asset": "patches/txd/LOADSC4.TXD.json.gz"
+    },
+    {
+      "path": "archive-members/beta/eight.txd",
+      "sha256": "1cc9da8eb5a5000b43acf447845bee0dd335e2befcb019b4306f2a191bfe2d36",
+      "size": 106496,
+      "base": "img:eight.txd",
+      "base_sha256": "83be625c7e4f10c0c8fd8c59b7184339c6cff4b4b13fe8f2b27d86e5e1cb0557",
+      "asset": "patches/archive-members/beta/eight.txd.json.gz"
+    },
+    {
+      "path": "archive-members/beta/eight2.txd",
+      "sha256": "a128d712772182cdd23a1206e22213c186c86dac61c8c40379233763f21de24d",
+      "size": 106496,
+      "base": "img:eight2.txd",
+      "base_sha256": "f0d583a777ae203376360738b9fd86f99919d83b66ee2138bb45a429aac17b1a",
+      "asset": "patches/archive-members/beta/eight2.txd.json.gz"
+    },
+    {
+      "path": "archive-members/beta/eighth.txd",
+      "sha256": "9ef0f22753f7077a0b87f81a7e6af6f01e14d596a16c52d4a89126bbb197162b",
+      "size": 88064,
+      "base": "img:eighth.txd",
+      "base_sha256": "f075035d1908124f7faf7d30ca2f2b73437abf00bada4766c314cd3cc390d9e0",
+      "asset": "patches/archive-members/beta/eighth.txd.json.gz"
+    },
+    {
+      "path": "archive-members/beta/tony.txd",
+      "sha256": "4f0203dd74e86e99a85fba0ccd5f1f5f51ff23630b92b967b5bdcd33df674a73",
+      "size": 172032,
+      "base": "img:tony.txd",
+      "base_sha256": "f26d75cc1a9cbfe2f548a714b06888011bccd8ae6d1cb6da66e0ff87aace9c98",
+      "asset": "patches/archive-members/beta/tony.txd.json.gz"
+    },
+    {
+      "path": "archive-members/beta/tonyh.txd",
+      "sha256": "57f0ef41947e9e1454293378f0864c50eeff45fe0d402866b3b4bde78aab37c8",
+      "size": 88064,
+      "base": "img:tonyh.txd",
+      "base_sha256": "2b789e3e7018e2d50516f438808b68a35c14ab6a0595fa761245719b8472fccc",
+      "asset": "patches/archive-members/beta/tonyh.txd.json.gz"
     }
   ],
   "archives": [
@@ -789,6 +874,26 @@
         {
           "name": "xmags.txd",
           "path": "archive-members/beta/xmags.txd"
+        },
+        {
+          "name": "eight.txd",
+          "path": "archive-members/beta/eight.txd"
+        },
+        {
+          "name": "eight2.txd",
+          "path": "archive-members/beta/eight2.txd"
+        },
+        {
+          "name": "eighth.txd",
+          "path": "archive-members/beta/eighth.txd"
+        },
+        {
+          "name": "tony.txd",
+          "path": "archive-members/beta/tony.txd"
+        },
+        {
+          "name": "tonyh.txd",
+          "path": "archive-members/beta/tonyh.txd"
         }
       ]
     }

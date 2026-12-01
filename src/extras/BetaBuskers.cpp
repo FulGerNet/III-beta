@@ -115,9 +115,41 @@ bool GroundPitch(CVector &point)
 	return !CWorld::TestSphereAgainstWorld(point + CVector(0, 0, 1), 0.6f, nil, true, true, true, true, true, false);
 }
 
+bool BackedByWall(const CVector &point, const CVector &facing)
+{
+	// Check both a seated and a standing performer's back. Buildings only:
+	// a parked car, lamp post or another pedestrian is not a suitable backdrop.
+	for (int height = 0; height < 2; height++) {
+		CVector start = point + CVector(0, 0, height ? 1.4f : 0.5f);
+		CColPoint hit;
+		CEntity *wall = nil;
+		if (!CWorld::ProcessLineOfSight(start, start - facing * 1.3f, hit, wall,
+		    true, false, false, false, true, false) || Abs(hit.normal.z) > 0.15f ||
+		    DotProduct(hit.normal, facing) < 0.95f ||
+		    (hit.point - start).Magnitude() < 0.7f) return false;
+	}
+	return true;
+}
+
+bool FacesRoad(const CVector &point, const CVector &facing)
+{
+	float nearest = SQR(25.0f);
+	const CPathNode *road = nil;
+	for (int i = 0; i < ThePaths.m_numCarPathNodes; i++) {
+		const CPathNode &node = ThePaths.m_pathNodes[i];
+		if (Abs(node.pos.z - point.z) > 3.0f) continue;
+		float distance = (node.pos - point).MagnitudeSqr();
+		if (distance < nearest) { nearest = distance; road = &node; }
+	}
+	if (!road) return false;
+	CVector offset = road->pos - point;
+	float forward = DotProduct(offset, facing);
+	return forward > 2.0f && forward > offset.Magnitude2D() * 0.5f;
+}
+
 bool FindGroup(bool manual, int wanted)
 {
-	struct Candidate { CVector centre, along; float heading, distance; };
+	struct Candidate { CVector centre, along, facing; float heading, distance; };
 	std::vector<Candidate> candidates;
 	CVector player = FindPlayerCentreOfWorld(CWorld::PlayerInFocus);
 	float range = manual ? 160.0f : 95.0f;
@@ -131,13 +163,27 @@ bool FindGroup(bool manual, int wanted)
 			if (length < 7.0f) continue;
 			float t = Clamp(((player.x-node.pos.x)*segment.x + (player.y-node.pos.y)*segment.y) / SQR(length), 3.5f / length, 1.0f - 3.5f / length);
 			CVector along(segment.x / length, segment.y / length, 0);
+			CVector sidewalk = node.pos + segment * t;
+			// Reject distant links before doing any world collision queries.
+			if ((sidewalk - player).MagnitudeSqr() > SQR(range + 5.0f)) continue;
 			for (int side = -1; side <= 1; side += 2) {
-				CVector facing(-along.y * side, along.x * side, 0);
-				CVector centre = node.pos + segment * t + facing * 0.65f;
+				CVector behind(-along.y * side, along.x * side, 0);
+				CVector start = sidewalk + CVector(0, 0, 1.0f);
+				CColPoint hit;
+				CEntity *wall = nil;
+				if (!CWorld::ProcessLineOfSight(start, start + behind * 4.5f, hit, wall,
+				    true, false, false, false, true, false) || Abs(hit.normal.z) > 0.15f) continue;
+				CVector facing(hit.normal.x, hit.normal.y, 0);
+				facing.Normalise();
+				if (DotProduct(facing, -behind) < 0.85f) continue;
+				CVector centre = hit.point + facing * 0.9f;
+				centre.z = sidewalk.z;
 				float distance = (centre-player).MagnitudeSqr();
 				if (distance < SQR(manual ? 5.0f : 20.0f) || distance > SQR(range) || NearSafehouse(centre)) continue;
 				if (!manual && distance < SQR(30.0f) && TheCamera.IsSphereVisible(centre, 5.0f)) continue;
-				candidates.push_back({centre, along, (-facing).Heading(), distance});
+				if (!FacesRoad(centre, facing)) continue;
+				CVector wallAlong(facing.y, -facing.x, 0);
+				candidates.push_back({centre, wallAlong, facing, facing.Heading(), distance});
 			}
 		}
 	}
@@ -147,12 +193,22 @@ bool FindGroup(bool manual, int wanted)
 			bool free = true;
 			for (int i = 0; i < count; i++) {
 				pitches[i] = candidate.centre + candidate.along * ((i - (count - 1) * 0.5f) * 1.9f);
-				if (!GroundPitch(pitches[i]) || (i && Abs(pitches[i].z - pitches[0].z) > 0.3f)) { free = false; break; }
+				CColPoint obstruction;
+				CEntity *entity = nil;
+				if (!GroundPitch(pitches[i]) || !BackedByWall(pitches[i], candidate.facing) ||
+				    (i && Abs(pitches[i].z - pitches[0].z) > 0.3f) ||
+				    CWorld::ProcessLineOfSight(pitches[i] + CVector(0,0,0.8f),
+				        pitches[i] + candidate.facing * 2.2f + CVector(0,0,0.8f),
+				        obstruction, entity, true, true, true, true, true, false)) { free = false; break; }
 			}
 			if (!free) continue;
 			groupSize = count;
 			groupCentre = candidate.centre;
 			groupHeading = candidate.heading;
+			char message[192];
+			snprintf(message, sizeof(message), "wall-backed band: count=%d centre=(%.2f,%.2f,%.2f) facing=(%.3f,%.3f)",
+			    count, groupCentre.x, groupCentre.y, pitches[0].z, candidate.facing.x, candidate.facing.y);
+			Log(message);
 			int start = CGeneral::GetRandomNumberInRange(0, COUNT);
 			for (int i = 0; i < count; i++) variants[i] = (start + i) % COUNT;
 			return true;
@@ -202,7 +258,7 @@ void BuildLoop(int variant, RpClump *clump)
 	for (int j = 1; j < JOINTS; j++)
 		world[j] = world[poses[variant][j].parent] * poses[variant][j].matrix;
 	const int frames = 33;
-	const float duration = 1.2f;
+	const float duration = 0.8f;
 	for (int joint = 1; joint < JOINTS; joint++) {
 		Pose &pose = poses[variant][joint];
 		CAnimBlendSequence &sequence = loop.sequences[joint-1];
@@ -227,7 +283,7 @@ void BuildLoop(int variant, RpClump *clump)
 					axis.Normalise();
 					float stroke = 0.5f - 0.5f * Cos(phase * 2 + (joint == 14 ? PI : 0));
 					CQuaternion rotation;
-					rotation.Set((RwV3d *)&axis, stroke * (drumArm ? 0.22f : 0.16f));
+					rotation.Set((RwV3d *)&axis, stroke * (drumArm ? 0.38f : 0.24f));
 					RwMatrix rwDelta; RwMatrixSetIdentity(&rwDelta);
 					rotation.Get(&rwDelta);
 					CMatrix delta(&rwDelta, false);
@@ -237,7 +293,7 @@ void BuildLoop(int variant, RpClump *clump)
 			// Wind-instrument hands stay in contact with the instrument; sway
 			// the torso and its children together instead of twisting wrists.
 			if (joint == 6 && variant != 2) {
-				CMatrix delta; delta.SetRotateZ(0.004f * Sin(phase));
+				CMatrix delta; delta.SetRotateZ(0.012f * Sin(phase));
 				matrix = pose.matrix * delta;
 			}
 			KeyFrameTrans *key = (KeyFrameTrans*)sequence.GetKeyFrame(k);
@@ -461,7 +517,8 @@ int CreateGroup()
 	for (int i = 0; i < groupSize; i++) {
 		if (!CStreaming::HasModelLoaded(MI_BUSKER1 + variants[i])) return 0;
 		CVector point = pitches[i];
-		if (!GroundPitch(point)) return 0;
+		CVector facing(-Sin(groupHeading), Cos(groupHeading), 0);
+		if (!GroundPitch(point) || !BackedByWall(point, facing)) return 0;
 	}
 	for (int i = 0; i < groupSize; i++) {
 		int variant = variants[i];
@@ -569,7 +626,7 @@ int SpawnNearby()
 {
 	if (!available || !FindPlayerPed() || CReplay::IsPlayingBack() || CCutsceneMgr::IsCutsceneProcessing()) return 0;
 	Reset();
-	if (!FindGroup(true, COUNT)) { Log("manual group rejected: no safe sidewalk outside safehouse areas"); return 0; }
+	if (!FindGroup(true, COUNT)) { Log("manual group rejected: no safe wall-backed sidewalk facing a road outside safehouse areas"); return 0; }
 	RequestGroup();
 	CStreaming::LoadAllRequestedModels(false);
 	int count = CreateGroup();

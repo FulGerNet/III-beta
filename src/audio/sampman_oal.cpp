@@ -47,6 +47,9 @@
 #include "MusicManager.h"
 #include "Frontend.h"
 #include "Timer.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 #ifdef AUDIO_OAL_USE_OPUS
 #include <opusfile.h>
 #endif
@@ -313,8 +316,8 @@ GetStreamedSampleRate(uint32 track)
 	return IsThisTrackAt16KHz(track) ? STREAMED_LOW_SAMPLE_RATE : STREAMED_SAMPLE_RATE;
 }
 
-#define MAX_STREAMED_PATHS (3)
-#define STREAMED_PATH_LENGTH (64)
+#define MAX_STREAMED_PATHS (4)
+#define STREAMED_PATH_LENGTH (1024)
 #define STREAMED_PATH_LIST_LENGTH (MAX_STREAMED_PATHS * (STREAMED_PATH_LENGTH + 8))
 #define STREAM_CACHE_PATH "audio\\sound.cache"
 
@@ -327,6 +330,20 @@ static int32
 GetStreamedPaths(uint32 nFile, tStreamedPath *paths)
 {
 	int32 count = 0;
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	// The restoration includes C1_TEX.WAV where the PC table names an MP3.
+	// Probe the package before any base WAV, MP3, PS2 VB or OPUS stream.
+	// The resolver excludes packaged audio with Beta Off. Use this same list
+	// for playback and cache sizes, so a mode/file change invalidates lengths.
+	char restored[64], packaged[STREAMED_PATH_LENGTH];
+	strcpy(restored, StreamedNameTable[nFile]);
+	char *extension = strrchr(restored, '.');
+	if (extension) {
+		strcpy(extension, ".WAV");
+		if (Re3ResourcePath(restored, packaged, sizeof(packaged)) != restored)
+			strcpy(paths[count++], packaged);
+	}
+#endif
 #ifdef PS2_AUDIO_PATHS
 	strcpy(paths[count++], PS2StreamedNameTable[nFile]);
 

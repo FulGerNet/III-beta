@@ -4,11 +4,32 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
-from beta_bundle import delta, digest, install_bundle, restore
+from beta_bundle import delta, digest, install_bundle, restore, store_payload
 
 
 class BundleTests(unittest.TestCase):
+    def test_split_payload_is_reassembled_and_corruption_blocks_install(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            bundle, base, output = root / 'bundle', root / 'base', root / 'output'
+            bundle.mkdir()
+            base.mkdir()
+            data = bytes(range(256)) * 3
+            with patch('beta_bundle.ASSET_PART_SIZE', 200):
+                assets = store_payload(bundle, 'files/audio/test.wav', data)
+            self.assertEqual(len(assets['assets']), 4)
+            entry = dict(path='audio/test.wav', sha256=digest(data), size=len(data), **assets)
+            (bundle / 'manifest.json').write_text(json.dumps(
+                {'version': 2, 'files': [entry], 'archives': []}), encoding='utf-8')
+            install_bundle(bundle, base, output)
+            self.assertEqual((output / 'audio/test.wav').read_bytes(), data)
+            (bundle / assets['assets'][1]).write_bytes(b'corrupt')
+            with self.assertRaisesRegex(ValueError, 'Risorsa corrotta'):
+                install_bundle(bundle, base, root / 'failed')
+            self.assertFalse((root / 'failed').exists())
+
     def test_shifted_binary_ranges_and_literals(self):
         source = bytes(range(256)) * 20
         for target in (source, b'new' + source[13:] + b'end', b'', b'changed'):

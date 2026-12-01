@@ -1,0 +1,14 @@
+GTA 3 Audio Restoration 1.0
+Created by VillageIdiot; Nexus Mods account ViIIageldiot.
+Source: https://www.nexusmods.com/gta3/mods/233
+Attribution checked 2026-12-01 against the author's mod page.
+Original audio: Rockstar Games.
+
+Local supplied package: cut audio to restore/GTA3
+Files: Audio/a3_ss.wav, Audio/c1_tex.wav, Audio/class.wav,
+Audio/police.wav, TEXT/american.gxt (CAT2_D dialogue entry only).
+
+The supplied read.me.txt contains installation instructions only.
+The author's Nexus page reserves redistribution, modification and asset-use
+permissions. This local integration does not grant redistribution rights.
+Obtain the author's permission before publishing these assets with III Beta.

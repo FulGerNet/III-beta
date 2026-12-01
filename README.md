@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="re3betaedition.png" alt="III Beta" width="320">
+  <img src="gta3betalogo.png" alt="III Beta" width="320">
 </p>
 
 # III Beta
@@ -16,10 +16,12 @@ Il progetto è curato da **FulGerNet** e deriva dal fork [hez-gta-re3 di Hezkore
 
 - **Sei missioni di Darkel**, dal pacchetto *GTA 3 - Beta Cars in Action*, con modifiche a traffico, pedoni e veicoli parcheggiati.
 - **Veicoli beta e ricostruiti**: School Bus, Hachura, Beamer, Panto, Luton, Dyablo, Buggys, polizia ed Enforcer, oltre a Bobcat, Cheetah, Infernus, taxi e Bug dai pacchetti dedicati.
-- **Claude Alpha**, selezionabile insieme a Claude Default. Claude Beta è indicato nel menu ma non è disponibile.
-- **Musicisti di strada**: gruppi di 2–4 NPC con animazioni ricostruite, musica posizionale e reazioni alle aggressioni; comparsa automatica o dal menu F5.
-- **HUD e icone PS2**, scultura di Newport con collisione, timecycle beta, intro e sette schermate promozionali di caricamento.
+- **Claude Beta** predefinito e **Claude Alpha**, selezionabili insieme a Claude Final. Claude Beta sostituisce anche l’abito carcerario della prima missione.
+- **Musicisti di strada**: gruppi di 2–4 NPC davanti a un muro e rivolti verso la strada, con rig compatibili con le animazioni civili, pose ricostruite, musica posizionale e reazioni alle aggressioni; comparsa automatica o dal menu F5.
+- **GTA 3 Audio Restoration di VillageIdiot**: dialoghi PS2 di Asuka e Catalina, brano su Double Clef FM e radio della polizia dal pacchetto fornito; sottotitolo inglese integrato nei testi esistenti.
+- **HUD e icone PS2**, contatore dei soldi rosso in modalità beta, scultura di Newport con collisione, timecycle beta, intro e sette schermate promozionali di caricamento.
 - **III Beta Options**, selettore Beta On/Off, logo opzionale sullo schermo e crediti nel gioco.
+- **Nomi beta dei veicoli** in tutte le lingue con Beta On, volti beta di Tony e delle due varianti di Eightball, comprese le teste dei filmati.
 - **Menu ispirato al Cleo Cheat Menu di Birds**, integrato nel codice, e gesto del dito medio con B/L3.
 - Miglioramenti ereditati da re3 e dal fork Hezkore: supporto widescreen e controller, opzioni di rendering, animazioni interpolate e varie correzioni.
 
@@ -46,8 +48,8 @@ Apri **Impostazioni → III Beta Options**:
 | Opzione | Comportamento |
 | --- | --- |
 | re3 Beta | On abilita le risorse beta; Off usa quelle della cartella GTA III selezionata. Richiede il riavvio. |
-| Player skin | Claude Default o Claude Alpha. Riavvia per applicare un cambio durante una partita. |
-| On screen logo | Mostra o nasconde immediatamente il logo in alto a sinistra; inizialmente Off. |
+| Player skin | Claude Beta (predefinito), Claude Alpha o Claude Final. Riavvia per applicare un cambio durante una partita. |
+| On screen logo | Mostra o nasconde immediatamente il logo re3beta in piccolo sotto la mappa, in basso a sinistra; inizialmente Off. |
 | Info and credits | Attribuzioni dei pacchetti e ringraziamenti. |
 
 Le preferenze beta sono in `re3betamod.ini`; le impostazioni ordinarie del motore in `re3.ini`. **re3 Options** raccoglie le estensioni del motore, con un sottomenu per il rendering. Il traffico iniziale è impostato a 3x; il cursore Traffic density resta regolabile da 0.2x a 3.4x.
@@ -86,7 +88,7 @@ cmake --build build/re3beta --config Release --parallel 4
 cmake --install build/re3beta --config Release --prefix artifacts/re3beta-win64-selettore
 ```
 
-Con `RE3_GAME_DATA_DIR` impostato alla propria cartella GTA III, `cmake --install` installa anche le mod integrate da **[beta-assets/](beta-assets/README.md)**. Non occorre più recuperare `Things to add`, né installare Pillow o NumPy per preparare il pacchetto. Il programma di installazione verifica gli hash dei dati richiesti e ricostruisce localmente i file misti. Se i dati non corrispondono alla versione attesa, segnala il file incompatibile senza installare un overlay parziale.
+Con `RE3_GAME_DATA_DIR` impostato alla propria cartella GTA III, `cmake --install` installa anche le mod integrate da **[beta-assets/](beta-assets/README.md)**. Non occorre più recuperare `beta-assets/sources`, né installare Pillow o NumPy per preparare il pacchetto. Il programma di installazione verifica gli hash dei dati richiesti e ricostruisce localmente i file misti. Se i dati non corrispondono alla versione attesa, segnala il file incompatibile senza installare un overlay parziale.
 
 In alternativa, dopo aver installato il motore senza `RE3_GAME_DATA_DIR`, esegui:
 

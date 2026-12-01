@@ -270,7 +270,7 @@ CStreaming::Init(void)
 {
 #ifdef USE_TXD_CDIMAGE
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	if (CPlayerSkin::IsAlphaActive()) {
+	if (CPlayerSkin::IsCustomActive()) {
 		CStreaming::Init2();
 		return;
 	}

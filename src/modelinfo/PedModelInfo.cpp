@@ -97,7 +97,7 @@ CPedModelInfo::SetClump(RpClump *clump)
 {
 	bool usePlayerTexture = strcmp(GetModelName(), "player") == 0;
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	usePlayerTexture = usePlayerTexture && !CPlayerSkin::IsAlphaActive();
+	usePlayerTexture = usePlayerTexture && !CPlayerSkin::IsCustomActive();
 #endif
 #ifdef EXTENDED_PIPELINES
 	CustomPipes::AttachRimPipe(clump);
