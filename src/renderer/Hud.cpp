@@ -274,9 +274,9 @@ void CHud::DrawBetaLogo()
 	if (!Re3OnScreenLogoEnabled() || !betaLogo.m_pTexture ||
 	    FrontEndMenuManager.m_bMenuActive || FrontEndMenuManager.m_bGameNotLoaded)
 		return;
-	// Center the cropped re3beta wordmark beneath the radar in either HUD layout.
+	// Center the Beta III wordmark beneath the radar in either HUD layout.
 	const float width = 90.0f;
-	const float height = width * 934.0f / 3166.0f;
+	const float height = width * 64.0f / 256.0f;
 	const float left = RADAR_LEFT + (RADAR_WIDTH - width) * 0.5f;
 	const float topFromBottom = Min(Layout().radarBottom - 4.0f, height + 5.0f);
 	betaLogo.Draw(CRect(SCREEN_SCALE_FROM_LEFT(left), SCREEN_SCALE_FROM_BOTTOM(topFromBottom),

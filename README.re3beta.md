@@ -1,4 +1,4 @@
-# III Beta — technical notes
+# Beta III — technical notes
 
 > Integrated assets are stored in `beta-assets/`. See [README.md](README.md) for the current installation workflow without external packs. The regeneration section describes the maintainer workflow using local source mods.
 
@@ -12,15 +12,15 @@ Subsequent launches use that path while the required files remain available. Mov
 
 `artifacts/re3beta-win64-selettore` is the current build. The first two Windows builds and the experimental School Bus package are archived in `build/artifacts-archivio`.
 
-## III Beta options
+## Beta III options
 
-Under **Settings → III Beta Options**, **Player skin** selects **Claude Beta** (default), **Claude Final** or **Claude Alpha**. This is saved to `[Player] Skin` in `re3betamod.ini`. Restart to apply a skin change made during a game. Claude Beta also replaces the first mission's prison model, `playerp`.
+Under **Settings → Beta III Options**, **Player skin** selects **Claude Beta** (default), **Claude Final** or **Claude Alpha**. This is saved to `[Player] Skin` in `re3betamod.ini`. Restart to apply a skin change made during a game. Claude Beta also replaces the first mission's prison model, `playerp`.
 
-The first option is **re3 Beta: On / Off**, saved as `[Beta] Enabled=1/0`. Close and reopen the game to apply it: each session must use a consistent set of missions, model definitions, collisions and archives. Off uses the selected GTA III folder's assets and disables Claude Alpha, School Bus, beta models, street musicians, the B/L3 gesture and Birds' Cheat Menu. Engine menu translations remain available with Beta Off, without Darkel mission text. On restores beta assets and the selected skin. Ordinary user preferences, including density, remain personal settings.
+The first option is **Beta III: On / Off**, saved as `[Beta] Enabled=1/0`. Close and reopen the game to apply it: each session must use a consistent set of missions, model definitions, collisions and archives. Off uses the selected GTA III folder's assets and disables Claude Alpha, School Bus, beta models, street musicians, the B/L3 gesture and Birds' Cheat Menu. Engine menu translations remain available with Beta Off, without Darkel mission text. On restores beta assets and the selected skin. Ordinary user preferences, including density, remain personal settings.
 
 Saves are separated: `userfiles-darkel` for Beta On, `userfiles` for Beta Off. Do not load a Darkel save in classic mode: the two `main.scm` files differ. Off cannot restore original assets already replaced directly in the external GTA III folder.
 
-**re3 Options** comes before **III Beta Options**. Graphics and Display/video retain resolution, aspect ratio, screen mode, VSync, frame limit, antialiasing, brightness, draw distance, subtitles and densities. Engine extensions are under re3 Options; rendering extensions have their own submenu. Ordinary settings and extension settings have separate restore actions.
+**re3 Options** comes before **Beta III Options**. Graphics and Display/video retain resolution, aspect ratio, screen mode, VSync, frame limit, antialiasing, brightness, draw distance, subtitles and densities. Engine extensions are under re3 Options; rendering extensions have their own submenu. Ordinary settings and extension settings have separate restore actions.
 
 | re3 option | Meaning |
 | --- | --- |
@@ -90,11 +90,11 @@ Normal diagnostics go to `buskers.log` in the selected data folder. The old stat
 
 ## In-game logo
 
-**Settings → III Beta Options → On screen logo** displays `beta-assets/sources/re3beta.png` below the map at the bottom left, preserving transparency and proportions even with the ordinary HUD hidden. Off hides it. Changes are immediate and saved to `[Beta] OnScreenLogo=1/0` in `re3betamod.ini`. The default is now On, matching FulGerNet's current setting. It also works with re3 Beta Off. Labels appear on the left and values on the right to avoid overlap.
+**Settings → Beta III Options → On screen logo** displays `betaIII.png` below the map at the bottom left, preserving transparency and proportions even with the ordinary HUD hidden. Off hides it. Changes are immediate and saved to `[Beta] OnScreenLogo=1/0` in `re3betamod.ini`. The default is now On, matching FulGerNet's current setting. It also works with Beta III Off. Labels appear on the left and values on the right to avoid overlap.
 
 Short F5 and numpad presses are retained until the next logical update, without repeating while held.
 
-## III Beta Options cursor
+## Beta III Options cursor
 
 Mouse navigation ignores informational `MENUACTION_LABEL` rows, matching option rendering. The invisible restart reminder no longer offsets selection relative to the cursor.
 
@@ -114,7 +114,7 @@ The percussionist's leg bend is recovered from the SA mod's seated reference: ra
 
 ## Beta names and updated menus
 
-With Beta On, beta vehicle names are applied to GXT keys in every language, including vehicle entry labels. Alternate names include Cop Car, Hum Vee, Ice Creamer, PHUQ-2 and U-Jerk Truck. Beta Off retains retail names. The invisible RB_RST row, previously selectable by controller between re3 Beta and On screen logo, is removed. `grandtheftauto3logo.png` is the menu logo and `re3beta.png` appears below the radar.
+With Beta On, beta vehicle names are applied to GXT keys in every language, including vehicle entry labels. Alternate names include Cop Car, Hum Vee, Ice Creamer, PHUQ-2 and U-Jerk Truck. Beta Off retains retail names. The invisible RB_RST row, previously selectable by controller between Beta III and On screen logo, is removed. `grandtheftauto3logo.png` is the menu logo and `betaIII.png` appears below the radar.
 
 ## Initial preferences
 
@@ -122,4 +122,4 @@ With Beta On, beta vehicle names are applied to GXT keys in every language, incl
 
 ## Native first-person view and ambient passengers
 
-See [native-mods.md](docs/native-mods.md) for FirstPersonIII (GeniusZ) and III Passengers (Fire_Head), controls, source acknowledgments and adaptation limits. Both are implemented in the engine; their original 32-bit ASIs are not loaded. The first-person animation assets are included in the bundle. Select first person with the normal camera-change binding (controller Back). FOV and head bob settings are under III Beta Options → First person view. Ambient passengers are generated with Beta On.
+See [native-mods.md](docs/native-mods.md) for FirstPersonIII (GeniusZ) and III Passengers (Fire_Head), controls, source acknowledgments and adaptation limits. Both are implemented in the engine; their original 32-bit ASIs are not loaded. The first-person animation assets are included in the bundle. Select first person with the normal camera-change binding (controller Back). FOV and head bob settings are under Beta III Options → First person view. Ambient passengers are generated with Beta On.

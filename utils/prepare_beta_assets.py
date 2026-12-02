@@ -30,12 +30,12 @@ INFERNUS = (
     "0.25 -0.14 0.5 8181 0 1"
 )
 RE3BETA_TEXT = {
-    "RB_OPT": "III Beta Options",
+    "RB_OPT": "Beta III Options",
     "RB_LOGO": "On screen logo",
     "R3_OPT": "re3 Options",
     "R3_GFX": "Rendering options",
-    "RB_ON": "re3 Beta",
-    "RB_RST": "Restart re3beta to apply On / Off.",
+    "RB_ON": "Beta III",
+    "RB_RST": "Restart Beta III to apply On / Off.",
     "RB_TRA": "Traffic density",
     "RB_SKIN": "Player skin",
     "RB_INFO": "Info and credits",
@@ -44,7 +44,7 @@ RE3BETA_TEXT = {
     "RB_BET": "Claude Beta (Default)",
     "RB_SEL": "Selected",
     "RB_NA": "Unavailable",
-    "RB_APL": "If a game is already running, restart re3beta to apply.",
+    "RB_APL": "If a game is already running, restart Beta III to apply.",
     "RB_ERR": "Could not save re3betamod.ini.",
     "RB_C00": "GTA 3 - Beta Cars in Action - Maru89",
     "RB_C01": "School Bus - X2X123",
@@ -286,13 +286,14 @@ def prepare_logos(base, output):
           replace_txd_textures(data, {b"gta3logo256": canvas, b"gtalogo128": canvas}))
 
 
-def prepare_on_screen_logo(packs, output):
+def prepare_on_screen_logo(output):
     """Package the supplied RGBA PNG as a dedicated HUD overlay texture."""
-    image = Image.open(packs / "re3beta.png").convert("RGBA")
-    image = image.crop(image.getbbox())
-    # Power-of-two raster for the native GTA III texture format. The HUD draw
-    # rectangle restores the original PNG aspect ratio rather than stretching it.
-    image = image.resize((512, 128), Image.Resampling.LANCZOS)
+    logo_path = Path(__file__).resolve().parents[1] / "betaIII.png"
+    with Image.open(logo_path) as source:
+        logo = source.convert("RGBA")
+    # Pad the texture to power-of-two dimensions without rescaling the artwork.
+    image = Image.new("RGBA", (256, 64))
+    image.paste(logo, ((image.width - logo.width) // 2, (image.height - logo.height) // 2))
     pixels = image.tobytes("raw", "BGRA")
     version = 0x0C02FFFF
     def chunk(kind, payload):
@@ -395,7 +396,7 @@ def prepare(packs, base, output):
     cut_audio_text = prepare_cut_audio(packs, output)
     prepare_beta_radios(output)
     prepare_logos(base, output)
-    prepare_on_screen_logo(packs, output)
+    prepare_on_screen_logo(output)
     prepare_buskers(packs, output)
     darkel = packs / "GTA3 Beta Cars and missions"
 

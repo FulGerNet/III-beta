@@ -2,11 +2,11 @@
   <img src="grandtheftauto3logo.png" alt="Grand Theft Auto III" width="320">
 </p>
 
-# III Beta
+# Beta III
 
 **Liberty City, reimagined through the content and atmosphere of early GTA III builds.**
 
-III Beta, previously known as **re3beta / re3 Beta Edition**, is an experimental fan project that brings missions, vehicles, characters and visual details inspired by the development of Grand Theft Auto III to re3. It combines work by several modders and adapts it to the engine, with dedicated options and a separate classic mode.
+Beta III, previously known as **re3beta / re3 Beta Edition**, is an experimental fan project that brings missions, vehicles, characters and visual details inspired by the development of Grand Theft Auto III to re3. It combines work by several modders and adapts it to the engine, with dedicated options and a separate classic mode.
 
 The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re3 fork](https://github.com/Hezkore/hez-gta-re3), starting from integration base `54e32e6b`. This is not a recovered official beta: it includes community restorations, reconstructions and original adaptations. The original game and assets belong to their respective owners.
 
@@ -24,34 +24,34 @@ The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re
 - **PS2 HUD and icons**, a red money counter in beta mode, the Newport sculpture with collision, a beta timecycle, intro movies and seven promotional loading screens.
 - **Native FirstPersonIII adaptation by GeniusZ**: on-foot and vehicle views, mouse/controller look, custom weapon animation assets and native settings; select the view through the normal camera cycle (keyboard camera binding or controller Back), retaining the selected first-person view across vehicle entry and exit. [Details and limits](docs/native-mods.md).
 - **Ambient traffic passengers**, a native adaptation inspired by Fire_Head's III Passengers, enabled with Beta On.
-- **III Beta Options**, a Beta On/Off switch, an optional on-screen logo and in-game credits.
+- **Beta III Options**, a Beta On/Off switch, an optional on-screen logo (`betaIII.png`) and in-game credits.
 - **Beta vehicle names** in every language with Beta On, and beta faces for Tony and both Eightball variants, including their cutscene heads.
 - **A menu inspired by Birds' Cleo Cheat Menu**, integrated into the engine, and a middle-finger gesture on B/L3.
 - Improvements inherited from re3 and Hezkore's fork: widescreen and controller support, rendering options, interpolated animations and various fixes.
 
-The integration's reference configuration is **Windows x64, Direct3D 9 and OpenAL**. The upstream engine supports other platforms; this does not mean III Beta has been verified on all of them.
+The integration's reference configuration is **Windows x64, Direct3D 9 and OpenAL**. The upstream engine supports other platforms; this does not mean Beta III has been verified on all of them.
 
 ## Requirements and installation
 
-You need your own copy of **classic Grand Theft Auto III for PC**, with the complete original game data. The Definitive Edition is not the intended version. The mods used by III Beta are included in `beta-assets/`, already adapted for the integration. Files that also contain original game content are reconstructed from your own copy rather than distributing those original portions as complete files.
+You need your own copy of **classic Grand Theft Auto III for PC**, with the complete original game data. The Definitive Edition is not the intended version. The mods used by Beta III are included in `beta-assets/`, already adapted for the integration. Files that also contain original game content are reconstructed from your own copy rather than distributing those original portions as complete files.
 
-When a III Beta release is available:
+When a Beta III release is available:
 
 1. Extract the package into a dedicated writable folder.
 2. Launch `re3.exe` and select the root folder of your classic GTA III installation.
 3. Start a **new game** for the Darkel missions.
 
-The selector saves the path in `re3betamod.ini`, next to the executable, under `[Game] DataPath`. If the path becomes invalid, it asks again. Do not use Hezkore's releases as III Beta packages: those are builds of the upstream project.
+The selector saves the path in `re3betamod.ini`, next to the executable, under `[Game] DataPath`. If the path becomes invalid, it asks again. Do not use Hezkore's releases as Beta III packages: those are builds of the upstream project.
 
 In the local development setup, the current package is in `artifacts/re3beta-win64-selettore`; this generated folder is not included in the repository.
 
 ## Modes, settings and saves
 
-Open **Settings → III Beta Options**:
+Open **Settings → Beta III Options**:
 
 | Option | Behavior |
 | --- | --- |
-| re3 Beta | On enables beta assets; Off uses the selected GTA III folder's assets. Requires a restart. |
+| Beta III | On enables beta assets; Off uses the selected GTA III folder's assets. Requires a restart. |
 | Player skin | Claude Beta (default), Claude Alpha or Claude Final. Restart to apply a change made during a game. |
 | On screen logo | Immediately shows or hides the small re3beta logo below the map, at the bottom left; On by default. |
 | Info and credits | Pack attributions and acknowledgments. |
@@ -112,7 +112,7 @@ Copy-Item vendor/mpg123/dist/Win64/libmpg123-0.dll artifacts/re3beta-win64-selet
 
 The destination must be outside the original GTA III folder. Files in `beta-assets/files/` are mod assets; `beta-assets/patches/` stores the changes and references needed to reconstruct mixed files. The manifest lists all files and their hashes. External source packs are only needed by maintainers regenerating the bundle with `utils/beta_bundle.py export`; that workflow uses `requirements-assets.txt` and the historical scripts. The additional DFF models are retained from the bundled vehicle assets during regeneration.
 
-See the [III Beta technical notes](README.re3beta.md) for implementation details. The [historical re3 documentation](docs/upstream/README.re3.md) is preserved for reference: its instructions, releases and policies belong to the upstream project.
+See the [Beta III technical notes](README.re3beta.md) for implementation details. The [historical re3 documentation](docs/upstream/README.re3.md) is preserved for reference: its instructions, releases and policies belong to the upstream project.
 
 ## Status and known limitations
 
@@ -124,10 +124,10 @@ The additional vehicle pack includes reconstructed textures for 49 previously un
 
 Open an [issue](https://github.com/FulGerNet/III-beta/issues) with your version or commit, operating system, Beta On/Off mode, reproduction steps and any external mods. Do not attach game data or unnecessary personal paths. See [CODING_STYLE.md](CODING_STYLE.md) for code conventions; describe changes and the checks actually performed.
 
-The upstream fork's old nightly workflows are archived under `docs/upstream/` and are inactive: they also built Vice City and Liberty City Stories and did not prepare III Beta's external packages. This repository does not publish releases automatically.
+The upstream fork's old nightly workflows are archived under `docs/upstream/` and are inactive: they also built Vice City and Liberty City Stories and did not prepare Beta III's external packages. This repository does not publish releases automatically.
 
 ## Credits and terms of use
 
-The project builds on work by the re3 team, Hezkore and the mod authors listed in **[CREDITS.md](CREDITS.md)**. The additional vehicle pack credits **darthvader20011, Jeansowaty, Aztecas_5, CasualSergiu, ToyGT_one, GeneralSteve93, TheN00ster and Son Of Big Boss**; their individual roles are preserved in the full credits and in-game menu. Thanks to everyone supporting and testing III Beta. Integration development was assisted by ChatGPT.
+The project builds on work by the re3 team, Hezkore and the mod authors listed in **[CREDITS.md](CREDITS.md)**. The additional vehicle pack credits **darthvader20011, Jeansowaty, Aztecas_5, CasualSergiu, ToyGT_one, GeneralSteve93, TheN00ster and Son Of Big Boss**; their individual roles are preserved in the full credits and in-game menu. Thanks to everyone supporting and testing Beta III. Integration development was assisted by ChatGPT.
 
-The upstream project does not assign a general license to the code and describes its use for study, documentation and modding, discouraging piracy and commercial use. This preparation introduces no new license for inherited code or mods. Dependencies retain their respective licenses; credits do not replace redistribution permission for external packs. III Beta is not affiliated with Rockstar Games or Take-Two Interactive.
+The upstream project does not assign a general license to the code and describes its use for study, documentation and modding, discouraging piracy and commercial use. This preparation introduces no new license for inherited code or mods. Dependencies retain their respective licenses; credits do not replace redistribution permission for external packs. Beta III is not affiliated with Rockstar Games or Take-Two Interactive.

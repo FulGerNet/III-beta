@@ -1,6 +1,6 @@
 # Native FirstPersonIII and III Passengers adaptations
 
-The supplied packages target the original 32-bit GTA III executable. III Beta integrates their functions in its own engine instead of loading the ASIs into the x64 build. The source packages are archived under the local, Git-ignored `beta-assets/sources/` collection. Distributed assets and notices are under `beta-assets/files/` and `beta-assets/credits/`; installation does not require the external `da aggiungere` folder.
+The supplied packages target the original 32-bit GTA III executable. Beta III integrates their functions in its own engine instead of loading the ASIs into the x64 build. The source packages are archived under the local, Git-ignored `beta-assets/sources/` collection. Distributed assets and notices are under `beta-assets/files/` and `beta-assets/credits/`; installation does not require the external `da aggiungere` folder.
 
 ## The First Person View for III
 
@@ -13,7 +13,7 @@ Controls:
 - **The normal camera-change binding** cycles into and out of first person alongside the other views, both on foot and in vehicles. This is **Back** on the standard PC controller setup and the configured camera key on the keyboard (C / Home in the supplied preset).
 - First person is a dedicated camera mode, processed in the normal camera pipeline. Switching enters/leaves it directly, without interpolating through the player model. The crosshair and aim vector are centered while the mode is active.
 - First-person selection carries across vehicle entry and exit, including the target change during the exit animation. Changing to another view updates the selection rather than reviving a stale first-person preference on the other side.
-- **Settings → III Beta Options → First person view** controls FOV (50–110 degrees) and head bob. Selection uses the camera cycle, without a separate enable switch. FOV starts at 80 and head bob Off. Settings persist in the existing `re3.ini` under `[FirstPerson]`.
+- **Settings → Beta III Options → First person view** controls FOV (50–110 degrees) and head bob. Selection uses the camera cycle, without a separate enable switch. FOV starts at 80 and head bob Off. Settings persist in the existing `re3.ini` under `[FirstPerson]`.
 - Mouse and controller look use the engine's existing sensitivity and inversion settings. Vehicle look-left/right/behind actions are retained.
 
 `anim/fps.ifp` and `fp_weapons.dat` are included unchanged in the asset bundle. All 32 animation names used by the source's animation table are present in the supplied 42-clip `fps` block. The animation adaptation adds weapon idle/sprint poses and synchronized firing, reload, throw and melee presentation overlays. Original gameplay animation callbacks, ammunition handling and hit timing remain authoritative. DAT fire points synchronize visual timing; DAT loop start/end values do not change gameplay loops. Native sniper/RPG aiming views retain their engine behavior.
