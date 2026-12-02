@@ -20,7 +20,7 @@ III Beta is maintained by **FulGerNet**. The integration combines contributions 
 | School Bus | **X2X123** | Maru89 pack credits |
 | Beta Police and Enforcer | **GTA Beta Version Mod team** | Maru89 pack credits |
 | Sanny Builder scripting help for the Darkel pack | **ZAZ** | Maru89 acknowledgments |
-| PS2 Mod: HUD, radar, pager, crosshairs and weapon icons | **Daser** | Local pack and integrated credits; the entire mod is not used |
+| PS2 Mod: HUD, radar, pager and crosshairs | **Daser** | Local pack and integrated credits; the entire mod is not used |
 | GTA 3 Audio Restoration: Asuka/Catalina dialogue, Double Clef FM and PS2 police radio | **VillageIdiot** (account **ViIIageldiot**); original audio by **Rockstar Games** | [Author page](https://www.nexusmods.com/gta3/mods/233), local `cut audio to restore/GTA3` pack |
 | Beta Bobcat | **Nikey Laykov** | [Pack page](https://libertycity.net/files/gta-3/150289-gta-3-beta-bobcat-normal-and-lowered.html), already cited in integration notes |
 | Beta Taxi | **v5 voltage, SanAndreasFan1992, Nikey Laykov** | Integrated asset-script credits |
@@ -38,7 +38,7 @@ III Beta is maintained by **FulGerNet**. The integration combines contributions 
 | Claude Beta | **Supplied model author unverified** | Local `claudebetatofix` pack; rig adaptation and player/playerp integration |
 | Beta Tony and Eightball faces | **Attribution unverified** | Supplied `betaeightandtony` textures, also integrated into cutscene heads |
 | Cleo Cheat Menu | **Birds** | Integrated credits and local `cleo` pack; functions adapted to re3 source |
-| III Beta logo / `gta3betalogo.png` and in-game logo | **Artwork attribution unverified** | Images supplied with local project materials |
+| Menu logo / `grandtheftauto3logo.png`, in-game logo and weapon icons | **Artwork attribution unverified** | Images supplied with local project materials |
 
 Other Darkel pack content, including Dyablo, Buggys, Novy and Xmags, is credited to the pack as a whole: its readme does not identify an individual author for each asset. Presence in the local collection does not imply integration; this list covers assets used by the preparation script and documented in the notes.
 

@@ -147,9 +147,11 @@ public:
 	static CVector TargetMarkerPos;
 
 	static void InitFrontEndMap();
+	static void DrawPrereleaseFrontEndMap(const CRect &bounds, uint8 alpha);
 	static void DrawYouAreHereSprite(float, float);
 	static void ToggleTargetMarker(float, float);
 #endif
+	static bool UsesPrereleaseMap();
 	static uint8 CalculateBlipAlpha(float dist);
 	static void ChangeBlipBrightness(int32 i, int32 bright);
 	static void ChangeBlipColour(int32 i, int32);

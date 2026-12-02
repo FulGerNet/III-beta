@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="gta3betalogo.png" alt="III Beta" width="320">
+  <img src="grandtheftauto3logo.png" alt="Grand Theft Auto III" width="320">
 </p>
 
 # III Beta

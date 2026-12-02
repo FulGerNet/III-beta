@@ -237,46 +237,53 @@ def write(output, name, data):
     path.write_bytes(data)
 
 
-def prepare_logos(packs, base, output):
+def replace_txd_textures(data, images):
+    """Replace named D3D8 textures while retaining the rest of the dictionary."""
+    def chunk(kind, payload, version):
+        return RW_HEADER.pack(kind, len(payload), version) + payload
+
+    kind, size, version = RW_HEADER.unpack_from(data)
+    if kind != 22 or size != len(data) - RW_HEADER.size:
+        raise ValueError("Dizionario TXD non valido")
+    parts = []
+    changed = set()
+    offset = RW_HEADER.size
+    while offset < len(data):
+        kind, size, child_version = RW_HEADER.unpack_from(data, offset)
+        end = offset + RW_HEADER.size + size
+        part = data[offset:end]
+        if kind == 21:
+            name = data[offset + 32:offset + 64].split(b"\0")[0].lower()
+            if name in images:
+                image = images[name]
+                pixels = image.tobytes("raw", "BGRA")
+                names = data[offset + 32:offset + 96]
+                header = (struct.pack("<II", 8, 0x1102) + names
+                          + struct.pack("<IIHHBBBBI", 0x500, 1, image.width,
+                                        image.height, 32, 1, 4, 0, len(pixels)))
+                part = chunk(21, chunk(1, header + pixels, child_version)
+                             + chunk(3, b"", child_version), child_version)
+                changed.add(name)
+        parts.append(part)
+        offset = end
+    if missing := images.keys() - changed:
+        raise ValueError(f"Texture mancanti nel TXD: {sorted(missing)}")
+    return chunk(22, b"".join(parts), version)
+
+
+def prepare_logos(base, output):
     """Replace both standalone GTA menu logos, retaining all other textures."""
-    logo = Image.open(packs / "gta3betalogo.png").convert("RGBA")
+    logo_path = Path(__file__).resolve().parents[1] / "grandtheftauto3logo.png"
+    with Image.open(logo_path) as source:
+        logo = source.convert("RGBA")
     logo = logo.crop(logo.getbbox())
     canvas = Image.new("RGBA", (1024, 512))
     fitted = ImageOps.contain(logo, canvas.size, Image.Resampling.LANCZOS)
     canvas.paste(fitted, ((canvas.width - fitted.width) // 2,
                         (canvas.height - fitted.height) // 2))
-    pixels = canvas.tobytes("raw", "BGRA")
-
-    def chunk(kind, payload, version):
-        return RW_HEADER.pack(kind, len(payload), version) + payload
-
     data = (base / "models/menu.txd").read_bytes()
-    kind, size, version = RW_HEADER.unpack_from(data)
-    if kind != 22 or size != len(data) - 12:
-        raise ValueError("Dizionario menu.txd non valido")
-    parts = []
-    changed = set()
-    offset = 12
-    while offset < len(data):
-        kind, size, child_version = RW_HEADER.unpack_from(data, offset)
-        end = offset + 12 + size
-        part = data[offset:end]
-        if kind == 21:
-            name = data[offset + 32:offset + 64].split(b"\0")[0]
-            if name.lower() in (b"gta3logo256", b"gtalogo128"):
-                # D3D8 native raster: RGBA8888, alpha, one uncompressed level.
-                header = (Struct("<II").pack(8, 0x1102)
-                          + name.ljust(32, b"\0") + bytes(32)
-                          + Struct("<IIHHBBBBI").pack(
-                              0x500, 1, canvas.width, canvas.height, 32, 1, 4, 0, len(pixels)))
-                part = chunk(21, chunk(1, header + pixels, child_version)
-                             + chunk(3, b"", child_version), child_version)
-                changed.add(name.lower())
-        parts.append(part)
-        offset = end
-    if changed != {b"gta3logo256", b"gtalogo128"}:
-        raise ValueError("Loghi GTA mancanti in menu.txd")
-    write(output, "models/menu.txd", chunk(22, b"".join(parts), version))
+    write(output, "models/menu.txd",
+          replace_txd_textures(data, {b"gta3logo256": canvas, b"gtalogo128": canvas}))
 
 
 def prepare_on_screen_logo(packs, output):
@@ -381,19 +388,16 @@ def prepare_beta_radios(output):
 
 
 def prepare(packs, base, output):
-    # Native FirstPersonIII assets are distributed with the bundle, rather than
-    # requiring an ASI loader or the original external download folder.
+    # Reuse the integrated HUD and native FirstPersonIII assets from the bundle.
     bundled = Path(__file__).resolve().parents[1] / "beta-assets/files"
-    for relative in ("anim/fps.ifp", "fp_weapons.dat"):
+    for relative in ("anim/fps.ifp", "fp_weapons.dat", "models/re3beta/HUD.TXD"):
         write(output, relative, (bundled / relative).read_bytes())
     cut_audio_text = prepare_cut_audio(packs, output)
     prepare_beta_radios(output)
-    prepare_logos(packs, base, output)
+    prepare_logos(base, output)
     prepare_on_screen_logo(packs, output)
     prepare_buskers(packs, output)
     darkel = packs / "GTA3 Beta Cars and missions"
-    ps2 = packs / "ps2 mod (not to use completely for re3beta)/ps2 mod by daser"
-    write(output, "models/re3beta/HUD.TXD", (ps2 / "models/hud.txd").read_bytes())
 
     for movie in (packs / "beta intro/movies").glob("*.mpg"):
         write(output, f"movies/{movie.name}", movie.read_bytes())

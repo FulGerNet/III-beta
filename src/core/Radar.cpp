@@ -19,6 +19,9 @@
 #include "SaveBuf.h"
 #include "Streaming.h"
 #include "SpecialFX.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 float CRadar::m_radarRange;
 sRadarTrace CRadar::ms_RadarTrace[NUMRADARBLIPS];
@@ -87,6 +90,56 @@ CSprite2d *CRadar::RadarSprites[RADAR_SPRITE_COUNT] = {
 #define RADAR_NUM_TILES (8)
 #define RADAR_TILE_SIZE (RADAR_SIZE_X / RADAR_NUM_TILES)
 static_assert(RADAR_TILE_SIZE == (RADAR_SIZE_Y / RADAR_NUM_TILES), "CRadar: not a square");
+
+#ifdef LIBRW
+static RwRaster *prereleaseRadarTiles[RADAR_NUM_TILES * RADAR_NUM_TILES];
+#ifdef MENU_MAP
+static bool prereleaseMapLoaded;
+#endif
+
+static RwRaster *
+GetPrereleaseRadarTile(int32 index, RwRaster *source)
+{
+	RwRaster *&tile = prereleaseRadarTiles[index];
+	if (tile || !source)
+		return tile;
+
+	rw::Image *image = source->toImage();
+	if (!image)
+		return nil;
+
+	image->convertTo32();
+	for (int32 y = 0; y < image->height; y++) {
+		uint8 *pixel = image->pixels + y * image->stride;
+		for (int32 x = 0; x < image->width; x++, pixel += 4) {
+			// The retail radar tiles encode terrain classes in their alpha channel.
+			const uint8 coverage = pixel[3];
+			const CRGBA color = coverage == 0 ? CRGBA(37, 57, 74, 255) :
+				coverage <= 15 ? CRGBA(120, 174, 207, 255) :
+				coverage < 255 ? CRGBA(54, 72, 86, 255) : CRGBA(65, 86, 105, 255);
+			pixel[0] = color.r;
+			pixel[1] = color.g;
+			pixel[2] = color.b;
+			pixel[3] = color.a;
+		}
+	}
+	tile = rw::Raster::createFromImage(image);
+	image->destroy();
+	return tile;
+}
+#endif
+
+bool
+CRadar::UsesPrereleaseMap()
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	return Re3BetaEnabled();
+#elif defined(GTA_PC) && defined(LIBRW)
+	return true;
+#else
+	return false;
+#endif
+}
 
 #define RADAR_MIN_RANGE (120.0f)
 #define RADAR_MAX_RANGE (350.0f)
@@ -914,7 +967,15 @@ void CRadar::DrawRadarSection(int32 x, int32 y)
 		TransformRealWorldToTexCoordSpace(texCoords[i], worldPoly[i], x, y);
 		TransformRadarPointToScreenSpace(screenPoly[i], radarPoly[i]);
 	}
-	RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(texture));
+	RwRaster *raster = RwTextureGetRaster(texture);
+#ifdef LIBRW
+	if (UsesPrereleaseMap()) {
+		RwRaster *colored = GetPrereleaseRadarTile(x + RADAR_NUM_TILES * y, raster);
+		if (colored)
+			raster = colored;
+	}
+#endif
+	RwRenderStateSet(rwRENDERSTATETEXTURERASTER, raster);
 	CSprite2d::SetVertices(numVertices, (float*)screenPoly, (float*)texCoords, CRGBA(255, 255, 255, 255));
 	// check done above now
 //	if(numVertices > 2)
@@ -1319,6 +1380,16 @@ void CRadar::ShowRadarTraceWithHeight(float x, float y, uint32 size, uint8 red, 
 
 void CRadar::Shutdown()
 {
+#ifdef LIBRW
+	for (RwRaster *&tile : prereleaseRadarTiles) {
+		if (tile)
+			RwRasterDestroy(tile);
+		tile = nil;
+	}
+#ifdef MENU_MAP
+	prereleaseMapLoaded = false;
+#endif
+#endif
 	AsukaSprite.Delete();
 	BombSprite.Delete();
 	CatSprite.Delete();
@@ -1496,6 +1567,48 @@ CRadar::CalculateCachedSinCos()
 }
 
 #ifdef MENU_MAP
+void
+CRadar::DrawPrereleaseFrontEndMap(const CRect &bounds, uint8 alpha)
+{
+#ifdef LIBRW
+	if (!prereleaseMapLoaded) {
+		for (int32 y = 0; y < RADAR_NUM_TILES; y++)
+			for (int32 x = 0; x < RADAR_NUM_TILES; x++)
+				if (gRadarTxdIds[x + RADAR_NUM_TILES * y] >= 0)
+					RequestMapSection(x, y);
+		CStreaming::LoadAllRequestedModels(false);
+		for (int32 i = 0; i < ARRAY_SIZE(prereleaseRadarTiles); i++) {
+			TxdDef *slot = gRadarTxdIds[i] >= 0 ? CTxdStore::GetSlot(gRadarTxdIds[i]) : nil;
+			RwTexture *texture = slot && slot->texDict ? GetFirstTexture(slot->texDict) : nil;
+			if (texture)
+				GetPrereleaseRadarTile(i, RwTextureGetRaster(texture));
+		}
+		prereleaseMapLoaded = true;
+		StreamRadarSections(FindPlayerCentreOfWorld_NoSniperShift());
+	}
+
+	const float width = (bounds.right - bounds.left) / RADAR_NUM_TILES;
+	const float height = (bounds.bottom - bounds.top) / RADAR_NUM_TILES;
+	const CRGBA color(255, 255, 255, alpha);
+	RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void*)TRUE);
+	RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void*)rwTEXTUREADDRESSCLAMP);
+	for (int32 y = 0; y < RADAR_NUM_TILES; y++) {
+		for (int32 x = 0; x < RADAR_NUM_TILES; x++) {
+			RwRaster *tile = prereleaseRadarTiles[x + RADAR_NUM_TILES * y];
+			const CRect rect(bounds.left + x * width, bounds.top + y * height,
+				bounds.left + (x + 1) * width, bounds.top + (y + 1) * height);
+			if (!tile || rect.right <= 0.0f || rect.bottom <= 0.0f ||
+			    rect.left >= SCREEN_WIDTH || rect.top >= SCREEN_HEIGHT)
+				continue;
+			RwRenderStateSet(rwRENDERSTATETEXTURERASTER, tile);
+			CSprite2d::SetVertices(rect, color, color, color, color, 0);
+			RwIm2DRenderPrimitive(rwPRIMTYPETRIFAN, CSprite2d::GetVertices(), 4);
+		}
+	}
+	RwRenderStateSet(rwRENDERSTATETEXTURERASTER, nil);
+#endif
+}
+
 void
 CRadar::InitFrontEndMap()
 {

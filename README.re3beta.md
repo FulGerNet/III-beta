@@ -46,9 +46,9 @@ Saves are separated: `userfiles-darkel` for Beta On, `userfiles` for Beta Off. D
 
 - Tony uses `betatonyface.png`; both Eightball variants use `betaeightballface.jpg` from `beta-assets/sources/betaeightandtony`. Their cutscene heads are updated while retaining the other textures.
 - With Beta On and Claude Beta selected, `playerp` also uses Claude Beta's model and textures. The skin archive contains both slots; Beta Off retains the original assets.
-- Both menu GTA logos use `beta-assets/sources/gta3betalogo.png`, preserving transparency and aspect ratio.
+- Both menu GTA logos use `grandtheftauto3logo.png`, preserving transparency and aspect ratio.
 - **Burp / middle-finger gesture**: press **B** or **L3** while standing still, on foot and unarmed. It reuses the game's `FUCKU` animation and hand model. Each press triggers one gesture; wait for it to finish before repeating. L3 still operates the vehicle horn. No burp sounds or new pedestrian reactions are added. B and L3 are fixed bindings for this feature.
-- In-game HUD and weapon icons from Daser's *PS2 Mod*, including radar, pager and crosshairs.
+- The HUD uses the supplied weapon icons and retains the radar, pager and crosshairs from Daser's *PS2 Mod*.
 - Six Darkel missions and their traffic/pedestrian changes from Maru89's *GTA 3 - Beta Cars in Action*. The build uses the pack's blue Police and Enforcer, yellow School Bus in slot 152, Hachura, Beamer, Panto, Luton, Dyablo and Buggys. The pack credits X2X123 for School Bus, qwerty213 for Panto and Luton, Surya386 for Beamer and Hachura, and GTA Beta Version Mod Team for Police and Enforcer.
 - Beta Bobcat, Cheetah, Infernus and Taxi from their dedicated packs.
 - Novy and Xmags supplement the original zone populations: groups support sixteen entries without removing the eight original entries. Darkel's added entries are also retained.
@@ -114,7 +114,7 @@ The percussionist's leg bend is recovered from the SA mod's seated reference: ra
 
 ## Beta names and updated menus
 
-With Beta On, beta vehicle names are applied to GXT keys in every language, including vehicle entry labels. Alternate names include Cop Car, Hum Vee, Ice Creamer, PHUQ-2 and U-Jerk Truck. Beta Off retains retail names. The invisible RB_RST row, previously selectable by controller between re3 Beta and On screen logo, is removed. The old `re3betaedition.png` logo is removed; `gta3betalogo.png` is the menu logo and `re3beta.png` appears below the radar.
+With Beta On, beta vehicle names are applied to GXT keys in every language, including vehicle entry labels. Alternate names include Cop Car, Hum Vee, Ice Creamer, PHUQ-2 and U-Jerk Truck. Beta Off retains retail names. The invisible RB_RST row, previously selectable by controller between re3 Beta and On screen logo, is removed. `grandtheftauto3logo.png` is the menu logo and `re3beta.png` appears below the radar.
 
 ## Initial preferences
 

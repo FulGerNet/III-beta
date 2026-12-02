@@ -456,7 +456,7 @@
     },
     {
       "path": "models/menu.txd",
-      "sha256": "025e85259ab31f98c68ed6f56405cc31a6411ed5e7decafb5136d926e50caa03",
+      "sha256": "c5bab7e8f9fc9ee6a589f0e94b558fb5d7cb01aff5ac796f2555a7c1bbd6667e",
       "size": 11685288,
       "base": "models/menu.txd",
       "base_sha256": "5e20cf54cf569421f75e0896dee3da6e4ec00f905527d794b9d393e371afbc3f",
@@ -506,7 +506,7 @@
     },
     {
       "path": "models/re3beta/HUD.TXD",
-      "sha256": "32912cf0a21540296d54ae151440a7130bb934ac232dfbd67c8c9c06af66d64c",
+      "sha256": "8983900f3da538fec5bf370046185cbb4c50fd39d388cf3e6ec85a0ddec1173d",
       "size": 316968,
       "asset": "files/models/re3beta/HUD.TXD"
     },
