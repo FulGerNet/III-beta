@@ -458,7 +458,10 @@ public:
 	int16 m_phoneId;
 #ifdef PEDS_REPORT_CRIMES_ON_PHONE
 	bool m_facePhoneStart;
-	CEntity *m_victimOfPlayerCrime;
+	uint32 m_phoneCrimeId;
+	CVector m_phoneCrimePos;
+	uint32 m_phoneSeekDeadline;
+	uint32 m_phoneRetryAfter;
 #endif
 	eCrimeType m_crimeToReportOnPhone;
 	uint32 m_phoneTalkTimer;

@@ -119,6 +119,11 @@ CPed::CPed(uint32 pedType) : m_pedIK(this)
 	m_distanceToCountSeekDone = 1.0f;
 	bRunningToPhone = false;
 	m_phoneId = -1;
+#ifdef PEDS_REPORT_CRIMES_ON_PHONE
+	m_phoneCrimeId = 0;
+	m_phoneSeekDeadline = 0;
+	m_phoneRetryAfter = 0;
+#endif
 	m_lastAccident = 0;
 	m_fleeFrom = nil;
 	m_fleeFromPosX = 0;
@@ -6583,12 +6588,23 @@ void
 ReportPhonePickUpCB(CAnimBlendAssociation* assoc, void* arg)
 {
 	CPed* ped = (CPed*)arg;
-	ped->m_nMoveState = PEDMOVE_STILL;
-	CAnimManager::BlendAnimation(ped->GetClump(), ASSOCGRP_STD, ANIM_STD_IDLE, 8.0f);
-
-	if (assoc->blendAmount > 0.5f && ped) {
+	if (ped->m_nPedState != PED_MAKE_CALL)
+		return;
+	ped->SetMoveState(PEDMOVE_STILL);
+	if (assoc->blendAmount > 0.5f) {
 		CAnimManager::BlendAnimation(ped->GetClump(), ASSOCGRP_STD, ANIM_STD_PHONE_TALK, 8.0f);
 	}
+}
+
+static void
+FinishCrimePhonecall(CPed *ped)
+{
+	if (ped->m_phoneId >= 0 && crimeReporters[ped->m_phoneId] == ped)
+		crimeReporters[ped->m_phoneId] = nil;
+	ped->m_phoneId = -1;
+	ped->bRunningToPhone = false;
+	ped->RestorePreviousState();
+	ped->SetFindPathAndFlee(FindPlayerPed(), 10000);
 }
 
 void
@@ -6597,17 +6613,12 @@ ReportPhonePutDownCB(CAnimBlendAssociation* assoc, void* arg)
 	assoc->flags |= ASSOC_DELETEFADEDOUT;
 	assoc->blendDelta = -1000.0f;
 	CPed* ped = (CPed*)arg;
-
-	if (ped->m_phoneId != -1 && crimeReporters[ped->m_phoneId] == ped) {
-		crimeReporters[ped->m_phoneId] = nil;
-		gPhoneInfo.m_aPhones[ped->m_phoneId].m_nState = PHONE_STATE_FREE;
-		ped->m_phoneId = -1;
-	}
-
+	if (ped->m_nPedState != PED_MAKE_CALL || ped->m_phoneId < 0 ||
+		crimeReporters[ped->m_phoneId] != ped)
+		return;
 	if (assoc->blendAmount > 0.5f)
 		ped->bUpdateAnimHeading = true;
-
-	ped->SetWanderPath(CGeneral::GetRandomNumber() & 7);
+	FinishCrimePhonecall(ped);
 }
 #endif
 
@@ -6630,7 +6641,7 @@ CPed::FacePhone(void)
 	if (bIsLooking && TurnBody()) {
 		ClearLookFlag();
 		SetIdle();
-		m_phoneTalkTimer = CTimer::GetTimeInMilliseconds() + 10000;
+		m_phoneTalkTimer = CTimer::GetTimeInMilliseconds() + 6500;
 		CAnimBlendAssociation* assoc = CAnimManager::BlendAnimation(GetClump(), ASSOCGRP_STD, ANIM_STD_PHONE_IN, 4.0f);
 		assoc->SetFinishCallback(ReportPhonePickUpCB, this);
 		return true;
@@ -6671,10 +6682,14 @@ bool
 CPed::MakePhonecall(void)
 {
 #ifdef PEDS_REPORT_CRIMES_ON_PHONE
-	if (!IsPlayer() && CTimer::GetTimeInMilliseconds() > m_phoneTalkTimer - 7000 && bRunningToPhone) {
-
-		FindPlayerPed()->m_pWanted->RegisterCrime_Immediately(m_crimeToReportOnPhone, GetPosition(),
-			(m_crimeToReportOnPhone == CRIME_POSSESSION_GUN ? (uintptr)m_threatEntity : (uintptr)m_victimOfPlayerCrime), false);
+	if (m_phoneId < 0 || crimeReporters[m_phoneId] != this ||
+		m_phoneId < gPhoneInfo.m_nScriptPhonesMax || gPhoneInfo.m_aPhones[m_phoneId].m_nState != PHONE_STATE_FREE) {
+		FinishCrimePhonecall(this);
+		return false;
+	}
+	if (CTimer::GetTimeInMilliseconds() > m_phoneTalkTimer - 3000 && bRunningToPhone) {
+		FindPlayerPed()->m_pWanted->RegisterCrime_Immediately(m_crimeToReportOnPhone,
+			m_phoneCrimePos, m_phoneCrimeId, false);
 
 		if (m_crimeToReportOnPhone != CRIME_POSSESSION_GUN)
 			FindPlayerPed()->m_pWanted->SetWantedLevelNoDrop(1);
@@ -6687,23 +6702,23 @@ CPed::MakePhonecall(void)
 
 #ifdef PEDS_REPORT_CRIMES_ON_PHONE
 	CAnimBlendAssociation* talkAssoc = RpAnimBlendClumpGetAssociation(GetClump(), ANIM_STD_PHONE_TALK);
-	if (talkAssoc && talkAssoc->blendAmount > 0.5f) {
+	if (talkAssoc) {
+		talkAssoc->flags |= ASSOC_DELETEFADEDOUT;
+		talkAssoc->blendDelta = -8.0f;
+	}
+	if (CTimer::GetTimeInMilliseconds() > m_phoneTalkTimer + 2000) {
+		FinishCrimePhonecall(this);
+		return false;
+	}
+	if (!RpAnimBlendClumpGetAssociation(GetClump(), ANIM_STD_PHONE_OUT)) {
 		CAnimBlendAssociation* endAssoc = CAnimManager::BlendAnimation(GetClump(), ASSOCGRP_STD, ANIM_STD_PHONE_OUT, 8.0f);
-		endAssoc->flags &= ~ASSOC_DELETEFADEDOUT;
 		endAssoc->SetFinishCallback(ReportPhonePutDownCB, this);
 	}
-#endif
-	SetIdle();
-
-	gPhoneInfo.m_aPhones[m_phoneId].m_nState = PHONE_STATE_FREE;
-#ifndef PEDS_REPORT_CRIMES_ON_PHONE
-	m_phoneId = -1;
-#endif
-
-	// Because SetWanderPath is now done async in ReportPhonePutDownCB
-#ifdef PEDS_REPORT_CRIMES_ON_PHONE
 	return false;
 #else
+	SetIdle();
+	gPhoneInfo.m_aPhones[m_phoneId].m_nState = PHONE_STATE_FREE;
+	m_phoneId = -1;
 	return true;
 #endif
 }
@@ -8489,30 +8504,34 @@ CPed::CheckForPlayerCrimes(CPed *victim)
 			continue;
 
 		dist = (GetPosition() - gaEvent[i].posn).Magnitude();
-		if (dist < mindist) {
+		if (dist < mindist && CWorld::GetIsLineOfSightClear(GetPosition(),
+			gaEvent[i].posn + CVector(0.0f, 0.0f, 0.8f), true, false, false, false, false, false)) {
 			mindist = dist;
 			event = i;
 		}
 	}
 
 	if (event != -1) {
+		CEntity *subject = nil;
 		if (victim) {
-			m_victimOfPlayerCrime = victim;
+			subject = victim;
 		} else {
 			switch (gaEvent[event].entityType) {
 			case EVENT_ENTITY_PED:
-				m_victimOfPlayerCrime = CPools::GetPed(gaEvent[event].entityRef);
+				subject = CPools::GetPed(gaEvent[event].entityRef);
 				break;
 			case EVENT_ENTITY_VEHICLE:
-				m_victimOfPlayerCrime = CPools::GetVehicle(gaEvent[event].entityRef);
+				subject = CPools::GetVehicle(gaEvent[event].entityRef);
 				break;
 			case EVENT_ENTITY_OBJECT:
-				m_victimOfPlayerCrime = CPools::GetObject(gaEvent[event].entityRef);
+				subject = CPools::GetObject(gaEvent[event].entityRef);
 				break;
 			default:
 				break;
 			}
 		}
+		m_phoneCrimeId = (uintptr)subject;
+		m_phoneCrimePos = gaEvent[event].posn;
 	}
 
 	return event;

@@ -46,8 +46,10 @@ CPed* crimeReporters[NUMPHONES] = {};
 bool
 isPhoneAvailable(int m_phoneId)
 {
-	return crimeReporters[m_phoneId] == nil || !crimeReporters[m_phoneId]->IsPointerValid() || crimeReporters[m_phoneId]->m_objective > OBJECTIVE_WAIT_ON_FOOT ||
-			(crimeReporters[m_phoneId]->m_nPedState != PED_MAKE_CALL && crimeReporters[m_phoneId]->m_nPedState != PED_FACE_PHONE && crimeReporters[m_phoneId]->m_nPedState != PED_SEEK_POS);
+	CPed *reporter = crimeReporters[m_phoneId];
+	return !reporter || reporter->DyingOrDead() || reporter->m_phoneId != m_phoneId ||
+		(reporter->m_nPedState != PED_MAKE_CALL && reporter->m_nPedState != PED_FACE_PHONE &&
+		 reporter->m_nPedState != PED_SEEK_POS);
 }
 #endif
 
@@ -165,19 +167,32 @@ int
 CPhoneInfo::FindNearestFreePhone(CVector *pos)
 {
 	int nearestPhoneId = -1;
-	float nearestPhoneDist = 60.0f;
+	float nearestPhoneDist = 40.0f;
 
  	for (int phoneId = 0; phoneId < m_nMax; phoneId++) {
 
 #ifdef PEDS_REPORT_CRIMES_ON_PHONE
-		if (isPhoneAvailable(phoneId))
+		if (phoneId >= m_nScriptPhonesMax && m_aPhones[phoneId].m_pEntity &&
+			m_aPhones[phoneId].m_nState == PHONE_STATE_FREE && isPhoneAvailable(phoneId))
 #else
 		if (gPhoneInfo.m_aPhones[phoneId].m_nState == PHONE_STATE_FREE)
 #endif
 		{
-			float phoneDist = (m_aPhones[phoneId].m_vecPos - *pos).Magnitude2D();
+			const CVector offset = m_aPhones[phoneId].m_vecPos - *pos;
+#ifdef PEDS_REPORT_CRIMES_ON_PHONE
+			if (Abs(offset.z) > 2.0f)
+				continue;
+#endif
+			float phoneDist = offset.Magnitude2D();
 
 			if (phoneDist < nearestPhoneDist) {
+#ifdef PEDS_REPORT_CRIMES_ON_PHONE
+				const CPhone &phone = m_aPhones[phoneId];
+				const CVector approach = phone.m_vecPos - phone.m_pEntity->GetForward() * 0.9f;
+				if (!CWorld::GetIsLineOfSightClear(*pos, approach + CVector(0.0f, 0.0f, 0.8f),
+					true, false, false, false, false, false))
+					continue;
+#endif
 				nearestPhoneDist = phoneDist;
 				nearestPhoneId = phoneId;
 			}
@@ -239,42 +254,6 @@ INITSAVEBUF
 	ReadSaveBuf(&max, buf);
 	ReadSaveBuf(&scriptPhonesMax, buf);
 
-#ifdef PEDS_REPORT_CRIMES_ON_PHONE
-	m_nMax = Min(NUMPHONES, max);
-	m_nScriptPhonesMax = 0;
-
-	bool ignoreOtherPhones = false;
-
-	// We can do it without touching saves. We'll only load script phones, others are already loaded in Initialise
-	for (int i = 0; i < 50; i++) {
-		CPhone phoneToLoad;
-#ifdef COMPATIBLE_SAVES
-		phoneToLoad.m_apMessages[0]=phoneToLoad.m_apMessages[1]=phoneToLoad.m_apMessages[2]=phoneToLoad.m_apMessages[3]=phoneToLoad.m_apMessages[4]=phoneToLoad.m_apMessages[5] = nil;
-		LoadPhone(phoneToLoad, buf);
-#else
-		ReadSaveBuf(&phoneToLoad, buf);
-#endif
-
-		if (ignoreOtherPhones)
-			continue;
-
-		if (i < scriptPhonesMax) {
-			if (i >= m_nMax) {
-				assert(0 && "Number of phones used by script exceeds the NUMPHONES or the stored phones in save file. Ignoring some phones");
-				ignoreOtherPhones = true;
-				continue;
-			}
-			SwapPhone(phoneToLoad.m_vecPos.x, phoneToLoad.m_vecPos.y, i);
-
-			m_aPhones[i] = phoneToLoad;
-			// It's saved as building pool index in save file, convert it to true entity
-			if (m_aPhones[i].m_pEntity) {
-				m_aPhones[i].m_pEntity = CPools::GetBuildingPool()->GetSlot((uintptr)m_aPhones[i].m_pEntity - 1);
-			}
-		} else 
-			ignoreOtherPhones = true;
-	}
-#else
 	m_nMax = max;
 	m_nScriptPhonesMax = scriptPhonesMax;
 
@@ -289,7 +268,6 @@ INITSAVEBUF
 			m_aPhones[i].m_pEntity = CPools::GetBuildingPool()->GetSlot((uintptr)m_aPhones[i].m_pEntity - 1);
 		}
 	}
-#endif
 VALIDATESAVEBUF(size)
 }
 
@@ -327,30 +305,6 @@ CPhoneInfo::SetPhoneMessage_Repeatedly(int phoneId, wchar *msg1, wchar *msg2, wc
 	}
 }
 
-#ifdef PEDS_REPORT_CRIMES_ON_PHONE
-void
-CPhoneInfo::SwapPhone(float xPos, float yPos, int into)
-{
-	// "into" should be in 0 - m_nScriptPhonesMax range
-	int nearestPhoneId = -1;
-	CVector pos(xPos, yPos, 0.0f);
-	float nearestPhoneDist = 1.0f;
-
-	for (int phoneId = m_nScriptPhonesMax; phoneId < m_nMax; phoneId++) {
-		float phoneDistance = (m_aPhones[phoneId].m_vecPos - pos).Magnitude2D();
-		if (phoneDistance < nearestPhoneDist) {
-			nearestPhoneDist = phoneDistance;
-			nearestPhoneId = phoneId;
-		}
-	}
-	m_aPhones[nearestPhoneId].m_nState = PHONE_STATE_MESSAGE_REMOVED;
-
-	CPhone oldPhone = m_aPhones[into];
-	m_aPhones[into] = m_aPhones[nearestPhoneId];
-	m_aPhones[nearestPhoneId] = oldPhone;
-	m_nScriptPhonesMax++;
-}
-#endif
 
 int
 CPhoneInfo::GrabPhone(float xPos, float yPos)
@@ -411,11 +365,7 @@ CPhoneInfo::Save(uint8 *buf, uint32 *size)
 INITSAVEBUF
 	WriteSaveBuf(buf, m_nMax);
 	WriteSaveBuf(buf, m_nScriptPhonesMax);
-#ifdef PEDS_REPORT_CRIMES_ON_PHONE
-	for (int phoneId = 0; phoneId < 50; phoneId++) { // We can do it without touching saves
-#else
 	for (int phoneId = 0; phoneId < NUMPHONES; phoneId++) {
-#endif
 #ifdef COMPATIBLE_SAVES
 		WriteSaveBuf(buf, m_aPhones[phoneId].m_vecPos);
 		ZeroSaveBuf(buf, 6 * 4);

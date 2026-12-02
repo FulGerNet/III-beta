@@ -10,6 +10,9 @@
 #include "World.h"
 #include "Vehicle.h"
 #include "SurfaceTable.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #ifdef PEDS_REPORT_CRIMES_ON_PHONE
 eCrimeType
@@ -46,6 +49,10 @@ CCivilianPed::CCivilianPed(ePedType pedtype, uint32 mi) : CPed(pedtype)
 void
 CCivilianPed::CivilianAI(void)
 {
+#ifdef PEDS_REPORT_CRIMES_ON_PHONE
+	if (m_phoneId >= 0 && crimeReporters[m_phoneId] == this && !isPhoneAvailable(m_phoneId))
+		return;
+#endif
 	if (CTimer::GetTimeInMilliseconds() <= m_fleeTimer || m_objective != OBJECTIVE_NONE && !bRespondsToThreats
 		|| !IsPedInControl())  {
 
@@ -249,6 +256,25 @@ CCivilianPed::ProcessControl(void)
 		return;
 	}
 
+#ifdef PEDS_REPORT_CRIMES_ON_PHONE
+	if (m_phoneId >= 0 && isPhoneAvailable(m_phoneId)) {
+		if (crimeReporters[m_phoneId] == this)
+			crimeReporters[m_phoneId] = nil;
+		m_phoneId = -1;
+		bRunningToPhone = false;
+	}
+	if (m_phoneId >= 0 && (m_nPedState == PED_SEEK_POS || m_nPedState == PED_FACE_PHONE) &&
+		(CTimer::GetTimeInMilliseconds() >= m_phoneSeekDeadline ||
+		 crimeReporters[m_phoneId] != this || m_phoneId < gPhoneInfo.m_nScriptPhonesMax ||
+		 gPhoneInfo.m_aPhones[m_phoneId].m_nState != PHONE_STATE_FREE)) {
+		if (crimeReporters[m_phoneId] == this)
+			crimeReporters[m_phoneId] = nil;
+		m_phoneId = -1;
+		bRunningToPhone = false;
+		ClearLookFlag();
+		SetFindPathAndFlee(FindPlayerPed(), 10000);
+	}
+#endif
 	GetWeapon()->Update(m_audioEntityId);
 	switch (m_nPedState) {
 		case PED_WANDER_RANGE:
@@ -276,6 +302,8 @@ CCivilianPed::ProcessControl(void)
 						bRunningToPhone = false;
 					} else {
 						m_facePhoneStart = true;
+						m_phoneSeekDeadline = CTimer::GetTimeInMilliseconds() + 4000;
+						SetMoveState(PEDMOVE_STILL);
 						SetPedState(PED_FACE_PHONE);
 					}
 #else
@@ -432,16 +460,26 @@ bool
 CPed::RunToReportCrime(eCrimeType crimeToReport)
 {
 #ifdef PEDS_REPORT_CRIMES_ON_PHONE
-	if (bRunningToPhone) {
-		if (!isPhoneAvailable(m_phoneId) && crimeReporters[m_phoneId] != this) {
-			crimeReporters[m_phoneId] = nil;
-			m_phoneId = -1;
-			bIsRunning = false;
-			ClearSeek(); // clears bRunningToPhone
-			return false;
-		}
-
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (!Re3BetaEnabled())
+		return false;
+#endif
+	const uint32 now = CTimer::GetTimeInMilliseconds();
+	if (m_phoneId >= 0 && crimeReporters[m_phoneId] == this && !isPhoneAvailable(m_phoneId))
 		return true;
+	if (CharCreatedBy == MISSION_CHAR || IsGangMember() || bKindaStayInSamePlace || !IsPedInControl() ||
+		m_objective != OBJECTIVE_NONE ||
+		now < m_phoneRetryAfter || FindPlayerPed()->m_pWanted->m_CurrentCops != 0)
+		return false;
+	if (crimeToReport == CRIME_POSSESSION_GUN) {
+		m_phoneCrimeId = (uintptr)FindPlayerPed();
+		m_phoneCrimePos = FindPlayerPed()->GetPosition();
+	}
+	for (int i = 0; i < gPhoneInfo.m_nMax; i++) {
+		const CPed *reporter = crimeReporters[i];
+		if (!isPhoneAvailable(i) && reporter->m_crimeToReportOnPhone == crimeToReport &&
+			reporter->m_phoneCrimeId == m_phoneCrimeId)
+			return false;
 	}
 #else
 	// They changed true into false to make this function unusable. So running to phone actually starts but first frame after that cancels it.
@@ -460,11 +498,19 @@ CPed::RunToReportCrime(eCrimeType crimeToReport)
 	if (phone->m_nState != PHONE_STATE_FREE)
 		return false;
 #else
+	const CVector approach = phone->m_vecPos - phone->m_pEntity->GetForward() * 0.9f;
 	crimeReporters[phoneId] = this;
+	RegisterReference(reinterpret_cast<CEntity **>(&crimeReporters[phoneId]));
+	m_phoneSeekDeadline = now + 8000;
+	m_phoneRetryAfter = now + 25000;
 #endif
 
+#ifdef PEDS_REPORT_CRIMES_ON_PHONE
+	SetSeek(approach, 0.45f);
+#else
+	SetSeek(phone->m_pEntity->GetMatrix() * -phone->m_pEntity->GetForward(), 1.0f);
+#endif
 	bRunningToPhone = true;
-	SetSeek(phone->m_pEntity->GetMatrix() * -phone->m_pEntity->GetForward(), 1.0f); // original: phone.m_vecPos, 0.3f
 	SetMoveState(PEDMOVE_RUN);
 	bIsRunning = true; // not there in original
 	m_phoneId = phoneId;

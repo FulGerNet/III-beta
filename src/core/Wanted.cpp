@@ -10,6 +10,9 @@
 #include "CopPed.h"
 #include "Wanted.h"
 #include "General.h"
+#ifdef PEDS_REPORT_CRIMES_ON_PHONE
+#include "Phones.h"
+#endif
 
 int32 CWanted::MaximumWantedLevel = 6;
 int32 CWanted::nMaximumWantedLevel = 6400;
@@ -448,26 +451,17 @@ CWanted::Reset(void)
 }
 
 #ifdef PEDS_REPORT_CRIMES_ON_PHONE
-bool
-CrimeShouldBeReportedOnPhone(eCrimeType crime)
+static bool
+HasPhoneWitness(const CCrimeBeingQd &crime)
 {
-	switch (crime) {
-		case CRIME_POSSESSION_GUN:
-		case CRIME_HIT_PED:
-		case CRIME_HIT_COP:
-		case CRIME_SHOOT_PED:
-		case CRIME_SHOOT_COP:
-		case CRIME_STEAL_CAR:
-		case CRIME_RECKLESS_DRIVING:
-		case CRIME_RUNOVER_PED:
-		case CRIME_RUNOVER_COP:
-		case CRIME_PED_BURNED:
-		case CRIME_COP_BURNED:
-		case CRIME_VEHICLE_BURNED:
+	for (int i = 0; i < gPhoneInfo.m_nMax; i++) {
+		const CPed *reporter = crimeReporters[i];
+		if (!isPhoneAvailable(i) && reporter->bRunningToPhone &&
+			reporter->m_crimeToReportOnPhone == crime.m_nType &&
+			reporter->m_phoneCrimeId == uint32(crime.m_nId))
 			return true;
-		default:
-			return false;
 	}
+	return false;
 }
 #endif
 
@@ -478,10 +472,14 @@ CWanted::UpdateCrimesQ(void)
 
 		CCrimeBeingQd &crime = m_aCrimes[i];
 		if (crime.m_nType != CRIME_NONE) {
+			const uint32 age = CTimer::GetTimeInMilliseconds() - crime.m_nTime;
 #ifdef PEDS_REPORT_CRIMES_ON_PHONE
-			if (!CrimeShouldBeReportedOnPhone(crime.m_nType))
+			// A pending call can delay dispatch briefly. Unwitnessed or interrupted
+			// crimes still use the ordinary queue, including in Classic mode.
+			if (!crime.m_bReported && age < 9000 && HasPhoneWitness(crime))
+				continue;
 #endif
-			if (CTimer::GetTimeInMilliseconds() > crime.m_nTime + 500 && !crime.m_bReported) {
+			if (age > 500 && !crime.m_bReported) {
 				ReportCrimeNow(crime.m_nType, crime.m_vecPosn, crime.m_bPoliceDoesntCare);
 				crime.m_bReported = true;
 			}

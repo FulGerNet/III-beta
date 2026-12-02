@@ -61,9 +61,6 @@ public:
 	void Initialise(void);
 	void Shutdown(void);
 	void Update(void);
-#ifdef PEDS_REPORT_CRIMES_ON_PHONE
-	void SwapPhone(float xPos, float yPos, int into);
-#endif
 };
 
 extern CPhoneInfo gPhoneInfo;
