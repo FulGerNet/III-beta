@@ -274,16 +274,16 @@ CPickup::Update(CPlayerPed *player, CVehicle *vehicle, int playerId)
 				Remove();
 				DMAudio.PlayFrontEndSound(SOUND_PICKUP_HIDDEN_PACKAGE, 0);
 				break;
-			case PICKUP_MONEY:
+			case PICKUP_MONEY: {
 				CWorld::Players[playerId].m_nMoney += m_nQuantity;
-				sprintf(gString, "$%d", m_nQuantity);
-#ifdef MONEY_MESSAGES
-				CMoneyMessages::RegisterOne(m_vecPos + CVector(0.0f, 0.0f, 1.0f), gString, 0, 255, 0, 0.5f, 0.5f);
-#endif
+				char amount[16];
+				snprintf(amount, sizeof(amount), "$%d", m_nQuantity);
+				CMoneyMessages::RegisterOne(m_vecPos + CVector(0.0f, 0.0f, 1.0f), amount, 0, 255, 0, 0.5f, 0.5f);
 				result = true;
 				Remove();
 				DMAudio.PlayFrontEndSound(SOUND_PICKUP_MONEY, 0);
 				break;
+			}
 			default:
 				break;
 			}
