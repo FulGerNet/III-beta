@@ -30,6 +30,15 @@ INFERNUS = (
     "0.25 -0.14 0.5 8181 0 1"
 )
 RE3BETA_TEXT = {
+    "FEM_MP": "Multiplayer",
+    "RB_MPO": "Beta maps - single player exploration",
+    "RB_MP1": "Red Light",
+    "RB_MP2": "Chinatown",
+    "RB_MP3": "The Tower",
+    "RB_MP4": "The Sewer",
+    "RB_MP5": "Industrial Park",
+    "RB_C21": "Multiplayer Maps v2.3 - Zmey20009",
+    "RB_C22": "Original multiplayer maps - Rockstar Games",
     "RB_OPT": "Beta III Options",
     "RB_GFX": "Graphic style",
     "RB_MOD": "Modern (RE3)",

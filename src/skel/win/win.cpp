@@ -17,6 +17,7 @@
 #include <shobjidl.h>
 #include <string>
 #include "Re3Paths.h"
+#include "BetaMultiplayer.h"
 #endif
 
 #include <dbt.h>
@@ -2558,6 +2559,13 @@ WinMain(HINSTANCE instance,
 #else
 		if ( FrontEndMenuManager.m_bWantToLoad )
 		{
+			// A restored map has a different static world. Rebuild Liberty City
+			// before applying any normal saved game.
+			if (BetaMultiplayer::IsActive()) {
+				CGame::ShutDown();
+				BetaMultiplayer::selectedMap = -1;
+				CGame::Initialise("DATA\\GTA3.DAT");
+			}
 			CGame::ShutDownForRestart();
 			CGame::InitialiseWhenRestarting();
 			DMAudio.ChangeMusicMode(MUSICMODE_GAME);

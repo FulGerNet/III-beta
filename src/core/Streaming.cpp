@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaMultiplayer.h"
 
 #include "General.h"
 #include "Pad.h"
@@ -268,6 +269,7 @@ CStreaming::Init2(void)
 void
 CStreaming::Init(void)
 {
+	if (BetaMultiplayer::IsActive()) { Init2(); return; }
 #ifdef USE_TXD_CDIMAGE
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 	if (CPlayerSkin::IsCustomActive()) {
@@ -887,6 +889,7 @@ CStreaming::RequestBigBuildings(eLevelName level)
 void
 CStreaming::RequestIslands(eLevelName level)
 {
+	if (BetaMultiplayer::IsActive()) return;
 	ISLAND_LOADING_ISNT(HIGH)
 	switch(level){
 	case LEVEL_INDUSTRIAL:
@@ -1123,6 +1126,7 @@ DeleteIsland(CEntity *island)
 void
 CStreaming::RemoveIslandsNotUsed(eLevelName level)
 {
+	if (BetaMultiplayer::IsActive()) return;
 #ifdef NO_ISLAND_LOADING
 	if (CMenuManager::m_PrefsIslandLoading == CMenuManager::ISLAND_LOADING_HIGH) {
 		DeleteIsland(pIslandLODindustEntity);
@@ -1370,15 +1374,15 @@ CStreaming::HaveAllBigBuildingsLoaded(eLevelName level)
 	if(ms_hasLoadedLODs)
 		return;
 
-	if(level == LEVEL_INDUSTRIAL){
+	if(!BetaMultiplayer::IsActive() && level == LEVEL_INDUSTRIAL){
 		if(ms_aInfoForModel[islandLODcomInd].m_loadState != STREAMSTATE_LOADED ||
 		   ms_aInfoForModel[islandLODsubInd].m_loadState != STREAMSTATE_LOADED)
 			return;
-	}else if(level == LEVEL_COMMERCIAL){
+	}else if(!BetaMultiplayer::IsActive() && level == LEVEL_COMMERCIAL){
 		if(ms_aInfoForModel[islandLODindust].m_loadState != STREAMSTATE_LOADED ||
 		   ms_aInfoForModel[islandLODsubCom].m_loadState != STREAMSTATE_LOADED)
 			return;
-	}else if(level == LEVEL_SUBURBAN){
+	}else if(!BetaMultiplayer::IsActive() && level == LEVEL_SUBURBAN){
 		if(ms_aInfoForModel[islandLODindust].m_loadState != STREAMSTATE_LOADED ||
 		   ms_aInfoForModel[islandLODcomSub].m_loadState != STREAMSTATE_LOADED)
 			return;
@@ -2323,7 +2327,7 @@ CStreaming::ProcessEntitiesInSectorList(CPtrList &list, float x, float y, float 
 			continue;
 
 		e->m_scanCode = CWorld::GetCurrentScanCode();
-		if(!e->bStreamingDontDelete && !e->bIsSubway &&
+		if((!BetaMultiplayer::IsActive() || e->bIsVisible) && !e->bStreamingDontDelete && !e->bIsSubway &&
 		   (!e->IsObject() || ((CObject*)e)->ObjectCreatedBy != TEMP_OBJECT)){
 			CTimeModelInfo *mi = (CTimeModelInfo*)CModelInfo::GetModelInfo(e->GetModelIndex());
 			if (mi->GetModelType() != MITYPE_TIME || CClock::GetIsTimeInRange(mi->GetTimeOn(), mi->GetTimeOff())) {
@@ -2353,7 +2357,7 @@ CStreaming::ProcessEntitiesInSectorList(CPtrList &list)
 			continue;
 
 		e->m_scanCode = CWorld::GetCurrentScanCode();
-		if(!e->bStreamingDontDelete && !e->bIsSubway &&
+		if((!BetaMultiplayer::IsActive() || e->bIsVisible) && !e->bStreamingDontDelete && !e->bIsSubway &&
 		   (!e->IsObject() || ((CObject*)e)->ObjectCreatedBy != TEMP_OBJECT)){
 			CTimeModelInfo *mi = (CTimeModelInfo*)CModelInfo::GetModelInfo(e->GetModelIndex());
 			if (mi->GetModelType() != MITYPE_TIME || CClock::GetIsTimeInRange(mi->GetTimeOn(), mi->GetTimeOff()))

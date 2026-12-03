@@ -1,4 +1,6 @@
 #include "common.h"
+#include "BetaMultiplayer.h"
+#include "BetaNoclip.h"
 #include "platform.h"
 
 #include "Game.h"
@@ -462,6 +464,7 @@ bool CGame::Initialise(const char* datFile)
 
 #if GTA_VERSION > GTA3_PS2_160
 	ResetLoadingScreenBar();
+	datFile = BetaMultiplayer::BeginSession(datFile);
 	strcpy(aDatFile, datFile);
 	CPools::Initialise();	// done in CWorld on PS2
 #endif
@@ -569,10 +572,11 @@ bool CGame::Initialise(const char* datFile)
 	if (!CModelInfo::GetModelInfo("school", nil))
 		LoadSchoolBus();
 	LoadBetaModels();
-	BetaBuskers::LoadModels();
+	if (!BetaMultiplayer::IsActive()) BetaBuskers::LoadModels();
 #endif
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 	CPlayerSkin::LoadSelectedModel();
+	if (BetaMultiplayer::IsActive()) CdStreamAddImage("MODELS\\MPBETA\\MAPS.IMG");
 #endif
 #else
 	CPedStats::Initialise();	// InitialiseOnceAfterRW
@@ -693,7 +697,7 @@ bool CGame::Initialise(const char* datFile)
 #endif
 	CSpecialFX::Init();
 	CWaterCannons::Init();
-	CBridge::Init();
+	if (!BetaMultiplayer::IsActive()) CBridge::Init();
 #if GTA_VERSION > GTA3_PS2_160
 	CGarages::Init();
 #endif
@@ -708,8 +712,8 @@ bool CGame::Initialise(const char* datFile)
 #if GTA_VERSION > GTA3_PS2_160
 	CCullZones::ResolveVisibilities();
 #endif
-	CTrain::InitTrains();
-	CPlane::InitPlanes();
+	if (!BetaMultiplayer::IsActive()) CTrain::InitTrains();
+	if (!BetaMultiplayer::IsActive()) CPlane::InitPlanes();
 	CCredits::Init();
 	CRecordDataForChase::Init();
 	CReplay::Init();
@@ -734,6 +738,7 @@ bool CGame::Initialise(const char* datFile)
 
 bool CGame::ShutDown(void)
 {
+	BetaNoclip::Reset();
 	BirdsMenu::Reset();
 	BetaBuskers::Shutdown();
 	CReplay::FinishPlayback();
@@ -872,8 +877,8 @@ void CGame::ReInitGameObjectVariables(void)
 		CTheScripts::StartTestScript();
 		CTheScripts::Process();
 		TheCamera.Process();
-		CTrain::InitTrains();
-		CPlane::InitPlanes();
+		if (!BetaMultiplayer::IsActive()) CTrain::InitTrains();
+		if (!BetaMultiplayer::IsActive()) CPlane::InitPlanes();
 	}
 	
 	for (int32 i = 0; i < MAX_PADS; i++)
@@ -904,6 +909,7 @@ void CGame::ReloadIPLs(void)
 
 void CGame::ShutDownForRestart(void)
 {
+	BetaNoclip::Reset();
 	BetaBuskers::Reset();
 	BirdsMenu::Reset();
 	CReplay::FinishPlayback();
@@ -986,8 +992,8 @@ void CGame::InitialiseWhenRestarting(void)
 			}
 			
 			DMAudio.ResetTimers(CTimer::GetTimeInMilliseconds());
-			CTrain::InitTrains();
-			CPlane::InitPlanes();
+			if (!BetaMultiplayer::IsActive()) CTrain::InitTrains();
+			if (!BetaMultiplayer::IsActive()) CPlane::InitPlanes();
 		}
 		else
 		{
@@ -1054,8 +1060,8 @@ void CGame::InitialiseWhenRestarting(void)
 		if ( GenericLoad() == true )
 		{
 			DMAudio.ResetTimers(CTimer::GetTimeInMilliseconds());
-			CTrain::InitTrains();
-			CPlane::InitPlanes();
+			if (!BetaMultiplayer::IsActive()) CTrain::InitTrains();
+			if (!BetaMultiplayer::IsActive()) CPlane::InitPlanes();
 		}
 		else
 		{
@@ -1107,7 +1113,7 @@ void CGame::Process(void)
 	POP_MEMID();
 
 	CStreaming::Update();
-	BetaBuskers::Process();
+	if (!BetaMultiplayer::IsActive()) BetaBuskers::Process();
 	if (!CTimer::GetIsPaused())
 	{
 		CTheZones::Update();
@@ -1126,8 +1132,8 @@ void CGame::Process(void)
 		POP_MEMID();
 
 		CCollision::Update();
-		CTrain::UpdateTrains();
-		CPlane::UpdatePlanes();
+		if (!BetaMultiplayer::IsActive()) CTrain::UpdateTrains();
+		if (!BetaMultiplayer::IsActive()) CPlane::UpdatePlanes();
 		CHeli::UpdateHelis();
 		CDarkel::Update();
 		CSkidmarks::Update();
@@ -1139,7 +1145,7 @@ void CGame::Process(void)
 		CEventList::Update();
 		CParticle::Update();
 		gFireManager.Update();
-		CPopulation::Update();
+		if (!BetaMultiplayer::IsActive()) CPopulation::Update();
 		CWeapon::UpdateWeapons();
 		if (!CCutsceneMgr::IsRunning())
 			CTheCarGenerators::Process();
@@ -1166,7 +1172,7 @@ void CGame::Process(void)
 		CCullZones::Update();
 		if (!CReplay::IsPlayingBack())
 			CGameLogic::Update();
-		CBridge::Update();
+		if (!BetaMultiplayer::IsActive()) CBridge::Update();
 		CCoronas::DoSunAndMoon();
 		CCoronas::Update();
 		CShadows::UpdateStaticShadows();
@@ -1175,8 +1181,8 @@ void CGame::Process(void)
 		if (!CReplay::IsPlayingBack())
 		{
 			PUSH_MEMID(MEMID_CARS);
-			CCarCtrl::GenerateRandomCars();
-			CRoadBlocks::GenerateRoadBlocks();
+			if (!BetaMultiplayer::IsActive()) CCarCtrl::GenerateRandomCars();
+			if (!BetaMultiplayer::IsActive()) CRoadBlocks::GenerateRoadBlocks();
 			CCarCtrl::RemoveDistantCars();
 			POP_MEMID();
 		}

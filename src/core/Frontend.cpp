@@ -2,6 +2,7 @@
 #define WITHWINDOWS
 #define WITHDINPUT
 #include "common.h"
+#include "BetaMultiplayer.h"
 #ifndef PS2_MENU
 #include "crossplatform.h"
 #include "platform.h"
@@ -1126,7 +1127,7 @@ CMenuManager::Draw()
 				const char *credits[] = {
 					"RB_C00", "RB_C01", "RB_C02", "RB_C03", "RB_C04", "RB_C05",
 					"RB_C06", "RB_C07", "RB_C08", "RB_C09", "RB_C10", "RB_C11",
-					"RB_C12", "RB_C13", "RB_C14", "RB_C15", "RB_C16", "RB_C17", "RB_C18", "RB_C19", "RB_C20",
+					"RB_C12", "RB_C13", "RB_C14", "RB_C15", "RB_C16", "RB_C17", "RB_C18", "RB_C19", "RB_C20", "RB_C21", "RB_C22",
 					"RB_V00", "RB_V01", "RB_V02", "RB_V03", "RB_V04", "RB_V05", "RB_V06", "RB_V07", "RB_V08",
 					"RB_FPC0", "RB_FPC1", "RB_FPC2", "RB_PASC",
 					"RB_THX", "RB_T01", "RB_T02",
@@ -5015,6 +5016,7 @@ CMenuManager::ProcessButtonPresses(void)
 					break;
 				}
 				case MENUACTION_NEWGAME:
+					BetaMultiplayer::selectedMap = -1;
 					DoSettingsBeforeStartingAGame();
 					break;
 				case MENUACTION_RELOADIDE:

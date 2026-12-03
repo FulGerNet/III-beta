@@ -194,6 +194,22 @@ def export_bundle(packs, base, destination):
         target = destination / 'credits/Vehicles.dff Files/README.txt'
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(notice, target)
+    map_report = bundled / 'multiplayer-maps.json'
+    if map_report.exists():
+        previous = json.loads((bundled / 'manifest.json').read_text(encoding='utf-8'))
+        map_files = set(json.loads(map_report.read_text())['files'])
+        for entry in previous['files']:
+            if entry['path'] not in map_files:
+                continue
+            for asset in entry.get('assets', [entry.get('asset')]):
+                target = destination / asset
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(bundled / asset, target)
+            manifest['files'].append(entry)
+        manifest['archives'].extend(a for a in previous['archives'] if a['path'].startswith('models/mpbeta/'))
+        shutil.copyfile(map_report, destination / map_report.name)
+        shutil.copytree(bundled / 'credits/Multiplayer Maps', destination / 'credits/Multiplayer Maps', dirs_exist_ok=True)
+        (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     return manifest
 
 

@@ -156,3 +156,7 @@ Release compilation and control-preset consistency are checked without launching
 ## Pedestrian Spawner
 
 The Spawner includes regular pedestrians and complete mission/cutscene character bodies discovered in the installed archives. Detached heads and non-pedestrian props are excluded. Story characters use dedicated model slots rather than the four slots used by mission scripts. Preview loading is protected independently of wanted-level and mission requests, including the FBI agent.
+
+## Multiplayer maps, noclip and controller shortcuts
+
+**Multiplayer** in the main/pause menu opens five restored maps as singleplayer exploration sessions. **F6 / Back+A** toggles noclip on foot; **F5 / Back+B** opens/closes the mod menu. Noclip uses WASD / left stick, E-Q / RB-LB vertically and Shift / RT for speed. See [multiplayer-maps.md](docs/multiplayer-maps.md) for map selection, credits, packaging and controls. In-game verification is left to FulGerNet.

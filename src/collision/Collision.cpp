@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaMultiplayer.h"
 
 #include "VuVector.h"
 #include "main.h"
@@ -86,6 +87,10 @@ CCollision::Shutdown(void)
 void
 CCollision::Update(void)
 {
+	if (BetaMultiplayer::IsActive()) {
+		CStreaming::HaveAllBigBuildingsLoaded(CGame::currLevel);
+		return;
+	}
 	CVector playerCoors;
 	playerCoors = FindPlayerCoors();
 	eLevelName level = CTheZones::m_CurrLevel;

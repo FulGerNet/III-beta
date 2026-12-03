@@ -1,0 +1,16 @@
+objs
+382, Mistydoor, pjs, 1, 100, 0
+391, bankjobdoor, door, 1, 100, 0
+402, IslandLODsubCOM, islandLODsubCOM, 1, 3000, 0
+403, IslandLODsubIND, islandcomind, 1, 3000, 0
+404, IslandLODcomSUB, islandcomsub, 1, 3000, 0
+405, IslandLODInd, islandlodind, 1, 3000, 0
+407, dogfoodoor01, dogfood, 1, 100, 0
+416, IslandLODcomIND, islandcomind, 1, 3000, 2
+end
+tobj
+end
+path
+end
+2dfx
+end

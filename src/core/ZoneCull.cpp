@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaMultiplayer.h"
 
 #include "General.h"
 #include "Building.h"
@@ -61,6 +62,13 @@ int TempEntityIndicesUsed;
 void
 CCullZones::ResolveVisibilities(void)
 {
+	// This cache contains pool indices into the retail city's IPL order.
+	// Arena pools have different contents, so neither loading nor rebuilding
+	// the retail cache is valid here. Keep the arena geometry visible.
+	if (BetaMultiplayer::IsActive()) {
+		Init();
+		return;
+	}
 	int fd;
 
 	CFileMgr::SetDir("");
@@ -253,6 +261,7 @@ CCullZones::DoVisibilityTestCullZone(int zoneId, bool findIndices)
 void
 CCullZones::Update(void)
 {
+	if (BetaMultiplayer::IsActive()) return;
 	bool invisible;
 
 	if(bCullZonesDisabled)
@@ -286,6 +295,7 @@ CCullZones::Update(void)
 void
 CCullZones::ForceCullZoneCoors(CVector coors)
 {
+	if (BetaMultiplayer::IsActive()) return;
 	int32 z;
 	z = FindCullZoneForCoors(coors);
 	if(z != OldCullZone){

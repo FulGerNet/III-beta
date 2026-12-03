@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaMultiplayer.h"
 #include "BetaFirstPerson.h"
 #if defined DETECT_JOYSTICK_MENU && defined XINPUT
 #include <windows.h>
@@ -46,6 +47,16 @@
 #ifdef CUSTOM_FRONTEND_OPTIONS
 
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+static void StartBetaMap(int map, int8 action) {
+ if (action != FEOPTION_ACTION_SELECT || !Re3BetaEnabled()) return;
+ BetaMultiplayer::selectedMap = map;
+ FrontEndMenuManager.m_bWantToLoad = false;
+ FrontEndMenuManager.DoSettingsBeforeStartingAGame();
+}
+static wchar *DrawBetaMap(bool *disabled, bool) {
+ *disabled = !Re3BetaEnabled();
+ return *disabled ? TheText.Get("RB_NA") : nil;
+}
 static bool skinSaveFailed;
 static wchar *DrawBetaEnabled(bool *, bool) { return TheText.Get(skinSaveFailed ? "RB_ERR" : Re3BetaSelected() ? "FEM_ON" : "FEM_OFF"); }
 static void ToggleBeta(int8 action) {
@@ -985,6 +996,9 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
    // MENUPAGE_START_MENU = 51
    { "FEM_MM", MENUPAGE_DISABLED, MENUPAGE_DISABLED, nil, nil,
 		 MENUACTION_CHANGEMENU,	"FEN_STA",	{ nil, SAVESLOT_NONE,	MENUPAGE_NEW_GAME },
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+         MENUACTION_CHANGEMENU, "FEM_MP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_MULTIPLAYER },
+#endif
 		 MENUACTION_CHANGEMENU,	"FET_OPT",	{ nil, SAVESLOT_NONE,	MENUPAGE_OPTIONS },
 		 MENUACTION_CHANGEMENU,	"FEM_QT",	{ nil, SAVESLOT_NONE,	MENUPAGE_EXIT },
    },
@@ -993,6 +1007,9 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
    { "FET_PAU", MENUPAGE_DISABLED, MENUPAGE_DISABLED, nil, nil,
 	   MENUACTION_RESUME,		"FEM_RES",	{ nil, SAVESLOT_NONE, MENUPAGE_NONE },
 	   MENUACTION_CHANGEMENU,	"FEN_STA",	{ nil, SAVESLOT_NONE, MENUPAGE_NEW_GAME },
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+       MENUACTION_CHANGEMENU, "FEM_MP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_MULTIPLAYER },
+#endif
 	   // CMenuManager::LoadAllTextures will add map here, if MENU_MAP enabled and map textures are found
 	   MENUACTION_CHANGEMENU,	"FEP_STA",	{ nil, SAVESLOT_NONE, MENUPAGE_STATS },
 	   MENUACTION_CHANGEMENU,	"FEP_BRI",	{ nil, SAVESLOT_NONE, MENUPAGE_BRIEFS },
@@ -1133,6 +1150,17 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 		MENUACTION_CFO_SELECT, "RB_FPB", { new CCFOSelect(&BetaFirstPersonHeadBob, "FirstPerson", "HeadBob", off_on, 2, false) },
 		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 	},
+    { "FEM_MP", MENUPAGE_START_MENU, MENUPAGE_PAUSE_MENU,
+      new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+      MENUACTION_LABEL, "RB_MPO", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+      MENUACTION_CFO_DYNAMIC, "RB_MP1", { new CCFODynamic(nil, nil, nil, DrawBetaMap, [](int8 a) { StartBetaMap(0, a); }) },
+      MENUACTION_CFO_DYNAMIC, "RB_MP2", { new CCFODynamic(nil, nil, nil, DrawBetaMap, [](int8 a) { StartBetaMap(1, a); }) },
+      MENUACTION_CFO_DYNAMIC, "RB_MP3", { new CCFODynamic(nil, nil, nil, DrawBetaMap, [](int8 a) { StartBetaMap(2, a); }) },
+      MENUACTION_CFO_DYNAMIC, "RB_MP4", { new CCFODynamic(nil, nil, nil, DrawBetaMap, [](int8 a) { StartBetaMap(3, a); }) },
+      MENUACTION_CFO_DYNAMIC, "RB_MP5", { new CCFODynamic(nil, nil, nil, DrawBetaMap, [](int8 a) { StartBetaMap(4, a); }) },
+      MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+    },
+
 #endif
 
    // MENUPAGE_UNK

@@ -1,5 +1,6 @@
 #define WITHWINDOWS
 #include "common.h"
+#include "BetaMultiplayer.h"
 #include "crossplatform.h"
 
 #include "FileMgr.h"
@@ -41,6 +42,11 @@ C_PcSave::DeleteSlot(int32 slot)
 bool
 C_PcSave::SaveSlot(int32 slot)
 {
+	// Never open/truncate a story save from the map exploration session.
+	if (BetaMultiplayer::IsActive()) {
+		nErrorCode = SAVESTATUS_ERR_SAVE_CREATE;
+		return false;
+	}
 	MakeValidSaveName(slot);
 	PcSaveHelper.nErrorCode = SAVESTATUS_SUCCESSFUL;
 	_psGetUserFilesFolder();

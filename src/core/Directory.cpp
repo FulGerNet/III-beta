@@ -41,13 +41,24 @@ CDirectory::WriteDirFile(const char *filename)
 void
 CDirectory::AddItem(const DirectoryInfo &dirinfo)
 {
-	assert(numEntries < maxEntries);
 #ifdef FIX_BUGS
 	// don't add if already exists
 	uint32 offset, size;
 	if(FindItem(dirinfo.name, offset, size))
 		return;
 #endif
+	// Isolated maps leave most of the base IMG's world models undefined.
+	// They are still indexed here for later special-model requests, so the
+	// retail 128-entry estimate is not a capacity limit.
+	if(numEntries >= maxEntries){
+		int32 capacity = maxEntries > 0 ? maxEntries * 2 : 16;
+		DirectoryInfo *expanded = new DirectoryInfo[capacity];
+		for(int32 i = 0; i < numEntries; i++)
+			expanded[i] = entries[i];
+		delete[] entries;
+		entries = expanded;
+		maxEntries = capacity;
+	}
 	entries[numEntries++] = dirinfo;
 }
 

@@ -1,4 +1,6 @@
 #include "common.h"
+#include "BetaNoclip.h"
+#include "BetaMultiplayer.h"
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 #include "Re3Paths.h"
 #endif
@@ -158,6 +160,7 @@ namespace
 	void BuildCatalog();
 	int missionIndex;
 	CControllerState previousMenuPad;
+	bool backHeld, backUsed, consumeA, consumeB;
 
 	void SetStatus(const char *message)
 	{
@@ -531,7 +534,8 @@ namespace
 			case 6: SelectPage(CHARACTERS1); break;
 			case 7: ped.m_fHealth = 0.0f; SelectPage(CLOSED); break;
 			case 8:
-				if (CTheScripts::IsPlayerOnAMission() || ped.bInVehicle) SetStatus("Available on foot, outside missions");
+				if (BetaMultiplayer::IsActive()) SetStatus("Map exploration: saving is disabled");
+				else if (CTheScripts::IsPlayerOnAMission() || ped.bInVehicle) SetStatus("Available on foot, outside missions");
 				else { SelectPage(CLOSED); FrontEndMenuManager.m_bSaveMenuActive = true; }
 				break;
 			}
@@ -708,11 +712,15 @@ namespace
 
 // Preserve short keyboard presses between logical frames. Polling only the pad
 // loses a down/up pair received before the next 30 Hz game update.
+bool BirdsMenu::IsOpen() { return page != CLOSED; }
+
 void BirdsMenu::RecordKey(int code)
 {
+	if (FrontEndMenuManager.m_bMenuActive) return;
 	bool held;
 	switch (code) {
 	case rsF5: held = CPad::TempKeyState.F[4] != 0; break;
+	case rsF6: held = CPad::TempKeyState.F[5] != 0; break;
 	case rsPADUP: held = CPad::TempKeyState.NUM8 != 0; break;
 	case rsPADDOWN: held = CPad::TempKeyState.NUM2 != 0; break;
 	case rsPAD5: held = CPad::TempKeyState.NUM5 != 0; break;
@@ -721,7 +729,7 @@ void BirdsMenu::RecordKey(int code)
 	case rsBACKSP: held = CPad::TempKeyState.BACKSP != 0; break;
 	default: return;
 	}
-	if (held || (page == CLOSED && code != rsF5) || keyCount == ARRAY_SIZE(keyQueue)) return;
+	if (held || (page == CLOSED && code != rsF5 && code != rsF6) || keyCount == ARRAY_SIZE(keyQueue)) return;
 	keyQueue[keyWrite] = code;
 	keyWrite = (keyWrite + 1) % ARRAY_SIZE(keyQueue);
 	keyCount++;
@@ -753,13 +761,36 @@ BirdsMenu::Process()
 		keyRead = (keyRead + 1) % ARRAY_SIZE(keyQueue);
 		keyCount--;
 	}
-	if (key == rsF5) {
-		previousMenuPad = pad.NewState;
+
+	// Back alone cycles the camera on release; chords consume all their buttons.
+	const CControllerState raw = pad.NewState;
+	bool toggleMenu = false, toggleNoclip = false;
+	if (raw.Select) {
+		if (!backHeld) backUsed = false;
+		toggleMenu = raw.Circle && !previousMenuPad.Circle;
+		toggleNoclip = raw.Cross && !previousMenuPad.Cross;
+		backUsed = backUsed || toggleMenu || toggleNoclip;
+		consumeA = consumeA || toggleNoclip;
+		consumeB = consumeB || toggleMenu;
+		pad.NewState.Select = pad.NewState.Cross = pad.NewState.Circle = 0;
+	} else if (backHeld && !backUsed && page == CLOSED) pad.NewState.Select = 255;
+	backHeld = raw.Select != 0;
+	if (!raw.Cross) consumeA = false;
+	if (!raw.Circle) consumeB = false;
+	if (consumeA) pad.NewState.Cross = 0;
+	if (consumeB) pad.NewState.Circle = 0;
+	if (key == rsF6 || toggleNoclip) {
+		BetaNoclip::Toggle();
+		previousMenuPad = raw;
+		return;
+	}
+	if (key == rsF5 || toggleMenu) {
+		previousMenuPad = raw;
 		SelectPage(page == CLOSED ? MAIN : CLOSED);
 		pad.NewState.Clear();
 		return;
 	}
-	if (page == CLOSED) { previousMenuPad = pad.NewState; return; }
+	if (page == CLOSED) { previousMenuPad = raw; return; }
 	UpdatePreview();
 	// Controller navigation shares the same safe action path as the keypad.
 	if (key == rsNULL) {
@@ -770,7 +801,7 @@ BirdsMenu::Process()
 		else if ((pad.NewState.Cross && !previousMenuPad.Cross)) key = rsPAD5;
 		else if ((pad.NewState.Circle && !previousMenuPad.Circle)) key = rsBACKSP;
 	}
-	previousMenuPad = pad.NewState;
+	previousMenuPad = raw;
 	pad.NewState.Clear();
 	if (key == rsBACKSP) {
 		SelectPage(pages[page].parent);
@@ -1016,6 +1047,7 @@ void
 BirdsMenu::Reset()
 {
 	SelectPage(CLOSED);
+	BetaNoclip::Reset();
 	lockedWanted = -1;
 	frozenClock = false;
 	infiniteAmmo = false;
@@ -1028,4 +1060,5 @@ BirdsMenu::Reset()
 	catalogCount = 0;
 	missionIndex = 0;
 	previousMenuPad.Clear();
+	backHeld = backUsed = consumeA = consumeB = false;
 }

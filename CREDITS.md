@@ -88,3 +88,7 @@ Thanks to everyone who believes in the project, tests it and contributes reports
 ## Preserving attribution
 
 Maru89's readme states that its pack's models are used with permission; that statement applies to that pack and does not provide a new general permission for III Beta. Preserve authors' readmes and terms when preparing a distribution. To correct or complete an attribution, open an [issue](https://github.com/FulGerNet/III-beta/issues) with the original source.
+
+## Restored multiplayer maps
+
+Original multiplayer map assets: Rockstar Games. PC conversion/restoration: **Zmey20009**, *Multiplayer Maps / mp_modV2.3*, 26 November 2015. Only the five maps and their asset dependencies are integrated. Original notices: `credits/Multiplayer Maps/`. [Project](https://gtaforums.com/topic/735138-multiplayer-maps/) · [Attribution](https://gta.fandom.com/wiki/Multiplayer_in_GTA_III).

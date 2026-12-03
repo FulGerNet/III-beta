@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaMultiplayer.h"
 
 #include "Garages.h"
 #include "main.h"
@@ -155,6 +156,13 @@ void CGarages::Init(void)
 	hGarages = DMAudio.CreateEntity(AUDIOTYPE_GARAGE, (void*)1);
 	if (hGarages >= 0)
 		DMAudio.SetEntityStatus(hGarages, TRUE);
+	// The default crusher is part of Portland, not of the isolated arenas.
+	// Also discard garage/door pointers left by a previous story session.
+	if (BetaMultiplayer::IsActive()) {
+		for (int i = 0; i < NUM_GARAGES; i++)
+			aGarages[i] = CGarage{};
+		return;
+	}
 	AddOne(
 		CVector(CRUSHER_GARAGE_X1, CRUSHER_GARAGE_Y1, CRUSHER_GARAGE_Z1),
 		CVector(CRUSHER_GARAGE_X2, CRUSHER_GARAGE_Y2, CRUSHER_GARAGE_Z2),
@@ -1480,6 +1488,7 @@ void CGarage::BuildRotatedDoorMatrix(CEntity * pDoor, float fPosition)
 void CGarage::UpdateCrusherAngle()
 {
 	RefreshDoorPointers(false);
+	if (!m_pDoor2) return;
 	m_pDoor2->GetMatrix().SetRotateXOnly(TWOPI - m_fDoorPos);
 	m_pDoor2->GetMatrix().UpdateRW();
 	m_pDoor2->UpdateRwFrame();
@@ -1488,6 +1497,7 @@ void CGarage::UpdateCrusherAngle()
 void CGarage::UpdateCrusherShake(float X, float Y)
 {
 	RefreshDoorPointers(false);
+	if (!m_pDoor1 || !m_pDoor2) return;
 	m_pDoor1->GetMatrix().GetPosition().x += X;
 	m_pDoor1->GetMatrix().GetPosition().y += Y;
 	m_pDoor1->GetMatrix().UpdateRW();

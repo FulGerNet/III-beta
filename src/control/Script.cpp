@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaMultiplayer.h"
 
 #include "Script.h"
 #include "ScriptCommands.h"
@@ -557,8 +558,10 @@ void CTheScripts::Init()
 		UsedObjectArray[i].index = 0;
 	}
 	NumberOfUsedObjects = 0;
-	ReadObjectNamesFromScript();
-	UpdateObjectIndices();
+	if (!BetaMultiplayer::IsActive()) {
+		ReadObjectNamesFromScript();
+		UpdateObjectIndices();
+	}
 	bAlreadyRunningAMissionScript = false;
 	bUsingAMultiScriptFile = true;
 	for (int i = 0; i < MAX_NUM_MISSION_SCRIPTS; i++)
@@ -566,7 +569,7 @@ void CTheScripts::Init()
 	NumberOfMissionScripts = 0;
 	LargestMissionScriptSize = 0;
 	MainScriptSize = 0;
-	ReadMultiScriptFileOffsetsFromScript();
+	if (!BetaMultiplayer::IsActive()) ReadMultiScriptFileOffsetsFromScript();
 	FailCurrentMission = 0;
 	CountdownToMakePlayerUnsafe = 0;
 	DbgFlag = false;
@@ -637,6 +640,7 @@ CRunningScript* CTheScripts::StartNewScript(uint32 ip)
 
 void CTheScripts::Process()
 {
+	if (BetaMultiplayer::IsActive()) return;
 	if (CReplay::IsPlayingBack())
 		return;
 	CommandsExecuted = 0;
@@ -721,6 +725,10 @@ void CTheScripts::Process()
 
 CRunningScript* CTheScripts::StartTestScript()
 {
+	if (BetaMultiplayer::IsActive()) {
+		BetaMultiplayer::CreatePlayer();
+		return nil;
+	}
 	return StartNewScript(0);
 }
 

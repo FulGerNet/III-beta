@@ -4,3 +4,6 @@ vendor/* linguist-vendored
 # Mod payloads must stay byte-identical to manifest hashes on every platform.
 beta-assets/files/** -text
 beta-assets/patches/** -text
+# Imported map text and author notices retain their original formatting.
+beta-assets/files/data/mpbeta/** whitespace=cr-at-eol
+"beta-assets/credits/Multiplayer Maps/**" -whitespace
