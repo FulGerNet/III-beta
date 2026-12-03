@@ -31,6 +31,9 @@ INFERNUS = (
 )
 RE3BETA_TEXT = {
     "RB_OPT": "Beta III Options",
+    "RB_GFX": "Graphic style",
+    "RB_MOD": "Modern (RE3)",
+    "RB_CLS": "Classic (PS2)",
     "RB_LOGO": "On screen logo",
     "R3_OPT": "re3 Options",
     "R3_GFX": "Rendering options",

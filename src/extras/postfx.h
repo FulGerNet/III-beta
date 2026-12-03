@@ -29,6 +29,7 @@ public:
 	static int8 Droplets;	// DROPLETS_OFF or DROPLETS_XBOX
 	static const int8 DefaultDroplets = DROPLETS_XBOX;
 
+	static void PresentClassic(void);
 	static void InitOnce(void);
 	static void Open(RwCamera *cam);
 	static void Close(void);

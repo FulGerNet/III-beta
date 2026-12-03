@@ -427,6 +427,46 @@ void LoadINIControllerSettings()
 	}
 }
 
+// Restore only controls from the packaged personal preset. Never load graphics,
+// audio or gameplay settings while resetting input.
+void RestoreINIControllerDefaults()
+{
+	const char *path = "re3-defaults.ini";
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	char buffer[MAX_PATH];
+	path = Re3DefaultSettingsPath(buffer, sizeof(buffer));
+#endif
+	mINI::INIStructure defaults;
+	if (!mINI::INIFile(path).read(defaults)) return;
+	mINI::INIStructure saved = cfg;
+	cfg = defaults;
+	ReadIniIfExists("Controller", "HeadBob1stPerson", &TheCamera.m_bHeadBob);
+	ReadIniIfExists("Controller", "VerticalMouseSens", &TheCamera.m_fMouseAccelVertical);
+	ReadIniIfExists("Controller", "HorizantalMouseSens", &TheCamera.m_fMouseAccelHorzntl);
+	ReadIniIfExists("Controller", "InvertMouseVertically", &MousePointerStateHelper.bInvertVertically);
+	ReadIniIfExists("Controller", "DisableMouseSteering", &CVehicle::m_bDisableMouseSteering);
+	ReadIniIfExists("Controller", "Vibration", &FrontEndMenuManager.m_PrefsUseVibration);
+	ReadIniIfExists("Controller", "Method", &FrontEndMenuManager.m_ControlMethod);
+	int32 setup = CONTROLLER_SETUP_1;
+	if (ReadIniIfExists("Controller", "Setup", &setup))
+		CPad::GetPad(0)->Mode = setup >= CONTROLLER_SETUP_1 && setup < NUM_CONTROLLER_SETUPS ? setup : CONTROLLER_SETUP_1;
+#ifdef CUSTOM_FRONTEND_OPTIONS
+	for (int i = 0; i < MENUPAGES; i++) for (int j = 0; j < NUM_MENUROWS; j++) {
+		CMenuScreenCustom::CMenuEntry &option = aScreens[i].m_aEntries[j];
+		if (option.m_Action == MENUACTION_NOTHING) break;
+		if (option.m_Action < MENUACTION_NOTHING && option.m_CFO->save && option.m_CFO->saveCat &&
+		    strcmp(option.m_CFO->saveCat, "Controller") == 0) {
+			ReadIniIfExists("Controller", option.m_CFO->save, (int8*)option.m_CFO->value);
+			if (option.m_Action == MENUACTION_CFO_SELECT)
+				option.m_CFOSelect->lastSavedValue = option.m_CFOSelect->displayedValue = *(int8*)option.m_CFO->value;
+		}
+	}
+#endif
+	LoadINIControllerSettings();
+	CCamera::m_bUseMouse3rdPerson = FrontEndMenuManager.m_ControlMethod == CONTROL_STANDARD;
+	cfg = saved;
+}
+
 void SaveINIControllerSettings()
 {
 	for (int32 i = 0; i < MAX_CONTROLLERACTIONS; i++) {

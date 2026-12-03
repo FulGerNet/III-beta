@@ -4,6 +4,9 @@
 #include "Frontend.h"
 #include "Camera.h"
 #include "CutsceneMgr.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #ifdef ASPECT_RATIO_SCALE
 float CDraw::ms_fAspectRatio = DEFAULT_ASPECT_RATIO;
@@ -34,6 +37,9 @@ bool CDraw::ms_bFixSprites = true;
 float
 CDraw::FindAspectRatio(void)
 {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (Re3ClassicGraphicsEnabled() && !FrontEndMenuManager.m_bMenuActive) return 4.0f / 3.0f;
+#endif
 #ifndef ASPECT_RATIO_SCALE
 	if(FrontEndMenuManager.m_PrefsUseWideScreen)	
 		return 16.0f/9.0f;

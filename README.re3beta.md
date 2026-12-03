@@ -82,7 +82,7 @@ F5 opens/closes the integrated CLEO-style menu. Numpad 8/2 moves, 5 confirms, 4/
 
 Caps Lock and the controller look-behind action (R3) on foot keep Claude idle without rotating his body or head; only the view turns. The vehicle spawner keeps vehicles in front of the player on roofs and where the destination has no ground.
 
-**F5 → Pedestrians → Spawn buskers** creates a band of 2–4 NPCs on the nearest clear sidewalk outside safehouse areas, searching up to 160 meters. Confirm with numpad 5. The message reports the actual number created; no new game is required.
+**F5 → Spawner → Street musicians** creates a band of 2–4 NPCs on the nearest clear sidewalk outside safehouse areas, searching up to 160 meters. Confirm with numpad 5. The message reports the actual number created; no new game is required.
 
 Automatic spawning searches at 20–95 meters. Bands are removed when distant and out of sight; after an attack, the same location does not immediately repopulate. Ambient pedestrians are not saved. Generic cleanup and streaming do not delete instances while the busker system manages them.
 
@@ -123,3 +123,36 @@ With Beta On, beta vehicle names are applied to GXT keys in every language, incl
 ## Native first-person view and ambient passengers
 
 See [native-mods.md](docs/native-mods.md) for FirstPersonIII (GeniusZ) and III Passengers (Fire_Head), controls, source acknowledgments and adaptation limits. Both are implemented in the engine; their original 32-bit ASIs are not loaded. The first-person animation assets are included in the bundle. Select first person with the normal camera-change binding (controller Back). FOV and head bob settings are under Beta III Options → First person view. Ambient passengers are generated with Beta On.
+
+
+## Graphic style
+
+Settings > Beta III Options > **Graphic style** switches immediately between **Modern (RE3)** (default) and **Classic (PS2)**. The selection is saved as `[Beta] GraphicStyle=Modern/Classic` in `re3betamod.ini`, independently of Beta On/Off. Missing or unknown values use Modern.
+
+Modern retains the user's current re3 settings. Classic reconstructs a beta/PS2-inspired presentation using the reference screenshots: a 640x480 downsample of the complete game frame (including HUD), point upscaling into a centered 4:3 image with black borders, the normal colour filter with faint trails, cooler/darker ambient lighting, a cyan daylight sky and closer fog (far clip capped at 650). Weather, time of day and mission-specific camera effects remain active. This is a reconstruction, not recovered PS2 rendering code. The monitor resolution stays unchanged; the lower resolution is applied to the presented image, rather than reducing geometry rendering cost. Menus retain their normal resolution and mouse coordinates.
+
+Classic overrides are applied only while rendering and updating the current lighting; they never overwrite Modern preferences in `re3.ini`. Returning to Modern restores those preferences. The beta weapon ammunition text is lowered by seven HUD units; Beta Off keeps its previous position.
+
+Release compilation and bundled GXT integrity were checked. In-game visual verification is left to FulGerNet as requested; check the ammunition bar, the 4:3 proportions, day/night and rain, switching back to Modern, and persistence after restarting.
+
+## Modern Beta III mod menu
+
+F5 opens the reorganized menu. The header now scrolls **Enjoy Beta III - have fun in Liberty City!** with a red/blue police-light flash and layered text glow. Birds remains credited as the source of the original cheat menu.
+
+The main menu contains Player, Vehicle workshop, Weapons, Spawner, Time and weather, World and missions, Pedestrian behaviour, Teleports, and Fun and extras. Character wardrobe and Save game are under Player. Vehicle workshop contains modifications to the current vehicle; creation is under Spawner. Common toggles show their current ON/OFF state, and time, weather, speed, densities and wanted level show current values. Density adjustments use the same 0.2-3.4 range as Settings and are saved.
+
+**Spawner > Vehicles / Pedestrians / Props** opens an alphabetical catalog and immediately requests the selected model for a 3D preview in front of the player. Streaming is asynchronous, so an uncached model briefly shows a loading message. Vehicles use their localized beta display names. Catalogs include streamed cars and boats, regular pedestrian models (excluding player/mission special slots), and dynamic object definitions; map buildings, roads and LODs are excluded. Pedestrians are spawned as ordinary male/female civilians with the selected appearance. Street musicians retain the existing wall/sidewalk-aware band spawner under the same Spawner section.
+
+Use numpad **8/2** to browse; **4/6** jumps eight catalog entries; **5** creates the selected model at the preview position. Outside catalogs, 4/6 adjusts values and 5 activates an action. Backspace returns and F5 closes. While open, D-pad navigates, Cross/A selects and Circle/B returns. Holding a controller confirm button does not repeat the action. The menu displays ten ordinary rows or eight catalog rows, a position counter, scrollbar for long catalogs and a context/status footer.
+
+Previews are cloned render instances with model references; they never enter world sectors, entity pools, AI, collision or save files. They are destroyed on selection/category change, close, pause, cutscene, death, restart and shutdown. Skinned matrices, model transforms and vehicle alpha components are handled in the 3D pass. Spawning checks pool capacity and occupied space. Pedestrians and props require ground; vehicle placement retains the player's elevation if no ground is found ahead, including rooftops. Boats use the water level where available.
+
+The menu tracks at most 32 active spawns using engine entity references. **Remove my spawned entities** removes only those tracked entities, keeping occupied vehicles. Engine deletions clear the corresponding tracking slots; temporary props expire after five minutes or when far away. Bands remain managed by the existing busker system.
+
+The controls in the current `gta3pcdata/re3.ini` were captured into the distributed defaults (Controller and Bindings only), including Vibration=0, Setup=0 and Method=1. New installations and **Restore defaults** on the controls page use this preset; existing personal `re3.ini` files retain precedence. Other preference categories are preserved.
+
+Release compilation and control-preset consistency are checked without launching the game. Visual and gameplay testing remains with FulGerNet as requested: header animation, all three preview catalogs, creation/cleanup, pause/close/restart, keypad/controller navigation and restoring controls.
+
+## Pedestrian Spawner
+
+The Spawner includes regular pedestrians and complete mission/cutscene character bodies discovered in the installed archives. Detached heads and non-pedestrian props are excluded. Story characters use dedicated model slots rather than the four slots used by mission scripts. Preview loading is protected independently of wanted-level and mission requests, including the FBI agent.

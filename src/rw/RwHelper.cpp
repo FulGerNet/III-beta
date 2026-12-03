@@ -1,5 +1,8 @@
 #define WITHD3D
 #include "common.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 #include <rpskin.h>
 
 #include "RwHelper.h"
@@ -88,7 +91,11 @@ DefinedState(void)
 #ifdef LIBRW
 	rw::SetRenderState(rw::ALPHATESTFUNC, rw::ALPHAGREATEREQUAL);
 
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	rw::SetRenderState(rw::GSALPHATEST, gPS2alphaTest || Re3ClassicGraphicsEnabled());
+#else
 	rw::SetRenderState(rw::GSALPHATEST, gPS2alphaTest);
+#endif
 #else
 	// D3D stuff
 	RwD3D8SetRenderState(D3DRS_ALPHAFUNC, D3DCMP_GREATER);

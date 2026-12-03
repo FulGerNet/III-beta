@@ -734,6 +734,7 @@ bool CGame::Initialise(const char* datFile)
 
 bool CGame::ShutDown(void)
 {
+	BirdsMenu::Reset();
 	BetaBuskers::Shutdown();
 	CReplay::FinishPlayback();
 	CPlane::Shutdown();

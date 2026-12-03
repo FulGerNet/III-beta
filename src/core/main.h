@@ -61,6 +61,7 @@ bool LoadINISettings();
 void SaveINISettings();
 void LoadINIControllerSettings();
 void SaveINIControllerSettings();
+void RestoreINIControllerDefaults();
 #endif
 
 #ifdef NEW_RENDERER

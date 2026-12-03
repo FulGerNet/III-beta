@@ -1,4 +1,7 @@
 #include "common.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #include "main.h"
 #include "Clock.h"
@@ -285,6 +288,22 @@ CTimeCycle::Update(void)
 	m_fCurrentBlurGreen = INTERP(m_fBlurGreen);
 	m_fCurrentBlurBlue = INTERP(m_fBlurBlue);
 	m_fCurrentBlurAlpha = INTERP(m_fBlurAlpha);
+
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (Re3ClassicGraphicsEnabled()) {
+		// Reconstructed beta palette: cyan daylight, cool shadows and denser haze.
+		// Work on interpolated values, never mutate the weather/timecycle tables.
+		m_nCurrentSkyTopRed = m_nCurrentSkyTopRed * 0.80f;
+		m_nCurrentSkyTopGreen = Min(255, int(m_nCurrentSkyTopGreen * 1.04f));
+		m_nCurrentSkyBottomRed = m_nCurrentSkyBottomRed * 0.88f;
+		m_fCurrentAmbientRed *= 0.82f;
+		m_fCurrentAmbientGreen *= 0.90f;
+		m_fCurrentAmbientBlue *= 0.94f;
+		m_fCurrentDirectionalRed *= 0.94f;
+		m_fCurrentFarClip = Min(m_fCurrentFarClip, 650.0f);
+		m_fCurrentFogStart = Min(m_fCurrentFogStart, m_fCurrentFarClip * 0.52f);
+	}
+#endif
 
 	if(TheCamera.m_BlurType == MOTION_BLUR_NONE || TheCamera.m_BlurType == MOTION_BLUR_LIGHT_SCENE)
 		TheCamera.SetMotionBlur(m_fCurrentBlurRed, m_fCurrentBlurGreen, m_fCurrentBlurBlue, m_fCurrentBlurAlpha, MOTION_BLUR_LIGHT_SCENE);

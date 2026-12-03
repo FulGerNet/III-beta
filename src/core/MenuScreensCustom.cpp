@@ -53,6 +53,17 @@ static void ToggleBeta(int8 action) {
   skinSaveFailed = !Re3SaveBetaPreference(!Re3BetaSelected());
 }
 
+static bool graphicStyleSaveFailed;
+static wchar *DrawGraphicStyle(bool *, bool)
+{
+	return TheText.Get(graphicStyleSaveFailed ? "RB_ERR" : Re3ClassicGraphicsEnabled() ? "RB_CLS" : "RB_MOD");
+}
+static void ToggleGraphicStyle(int8 action)
+{
+	if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT)
+		graphicStyleSaveFailed = !Re3SaveClassicGraphicsPreference(!Re3ClassicGraphicsEnabled());
+}
+
 static bool logoSaveFailed;
 static wchar *DrawOnScreenLogo(bool *, bool)
 {
@@ -1098,6 +1109,7 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 	{ "RB_OPT", MENUPAGE_OPTIONS, MENUPAGE_OPTIONS,
 		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
         MENUACTION_CFO_DYNAMIC, "RB_ON", { new CCFODynamic(nil, nil, nil, DrawBetaEnabled, ToggleBeta) },
+		MENUACTION_CFO_DYNAMIC, "RB_GFX", { new CCFODynamic(nil, nil, nil, DrawGraphicStyle, ToggleGraphicStyle) },
 		MENUACTION_CFO_DYNAMIC, "RB_LOGO", { new CCFODynamic(nil, nil, nil, DrawOnScreenLogo, ToggleOnScreenLogo) },
 		MENUACTION_CHANGEMENU, "RB_SKIN", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_SKIN },
 		MENUACTION_CHANGEMENU, "RB_FP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_FIRSTPERSON },

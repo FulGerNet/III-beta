@@ -5200,6 +5200,9 @@ CMenuManager::ProcessButtonPresses(void)
 						TheCamera.m_fMouseAccelHorzntl = 0.0025f;
 						CVehicle::m_bDisableMouseSteering = true;
 						TheCamera.m_bHeadBob = false;
+#ifdef LOAD_INI_SETTINGS
+						RestoreINIControllerDefaults();
+#endif
 						SaveSettings();
 #ifdef LOAD_INI_SETTINGS
 						SaveINIControllerSettings();

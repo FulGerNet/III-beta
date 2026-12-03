@@ -4,7 +4,26 @@
 #endif
 
 #include "Automobile.h"
+#include "Boat.h"
+#include "CivilianPed.h"
+#include "Object.h"
+#include "ColModel.h"
+#include "Camera.h"
+#include "RwHelper.h"
+#include "VisibilityPlugins.h"
+#include "Text.h"
+#include "References.h"
+#include "CarCtrl.h"
+#include "Population.h"
+#include "WaterLevel.h"
+#include "Lights.h"
+#include "PedModelInfo.h"
 #include "BirdsMenu.h"
+#include "BetaPedCatalog.h"
+#include "CdStream.h"
+#include "FileMgr.h"
+#include "TxdStore.h"
+#include <vector>
 #include "skeleton.h"
 #include "BetaBuskers.h"
 #include "Clock.h"
@@ -46,7 +65,7 @@ namespace
 	enum Page {
 		CLOSED, MAIN, PLAYER, VEHICLE, WEAPONS, TIME_WEATHER, GAME_OPTIONS, PEDS,
 		CHARACTERS1, CHEATS, TELEPORTS, WANTED, MONEY, CHARACTERS2, CHARACTERS3,
-		CHARACTERS4, SPAWNER, RESTART_OPTIONS, MISSION_SELECT
+		CHARACTERS4, SPAWNER, RESTART_OPTIONS, MISSION_SELECT, SPAWN_VEHICLES, SPAWN_PEDS, SPAWN_PROPS
 	};
 
 	struct Menu {
@@ -57,15 +76,15 @@ namespace
 
 	const Menu pages[] = {
 		{},
-		{ "Birds' Cheat Menu", { "Player", "Vehicle", "Weapons", "Time and Weather", "Game Options",
-			"Pedestrians", "Characters", "Cheats", "Teleports" }, CLOSED },
+		{ "Beta III", { "Player", "Vehicle workshop", "Weapons", "Spawner", "Time and weather",
+			"World and missions", "Pedestrian behaviour", "Teleports", "Fun and extras" }, CLOSED },
 		{ "Player", { "Invincibility", "Restore health and armour", "Never tired", "Wanted level",
-			"Money", "Random skin", "Suicide" }, MAIN },
-		{ "Vehicle", { "Paint", "Repair", "Invincibility", "Unflip", "Lock or unlock",
-			"Arm with timed bomb", "Spawner", "Warp in or out" }, MAIN },
+			"Money", "Random skin", "Character wardrobe", "Suicide", "Save game" }, MAIN },
+		{ "Vehicle workshop", { "Paint", "Repair", "Invincibility", "Unflip", "Lock or unlock",
+			"Arm with timed bomb", "Warp in or out" }, MAIN },
 		{ "Weapons", { "All weapons", "Add ammunition", "Remove all", "Infinite ammo", "Fast reload" }, MAIN },
 		{ "Time and Weather", { "Change hour", "Change weather", "Freeze clock", "Fast clock" }, MAIN },
-		{ "Game Options", { "Game speed", "Traffic density", "Pedestrian density",
+		{ "World and missions", { "Game speed", "Traffic density", "Pedestrian density",
 #ifdef MISSION_SWITCHER
 			"Mission select",
 #else
@@ -73,11 +92,11 @@ namespace
 #endif
 			"Restart options" }, MAIN },
 		{ "Pedestrians", { "Everyone ignores player", "Everyone attacks player", "Weapons for all",
-			"Remove nearby weapons", "Nearby peds invincible", "Nearby peds vulnerable", "Riot mode", "Spawn buskers" }, MAIN },
+			"Remove nearby weapons", "Nearby peds invincible", "Nearby peds vulnerable", "Riot mode" }, MAIN },
 		{ "Characters", { "Asuka", "Bomber", "Catalina", "Chunky", "Colombian 1", "Colombian 2",
-			"Colombian 3", "Colombian Robbery", "Curly", "Next page" }, MAIN },
-		{ "Cheats", { "Super sprint", "Flying vehicles", "Perfect handling", "Wheels only",
-			"Explode all vehicles", "Save game" }, MAIN },
+			"Colombian 3", "Colombian Robbery", "Curly", "Next page" }, PLAYER },
+		{ "Fun and extras", { "Super sprint", "Flying vehicles", "Perfect handling", "Wheels only",
+			"Explode all vehicles" }, MAIN },
 		{ "Teleports", { "Portland", "Staunton Island", "Shoreside Vale", "Airport", "Crusher", "Beach",
 			"Donald's roof", "Joey's garage", "Pier", "Face of Liberty" }, MAIN },
 		{ "Wanted level", { "Change maximum", "Change current", "Lock current" }, PLAYER },
@@ -89,11 +108,14 @@ namespace
 			"OJG", "Next page" }, CHARACTERS2 },
 		{ "Characters 4", { "OJG 2", "OJG (prison)", "Claude", "Claude (prison)", "Claude (cutscene)", "Ray",
 			"Robber", "Sam", "Guard", "Tanner" }, CHARACTERS3 },
-		{ "Vehicle spawner", { "Previous vehicle", "Next vehicle", "Spawn selected vehicle" }, VEHICLE },
+		{ "Spawner", { "Vehicles", "Pedestrians", "Props", "Street musicians", "Remove my spawned entities" }, MAIN },
 		{ "Restart options", { "No hospital fee", "No arrest fee" }, GAME_OPTIONS },
 		{ "Mission select", { "Previous mission", "Next mission", "Start selected mission" }, GAME_OPTIONS },
+		{ "Vehicles", {}, SPAWNER },
+		{ "Pedestrians", {}, SPAWNER },
+		{ "Props", {}, SPAWNER },
 	};
-	static_assert(ARRAY_SIZE(pages) == MISSION_SELECT + 1, "Birds menu pages and IDs differ");
+	static_assert(ARRAY_SIZE(pages) == SPAWN_PROPS + 1, "Birds menu pages and IDs differ");
 
 	const char *const characters[][10] = {
 		{ "asuka", "bomber", "cat", "chunky", "col1", "col2", "col3", "colrob", "curly" },
@@ -119,8 +141,23 @@ namespace
 	int lockedWanted = -1;
 	bool frozenClock;
 	bool infiniteAmmo;
-	int spawnModel;
+	int catalog[MODELINFOSIZE], catalogCount;
+	struct StoryPed { int id; char name[24]; };
+	StoryPed storyPeds[EXTRADIRSIZE];
+	int storyPedCount;
+	bool storyCatalogScanned;
+	CEntity *preview;
+	CEntity *spawned[32];
+	int previewRequested = -1;
+	bool previewGround;
+	CVector previewPosition;
+	float previewHeading;
+	bool IsCatalog(Page p) { return p >= SPAWN_VEHICLES && p <= SPAWN_PROPS; }
+	void ClearPreview();
+	void UpdatePreview();
+	void BuildCatalog();
 	int missionIndex;
+	CControllerState previousMenuPad;
 
 	void SetStatus(const char *message)
 	{
@@ -129,10 +166,12 @@ namespace
 
 	void SelectPage(Page next)
 	{
+		ClearPreview();
 		page = next;
 		if (next == CLOSED) keyRead = keyWrite = keyCount = 0;
 		selected = 0;
 		status[0] = '\0';
+		if (IsCatalog(page)) { BuildCatalog(); UpdatePreview(); }
 	}
 
 	void SetProofs(CEntity &entity, bool enabled)
@@ -172,19 +211,231 @@ namespace
 		ped.m_animGroup = animation;
 	}
 
-	void SelectSpawnModel(int step)
+	void ClearPreview()
 	{
-		for (int i = 0; i < 70; ++i) {
-			spawnModel = 90 + (spawnModel - 90 + step + 70) % 70;
-			CBaseModelInfo *model = CModelInfo::GetModelInfo(spawnModel);
-			if (!model || model->GetModelType() != MITYPE_VEHICLE)
-				continue;
-			const CVehicleModelInfo *vehicle = static_cast<const CVehicleModelInfo *>(model);
-			if (vehicle->m_vehicleType == VEHICLE_TYPE_CAR || vehicle->m_vehicleType == VEHICLE_TYPE_BOAT) {
-				snprintf(status, sizeof(status), "%s (%d)", model->GetModelName(), spawnModel);
-				return;
-			}
+		delete preview; // An unregistered render instance; never added to CWorld.
+		preview = nil;
+		if (previewRequested >= 0) CStreaming::ReleaseModelPreview(previewRequested);
+		previewRequested = -1;
+		previewGround = false;
+	}
+
+	const char *StoryPedName(int id)
+	{
+		for (int i=0;i<storyPedCount;i++) if (storyPeds[i].id==id) return storyPeds[i].name;
+		return nil;
+	}
+
+	bool IsStoryPed(const CDirectory::DirectoryInfo &entry)
+	{
+		unsigned image=entry.offset >> 24;
+		if (image >= (unsigned)CdStreamGetNumImages() || !entry.size || entry.size > 4096) return false;
+		int file=CFileMgr::OpenFile(CdStreamGetImageName(image), "rb");
+		if (!file) return false;
+		CFileMgr::Seek(file,(entry.offset & 0xffffff)*2048,SEEK_SET);
+		std::vector<uint8> data(entry.size*2048);
+		size_t read=CFileMgr::Read(file,(char*)data.data(),data.size());
+		CFileMgr::CloseFile(file);
+		return read==data.size() && BetaPedCatalog::IsPedClump(data.data(),data.size());
+	}
+
+	void RegisterStoryPeds()
+	{
+		// Models survive an ordinary restart, but not a full ModelInfo reinitialization.
+		if (storyPedCount && (!CModelInfo::GetModelInfo(storyPeds[0].id) ||
+		    strncmp(CModelInfo::GetModelInfo(storyPeds[0].id)->GetModelName(),"bspawn_",7))) {
+			storyPedCount=0; storyCatalogScanned=false;
 		}
+		if (storyCatalogScanned || !CStreaming::ms_pExtraObjectsDir) return;
+		CDirectory *dir=CStreaming::ms_pExtraObjectsDir;
+		for (int i=0;i<dir->numEntries && storyPedCount<ARRAY_SIZE(storyPeds);i++) {
+			const CDirectory::DirectoryInfo &entry=dir->entries[i];
+			if (!IsStoryPed(entry)) continue;
+			char unique[24]; snprintf(unique,sizeof(unique),"bspawn_%03d",storyPedCount);
+			const char *txd=CTxdStore::FindTxdSlot(entry.name)>=0 ? entry.name : "generic";
+			int id=CModelInfo::AddExtraPedModel(unique,txd);
+			if (id<0) { SetStatus("Story pedestrian model capacity reached"); break; }
+			CStreaming::ms_aInfoForModel[id].SetCdPosnAndSize(entry.offset,entry.size);
+			storyPeds[storyPedCount].id=id;
+			snprintf(storyPeds[storyPedCount].name,sizeof(storyPeds[storyPedCount].name),"%s",entry.name);
+			storyPedCount++;
+		}
+		storyCatalogScanned=true;
+	}
+
+	const char *CatalogName(int id)
+	{
+		const char *story=StoryPedName(id);
+		return story ? story : CModelInfo::GetModelInfo(id)->GetModelName();
+	}
+
+	void BuildCatalog()
+	{
+		catalogCount = 0;
+		if (page == SPAWN_PEDS) RegisterStoryPeds();
+		for (int id = 0; id < MODELINFOSIZE; id++) {
+			CBaseModelInfo *mi = CModelInfo::GetModelInfo(id);
+			if (!mi || !mi->GetModelName()[0] || !CStreaming::IsObjectInCdImage(id)) continue;
+			bool eligible = false;
+			if (page == SPAWN_VEHICLES && mi->GetModelType() == MITYPE_VEHICLE) {
+				int type = static_cast<CVehicleModelInfo*>(mi)->m_vehicleType;
+				eligible = type == VEHICLE_TYPE_CAR || type == VEHICLE_TYPE_BOAT;
+			} else if (page == SPAWN_PEDS && mi->GetModelType() == MITYPE_PED) {
+				// Special slots are rebound by missions; never borrow their identities.
+				eligible = !(id >= MI_SPECIAL01 && id <= MI_SPECIAL04);
+			} else if (page == SPAWN_PROPS) {
+				// Dynamic object definitions, not map buildings, LODs or roads.
+				eligible = mi->IsSimple() && mi->GetObjectID() >= 0;
+			}
+			if (eligible) catalog[catalogCount++] = id;
+		}
+		// Stable alphabetical browsing, including installed beta additions.
+		for (int i = 1; i < catalogCount; i++) {
+			int id = catalog[i], j = i;
+			while (j > 0 && strcasecmp(CatalogName(catalog[j-1]),CatalogName(id)) > 0) {
+				catalog[j] = catalog[j-1]; j--;
+			}
+			catalog[j] = id;
+		}
+	}
+
+	void UpdatePreview()
+	{
+		if (!IsCatalog(page) || !catalogCount) { ClearPreview(); return; }
+		CEntity *player = FindPlayerEntity();
+		if (!player) { ClearPreview(); return; }
+		int id = catalog[selected];
+		if (previewRequested != id) {
+			ClearPreview();
+			previewRequested = id;
+			// Do not change mission/streaming ownership flags or block the game thread.
+			CStreaming::RequestModelForPreview(id);
+		}
+		if (!preview && !CStreaming::HasModelLoaded(id)) CStreaming::RequestModelForPreview(id);
+		if (!preview && CStreaming::HasModelLoaded(id)) {
+			// CEntity owns its cloned RW object, model reference and skin hierarchy.
+			// No pools, AI, physics, world sectors or save-game entries for previews.
+			preview = ::new CEntity;
+			preview->SetModelIndex(id);
+			if (!preview->m_rwObject) { delete preview; preview = nil; return; }
+		}
+		if (!preview) return;
+		CColModel *col = preview->GetColModel();
+		if (!col) { previewGround = false; return; }
+		CVector forward = player->GetForward();
+		forward.z = 0.0f;
+		if (forward.MagnitudeSqr() < 0.001f) forward = CVector(0, 1, 0);
+		forward.Normalise();
+		float distance = Max(page == SPAWN_VEHICLES ? 5.0f : 3.0f, col->boundingBox.max.y + 2.5f);
+		if (player->IsVehicle()) distance += player->GetColModel()->boundingBox.max.y;
+		previewPosition = player->GetPosition() + forward * distance;
+		float ground = CWorld::FindGroundZFor3DCoord(previewPosition.x, previewPosition.y,
+		    player->GetPosition().z + 3.0f, &previewGround);
+		float playerGround = player->GetPosition().z - player->GetDistanceFromCentreOfMassToBaseOfModel();
+		if (!previewGround) ground = playerGround;
+		previewPosition.z = Max(ground, playerGround) - col->boundingBox.min.z + 0.1f;
+		if (page == SPAWN_VEHICLES && CModelInfo::IsBoatModel(id)) {
+			float water;
+			if (CWaterLevel::GetWaterLevelNoWaves(previewPosition.x, previewPosition.y, player->GetPosition().z, &water))
+				previewPosition.z = water + 0.25f;
+		}
+		previewHeading = forward.Heading();
+		preview->SetOrientation(0.0f, 0.0f, previewHeading);
+		preview->SetPosition(previewPosition);
+		preview->GetMatrix().UpdateRW();
+		preview->UpdateRwFrame();
+#ifdef PED_SKIN
+		if (RwObjectGetType(preview->m_rwObject) == rpCLUMP && IsClumpSkinned(preview->GetClump())) preview->UpdateRpHAnim();
+#endif
+	}
+
+	int FreeSpawnSlot()
+	{
+		for (int i = 0; i < ARRAY_SIZE(spawned); i++) if (!spawned[i]) return i;
+		return -1;
+	}
+
+	void RemoveSpawned()
+	{
+		for (int i = 0; i < ARRAY_SIZE(spawned); i++) {
+			CEntity *entity = spawned[i];
+			if (!entity) continue;
+			// Never remove a vehicle the player has entered.
+			if (entity == FindPlayerVehicle()) continue;
+			if (entity->IsVehicle()) {
+				CVehicle *vehicle = static_cast<CVehicle*>(entity);
+				if (vehicle->pDriver || vehicle->m_nNumPassengers) continue;
+			}
+			CWorld::Remove(entity);
+			delete entity; // CPlaceable has a virtual destructor; resolves our reference.
+			spawned[i] = nil;
+		}
+	}
+
+	void SpawnSelected()
+	{
+		if (!catalogCount || !preview || !preview->m_rwObject) { SetStatus("Loading preview - please wait"); return; }
+		int slot = FreeSpawnSlot();
+		if (slot < 0) { SetStatus("Limit reached - remove your spawned entities"); return; }
+		int id = catalog[selected];
+		CColModel *col = preview->GetColModel();
+		if (!col) { SetStatus("Model has no usable placement bounds"); return; }
+		CVector centre = preview->GetMatrix() * col->boundingSphere.center;
+		if (CWorld::TestSphereAgainstWorld(centre, Min(col->boundingSphere.radius, 1.0f),
+		    FindPlayerEntity(), false, true, true, true, false, false)) {
+			SetStatus("Spawn area occupied - choose a clear space"); return;
+		}
+		if (page == SPAWN_VEHICLES) {
+			if (CPools::GetVehiclePool()->GetNoOfFreeSpaces() < 4) { SetStatus("Vehicle pool is full"); return; }
+			bool boat = CModelInfo::IsBoatModel(id);
+			CVehicle *vehicle = boat ? static_cast<CVehicle*>(new CBoat(id, RANDOM_VEHICLE)) :
+			    static_cast<CVehicle*>(new CAutomobile(id, RANDOM_VEHICLE));
+			if (!vehicle) { SetStatus("Could not create vehicle"); return; }
+			vehicle->SetPosition(previewPosition);
+			vehicle->SetOrientation(0.0f, 0.0f, previewHeading);
+			vehicle->bHasBeenOwnedByPlayer = true;
+			vehicle->SetStatus(STATUS_ABANDONED);
+			vehicle->m_nDoorLock = CARLOCK_UNLOCKED;
+			vehicle->GetMatrix().UpdateRW();
+			vehicle->UpdateRwFrame();
+			CWorld::Add(vehicle);
+			spawned[slot] = vehicle;
+		} else {
+			if (!previewGround) { SetStatus("No ground here - choose another location"); return; }
+			if (page == SPAWN_PEDS) {
+				if (CPools::GetPedPool()->GetNoOfFreeSpaces() < 4) { SetStatus("Pedestrian pool is full"); return; }
+				ePedType type = static_cast<CPedModelInfo*>(CModelInfo::GetModelInfo(id))->m_pedType;
+				CCivilianPed *ped = new CCivilianPed(type == PEDTYPE_CIVFEMALE || type == PEDTYPE_PROSTITUTE ? PEDTYPE_CIVFEMALE : PEDTYPE_CIVMALE, id);
+				if (!ped) { SetStatus("Could not create pedestrian"); return; }
+				ped->SetPosition(previewPosition);
+				ped->SetOrientation(0.0f, 0.0f, previewHeading);
+				ped->SetIdle();
+				spawned[slot] = ped;
+			} else {
+				if (CPools::GetObjectPool()->GetNoOfFreeSpaces() < 4) { SetStatus("Object pool is full"); return; }
+				CObject *object = new CObject(id, true);
+				if (!object) { SetStatus("Could not create prop"); return; }
+				object->ObjectCreatedBy = TEMP_OBJECT;
+				CObject::nNoTempObjects++;
+				object->m_nEndOfLifeTime = CTimer::GetTimeInMilliseconds() + 300000;
+				object->SetPosition(previewPosition);
+				object->SetOrientation(0.0f, 0.0f, previewHeading);
+				spawned[slot] = object;
+			}
+			spawned[slot]->GetMatrix().UpdateRW();
+			spawned[slot]->UpdateRwFrame();
+			CWorld::Add(spawned[slot]);
+		}
+		if (!spawned[slot]) { SetStatus("Could not spawn model here"); return; }
+		spawned[slot]->RegisterReference(&spawned[slot]);
+		bool registered = false;
+		for (CReference *ref = spawned[slot]->m_pFirstReference; ref; ref = ref->next)
+			if (ref->pentity == &spawned[slot]) registered = true;
+		if (!registered) {
+			CWorld::Remove(spawned[slot]); delete spawned[slot]; spawned[slot] = nil;
+			SetStatus("Entity reference pool is full"); return;
+		}
+		SetStatus("Spawned! Browse another model or go back");
 	}
 
 	void WarpVehicle(CPlayerPed &ped, CVehicle *vehicle)
@@ -214,13 +465,8 @@ namespace
 
 	void ActivateVehicle(int item, int step, CPlayerPed &ped)
 	{
-		if (item == 6) {
-			SelectPage(SPAWNER);
-			SelectSpawnModel(0);
-			return;
-		}
 		CVehicle *vehicle = FindPlayerVehicle();
-		if (item == 7) {
+		if (item == 6) {
 			WarpVehicle(ped, vehicle);
 			return;
 		}
@@ -269,7 +515,10 @@ namespace
 		SetStatus("Applied");
 		switch (page) {
 		case MAIN:
-			SelectPage(static_cast<Page>(PLAYER + item));
+			{
+				const Page destinations[] = { PLAYER, VEHICLE, WEAPONS, SPAWNER, TIME_WEATHER, GAME_OPTIONS, PEDS, TELEPORTS, CHEATS };
+				SelectPage(destinations[item]);
+			}
 			break;
 		case PLAYER:
 			switch (item) {
@@ -279,7 +528,12 @@ namespace
 			case 3: SelectPage(WANTED); break;
 			case 4: SelectPage(MONEY); break;
 			case 5: if (!CTheScripts::IsPlayerOnAMission()) ChangePlayerCheat(); else SetStatus("Finish the current mission first"); break;
-			case 6: ped.m_fHealth = 0.0f; SelectPage(CLOSED); break;
+			case 6: SelectPage(CHARACTERS1); break;
+			case 7: ped.m_fHealth = 0.0f; SelectPage(CLOSED); break;
+			case 8:
+				if (CTheScripts::IsPlayerOnAMission() || ped.bInVehicle) SetStatus("Available on foot, outside missions");
+				else { SelectPage(CLOSED); FrontEndMenuManager.m_bSaveMenuActive = true; }
+				break;
 			}
 			break;
 		case WANTED:
@@ -310,10 +564,16 @@ namespace
 			ActivateVehicle(item, step, ped);
 			break;
 		case SPAWNER:
-			if (item < 2)
-				SelectSpawnModel(item == 0 ? -1 : 1);
-			else
-				SetStatus(SpawnCarInFrontOfPlayer(spawnModel) ? "Vehicle spawned" : "Could not spawn the vehicle");
+			if (item < 3) SelectPage(static_cast<Page>(SPAWN_VEHICLES + item));
+			else if (item == 3) {
+				int count = BetaBuskers::SpawnNearby();
+				snprintf(status, sizeof(status), count ? "%d musicians on nearest sidewalk" : "No suitable wall or sidewalk nearby", count);
+			} else { RemoveSpawned(); SetStatus("Removed your spawns; occupied vehicle kept"); }
+			break;
+		case SPAWN_VEHICLES:
+		case SPAWN_PEDS:
+		case SPAWN_PROPS:
+			SpawnSelected();
 			break;
 		case WEAPONS:
 			switch (item) {
@@ -347,7 +607,10 @@ namespace
 				snprintf(status, sizeof(status), "Speed %.2fx", CTimer::GetTimeScale());
 			} else if (item < 3) {
 				float &density = item == 1 ? CIniFile::CarNumberMultiplier : CIniFile::PedNumberMultiplier;
-				density = Clamp(density + step * 0.25f, 0.0f, 2.0f);
+				density = Clamp(density + step * 0.2f, 0.2f, 3.4f);
+				if (item == 1) CCarCtrl::MaxNumberOfCarsInUse = DEFAULT_MAX_NUMBER_OF_CARS * density;
+				else CPopulation::MaxNumberOfPedsInUse = DEFAULT_MAX_NUMBER_OF_PEDS * density;
+				FrontEndMenuManager.SaveSettings();
 				snprintf(status, sizeof(status), "Density %.2fx", density);
 			} else if (item == 3) {
 				SelectPage(MISSION_SELECT);
@@ -389,9 +652,6 @@ namespace
 				EverybodyAttacksPlayerCheat();
 			} else if (item == 2) {
 				WeaponsForAllCheat();
-			} else if (item == 7) {
-				int count = BetaBuskers::SpawnNearby();
-				snprintf(status, sizeof(status), count ? "%d buskers on nearest sidewalk" : "No free sidewalk or busker assets unavailable", count);
 			} else if (item == 6) {
 				MayhemCheat();
 			} else {
@@ -426,14 +686,7 @@ namespace
 			case 2: StrongGripCheat(); break;
 			case 3: OnlyRenderWheelsCheat(); break;
 			case 4: BlowUpCarsCheat(); break;
-			case 5:
-				if (CTheScripts::IsPlayerOnAMission() || ped.bInVehicle)
-					SetStatus("Available on foot, outside missions");
-				else {
-					SelectPage(CLOSED);
-					FrontEndMenuManager.m_bSaveMenuActive = true;
-				}
-				break;
+
 			}
 			break;
 		case TELEPORTS:
@@ -501,11 +754,23 @@ BirdsMenu::Process()
 		keyCount--;
 	}
 	if (key == rsF5) {
+		previousMenuPad = pad.NewState;
 		SelectPage(page == CLOSED ? MAIN : CLOSED);
 		pad.NewState.Clear();
 		return;
 	}
-	if (page == CLOSED) return;
+	if (page == CLOSED) { previousMenuPad = pad.NewState; return; }
+	UpdatePreview();
+	// Controller navigation shares the same safe action path as the keypad.
+	if (key == rsNULL) {
+		if ((pad.NewState.DPadUp && !previousMenuPad.DPadUp)) key = rsPADUP;
+		else if ((pad.NewState.DPadDown && !previousMenuPad.DPadDown)) key = rsPADDOWN;
+		else if ((pad.NewState.DPadLeft && !previousMenuPad.DPadLeft)) key = rsPADLEFT;
+		else if ((pad.NewState.DPadRight && !previousMenuPad.DPadRight)) key = rsPADRIGHT;
+		else if ((pad.NewState.Cross && !previousMenuPad.Cross)) key = rsPAD5;
+		else if ((pad.NewState.Circle && !previousMenuPad.Circle)) key = rsBACKSP;
+	}
+	previousMenuPad = pad.NewState;
 	pad.NewState.Clear();
 	if (key == rsBACKSP) {
 		SelectPage(pages[page].parent);
@@ -513,8 +778,14 @@ BirdsMenu::Process()
 	}
 	const int direction = key == rsPADUP ? -1 : key == rsPADDOWN ? 1 : 0;
 	if (direction) {
-		do { selected = (selected + direction + 10) % 10; }
-		while (!pages[page].items[selected]);
+		if (IsCatalog(page)) {
+			if (catalogCount) selected = (selected + direction + catalogCount) % catalogCount;
+			status[0] = '\0';
+			UpdatePreview();
+		} else {
+			do { selected = (selected + direction + 10) % 10; }
+			while (!pages[page].items[selected]);
+		}
 	}
 	if (key == rsPAD5) {
 		Activate(selected, 1, *ped);
@@ -523,7 +794,11 @@ BirdsMenu::Process()
 	const int step = key == rsPADLEFT ? -1 : key == rsPADRIGHT ? 1 : 0;
 	if (!step) return;
 	// Horizontal input only changes values; it never triggers actions.
-	if (page == SPAWNER) SelectSpawnModel(step);
+	if (IsCatalog(page)) {
+		if (catalogCount) selected = Clamp(selected + step * 8, 0, catalogCount - 1);
+		status[0] = '\0';
+		UpdatePreview();
+	}
 	else if (page == MISSION_SELECT) {
 #ifdef MISSION_SWITCHER
 		if (CTheScripts::NumberOfMissionScripts) {
@@ -537,56 +812,204 @@ BirdsMenu::Process()
 
 }
 
-void
-BirdsMenu::Draw()
+// Draw the preview in the world pass, before post effects and HUD.
+void BirdsMenu::RenderPreview()
 {
-	if (page == CLOSED || FrontEndMenuManager.m_bMenuActive)
-		return;
-	const Menu &menu = pages[page];
-	int visibleRows = 0;
-	for (const char *item : menu.items)
-		if (item) ++visibleRows;
+	if (!preview || !preview->m_rwObject || !IsCatalog(page) || FrontEndMenuManager.m_bMenuActive) return;
+	DefinedState();
+	RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void*)TRUE);
+	RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void*)TRUE);
+	RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void*)TRUE);
+	RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLNONE);
+	// Vehicle callbacks queue glass/alpha components; flush them while the clone lives.
+	CVisibilityPlugins::InitAlphaAtomicList();
+	bool resetLights = preview->SetupLighting();
+	if (page != SPAWN_PROPS) { ActivateDirectional(); SetAmbientColoursForPedsCarsAndObjects(); }
+	preview->Render();
+	CVisibilityPlugins::RenderAlphaAtomics();
+	preview->RemoveLighting(resetLights);
+	DeActivateDirectional(); SetAmbientColours();
+	DefinedState();
+}
 
-	const float bottom = 120.0f + visibleRows * 23.0f;
+namespace
+{
+	bool MenuValue(int item, char *out, size_t size)
+	{
+		CPlayerPed *ped = FindPlayerPed();
+		if (!ped) return false;
+		CPlayerInfo &info = CWorld::Players[CWorld::PlayerInFocus];
+		int toggle = -1;
+		if (page == PLAYER) {
+			if (item == 0) toggle = ped->bBulletProof;
+			if (item == 2) toggle = info.m_bInfiniteSprint;
+		} else if (page == WEAPONS) {
+			if (item == 3) toggle = infiniteAmmo;
+			if (item == 4) toggle = info.m_bFastReload;
+		} else if (page == TIME_WEATHER) {
+			if (item == 0) { snprintf(out, size, "%02u:%02u", CClock::GetHours(), CClock::GetMinutes()); return true; }
+			if (item == 1) { const char *names[] = { "Sunny", "Cloudy", "Rainy", "Foggy" }; snprintf(out, size, "%s", names[CWeather::NewWeatherType % 4]); return true; }
+			if (item == 2) toggle = frozenClock;
+			if (item == 3) toggle = gbFastTime;
+		} else if (page == GAME_OPTIONS && item < 3) {
+			float value = item == 0 ? CTimer::GetTimeScale() : item == 1 ? CIniFile::CarNumberMultiplier : CIniFile::PedNumberMultiplier;
+			snprintf(out, size, "%.2fx", value); return true;
+		} else if (page == WANTED) {
+			if (item < 2) { snprintf(out, size, "%d stars", item == 0 ? CWanted::MaximumWantedLevel : ped->m_pWanted->GetWantedLevel()); return true; }
+			toggle = lockedWanted >= 0;
+		} else if (page == RESTART_OPTIONS) {
+			toggle = item == 0 ? info.m_bGetOutOfHospitalFree : info.m_bGetOutOfJailFree;
+		} else if (page == PEDS && item == 0) toggle = ped->m_pWanted->m_bIgnoredByEveryone;
+		else if (page == CHEATS) {
+			if (item == 0) toggle = info.m_bInfiniteSprint;
+			if (item == 1) toggle = CVehicle::bAllDodosCheat;
+			if (item == 3) toggle = CVehicle::bWheelsOnlyCheat;
+		} else if (page == VEHICLE && item == 2 && FindPlayerVehicle()) toggle = !FindPlayerVehicle()->bCanBeDamaged;
+		if (toggle < 0) return false;
+		snprintf(out, size, "%s", toggle ? "ON" : "OFF"); return true;
+	}
+
+	void ModelLabel(int id, char *out, size_t size)
+	{
+		CBaseModelInfo *mi = CModelInfo::GetModelInfo(id);
+		const char *name = CatalogName(id);
+		if (id == MI_FBI) { snprintf(out,size,"FBI agent"); return; }
+		if (page == SPAWN_PEDS && StoryPedName(id)) {
+			for (int group=0;group<4;group++) for (int item=0;item<10;item++) {
+				if (!characters[group][item] || strcasecmp(characters[group][item],name)) continue;
+				Page source=group==0 ? CHARACTERS1 : static_cast<Page>(CHARACTERS2+group-1);
+				snprintf(out,size,"%s [Story]",pages[source].items[item]); return;
+			}
+		}
+		// Use beta vehicle display names when available; internal names for other models.
+		if (mi->GetModelType() == MITYPE_VEHICLE) {
+			wchar *label = TheText.Get(static_cast<CVehicleModelInfo*>(mi)->m_gameName);
+			if (label && label[0]) {
+				size_t i = 0;
+				for (; i + 1 < size && label[i]; i++) out[i] = label[i] < 128 ? char(label[i]) : '?';
+				out[i] = '\0'; return;
+			}
+		}
+		snprintf(out, size, "%s", name);
+		for (size_t i = 0; out[i]; i++) {
+			if (out[i] == '_') out[i] = ' ';
+			else if ((i == 0 || out[i-1] == ' ') && out[i] >= 'a' && out[i] <= 'z') out[i] -= 'a' - 'A';
+		}
+	}
+
+	// Glyph-by-glyph clipping keeps the marquee inside its header without changing
+	// the engine's scissor state or clipping subsequent HUD/font batches.
+	void DrawPoliceMarquee()
+	{
+		const char *text = "Enjoy Beta III - have fun in Liberty City!    ";
+		wchar message[128]; AsciiToUnicode(text, message);
+		float total = CFont::GetStringWidth(message, true);
+		float left = SCREEN_SCALE_FROM_LEFT(31.0f), right = SCREEN_SCALE_FROM_LEFT(303.0f);
+		uint32 now = CTimer::GetTimeInMillisecondsPauseMode();
+		float travel = float(now % 600000) * SCREEN_SCALE_X(0.055f);
+		float cycle = Max(total, right - left) + SCREEN_SCALE_X(28.0f);
+		float start = left - fmodf(travel, cycle);
+		for (int copy = 0; copy < 2; copy++) {
+			float x = start + copy * cycle;
+			for (int i = 0; text[i]; i++) {
+				wchar glyph[2] = { message[i], 0 };
+				float width = CFont::GetStringWidth(glyph, true);
+				if (x >= left && x + width <= right && text[i] != ' ') {
+					bool blue = ((now / 180 + i / 6) & 1) != 0;
+					CRGBA glow = blue ? CRGBA(45, 115, 255, 75) : CRGBA(255, 40, 60, 75);
+					CFont::SetColor(glow);
+					CFont::PrintString(x-SCREEN_SCALE_X(1.0f), SCREEN_SCALE_Y(55), glyph);
+					CFont::PrintString(x+SCREEN_SCALE_X(1.0f), SCREEN_SCALE_Y(55), glyph);
+					CFont::SetColor(blue ? CRGBA(110, 180, 255, 255) : CRGBA(255, 105, 115, 255));
+					CFont::PrintString(x, SCREEN_SCALE_Y(54), glyph);
+				}
+				x += width;
+			}
+		}
+	}
+}
+
+void BirdsMenu::Draw()
+{
+	if (FrontEndMenuManager.m_bMenuActive || CTimer::GetIsPaused()) { SelectPage(CLOSED); return; }
+	if (page == CLOSED) return;
+	const bool catalogPage = IsCatalog(page);
+	int count = catalogPage ? catalogCount : 0;
+	int indices[10], ordinal = selected;
+	if (!catalogPage) for (int i = 0; i < 10; i++) if (pages[page].items[i]) {
+		indices[count] = i;
+		if (i == selected) ordinal = count;
+		count++;
+	}
+	const int rowLimit = catalogPage ? 8 : 10;
+	const int first = (ordinal / rowLimit) * rowLimit;
+	const int rows = Min(rowLimit, Max(1, count - first));
+	const float bottom = 111.0f + rows * 24.0f;
 	auto rect = [](float l, float t, float r, float b, CRGBA color) {
 		CSprite2d::DrawRect(CRect(SCREEN_SCALE_FROM_LEFT(l), SCREEN_SCALE_Y(t),
 		    SCREEN_SCALE_FROM_LEFT(r), SCREEN_SCALE_Y(b)), color);
 	};
-	rect(24, 44, 374, bottom + 66, CRGBA(12, 17, 26, 238));
-	rect(24, 44, 374, 48, CRGBA(58, 211, 194, 255));
-	rect(24, 48, 374, 100, CRGBA(23, 33, 47, 255));
+	const bool flash = ((CTimer::GetTimeInMillisecondsPauseMode() / 180) & 1) != 0;
+	CRGBA accent = flash ? CRGBA(65, 130, 255, 255) : CRGBA(245, 60, 80, 255);
+	rect(21, 43, 315, bottom + 83, CRGBA(0, 0, 0, 75));
+	rect(18, 40, 312, bottom + 80, CRGBA(10, 13, 20, 232));
+	rect(18, 40, 312, 44, accent);
+	rect(18, 44, 312, 78, CRGBA(13, 19, 30, 250));
+	rect(18, 78, 312, 105, CRGBA(24, 31, 45, 245));
 	CFont::SetFontStyle(FONT_BANK);
-	CFont::SetScale(SCREEN_SCALE_X(0.48f), SCREEN_SCALE_Y(0.65f));
-	CFont::SetBackgroundOff();
-	CFont::SetPropOn();
-	CFont::SetCentreOff();
-	CFont::SetRightJustifyOff();
-	CFont::SetJustifyOff();
-	CFont::SetDropShadowPosition(0);
-	CFont::SetWrapx(SCREEN_SCALE_FROM_LEFT(366.0f));
-	CFont::SetColor(CRGBA(58, 211, 194, 255));
-	Print(36, 56, "RE3 BETA / CLEO");
-	CFont::SetColor(CRGBA(244, 247, 252, 255));
-	Print(36, 77, menu.title);
-	float y = 108;
-	for (int i = 0; i < 10; ++i) {
-		if (!menu.items[i]) continue;
-		if (i == selected) {
-			rect(32, y - 1, 366, y + 21, CRGBA(39, 79, 88, 255));
-			rect(32, y - 1, 35, y + 21, CRGBA(58, 211, 194, 255));
-		}
-		CFont::SetColor(i == selected ? CRGBA(255, 255, 255, 255) : CRGBA(175, 188, 207, 255));
-		Print(43, y, menu.items[i]);
-		y += 23;
-	}
-	rect(36, bottom - 5, 362, bottom - 4, CRGBA(56, 70, 88, 255));
+	CFont::SetScale(SCREEN_SCALE_X(0.40f), SCREEN_SCALE_Y(0.62f));
+	CFont::SetBackgroundOff(); CFont::SetPropOn(); CFont::SetCentreOff();
+	CFont::SetRightJustifyOff(); CFont::SetJustifyOff(); CFont::SetDropShadowPosition(0);
+	CFont::SetWrapx(SCREEN_SCALE_FROM_LEFT(306.0f));
+	DrawPoliceMarquee();
 	CFont::SetScale(SCREEN_SCALE_X(0.38f), SCREEN_SCALE_Y(0.56f));
-	CFont::SetColor(CRGBA(175, 188, 207, 255));
-	Print(36, bottom + 1, "NUM 8/2: Move   5: Select   4/6: Value");
-	Print(36, bottom + 18, "Backspace: Back                 F5: Close");
-	CFont::SetColor(CRGBA(58, 211, 194, 255));
-	if (status[0]) Print(36, bottom + 40, status);
-
+	CFont::SetColor(CRGBA(238, 242, 250, 255));
+	Print(30, 83, pages[page].title);
+	char text[96];
+	snprintf(text, sizeof(text), "%d / %d", count ? ordinal + 1 : 0, count);
+	CFont::SetRightJustifyOn(); Print(300, 83, text); CFont::SetRightJustifyOff();
+	float y = 110;
+	for (int row = first; row < Min(first + rowLimit, count); row++, y += 24) {
+		int i = catalogPage ? row : indices[row];
+		if (i == selected) {
+			rect(18, y-1, 312, y+23, CRGBA(40, 52, 73, 255));
+			rect(18, y-1, 21, y+23, accent);
+		}
+		CFont::SetColor(i == selected ? CRGBA(255,255,255,255) : CRGBA(175,186,204,255));
+		if (catalogPage) ModelLabel(catalog[i], text, sizeof(text));
+		else snprintf(text, sizeof(text), "%s", pages[page].items[i]);
+		// Leave a fixed column for values; long model names stay on one row.
+		wchar measured[128]; AsciiToUnicode(text, measured);
+		for (int length = strlen(text); length > 3 && CFont::GetStringWidth(measured, true) > SCREEN_SCALE_X(catalogPage ? 240.0f : 202.0f); ) {
+			text[--length] = '\0'; AsciiToUnicode(text, measured);
+		}
+		Print(30, y+2, text);
+		if (!catalogPage) {
+			bool value = MenuValue(i, text, sizeof(text));
+			if (!value) snprintf(text, sizeof(text), ">");
+			CFont::SetColor(value ? CRGBA(117,205,245,255) : CRGBA(110,127,150,255));
+			CFont::SetRightJustifyOn(); Print(300, y+2, text); CFont::SetRightJustifyOff();
+		}
+	}
+	if (!count) { CFont::SetColor(CRGBA(175,186,204,255)); Print(30, y+2, "No models available"); }
+	if (count > rowLimit) {
+		float barHeight = (rows * 24.0f) * rowLimit / count;
+		float barY = 110.0f + (rows * 24.0f - barHeight) * ordinal / Max(1, count - 1);
+		rect(308, 110, 311, bottom - 1, CRGBA(38,45,58,255));
+		rect(308, barY, 311, barY+barHeight, accent);
+	}
+	rect(18, bottom+2, 312, bottom+3, CRGBA(49,62,81,255));
+	CFont::SetScale(SCREEN_SCALE_X(0.31f), SCREEN_SCALE_Y(0.48f));
+	CFont::SetColor(CRGBA(165,180,201,255));
+	Print(28, bottom+10, catalogPage ? "NUM 8/2 Browse   4/6 Page   5 Spawn" : "NUM 8/2 Move   4/6 Value   5 Select");
+	Print(28, bottom+25, "Backspace Back   F5 Close   D-pad / A / B");
+	CFont::SetColor(CRGBA(118,199,240,255));
+	const char *hint = status[0] ? status : catalogPage ?
+	    (!preview ? "Loading 3D preview..." : "3D preview only - press 5 to spawn") :
+	    page == SPAWNER ? "Preview, choose, then confirm your spawn" : "Beta III / choose a category";
+	// Status may wrap across the two reserved footer lines.
+	Print(28, bottom+45, hint);
+	CFont::SetRightJustifyOff();
 }
 
 void
@@ -596,6 +1019,13 @@ BirdsMenu::Reset()
 	lockedWanted = -1;
 	frozenClock = false;
 	infiniteAmmo = false;
-	spawnModel = MI_LANDSTAL;
+	RemoveSpawned();
+	for (int i = 0; i < ARRAY_SIZE(spawned); i++) {
+		CEntity *entity = spawned[i];
+		spawned[i] = nil;
+		if (entity) entity->PruneReferences();
+	}
+	catalogCount = 0;
 	missionIndex = 0;
+	previousMenuPad.Clear();
 }

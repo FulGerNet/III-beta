@@ -1826,6 +1826,15 @@ static const wchar_t *const dataPathKey = L"DataPath";
 static bool betaEnabled = true;
 static bool betaSelected = true;
 static bool onScreenLogo;
+static bool classicGraphics;
+bool Re3ClassicGraphicsEnabled() { return classicGraphics; }
+bool Re3SaveClassicGraphicsPreference(bool classic)
+{
+	if (!WritePrivateProfileStringW(L"Beta", L"GraphicStyle", classic ? L"Classic" : L"Modern", settingsPath.c_str()))
+		return false;
+	classicGraphics = classic;
+	return true;
+}
 bool Re3BetaEnabled() { return betaEnabled; }
 bool Re3BetaSelected() { return betaSelected; }
 bool Re3SaveBetaPreference(bool enabled)
@@ -1984,6 +1993,9 @@ SelectGameDirectory(void)
 		return false;
 
 	settingsPath = executableDirectory + L"re3betamod.ini";
+	wchar_t graphicStyle[32];
+	GetPrivateProfileStringW(L"Beta", L"GraphicStyle", L"Modern", graphicStyle, ARRAYSIZE(graphicStyle), settingsPath.c_str());
+	classicGraphics = _wcsicmp(graphicStyle, L"Classic") == 0;
 	betaEnabled = betaSelected = GetPrivateProfileIntW(L"Beta", L"Enabled", 1, settingsPath.c_str()) != 0;
 	onScreenLogo = GetPrivateProfileIntW(L"Beta", L"OnScreenLogo", 1, settingsPath.c_str()) != 0;
 	wchar_t savedFolder[MAX_PATH];

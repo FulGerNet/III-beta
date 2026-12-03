@@ -8,6 +8,8 @@ bool Re3SaveBetaPreference(bool enabled);
 int Re3LoadClaudePreference();
 bool Re3SaveClaudePreference(int skin);
 
+bool Re3ClassicGraphicsEnabled();
+bool Re3SaveClassicGraphicsPreference(bool classic);
 bool Re3OnScreenLogoEnabled();
 bool Re3SaveOnScreenLogoPreference(bool enabled);
 const char *Re3DefaultSettingsPath(char *buffer, unsigned int capacity);

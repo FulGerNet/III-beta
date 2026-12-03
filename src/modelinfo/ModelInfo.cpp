@@ -171,6 +171,26 @@ CModelInfo::AddPedModel(int id)
 	return modelinfo;
 }
 
+int
+CModelInfo::AddExtraPedModel(const char *name, const char *txd)
+{
+	if (ms_pedModelStore.allocPtr >= PEDMODELSIZE) return -1;
+	int id = MODELINFOSIZE - 1;
+	while (id > MI_LAST_PED && ms_modelInfoPtrs[id]) id--;
+	if (id <= MI_LAST_PED) return -1;
+	CPedModelInfo *base = static_cast<CPedModelInfo*>(GetModelInfo(MI_MALE01));
+	if (!base) return -1;
+	CPedModelInfo *mi = AddPedModel(id);
+	mi->SetModelName(name);
+	mi->SetTexDictionary(txd);
+	mi->SetColModel(&CTempColModels::ms_colModelPed1);
+	mi->m_pedType = base->m_pedType;
+	mi->m_pedStatType = base->m_pedStatType;
+	mi->m_animGroup = base->m_animGroup;
+	mi->m_carsCanDrive = base->m_carsCanDrive;
+	return id;
+}
+
 CVehicleModelInfo*
 CModelInfo::AddVehicleModel(int id)
 {

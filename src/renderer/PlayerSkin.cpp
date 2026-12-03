@@ -20,14 +20,15 @@
 
 static const char *const skinImages[] = { nil, "MODELS\\RE3BETA\\ALPHA.IMG", "MODELS\\RE3BETA\\CLAUDEBETA.IMG" };
 static const char *const skinDirectories[] = { nil, "MODELS\\RE3BETA\\ALPHA.DIR", "MODELS\\RE3BETA\\CLAUDEBETA.DIR" };
-static bool skinAvailable[3];
+static bool skinAvailable[ARRAY_SIZE(skinImages)];
+static_assert(ARRAY_SIZE(skinImages) == ARRAY_SIZE(skinDirectories), "Skin archive paths differ");
 static int selectedSkin;
 static bool customActive;
 
 static bool
 HasSkinAssets(int skin)
 {
-	if (skin < 1 || skin > 2) return skin == 0;
+	if (skin < 1 || skin >= (int)ARRAY_SIZE(skinImages)) return skin == 0;
 	const char *paths[] = { skinImages[skin], skinDirectories[skin] };
 	for (const char *path : paths) {
 		int file = CFileMgr::OpenFile(path, "rb");
@@ -45,7 +46,7 @@ bool CPlayerSkin::IsCustomActive() { return customActive; }
 bool
 CPlayerSkin::SetSelectedSkin(int skin)
 {
-	if (skin < 0 || skin > 2 || (skin && !skinAvailable[skin]) || !Re3SaveClaudePreference(skin))
+	if (skin < 0 || skin >= (int)ARRAY_SIZE(skinImages) || (skin && !skinAvailable[skin]) || !Re3SaveClaudePreference(skin))
 		return false;
 	selectedSkin = skin;
 	return true;
@@ -118,10 +119,10 @@ void
 CPlayerSkin::Initialise(void)
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	skinAvailable[1] = HasSkinAssets(1);
-	skinAvailable[2] = HasSkinAssets(2);
+	for (int skin = 1; skin < (int)ARRAY_SIZE(skinImages); skin++)
+		skinAvailable[skin] = HasSkinAssets(skin);
 	selectedSkin = Re3LoadClaudePreference();
-	if (selectedSkin < 0 || selectedSkin > 2 || (selectedSkin && !skinAvailable[selectedSkin])) selectedSkin = 0;
+	if (selectedSkin < 0 || selectedSkin >= (int)ARRAY_SIZE(skinImages) || (selectedSkin && !skinAvailable[selectedSkin])) selectedSkin = 0;
 	customActive = false;
 #endif
 	m_txdSlot = CTxdStore::AddTxdSlot("skin");

@@ -26,7 +26,7 @@ enum Config {
 	MLOINSTANCESIZE = 1,
 	TIMEMODELSIZE = 30,
 	CLUMPMODELSIZE = 5,
-	PEDMODELSIZE = 90,
+	PEDMODELSIZE = 256, // regular peds plus isolated story-character spawner models
 	VEHICLEMODELSIZE = 120,	// 70 on PS2
 	XTRACOMPSMODELSIZE = 2,
 	TWODFXSIZE = 2000,	// 1210 on PS2

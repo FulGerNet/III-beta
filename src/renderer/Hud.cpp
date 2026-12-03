@@ -618,7 +618,11 @@ void CHud::Draw()
 
 		if (!CDarkel::FrenzyOnGoing() && WeaponType != WEAPONTYPE_UNARMED && WeaponType != WEAPONTYPE_BASEBALLBAT) {
 			CFont::SetColor(AMMO_COLOR);
-			CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(CHud::Layout().ammoX), SCREEN_SCALE_Y(73.0f), sPrint);
+			float ammoY = 73.0f;
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+			if (Re3BetaEnabled()) ammoY += 7.0f;
+#endif
+			CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(CHud::Layout().ammoX), SCREEN_SCALE_Y(ammoY), sPrint);
 		}
 
 		/*

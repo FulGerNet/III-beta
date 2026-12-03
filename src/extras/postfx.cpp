@@ -13,6 +13,56 @@
 #include "Camera.h"
 #include "MBlur.h"
 #include "postfx.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#include "Frontend.h"
+static RwRaster *classicRaster;
+#endif
+
+// Called after EndUpdate (StretchRect must run outside BeginScene/EndScene).
+// A camera-texture raster participates in librw device-loss recovery.
+void CPostFX::PresentClassic(void)
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (!Re3ClassicGraphicsEnabled() || FrontEndMenuManager.m_bMenuActive) {
+		if (classicRaster) { RwRasterDestroy(classicRaster); classicRaster = nil; }
+		return;
+	}
+	IDirect3DDevice9 *device = rw::d3d::d3ddevice;
+	IDirect3DSurface9 *source = nil, *low = nil;
+	if (FAILED(device->GetRenderTarget(0, &source))) return;
+	D3DSURFACE_DESC desc;
+	source->GetDesc(&desc);
+	if (!classicRaster)
+		classicRaster = RwRasterCreate(640, 480, 32, rwRASTERTYPECAMERATEXTURE);
+	if (classicRaster) {
+		IDirect3DTexture9 *texture = (IDirect3DTexture9*)GETD3DRASTEREXT(classicRaster)->texture;
+		if (texture && SUCCEEDED(texture->GetSurfaceLevel(0, &low))) {
+			if (SUCCEEDED(device->StretchRect(source, nil, low, nil, D3DTEXF_LINEAR))) {
+				LONG w = Min((LONG)desc.Width, (LONG)(desc.Height * 4 / 3));
+				LONG h = Min((LONG)desc.Height, (LONG)(desc.Width * 3 / 4));
+				RECT target = { ((LONG)desc.Width-w)/2, ((LONG)desc.Height-h)/2, 0, 0 };
+				target.right = target.left + w; target.bottom = target.top + h;
+				// Keep the original frame if a driver rejects the presentation copy.
+				if (SUCCEEDED(device->StretchRect(low, nil, source, &target, D3DTEXF_POINT))) {
+					RECT borders[4] = {
+						{ 0, 0, target.left, (LONG)desc.Height },
+						{ target.right, 0, (LONG)desc.Width, (LONG)desc.Height },
+						{ target.left, 0, target.right, target.top },
+						{ target.left, target.bottom, target.right, (LONG)desc.Height }
+					};
+					for (int i = 0; i < 4; i++)
+						if (borders[i].right > borders[i].left && borders[i].bottom > borders[i].top)
+							device->ColorFill(source, &borders[i], D3DCOLOR_XRGB(0, 0, 0));
+				}
+			}
+			low->Release();
+		}
+	}
+	source->Release();
+#endif
+}
+
 
 RwRaster *CPostFX::pFrontBuffer;
 RwRaster *CPostFX::pBackBuffer;
@@ -181,6 +231,9 @@ CPostFX::Open(RwCamera *cam)
 void
 CPostFX::Close(void)
 {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (classicRaster) { RwRasterDestroy(classicRaster); classicRaster = nil; }
+#endif
 	if(pFrontBuffer){
 		RwRasterDestroy(pFrontBuffer);
 		pFrontBuffer = nil;
@@ -406,6 +459,21 @@ CPostFX::GetBackBuffer(RwCamera *cam)
 void
 CPostFX::Render(RwCamera *cam, uint32 red, uint32 green, uint32 blue, uint32 blur, int32 type, uint32 bluralpha)
 {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	// Scoped overrides: saving re3.ini always retains the user's Modern settings.
+	struct RestoreFilter {
+		int effect; int8 motion; float intensity;
+		~RestoreFilter() { CPostFX::EffectSwitch = effect; CPostFX::MotionBlur = motion; CPostFX::Intensity = intensity; }
+	} restore = { EffectSwitch, MotionBlur, Intensity };
+	const bool classic = Re3ClassicGraphicsEnabled();
+	static bool previousClassic;
+	if (classic != previousClassic) { bJustInitialised = true; previousClassic = classic; }
+	if (classic) {
+		EffectSwitch = POSTFX_NORMAL;
+		MotionBlur = MBLUR_FAINT;
+		Intensity = 0.65f;
+	}
+#endif
 	switch(type)
 	{
 	case MOTION_BLUR_SECURITY_CAM:

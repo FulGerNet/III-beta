@@ -397,6 +397,9 @@ DoRWStuffEndOfFrame(void)
 	CDebug::DebugDisplayTextBuffer();
 	FlushObrsPrintfs();
 	RwCameraEndUpdate(Scene.camera);
+#ifdef EXTENDED_COLOURFILTER
+	CPostFX::PresentClassic();
+#endif
 	RsCameraShowRaster(Scene.camera);
 #ifndef MASTER
 	char s[48];
@@ -1439,6 +1442,7 @@ RenderDebugShit(void)
 void
 RenderEffects(void)
 {
+	BirdsMenu::RenderPreview();
 #ifdef NEW_RENDERER
 	if(gbNewRenderer){
 		RenderEffects_new();

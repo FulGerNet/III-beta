@@ -794,6 +794,29 @@ CStreaming::RequestModel(int32 id, int32 flags)
 }
 
 void
+CStreaming::RequestModelForPreview(int32 model)
+{
+	RequestModel(model, STREAMFLAGS_PREVIEW);
+	RequestTxd(CModelInfo::GetModelInfo(model)->GetTxdSlot(), STREAMFLAGS_PREVIEW);
+}
+
+void
+CStreaming::ReleaseModelPreview(int32 model)
+{
+	int ids[] = { model, CModelInfo::GetModelInfo(model)->GetTxdSlot() + STREAM_OFFSET_TXD };
+	for (int id : ids) {
+		CStreamingInfo &info = ms_aInfoForModel[id];
+		info.m_flags &= ~STREAMFLAGS_PREVIEW;
+		// Release only our flag; keep any wanted/mission owner's flags intact.
+		if ((info.m_flags & STREAMFLAGS_CANT_REMOVE) == 0 &&
+		    (id >= STREAM_OFFSET_TXD || CModelInfo::GetModelInfo(id)->GetModelType() != MITYPE_VEHICLE)) {
+			if (info.m_loadState != STREAMSTATE_LOADED) RemoveModel(id);
+			else if (info.m_next == nil) info.AddToList(&ms_startLoadedList);
+		}
+	}
+}
+
+void
 CStreaming::RequestSubway(void)
 {
 	RequestModel(MI_SUBWAY1, STREAMFLAGS_NOFADE);
@@ -1378,7 +1401,7 @@ CStreaming::SetModelIsDeletable(int32 id)
 {
 	ms_aInfoForModel[id].m_flags &= ~STREAMFLAGS_DONT_REMOVE;
 	if ((id >= STREAM_OFFSET_TXD || CModelInfo::GetModelInfo(id)->GetModelType() != MITYPE_VEHICLE) &&
-	   (ms_aInfoForModel[id].m_flags & STREAMFLAGS_SCRIPTOWNED) == 0){
+	   (ms_aInfoForModel[id].m_flags & (STREAMFLAGS_SCRIPTOWNED|STREAMFLAGS_PREVIEW)) == 0){
 		if(ms_aInfoForModel[id].m_loadState != STREAMSTATE_LOADED)
 			RemoveModel(id);
 		else if(ms_aInfoForModel[id].m_next == nil)
@@ -1397,7 +1420,7 @@ CStreaming::SetMissionDoesntRequireModel(int32 id)
 {
 	ms_aInfoForModel[id].m_flags &= ~STREAMFLAGS_SCRIPTOWNED;
 	if ((id >= STREAM_OFFSET_TXD || CModelInfo::GetModelInfo(id)->GetModelType() != MITYPE_VEHICLE) &&
-	   (ms_aInfoForModel[id].m_flags & STREAMFLAGS_DONT_REMOVE) == 0){
+	   (ms_aInfoForModel[id].m_flags & (STREAMFLAGS_DONT_REMOVE|STREAMFLAGS_PREVIEW)) == 0){
 		if(ms_aInfoForModel[id].m_loadState != STREAMSTATE_LOADED)
 			RemoveModel(id);
 		else if(ms_aInfoForModel[id].m_next == nil)
