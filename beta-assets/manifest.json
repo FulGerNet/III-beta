@@ -9,60 +9,60 @@
     },
     {
       "path": "TEXT/american.gxt",
-      "sha256": "cb3885dab493d4a9fae04302890e2b58e62c9e29218e393d8cc4e1794149826a",
-      "size": 234748,
+      "sha256": "86d0f15c25574949b7b62bb96cbedf52e6fc3ef661561a2a0fe7fe76a76bce12",
+      "size": 234932,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/TEXT/american.gxt.json.gz"
     },
     {
       "path": "TEXT/english.gxt",
-      "sha256": "2d8126fb913df551b6a56a4014f60b08622b38d610e0b0d60630d222108216b7",
-      "size": 218036,
+      "sha256": "c8932ffe4e4548d2ab16a2c11a6946858ef034a6698875637bdc0a170b10a739",
+      "size": 218084,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/TEXT/english.gxt.json.gz"
     },
     {
       "path": "TEXT/french.gxt",
-      "sha256": "8ca7320788546f88efb52d4bea135b29607bc43c73928cb829e6e80874b9e062",
-      "size": 259946,
+      "sha256": "65455be5a350d1426adb464cb33091203e6e409375d7f3d10eeb6a088c324770",
+      "size": 260254,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/TEXT/french.gxt.json.gz"
     },
     {
       "path": "TEXT/german.gxt",
-      "sha256": "17b042aac4a6144611ec8ab04ccfb4ea234cd21cd97406b6532646d8f93f122b",
-      "size": 255996,
+      "sha256": "c721e107ace661d538273e0eb28f339c62f7cada724ab1ad8cca56a105223350",
+      "size": 256282,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/TEXT/german.gxt.json.gz"
     },
     {
       "path": "TEXT/italian.gxt",
-      "sha256": "7555c7725a3e2b3a25ee6e7e3d76d3b22b44741b516167ca42d919c025e12a71",
-      "size": 255358,
+      "sha256": "8e43364b3c99dd2a66532a6bdd2849c429196a0579b6f4f2a36d9ea2fcaf69c8",
+      "size": 255656,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "TEXT/polish.gxt",
-      "sha256": "250be0b98c88e0661150577387fdfde39abb0c977843d2ae927fd011fcf9b4ea",
-      "size": 254964,
+      "sha256": "e02e29bd0b3f618d52b2b5a12faca39076fd70d85e35b6d5ca3132d20c096865",
+      "size": 255224,
       "asset": "files/TEXT/polish.gxt"
     },
     {
       "path": "TEXT/russian.gxt",
-      "sha256": "eb46b3c7ca7ad8f1eb5641634bb5d2ad63a039add4126eb29e3f649f05d123f5",
-      "size": 235804,
+      "sha256": "02edd4db7fac1be73b68089d079b2150985c46aa04d880bf4415f99965dfe3b6",
+      "size": 236082,
       "asset": "files/TEXT/russian.gxt"
     },
     {
       "path": "TEXT/spanish.gxt",
-      "sha256": "7bf3d21f73c29c6d0f515d1d47cf8adf410c1589d2ffbc745284750ee7f50415",
-      "size": 248908,
+      "sha256": "1b520423f2637aa2b85ac01b5fc42a74c38eb7264b6aa9aa201fcb6b31ccaeac",
+      "size": 249196,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/TEXT/spanish.gxt.json.gz"
@@ -801,60 +801,60 @@
     },
     {
       "path": "classic/TEXT/american.gxt",
-      "sha256": "051249fe7dc7986181084a08dea6090c28070c7f58cb844ab3afadd3cac13ea9",
-      "size": 226018,
+      "sha256": "ce62e514d33e9cd638593ee31ab485806da27ad378fb9869a73c04179a1629a7",
+      "size": 226202,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/classic/TEXT/american.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/english.gxt",
-      "sha256": "0cb292f54f4d04976a9b2210df314dd7f4f9334b0299ab6e37b63e05adc8ff72",
-      "size": 209306,
+      "sha256": "2d9907fa02e24602222d77bec77cd32fa5a143ac40790cf184a88b3fea97b149",
+      "size": 209354,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/classic/TEXT/english.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/french.gxt",
-      "sha256": "8d83e47b6021453fb35bdbd038810732b36faf2e23b1666b83cef23d356404d8",
-      "size": 251750,
+      "sha256": "a1b92c4669aebb779bf93ee99abdbfb97983278ab9db7cfcdfb1d9c335e8d109",
+      "size": 252058,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/classic/TEXT/french.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/german.gxt",
-      "sha256": "0e66909fe75bb0783e88ec4c3e2ebe7e36636d8e696ab69da4518bfa62d3dd0b",
-      "size": 247794,
+      "sha256": "92c687df62eae0d9ba055a91fa52c314146da43ceb9130c2964a4a8de1c2e1aa",
+      "size": 248080,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/classic/TEXT/german.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/italian.gxt",
-      "sha256": "6d0f71f5edb508b82e8b7277542810d5f579c415ef765432f765396bd55a8319",
-      "size": 247166,
+      "sha256": "a62783799259da7059eb08d6f1e6a7221400f1aca0f23f5f4f79b1e32165617c",
+      "size": 247464,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/classic/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/polish.gxt",
-      "sha256": "ebeee448c94ff1b42cfefe7f3d14188178be522004f322b1d443b52aa5f5191b",
-      "size": 246798,
+      "sha256": "4dbedeb62af72b13403ba2706bab61950edf278c48b4b7c0b9cd5aec804c29b0",
+      "size": 247058,
       "asset": "files/classic/TEXT/polish.gxt"
     },
     {
       "path": "classic/TEXT/russian.gxt",
-      "sha256": "dbbabf24168d570151702fdbc7eb0d9836eb3b8b9420fc6660b658d157caa44d",
-      "size": 227604,
+      "sha256": "bb9dbe17447607db633081c2514fdb00c803734e2d693cad4920e3a55605e4af",
+      "size": 227882,
       "asset": "files/classic/TEXT/russian.gxt"
     },
     {
       "path": "classic/TEXT/spanish.gxt",
-      "sha256": "c61e9a090bc39c66d2aee0752a2b7a143f1751a57d8032b9cc4bc27a5752ac09",
-      "size": 240762,
+      "sha256": "0d8b387eabae3b5b79200df2ac896bdc6dfac4d0198c063b04c1d21be0b88658",
+      "size": 241050,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/classic/TEXT/spanish.gxt.json.gz"

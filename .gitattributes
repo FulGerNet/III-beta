@@ -7,3 +7,5 @@ beta-assets/patches/** -text
 # Imported map text and author notices retain their original formatting.
 beta-assets/files/data/mpbeta/** whitespace=cr-at-eol
 "beta-assets/credits/Multiplayer Maps/**" -whitespace
+# Preserve the upstream Polish GXT source encoding and CRLF bytes.
+utils/gxt/polish.txt -text whitespace=cr-at-eol

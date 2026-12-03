@@ -39,6 +39,7 @@ static const CHudLayout HudLayouts[NUM_HUD_POSITIONS] = {
 };
 
 int8 CHud::HudPosition = HUD_POSITION_PC;
+bool CHud::bHideLargeAmmoCount = false;
 
 const CHudLayout &
 CHud::Layout(void)
@@ -65,6 +66,7 @@ CHud::Layout(void)
 #endif
 
 #define FRAMECOUNTER CTimer::GetFrameCounter()
+#define MAX_SHOWN_AMMO 9999
 
 // Game has colors inlined in code.
 // For easier modification we collect them here:
@@ -616,7 +618,8 @@ void CHud::Draw()
 		CFont::SetPropOn();
 		CFont::SetFontStyle(FONT_BANK);
 
-		if (!CDarkel::FrenzyOnGoing() && WeaponType != WEAPONTYPE_UNARMED && WeaponType != WEAPONTYPE_BASEBALLBAT) {
+		// HIDE LARGE AMMO COUNT hides counts over four digits, as Vice City does
+		if (!CDarkel::FrenzyOnGoing() && (!bHideLargeAmmoCount || TotalAmmo <= MAX_SHOWN_AMMO) && WeaponType != WEAPONTYPE_UNARMED && WeaponType != WEAPONTYPE_BASEBALLBAT) {
 			CFont::SetColor(AMMO_COLOR);
 			float ammoY = 73.0f;
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)

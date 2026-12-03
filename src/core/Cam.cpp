@@ -3861,12 +3861,8 @@ CCam::Process_Debug(const CVector&, float, float, float)
 	if(Source.z < -450.0f)
 		Source.z = -450.0f;
 
-	if(CPad::GetPad(1)->GetRightShoulder2JustDown() || KEYJUSTDOWN(rsENTER)){
-		if(FindPlayerVehicle())
-			FindPlayerVehicle()->Teleport(Source);
-		else
-			CWorld::Players[CWorld::PlayerInFocus].m_pPed->SetPosition(Source);
-	}
+	if(CPad::GetPad(1)->GetRightShoulder2JustDown() || KEYJUSTDOWN(rsENTER))
+		FindPlayerEntity()->Teleport(Source);
 
 	// stay inside sectors
 	while(CWorld::GetSectorX(Source.x) > NUMSECTORS_X-5.0f)
@@ -3932,12 +3928,8 @@ CCam::Process_Debug(const CVector&, float, float, float)
 	if(Source.z < -450.0f)
 		Source.z = -450.0f;
 
-	if(CPad::GetPad(1)->GetRightShoulder2JustDown()){
-		if(FindPlayerVehicle())
-			FindPlayerVehicle()->Teleport(Source);
-		else
-			CWorld::Players[CWorld::PlayerInFocus].m_pPed->SetPosition(Source);
-	}
+	if(CPad::GetPad(1)->GetRightShoulder2JustDown())
+		FindPlayerEntity()->Teleport(Source);
 
 	// stay inside sectors
 	while(CWorld::GetSectorX(Source.x) > NUMSECTORS_X-5.0f)
@@ -4012,13 +4004,8 @@ CCam::Process_Editor(const CVector&, float, float, float)
 	if(Source.z < -450.0f)
 		Source.z = -450.0f;
 
-	if(CPad::GetPad(1)->GetRightShoulder2JustDown()){
-		if(FindPlayerVehicle())
-			FindPlayerVehicle()->Teleport(Source);
-		else
-			CWorld::Players[CWorld::PlayerInFocus].m_pPed->SetPosition(Source);
-			
-	}
+	if(CPad::GetPad(1)->GetRightShoulder2JustDown())
+		FindPlayerEntity()->Teleport(Source);
 
 	// stay inside sectors
 	while(CWorld::GetSectorX(Source.x) > NUMSECTORS_X-5.0f)

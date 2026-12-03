@@ -8,7 +8,7 @@
 
 Beta III, previously known as **re3beta / re3 Beta Edition**, is an experimental fan project that brings missions, vehicles, characters and visual details inspired by the development of Grand Theft Auto III to re3. It combines work by several modders and adapts it to the engine, with dedicated options and a separate classic mode.
 
-The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re3 fork](https://github.com/Hezkore/hez-gta-re3), starting from integration base `54e32e6b`. This is not a recovered official beta: it includes community restorations, reconstructions and original adaptations. The original game and assets belong to their respective owners.
+The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re3 fork](https://github.com/Hezkore/hez-gta-re3), starting from integration base `54e32e6b` and updated through upstream `21737abc` (2026-12-03). This is not a recovered official beta: it includes community restorations, reconstructions and original adaptations. The original game and assets belong to their respective owners.
 
 [Repository](https://github.com/FulGerNet/III-beta) · [Releases](https://github.com/FulGerNet/III-beta/releases) · [Issues](https://github.com/FulGerNet/III-beta/issues) · [Full credits](CREDITS.md)
 

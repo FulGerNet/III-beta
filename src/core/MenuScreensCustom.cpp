@@ -39,6 +39,7 @@
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 #include "Re3Paths.h"
 #endif
+#include "Radar.h"
 
 // Menu screens array is at the bottom of the file.
 
@@ -124,6 +125,7 @@ LeaveClaudeSkinPage()
 
 bool Re3BetaSkinSaveFailed() { return skinSaveFailed; }
 #endif
+#define SETTINGS_SCREEN_LAYOUT new CCustomScreenLayout({MENUSPRITE_MAINMENU, 50, 0, 20, FONT_HEADING, FESCREEN_LEFT_ALIGN, true, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE})
 
 #if defined(IMPROVED_VIDEOMODE) && !defined(GTA_HANDHELD)
 	#define VIDEOMODE_SELECTOR MENUACTION_CFO_SELECT, "FEM_SCF", { new CCFOSelect((int8*)&FrontEndMenuManager.m_nPrefsWindowed, "VideoMode", "Windowed", screenModes, 2, true, ScreenModeAfterChange, true) },
@@ -287,6 +289,19 @@ void RestoreDefDisplay(int8 action) {
 		CMenuManager::m_PrefsShowSubtitles = true;
 		FrontEndMenuManager.SaveSettings();
 	#endif
+}
+
+void RestoreDefEnhancements(int8 action) {
+	if (action != FEOPTION_ACTION_SELECT)
+		return;
+
+	// every enhancement is off by default, so the game plays as the original
+	#ifdef MENU_MAP
+		CRadar::bMapArrowTurns = false;
+	#endif
+	CRadar::bShowAllShops = false;
+	CHud::bHideLargeAmmoCount = false;
+	FrontEndMenuManager.SaveSettings();
 }
 
 #ifdef SCREEN_DROPLETS
@@ -939,6 +954,7 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 		MENUACTION_CHANGEMENU, "R3_OPT", { nil, SAVESLOT_NONE, MENUPAGE_RE3_OPTIONS },
 		MENUACTION_CHANGEMENU,		"RB_OPT", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_OPTIONS },
 #endif
+		MENUACTION_CHANGEMENU,		"FET_ENH", { nil, SAVESLOT_NONE, MENUPAGE_ENHANCEMENTS },
 		MENUACTION_CHANGEMENU,		"FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
    },
 
@@ -1069,7 +1085,7 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 #ifdef GRAPHICS_MENU_OPTIONS
 	// MENUPAGE_GRAPHICS_SETTINGS
 	{ "FET_GFX", MENUPAGE_OPTIONS, MENUPAGE_OPTIONS,
-		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 50, 0, 20, FONT_HEADING, FESCREEN_LEFT_ALIGN, true, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), GraphicsGoBack,
+		SETTINGS_SCREEN_LAYOUT, GraphicsGoBack,
 
 #ifndef GTA_HANDHELD
 		MENUACTION_SCREENRES,	"FED_RES", { nil, SAVESLOT_NONE, MENUPAGE_GRAPHICS_SETTINGS },
@@ -1162,6 +1178,18 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
     },
 
 #endif
+	// MENUPAGE_ENHANCEMENTS
+	{ "FET_ENH", MENUPAGE_OPTIONS, MENUPAGE_OPTIONS,
+		SETTINGS_SCREEN_LAYOUT, nil,
+
+#ifdef MENU_MAP
+		MENUACTION_CFO_SELECT,	"FEM_MAT", { new CCFOSelect((int8*)&CRadar::bMapArrowTurns, "Enhancements", "MapArrowTurns", off_on, 2, false) },
+#endif
+		MENUACTION_CFO_SELECT,	"FEM_SHP", { new CCFOSelect((int8*)&CRadar::bShowAllShops, "Enhancements", "ShowAllShops", off_on, 2, false) },
+		MENUACTION_CFO_SELECT,	"FEM_HAC", { new CCFOSelect((int8*)&CHud::bHideLargeAmmoCount, "Enhancements", "HideLargeAmmoCount", off_on, 2, false) },
+		MENUACTION_CFO_DYNAMIC,	"FET_DEF", { new CCFODynamic(nil, nil, nil, nil, RestoreDefEnhancements) },
+		MENUACTION_CHANGEMENU,	"FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+	},
 
    // MENUPAGE_UNK
    { "", MENUPAGE_NONE, MENUPAGE_NONE, nil, nil,

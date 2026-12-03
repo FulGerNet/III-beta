@@ -7998,6 +7998,18 @@ PS2 ALPHA TEST
 [FED_HUP]
 ПОЛОЖЕНИЕ HUD
 
+[FEM_HAC]
+СКРЫТЬ БОЛЬШОЕ КОЛИЧЕСТВО ПАТРОНОВ
+
+[FET_ENH]
+УЛУЧШЕНИЯ
+
+[FEM_MAT]
+ПОВОРОТ СТРЕЛКИ НА КАРТЕ
+
+[FEM_SHP]
+ПОКАЗАТЬ ВСЕ МАГАЗИНЫ
+
 [FEM_PC]
 PC
 
@@ -8139,6 +8151,9 @@ PED DENSITY
 CAR DENSITY
 
 { end of file }
+
+[FEM_SMA]
+ПЛАВНАЯ АНИМАЦИЯ
 
 [DUMMY]
 THIS LABEL NEEDS TO BE HERE !!!

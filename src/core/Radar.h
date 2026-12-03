@@ -145,6 +145,7 @@ public:
 	static CSprite2d WaypointSprite;
 	static int TargetMarkerId;
 	static CVector TargetMarkerPos;
+	static bool bMapArrowTurns;
 
 	static void InitFrontEndMap();
 	static void DrawPrereleaseFrontEndMap(const CRect &bounds, uint8 alpha);
@@ -152,6 +153,8 @@ public:
 	static void ToggleTargetMarker(float, float);
 #endif
 	static bool UsesPrereleaseMap();
+	static bool bShowAllShops;
+
 	static uint8 CalculateBlipAlpha(float dist);
 	static void ChangeBlipBrightness(int32 i, int32 bright);
 	static void ChangeBlipColour(int32 i, int32);
@@ -161,14 +164,18 @@ public:
 	static void ClearBlipForEntity(eBlipType type, int32 id);
 	static int ClipRadarPoly(CVector2D *out, const CVector2D *in);
 	static bool DisplayThisBlip(int32 i);
+	static bool IsBlipDrawn(int32 i);
 	static void Draw3dMarkers();
 	static void DrawBlips();
+	static void DrawShopBlips();
+	static void DrawShopBlip(uint16 sprite, const CVector2D &pos);
+	static bool IsShopShownByScript(uint16 sprite, const CVector2D &pos);
 	static void DrawMap();
 	static void DrawRadarMap();
 	static void DrawRadarMask();
 	static void DrawRadarSection(int32 x, int32 y);
 	static void DrawRadarSprite(uint16 sprite, float x, float y, uint8 alpha);
-	static void DrawRotatingRadarSprite(CSprite2d* sprite, float x, float y, float angle, int32 alpha);
+	static void DrawRotatingRadarSprite(CSprite2d* sprite, float x, float y, float size, float angle, int32 alpha);
 	static int32 GetActualBlipArrayIndex(int32 i);
 	static int32 GetNewUniqueBlipIndex(int32 i);
 	static uint32 GetRadarTraceColour(uint32 color, bool bright);

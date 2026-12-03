@@ -258,6 +258,7 @@ enum eMenuScreen
 	MENUPAGE_RE3BETA_FIRSTPERSON,
 	MENUPAGE_RE3BETA_MULTIPLAYER,
 #endif
+	MENUPAGE_ENHANCEMENTS,
 
 #endif
 	MENUPAGE_UNK, // originally 58. Custom screens are inserted above, because last screen in CMenuScreens should always be empty to make CFO work

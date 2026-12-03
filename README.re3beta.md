@@ -2,7 +2,7 @@
 
 > Integrated assets are stored in `beta-assets/`. See [README.md](README.md) for the current installation workflow without external packs. The regeneration section describes the maintainer workflow using local source mods.
 
-Initial experimental integration on hez-gta-re3 `54e32e6b`.
+Initial experimental integration on hez-gta-re3 `54e32e6b`. Updated through `21737abc` on 2026-12-03; see [upstream integration notes](docs/upstream-integration.md).
 
 ## Starting on Windows
 
