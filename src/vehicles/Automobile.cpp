@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaRoadCrimes.h"
 #include "main.h"
 
 #include "General.h"
@@ -3282,6 +3283,7 @@ CAutomobile::VehicleDamage(float impulse, uint16 damagedPiece)
 	if(!bCanBeDamaged)
 		return;
 
+	BetaRoadCrimes::Collision(this, m_pDamageEntity, impulse);
 	// damage flipped over car
 	if(GetUp().z < 0.0f && this != FindPlayerVehicle()){
 		if(bNotDamagedUpsideDown || GetStatus() == STATUS_PLAYER_REMOTE || bIsInWater)

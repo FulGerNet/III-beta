@@ -3,66 +3,66 @@
   "files": [
     {
       "path": "TEXT/JAPANESE.gxt",
-      "sha256": "efbfbc7c66c659a7c193055adad200e771ef069e8848f6e5a2c7c64af8d14a8e",
-      "size": 135198,
+      "sha256": "6225b5c94fe1f4ffb906906eb9d274199602cc9bfd6c650facc53ab62c66c72c",
+      "size": 135352,
       "asset": "files/TEXT/JAPANESE.gxt"
     },
     {
       "path": "TEXT/american.gxt",
-      "sha256": "4bea17ca2cdfe374aa6a2777da93d26236ab1b25db02e592aecd2fefb8f590f0",
-      "size": 235186,
+      "sha256": "d3640b4fff03297f48a7b1f9d7234d7340fe8801a2221a9bdb90f7583915e8cc",
+      "size": 235340,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/TEXT/american.gxt.json.gz"
     },
     {
       "path": "TEXT/english.gxt",
-      "sha256": "e4516d64588fac61c3e73f517c0fe2ae1f198acc22c1f7bb79ed40c6ee257484",
-      "size": 218338,
+      "sha256": "e37723a38674e870340c77adadd5766d74a59c70ace0e155bdb998c2ae684c4a",
+      "size": 218492,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/TEXT/english.gxt.json.gz"
     },
     {
       "path": "TEXT/french.gxt",
-      "sha256": "8a99d63ae35670855a8205df2b06823e192b44c2f218ece97595e4dbcc79f6e6",
-      "size": 260508,
+      "sha256": "86dcd23395f58868323e0df39923dfec9cd341bca8d2a1e60dc512e025c46298",
+      "size": 260662,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/TEXT/french.gxt.json.gz"
     },
     {
       "path": "TEXT/german.gxt",
-      "sha256": "404def0873ef97c317061e3d15b214717f5f46fd23ea1ba165bf62785ddefc79",
-      "size": 256536,
+      "sha256": "07026da096803163ac80d833639b472cbc3ab3466b2f74d23b1f53601df76f19",
+      "size": 256690,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/TEXT/german.gxt.json.gz"
     },
     {
       "path": "TEXT/italian.gxt",
-      "sha256": "7f48def1dab17cf27c5f12e9c55cc2fb4ca132e551503399e5cf45074489ea7e",
-      "size": 255910,
+      "sha256": "0e5aed586743a5b6c802d828dc06b37fb23a154b405c616c03071ca58971a2c8",
+      "size": 256064,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "TEXT/polish.gxt",
-      "sha256": "1e8b99a8728cae8292341dd2a644a277daa72542317990dee7b6093964adfb35",
-      "size": 255478,
+      "sha256": "323cefebf60652435fc190418a4720e9db006491bebcab5a5c832905caa10df1",
+      "size": 255632,
       "asset": "files/TEXT/polish.gxt"
     },
     {
       "path": "TEXT/russian.gxt",
-      "sha256": "16978f152cc0617e83be150dc043c71b2c21f6289e9044a09ad3dbd88d1b59f1",
-      "size": 236336,
+      "sha256": "62a32c91ff729793337e5534a604641dd1843d94dd1db06f471a8cec0ee444cf",
+      "size": 236490,
       "asset": "files/TEXT/russian.gxt"
     },
     {
       "path": "TEXT/spanish.gxt",
-      "sha256": "a28de948915dc738e51582099bc11ff9211128fd12f74f70453b6158c6cda9b9",
-      "size": 249450,
+      "sha256": "fae4df0d2bce710a5f1701b5ac60f6740d92b0b0182fe97a3e35f987217ea23b",
+      "size": 249604,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/TEXT/spanish.gxt.json.gz"
@@ -795,66 +795,66 @@
     },
     {
       "path": "classic/TEXT/JAPANESE.gxt",
-      "sha256": "4a98589403cd9e5a8826099c0af931444ae50704a9c4a6a5a7b6851970122250",
-      "size": 127000,
+      "sha256": "cce742667964348e84fd196cbf673e8944e655140a2a320d9e8c5148bf4cc794",
+      "size": 127154,
       "asset": "files/classic/TEXT/JAPANESE.gxt"
     },
     {
       "path": "classic/TEXT/american.gxt",
-      "sha256": "27efbc4ff70927fcc2e466ecccc7e0d46a2d0c46262ab688a85d9cd54dee877c",
-      "size": 226456,
+      "sha256": "405b480cb9686941f75580adb4d3061bd1763683e829d3fe818e1862f793cce7",
+      "size": 226610,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/classic/TEXT/american.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/english.gxt",
-      "sha256": "7539f3d2619010af31617fe097dfea56a237bd60f492c820389a52d97c764ad1",
-      "size": 209608,
+      "sha256": "f96d6db115e6a388c3e6e0715bb55cbb7add3db3655f39611a55b860a7b1e041",
+      "size": 209762,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/classic/TEXT/english.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/french.gxt",
-      "sha256": "3bcd95246a55bc0a7b3905a21350c50b2a06811ba7626f6cb867289e1dfb4c39",
-      "size": 252312,
+      "sha256": "c879c6a62d187308be2fc183b5b9ef0c0a9f1a30dc42947c2c6b886324379068",
+      "size": 252466,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/classic/TEXT/french.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/german.gxt",
-      "sha256": "ab4272bb5c4e26734615542a367364094c66e9bb4136d25fb6c0bd2f82ace4f8",
-      "size": 248334,
+      "sha256": "14740db01cf5348bd4c570acb60e2d2f8868c931fc6f536f49981e38e86209a1",
+      "size": 248488,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/classic/TEXT/german.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/italian.gxt",
-      "sha256": "d9025c28b3cd80f6d1e3ddc8986e08d3628e8e6a638c5b73ca47d37f101a212b",
-      "size": 247718,
+      "sha256": "f82ccc32792030860cad0e61cd050a62adbd593d2ecdfde56165d80b16fdf03e",
+      "size": 247872,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/classic/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/polish.gxt",
-      "sha256": "f91867ea8b57e169fc5c0a8d0528d2d75e57587de1e1d8df2a99f1b17a973489",
-      "size": 247312,
+      "sha256": "39932ff2030afa32f90f07d461efce80d7a6575e49934c6c79845ddbabec9edd",
+      "size": 247466,
       "asset": "files/classic/TEXT/polish.gxt"
     },
     {
       "path": "classic/TEXT/russian.gxt",
-      "sha256": "2cd4c3e7a8632de23a6fd43edc1bac0c403e63a218756bdb36f2c0c68a46705d",
-      "size": 228136,
+      "sha256": "795096687d0d427c5a889a20d6b75d7b1e6d2d1c025512540997b8433da1d30a",
+      "size": 228290,
       "asset": "files/classic/TEXT/russian.gxt"
     },
     {
       "path": "classic/TEXT/spanish.gxt",
-      "sha256": "c2251b449133b09b06b9ba00ffe53f2a0c9eea8a7bf252b01096867c3314fdcd",
-      "size": 241304,
+      "sha256": "7a276c176d34f3602f3ea86d3289e8c8411458f1124f051b7e0ffef938f7a6c7",
+      "size": 241458,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/classic/TEXT/spanish.gxt.json.gz"
@@ -8070,7 +8070,7 @@
     {
       "path": "archive-members/lcspeds/lcs_000.dff",
       "size": 60808,
-      "sha256": "121bf18ca9a78a0c2e09c1582e7947fd12d2bd8f7f6eabd3ae88953f410f17ba",
+      "sha256": "61548270287e6c69e3fae1653ecd4e51075edfa7be8b6af1860d52eaeecc563a",
       "asset": "files/archive-members/lcspeds/lcs_000.dff"
     },
     {
@@ -8082,7 +8082,7 @@
     {
       "path": "archive-members/lcspeds/lcs_001.dff",
       "size": 70628,
-      "sha256": "f4cd53917c41c6a5ebe6bc79645c4a2d73d8406d8ebb7987a8acc65addb42a5c",
+      "sha256": "f39770b344f9744277fb7dfb607644764fe8a5c1ad4a961aca5bec82462c99e5",
       "asset": "files/archive-members/lcspeds/lcs_001.dff"
     },
     {
@@ -8094,7 +8094,7 @@
     {
       "path": "archive-members/lcspeds/lcs_002.dff",
       "size": 75468,
-      "sha256": "3ff443431fa707f1e4a63f3741fa6647a0a1e68616603390ab3bdad77127239b",
+      "sha256": "04be72088760845203e7642327f103bd901381fea4fc43bda163feb93052da26",
       "asset": "files/archive-members/lcspeds/lcs_002.dff"
     },
     {
@@ -8106,7 +8106,7 @@
     {
       "path": "archive-members/lcspeds/lcs_003.dff",
       "size": 55296,
-      "sha256": "31e9cbc4d4fd86bbcafcbb8544eb60a6d733c1e51dd19ce12a57ea6b127662be",
+      "sha256": "b76fbaad51fadb9bc9f562e0fa73c27988f5d552ac9165f6b732e454ced22e6d",
       "asset": "files/archive-members/lcspeds/lcs_003.dff"
     },
     {
@@ -8118,7 +8118,7 @@
     {
       "path": "archive-members/lcspeds/lcs_004.dff",
       "size": 57388,
-      "sha256": "bf5f0ff461f27a819263db9d052601b3864680d7b64c8ccf0ec44934fdcd0207",
+      "sha256": "4024146424a5d7ac5166102ec5dfd0df69cf562aa1867605fe32acdc96e3a33a",
       "asset": "files/archive-members/lcspeds/lcs_004.dff"
     },
     {
@@ -8130,7 +8130,7 @@
     {
       "path": "archive-members/lcspeds/lcs_005.dff",
       "size": 62036,
-      "sha256": "3f4c635fe7c45f26bc6b14d9e3a446f2db434933e8e77094a29d6a43117a529a",
+      "sha256": "c5342c575f5f855054b1fc9ff8b1a7a32ba64657dac7658441c270f615a34aac",
       "asset": "files/archive-members/lcspeds/lcs_005.dff"
     },
     {
@@ -8142,7 +8142,7 @@
     {
       "path": "archive-members/lcspeds/lcs_006.dff",
       "size": 52188,
-      "sha256": "2ae37de70549eb0406bdad031fed0aa8d51a37d24b018ce2f7063db1ae164a75",
+      "sha256": "a0844a97b8be53199362a1c167b9b9824d19ab22ecd7c482eea24cf6efe977ec",
       "asset": "files/archive-members/lcspeds/lcs_006.dff"
     },
     {
@@ -8154,7 +8154,7 @@
     {
       "path": "archive-members/lcspeds/lcs_007.dff",
       "size": 52036,
-      "sha256": "4ebdf69ba8ffd6dce427decf3ceeeb832a9c37524e12e431ee260418f17716de",
+      "sha256": "d47ba52675fea2e5b00cfa770a424ab48f1191320a4530e047615c560733d9b9",
       "asset": "files/archive-members/lcspeds/lcs_007.dff"
     },
     {
@@ -8166,7 +8166,7 @@
     {
       "path": "archive-members/lcspeds/lcs_008.dff",
       "size": 53940,
-      "sha256": "9fb00f1f8418228d28c0bb696dc48b55ed8dd295c7115730a29810080cfb90b1",
+      "sha256": "127d03427ce2cc9f174182d5f162ef865bd9f0564f0f4b3da71dedebd836a587",
       "asset": "files/archive-members/lcspeds/lcs_008.dff"
     },
     {
@@ -8178,7 +8178,7 @@
     {
       "path": "archive-members/lcspeds/lcs_009.dff",
       "size": 52832,
-      "sha256": "40f3c97f2acd656a2c73a3d73c33f29a10c7a1cbee31836bcf482546e2c6f8db",
+      "sha256": "6942794b8d15ede06557cef323b579d43f76506543f480cd42355ae7d8eb5e63",
       "asset": "files/archive-members/lcspeds/lcs_009.dff"
     },
     {
@@ -8190,7 +8190,7 @@
     {
       "path": "archive-members/lcspeds/lcs_010.dff",
       "size": 58216,
-      "sha256": "d8ce1e012b7ea7d09cc0f8c64689d5e4b2007083f373dd5b9e8de89f9c52ae05",
+      "sha256": "f50434161aa297af1a96f563d93a33c9fdd2cd6ea2113a955a8b9dcc7628d18e",
       "asset": "files/archive-members/lcspeds/lcs_010.dff"
     },
     {
@@ -8202,7 +8202,7 @@
     {
       "path": "archive-members/lcspeds/lcs_011.dff",
       "size": 56072,
-      "sha256": "de6702d982693a9be778214beaf1ef92374d4751427ed5888a550e69485256f2",
+      "sha256": "5123228f44a88fe2c8b8315e58bb3f6aacaac53313811350b59940a452a4f69b",
       "asset": "files/archive-members/lcspeds/lcs_011.dff"
     },
     {
@@ -8214,7 +8214,7 @@
     {
       "path": "archive-members/lcspeds/lcs_012.dff",
       "size": 62796,
-      "sha256": "30ce44c8b5891293f4df60dbe7a7f69c158cdcce30648d4bd8a7edaf867be240",
+      "sha256": "169321535a7ba462736c80ddc62e6b1fbcc38fde9423390b5d68f523d76b1b6d",
       "asset": "files/archive-members/lcspeds/lcs_012.dff"
     },
     {
@@ -8226,7 +8226,7 @@
     {
       "path": "archive-members/lcspeds/lcs_013.dff",
       "size": 59452,
-      "sha256": "70addbb2627720dd61d49da2a606549272827fa5f044d80fe348a11260b6bc25",
+      "sha256": "e914953fa7ee02cef1d9af9fd31ab7b17d3f214c13edf925458d515f778d8406",
       "asset": "files/archive-members/lcspeds/lcs_013.dff"
     },
     {
@@ -8238,7 +8238,7 @@
     {
       "path": "archive-members/lcspeds/lcs_014.dff",
       "size": 58104,
-      "sha256": "8acb266db162f124a69fb3ce8a098f86dae9e4d161ad5c4b7eda52ec6cc53c1e",
+      "sha256": "f80cba44398aabc5b9e22c2d73131812e498c6709f45afe95514b7bba0d7da72",
       "asset": "files/archive-members/lcspeds/lcs_014.dff"
     },
     {
@@ -8250,7 +8250,7 @@
     {
       "path": "archive-members/lcspeds/lcs_015.dff",
       "size": 59720,
-      "sha256": "7704f53650e264a81d6a3fe128cdcf8ed3162fbed257e59550ebd149641d1955",
+      "sha256": "35566e1a0b7b8c6be69c0fbd8e596f184c6e6582989d210125a966eb0e20f779",
       "asset": "files/archive-members/lcspeds/lcs_015.dff"
     },
     {
@@ -8262,7 +8262,7 @@
     {
       "path": "archive-members/lcspeds/lcs_016.dff",
       "size": 58488,
-      "sha256": "42cfc2bf19db5b1d2e10a0e76072701f341c259ae068026c9874316c37b46ab6",
+      "sha256": "e90a105558b0d1a7fb304809f6292a782d69bd980c8bdebc8b99e2c959558f01",
       "asset": "files/archive-members/lcspeds/lcs_016.dff"
     },
     {
@@ -8274,7 +8274,7 @@
     {
       "path": "archive-members/lcspeds/lcs_017.dff",
       "size": 60160,
-      "sha256": "e0f011305ff17cc6455f13a4ca77dd39ee018d85102a7a07b5e64a7401191fbb",
+      "sha256": "62a0af026173ae28bd91eae109af64e166ee89b6bb0a294c0d1ecf11636e3649",
       "asset": "files/archive-members/lcspeds/lcs_017.dff"
     },
     {
@@ -8286,7 +8286,7 @@
     {
       "path": "archive-members/lcspeds/lcs_018.dff",
       "size": 48744,
-      "sha256": "168db87bb658e10fcf96f6d6b78e6a7c2bbf7167bfe5ba7bb88da1e35a107227",
+      "sha256": "6e8f0ad7d14bd07334dfacc7373c21cc8c0a0fb3bca4f36e51335b88bff2eebc",
       "asset": "files/archive-members/lcspeds/lcs_018.dff"
     },
     {
@@ -8298,7 +8298,7 @@
     {
       "path": "archive-members/lcspeds/lcs_019.dff",
       "size": 55364,
-      "sha256": "091486dc2cca8dc5019c1f12202a94ab2426683b7aaa3f690ace8b1ae9ff6f2c",
+      "sha256": "13f3c4eb14194cb80954fa57f5d0fc1764fef7c34d1414adac0e680cb5245d1c",
       "asset": "files/archive-members/lcspeds/lcs_019.dff"
     },
     {
@@ -8310,7 +8310,7 @@
     {
       "path": "archive-members/lcspeds/lcs_020.dff",
       "size": 56012,
-      "sha256": "b2730e4f61a1e23ddbd0e7d2372519fb2eb8b2b7d4ca016909463bea35c04b4f",
+      "sha256": "bec3d595d4ee8d714dafe9db1d98577485bbe60d05f07149721d10461de67d53",
       "asset": "files/archive-members/lcspeds/lcs_020.dff"
     },
     {
@@ -8322,7 +8322,7 @@
     {
       "path": "archive-members/lcspeds/lcs_021.dff",
       "size": 62404,
-      "sha256": "a913d992e0482c973155ebc893f5c6b0ce71fa9778411f54743e3ad337eecc9d",
+      "sha256": "fe66ebe6b7ba6257ac85eb3c8471988f3d564c4f209364328f793ed5f837340a",
       "asset": "files/archive-members/lcspeds/lcs_021.dff"
     },
     {
@@ -8334,7 +8334,7 @@
     {
       "path": "archive-members/lcspeds/lcs_022.dff",
       "size": 56992,
-      "sha256": "ccb1edaf7eb2fdc543f72318b67381fabbbc429965398d07ce693fedcf9093a7",
+      "sha256": "7db3099d9e96cb98ef77741bc5ab5575f5d5955895d90d6f49400c2c647f8201",
       "asset": "files/archive-members/lcspeds/lcs_022.dff"
     },
     {
@@ -8346,7 +8346,7 @@
     {
       "path": "archive-members/lcspeds/lcs_023.dff",
       "size": 51452,
-      "sha256": "befa049c0b4178efae444d3bb9b2b77ab70b4073738275da51f6858833075272",
+      "sha256": "5aa6f4f2f25eb4d9f10123855508ab028629ab1eb49e4c82ec362569f24ac85a",
       "asset": "files/archive-members/lcspeds/lcs_023.dff"
     },
     {
@@ -8358,7 +8358,7 @@
     {
       "path": "archive-members/lcspeds/lcs_024.dff",
       "size": 61376,
-      "sha256": "c5c97947819f55a98071dfd96315e9e78c4b356423ca952a16111fc171a3d5d5",
+      "sha256": "75fe50e9626466c45b0ec786990762b68b38be2fa2ffffe2cc3a0262db7f6a37",
       "asset": "files/archive-members/lcspeds/lcs_024.dff"
     },
     {
@@ -8370,7 +8370,7 @@
     {
       "path": "archive-members/lcspeds/lcs_025.dff",
       "size": 52452,
-      "sha256": "d81f698e484198531b0517ba382ca183e4ef48582487623b57d7d350271ff3f7",
+      "sha256": "d2bf1bee7f667357b3c69da1176e8b8629ecede77d36bb662bcf5e98f30c3d23",
       "asset": "files/archive-members/lcspeds/lcs_025.dff"
     },
     {
@@ -8382,7 +8382,7 @@
     {
       "path": "archive-members/lcspeds/lcs_026.dff",
       "size": 54084,
-      "sha256": "f121796a29e0160a52e6c0e27f39fcba89e662832889358047a79e8d3598d7c0",
+      "sha256": "04d6af0cf4d3649b6a43d2838ccc02b7122bd7eab44f35b3f8a399f6dbc75d3a",
       "asset": "files/archive-members/lcspeds/lcs_026.dff"
     },
     {
@@ -8394,7 +8394,7 @@
     {
       "path": "archive-members/lcspeds/lcs_027.dff",
       "size": 55916,
-      "sha256": "db810f1dcef3776a18196759e328227f50a5273a06607386fc9b4b2840b31ad3",
+      "sha256": "1eee3219e6e87cd96c82fd955b41c2646f983285ba1550555420d220f74e9a85",
       "asset": "files/archive-members/lcspeds/lcs_027.dff"
     },
     {
@@ -8406,7 +8406,7 @@
     {
       "path": "archive-members/lcspeds/lcs_028.dff",
       "size": 54256,
-      "sha256": "f1ec90068e14b4a1a8e11663bd60a5e69438f39348b69eb9a99b6afc0f98b19a",
+      "sha256": "e1c00485e22929e09adc2b97a4c17270ef5d51b52acb1edd2cba1aed46c39072",
       "asset": "files/archive-members/lcspeds/lcs_028.dff"
     },
     {
@@ -8418,7 +8418,7 @@
     {
       "path": "archive-members/lcspeds/lcs_029.dff",
       "size": 62656,
-      "sha256": "7fb89d493131bb50581aaeb65ed6226ab65a5fcf1bb72d2165f4a531cd4819ad",
+      "sha256": "7aa37e2fc30b03b9e7ab46166677804bdd747dcaee65cd2133af16e3c11a95d1",
       "asset": "files/archive-members/lcspeds/lcs_029.dff"
     },
     {
@@ -8430,7 +8430,7 @@
     {
       "path": "archive-members/lcspeds/lcs_030.dff",
       "size": 63424,
-      "sha256": "2cae604ba57bb787a6f5e4009a8ce94ef05ac06910c1e5f7f7d39c653dbcd262",
+      "sha256": "1a97de17d3976eee58300a7a95cc9d38d119a4c376c8a8d04e8cc04eea1a71eb",
       "asset": "files/archive-members/lcspeds/lcs_030.dff"
     },
     {
@@ -8442,7 +8442,7 @@
     {
       "path": "archive-members/lcspeds/lcs_031.dff",
       "size": 61188,
-      "sha256": "3a032073d2d7c7952ffc9821694d719422fd84dcef26f023efabcd95e32f5d66",
+      "sha256": "72156a75e09337c4979984d7a0ec99dc52f1f37a36b4f863324457749000565e",
       "asset": "files/archive-members/lcspeds/lcs_031.dff"
     },
     {
@@ -8454,7 +8454,7 @@
     {
       "path": "archive-members/lcspeds/lcs_032.dff",
       "size": 58728,
-      "sha256": "3448747c0acbb303518fef0179aa4a437915fe1522d2cd2f09a57f9ff34397dd",
+      "sha256": "ad80048d5de01fec10e648149bc2e2ae1de7a88bc81b2dfe443a7c83f9b45f28",
       "asset": "files/archive-members/lcspeds/lcs_032.dff"
     },
     {
@@ -8466,7 +8466,7 @@
     {
       "path": "archive-members/lcspeds/lcs_033.dff",
       "size": 53208,
-      "sha256": "20353caacda44abd665bd2a056d9a6828d0d45b32dd620e5b9bd4549572b67d4",
+      "sha256": "d65002344b5014450b44938895f077fa7bcb227bbc95c010e6fc63737fc1d394",
       "asset": "files/archive-members/lcspeds/lcs_033.dff"
     },
     {
@@ -8478,7 +8478,7 @@
     {
       "path": "archive-members/lcspeds/lcs_034.dff",
       "size": 54152,
-      "sha256": "efed6fe473354610446b98d0d0b73abadab83c27bdb83539587328abaaea033c",
+      "sha256": "f939dd27d2d65263f64357bd716a2940118f58d8ba0e00f54db65cc478e9cd4c",
       "asset": "files/archive-members/lcspeds/lcs_034.dff"
     },
     {
@@ -8490,7 +8490,7 @@
     {
       "path": "archive-members/lcspeds/lcs_035.dff",
       "size": 58020,
-      "sha256": "cc720af7b8ac49cd17a32248a401cc7f89343ed46be524b3c4173eabc7e4afe8",
+      "sha256": "86b7c53d9b4a201d28fd02bbf0bf7fa76dd96e0f2a5ca60fb5e181ab970f102d",
       "asset": "files/archive-members/lcspeds/lcs_035.dff"
     },
     {
@@ -8502,7 +8502,7 @@
     {
       "path": "archive-members/lcspeds/lcs_036.dff",
       "size": 56556,
-      "sha256": "9551f389f8c41c91add5939209ce0e35c84d4c4663dc59b190b19dbdce35a929",
+      "sha256": "f4d4fdee3fafb2b34c6896297f8a0dfdc56f06be3b97cf00ac3cfe5bacd523e2",
       "asset": "files/archive-members/lcspeds/lcs_036.dff"
     },
     {
@@ -8514,7 +8514,7 @@
     {
       "path": "archive-members/lcspeds/lcs_037.dff",
       "size": 60180,
-      "sha256": "33bef07971fef8e5d571744d2dd770b936698c1de111019fe2804a78d2a78425",
+      "sha256": "738aef5d7bde112736fa856b71e14b362385c890e5d060417e5a0857c4ef3f3a",
       "asset": "files/archive-members/lcspeds/lcs_037.dff"
     },
     {
@@ -8526,7 +8526,7 @@
     {
       "path": "archive-members/lcspeds/lcs_038.dff",
       "size": 64912,
-      "sha256": "24b8b002f3e6159e07f0c6ebbee862f104ca9ca1ff1913764301e3fbb5d11312",
+      "sha256": "468bac590df285eb945f715b6e9a79dab9faab93bac3c3bc7bbf94cf43d453a1",
       "asset": "files/archive-members/lcspeds/lcs_038.dff"
     },
     {
@@ -8538,7 +8538,7 @@
     {
       "path": "archive-members/lcspeds/lcs_039.dff",
       "size": 62148,
-      "sha256": "0a919414d2c997d509d083d6cf0d2c06946c1697a90ae6c71dcefc1ea0b526d1",
+      "sha256": "1ec1b6d40d99a114dc41604261c8369e20013bb0f84a7f74b680e92536c30039",
       "asset": "files/archive-members/lcspeds/lcs_039.dff"
     },
     {
@@ -8550,7 +8550,7 @@
     {
       "path": "archive-members/lcspeds/lcs_040.dff",
       "size": 60424,
-      "sha256": "0fad2b9615017f270e103cecefd51e78ae46fe61b152d5c1d7604adb3212cee2",
+      "sha256": "dc0f8051271dacfd01da40432aa6c9398bbdbd5bf82eec2d9d36f92855d8198b",
       "asset": "files/archive-members/lcspeds/lcs_040.dff"
     },
     {
@@ -8562,7 +8562,7 @@
     {
       "path": "archive-members/lcspeds/lcs_041.dff",
       "size": 59056,
-      "sha256": "2d6a3bb7945ec1e5d59ad7634a51e0fa108afe26fe377a81436a65c637432e93",
+      "sha256": "2f8389ce019e73163cc629b0e85b0ea8b9b9ee861590a036b96e181dfc6ea2aa",
       "asset": "files/archive-members/lcspeds/lcs_041.dff"
     },
     {
@@ -8574,7 +8574,7 @@
     {
       "path": "archive-members/lcspeds/lcs_042.dff",
       "size": 61412,
-      "sha256": "c81cb2de3a998058dde131a609a7e042fa828af7f3300020a5f8816046648076",
+      "sha256": "616e8667a2718710b9932e100f1b76c2a8b549438c26675bbe284ddce563ed0b",
       "asset": "files/archive-members/lcspeds/lcs_042.dff"
     },
     {
@@ -8586,7 +8586,7 @@
     {
       "path": "archive-members/lcspeds/lcs_043.dff",
       "size": 50884,
-      "sha256": "b483da43ac894e6988fa8544ce5b7765b16d14ca024e770c5f6d4320a430ad80",
+      "sha256": "0f3daa1755525b62c11165a85e8e8bcf5f713371eb814ddac940fbe012fb08d8",
       "asset": "files/archive-members/lcspeds/lcs_043.dff"
     },
     {
@@ -8598,7 +8598,7 @@
     {
       "path": "archive-members/lcspeds/lcs_044.dff",
       "size": 50884,
-      "sha256": "436e6cd1f053d9260afa23996dcd09901a46560d08bf595940be64d7e5750d1c",
+      "sha256": "9567b9250c3a514398b2f2a0b64e4951d6f16ca53903b9d9e78e4d209942b870",
       "asset": "files/archive-members/lcspeds/lcs_044.dff"
     },
     {
@@ -8610,7 +8610,7 @@
     {
       "path": "archive-members/lcspeds/lcs_045.dff",
       "size": 63936,
-      "sha256": "f719878db230e4e1765534eae2cbc0a6e80a6ec3d336fa386ee07cb3a53273c3",
+      "sha256": "cb17e0413a7b76e460b66b59b8d40f4f57ce301777cd5a5ec609ea858ef7e34f",
       "asset": "files/archive-members/lcspeds/lcs_045.dff"
     },
     {
@@ -8622,7 +8622,7 @@
     {
       "path": "archive-members/lcspeds/lcs_046.dff",
       "size": 59844,
-      "sha256": "2088beb398e398225a7a89238e304944272a91a4fac15b68c5593d62f0ffe830",
+      "sha256": "8b88200dcf03cb212a4e5875c77c884d52089e19cc94cc2a3f6c24cce5cf1639",
       "asset": "files/archive-members/lcspeds/lcs_046.dff"
     },
     {
@@ -8634,7 +8634,7 @@
     {
       "path": "archive-members/lcspeds/lcs_047.dff",
       "size": 70080,
-      "sha256": "1f255178139d6fc47ccf231aefd4abd7e2edd3828283eeb114dc3c0636829690",
+      "sha256": "65804e189c5a9ad3dabfd6ec6cf3ee586099a20d48cd4b9ff94cb2783601aa5e",
       "asset": "files/archive-members/lcspeds/lcs_047.dff"
     },
     {
@@ -8646,7 +8646,7 @@
     {
       "path": "archive-members/lcspeds/lcs_048.dff",
       "size": 60100,
-      "sha256": "142e8a4fd5f61288c8ffc49744149fda6914a1e7b007564195a20008919e9938",
+      "sha256": "05585e1835ea09d7f9a4bafa328f0bc3b2051e9efdb34726ec37862f18f468a3",
       "asset": "files/archive-members/lcspeds/lcs_048.dff"
     },
     {
@@ -8658,7 +8658,7 @@
     {
       "path": "archive-members/lcspeds/lcs_049.dff",
       "size": 61248,
-      "sha256": "2bc018f1ef11a1cf48d07ae81d0df833865e634733c0c8cdcf8c56f3b30e439d",
+      "sha256": "9a1f42ad02264edb6e48168b5cb7a0ef07abea05ce95df1f6b05ba30811ecb7f",
       "asset": "files/archive-members/lcspeds/lcs_049.dff"
     },
     {
@@ -8670,7 +8670,7 @@
     {
       "path": "archive-members/lcspeds/lcs_050.dff",
       "size": 64288,
-      "sha256": "668cf7fe97370456d72c20c0b130e8fd6b5a6e03b4961e00c614585c9026053f",
+      "sha256": "bdd1b1e07f428b2dbd6c2be9a8b834537e6f4bc41a79e5f318fa050cc266d956",
       "asset": "files/archive-members/lcspeds/lcs_050.dff"
     },
     {
@@ -8682,7 +8682,7 @@
     {
       "path": "archive-members/lcspeds/lcs_051.dff",
       "size": 64748,
-      "sha256": "677cd956996d78c30e4c9c8a0ff5390cb265f972c4463acb40cbd60210407383",
+      "sha256": "467895284c64ad53c197b2cdfb78a9f56e00f5b7ccdb003c00419265852ac89e",
       "asset": "files/archive-members/lcspeds/lcs_051.dff"
     },
     {
@@ -8694,7 +8694,7 @@
     {
       "path": "archive-members/lcspeds/lcs_052.dff",
       "size": 65968,
-      "sha256": "018d7c2c012c52768fa5ab2ec001a16b4905d1fba79e971f7aa2510a1ecbc17b",
+      "sha256": "4cb89afb3d3e1b61f874fd12f6cb956720a1d1d4a437382a709d4cc81c5f8d98",
       "asset": "files/archive-members/lcspeds/lcs_052.dff"
     },
     {
@@ -8706,7 +8706,7 @@
     {
       "path": "archive-members/lcspeds/lcs_053.dff",
       "size": 64228,
-      "sha256": "974aa502508ee232258352eaccbd08a1627a69e169f7a6b695f28f7a5704c3a4",
+      "sha256": "e357cd42904d9b1d02ca8743cc0fa99eb999bc2a21c2b77868128527853c476b",
       "asset": "files/archive-members/lcspeds/lcs_053.dff"
     },
     {
@@ -8718,7 +8718,7 @@
     {
       "path": "archive-members/lcspeds/lcs_054.dff",
       "size": 55360,
-      "sha256": "10b52b00d94d1417f55f3bbc9b8f5224477c357bd880ca0750b3f59459302bba",
+      "sha256": "608395d195f2ac1b59941d0b3aa075e1e5a913fec1688317143b7934a7751401",
       "asset": "files/archive-members/lcspeds/lcs_054.dff"
     },
     {
@@ -8730,7 +8730,7 @@
     {
       "path": "archive-members/lcspeds/lcs_055.dff",
       "size": 58292,
-      "sha256": "c54b0e3c07cdca5ed97289c966b756b226d967dc3aacfee923dfe355e7246d2c",
+      "sha256": "f36bd5f49ffa425bc6a344be1ef9d9fd459fcda41d9f7dd81adfbb7fc35e5dbf",
       "asset": "files/archive-members/lcspeds/lcs_055.dff"
     },
     {
@@ -8742,7 +8742,7 @@
     {
       "path": "archive-members/lcspeds/lcs_056.dff",
       "size": 55052,
-      "sha256": "80c992aff61076723c8f437eff4eeeaedaacb049dd6dbeb8079a662774a0da3e",
+      "sha256": "e6e6e457bf71fe575f3dc0bbf68e1201af28da1277e1c722f9e380ad6c4e81b3",
       "asset": "files/archive-members/lcspeds/lcs_056.dff"
     },
     {
@@ -8754,7 +8754,7 @@
     {
       "path": "archive-members/lcspeds/lcs_057.dff",
       "size": 67724,
-      "sha256": "f0438a50e05dc53d1c825f153f295152ae8da061a2abcb6778d1bf5d793fe367",
+      "sha256": "21722ae33e0264fd31431555ecf9690ac1854b70dab982b040f2cb8bc988e832",
       "asset": "files/archive-members/lcspeds/lcs_057.dff"
     },
     {
@@ -8766,7 +8766,7 @@
     {
       "path": "archive-members/lcspeds/lcs_058.dff",
       "size": 61180,
-      "sha256": "898e5a5b0bb5520915b8a7e26ee16f855f039adba709c1999888ec0a2f0c4166",
+      "sha256": "93c99b84c3dc7ba828dfede8321c78972b81e7b1f219e96b7145b5e886638082",
       "asset": "files/archive-members/lcspeds/lcs_058.dff"
     },
     {
@@ -8778,7 +8778,7 @@
     {
       "path": "archive-members/lcspeds/lcs_059.dff",
       "size": 60664,
-      "sha256": "0fb70a85abafc5b2b85d7c6f538b3c3cf4dcd1672ca999c9c6dc73d3a8975ec0",
+      "sha256": "51223198e8d85984ebe183692c1cfc1475372e1d3926cd8a9918902bba79391c",
       "asset": "files/archive-members/lcspeds/lcs_059.dff"
     },
     {
@@ -8790,7 +8790,7 @@
     {
       "path": "archive-members/lcspeds/lcs_060.dff",
       "size": 70148,
-      "sha256": "27eec1d23be1d9af2c372a3b1b254d5fcfd944fdbef56825c2315afb348e9d06",
+      "sha256": "e17be845228b70b6c890537d3825e249197d9e7d929b434ad3a719439a383bc8",
       "asset": "files/archive-members/lcspeds/lcs_060.dff"
     },
     {
@@ -8802,7 +8802,7 @@
     {
       "path": "archive-members/lcspeds/lcs_061.dff",
       "size": 64044,
-      "sha256": "edc0d7ef38f2459ae2f1ceb8f60c0d602de2b04a0a2adaf67a51468d295b40dd",
+      "sha256": "cd94b2ca1241a2dd42ae7422923158ece7e2efe3d058d5106d20fc832560d74b",
       "asset": "files/archive-members/lcspeds/lcs_061.dff"
     },
     {
@@ -8814,7 +8814,7 @@
     {
       "path": "archive-members/lcspeds/lcs_062.dff",
       "size": 56124,
-      "sha256": "3f2f29c55b060caaddcde884656014ea2d4ca16f311c11cf5e7508621085dac9",
+      "sha256": "bb605c38f6fb39c32faa6a080b62a706ca4d544cb82037fa1fb734119b00c98a",
       "asset": "files/archive-members/lcspeds/lcs_062.dff"
     },
     {
@@ -8826,7 +8826,7 @@
     {
       "path": "archive-members/lcspeds/lcs_063.dff",
       "size": 62036,
-      "sha256": "c9a2dc57c4b72eea7c15317c9f24e8651a4685911e92bce634ec907f8dfed545",
+      "sha256": "f5a5bf6435f6134189dad08275b355b3919434bac2c9d38ffd0c05d5a0a81c9c",
       "asset": "files/archive-members/lcspeds/lcs_063.dff"
     },
     {
@@ -8838,7 +8838,7 @@
     {
       "path": "archive-members/lcspeds/lcs_064.dff",
       "size": 62504,
-      "sha256": "7be730be2a62d4a22ca013d692a84f77f35f2dd161589cb687d26ac008762197",
+      "sha256": "27ee6411166a138d839551844f537c31b4a8bc4a58c17634ee13495c121fb35b",
       "asset": "files/archive-members/lcspeds/lcs_064.dff"
     },
     {
@@ -8850,7 +8850,7 @@
     {
       "path": "archive-members/lcspeds/lcs_065.dff",
       "size": 60216,
-      "sha256": "552ec1d86d9bea428f4c7bb38b40d73f08a796af844a4fd9e834af41114a539b",
+      "sha256": "1edab456528a838e80afd2583095ca2ce37528b13823ae75090420e05cba6e26",
       "asset": "files/archive-members/lcspeds/lcs_065.dff"
     },
     {
@@ -8862,7 +8862,7 @@
     {
       "path": "archive-members/lcspeds/lcs_066.dff",
       "size": 61748,
-      "sha256": "18ef2010080cdb1bbe562e33e32c74abe8ed890d0374052bf9b86bb050d42c57",
+      "sha256": "ed2da05f9ca30fdfec090efde174ef3951863ee35d100d106ee488784226b8ea",
       "asset": "files/archive-members/lcspeds/lcs_066.dff"
     },
     {
@@ -8874,7 +8874,7 @@
     {
       "path": "archive-members/lcspeds/lcs_067.dff",
       "size": 58608,
-      "sha256": "022d5623bf9d93a65b649b93c46b2ce04fdc9ecb4018872d7424e10f41395d84",
+      "sha256": "7db3419d47dbef36c4bb81bc269f505b467b0c9b9c8efe8e11a8812398f8bf74",
       "asset": "files/archive-members/lcspeds/lcs_067.dff"
     },
     {
@@ -8886,7 +8886,7 @@
     {
       "path": "archive-members/lcspeds/lcs_068.dff",
       "size": 61748,
-      "sha256": "40109898f7bbb8ce2e0b49c9551e787e2b7eace3028c17fe1173d98902f80d2a",
+      "sha256": "8aeb92aa87e35909a75d2b5d35acf7a18a4cac1d751f84d04f74f57670f99de2",
       "asset": "files/archive-members/lcspeds/lcs_068.dff"
     },
     {
@@ -8898,7 +8898,7 @@
     {
       "path": "archive-members/lcspeds/lcs_069.dff",
       "size": 55640,
-      "sha256": "3ec7819d1943bca47572a5603192cfbfb1847e6e52c20c74548b87533d3b6e1d",
+      "sha256": "2f29cce6a3069029e6368d8e04b7da0d7e08dfb995ef1fbbd4feacc63af11f9d",
       "asset": "files/archive-members/lcspeds/lcs_069.dff"
     },
     {
@@ -8910,7 +8910,7 @@
     {
       "path": "archive-members/lcspeds/lcs_070.dff",
       "size": 58744,
-      "sha256": "a7ef85942c140d8691b80d5f0e6da391e61aae151d8b07102dc40fba5dec5519",
+      "sha256": "b23f7eef3fad7c6e8c432b37761475e7571b665776f4ddef8d5f20e105d5fcf2",
       "asset": "files/archive-members/lcspeds/lcs_070.dff"
     },
     {
@@ -8922,7 +8922,7 @@
     {
       "path": "archive-members/lcspeds/lcs_071.dff",
       "size": 54480,
-      "sha256": "22fb0fd37502ec26db40dbfbedb318e4a2414db36230732a9789e408abf44373",
+      "sha256": "42809f2a2c07c02c4c2b90d120eac971fce6cce38a7ef9345d2954e85317739a",
       "asset": "files/archive-members/lcspeds/lcs_071.dff"
     },
     {
@@ -8934,7 +8934,7 @@
     {
       "path": "archive-members/lcspeds/lcs_072.dff",
       "size": 52920,
-      "sha256": "1bd9f2c7076bf95d410da78633b5254cce077f438cbb1403ff98ce616ecf6a10",
+      "sha256": "e1fa3e7674992f3254164fc6a49c757143c78150e2f52696f49baad518965baa",
       "asset": "files/archive-members/lcspeds/lcs_072.dff"
     },
     {
@@ -8946,7 +8946,7 @@
     {
       "path": "archive-members/lcspeds/lcs_073.dff",
       "size": 49776,
-      "sha256": "0e60ccab509371faf94c1847e0859d9bea4bc1748552c5c5c59f04b23b1866ee",
+      "sha256": "c372e5ea5bbbd20738efd371bff6ceb10c55da4288da687823d4e3b4cf55bb41",
       "asset": "files/archive-members/lcspeds/lcs_073.dff"
     },
     {
@@ -8958,7 +8958,7 @@
     {
       "path": "archive-members/lcspeds/lcs_074.dff",
       "size": 56336,
-      "sha256": "bbcfbcef529176efaa48638196e978512a2d0abda05d61dbfc49e8c458dcbd88",
+      "sha256": "e0ba75d288402aac89c3f9f1647a2323dad12fcb7036c555fc61510aecf397a2",
       "asset": "files/archive-members/lcspeds/lcs_074.dff"
     },
     {
@@ -8970,7 +8970,7 @@
     {
       "path": "archive-members/lcspeds/lcs_075.dff",
       "size": 65992,
-      "sha256": "2657261d2229423e70f177ebfda11ba6388a4234bbb965dfdac7cf880e281c1a",
+      "sha256": "64642d63d3bf6406baa962aa37a2f1deb469cacfa989a550dd84e2444c10b4c6",
       "asset": "files/archive-members/lcspeds/lcs_075.dff"
     },
     {
@@ -8982,7 +8982,7 @@
     {
       "path": "archive-members/lcspeds/lcs_076.dff",
       "size": 54912,
-      "sha256": "b00a26a176ee3413d1ceace2422891ebc0cbcf7a96da987ca04fe773477d4ca3",
+      "sha256": "d207d678b3764c547210564e0a84918f96366fcfdc799396c8b42b99386518fb",
       "asset": "files/archive-members/lcspeds/lcs_076.dff"
     },
     {
@@ -8994,7 +8994,7 @@
     {
       "path": "archive-members/lcspeds/lcs_077.dff",
       "size": 53908,
-      "sha256": "a45cd3e429f2b7cf7a574645b5eec288ee076d21fa61d4f4194e69c83e490e5b",
+      "sha256": "b4a2335dda882f9074bdc427bd2e3b0842e95de1c57382c2bb2a182fb42cc156",
       "asset": "files/archive-members/lcspeds/lcs_077.dff"
     },
     {
@@ -9006,7 +9006,7 @@
     {
       "path": "archive-members/lcspeds/lcs_078.dff",
       "size": 56116,
-      "sha256": "74a6c344964c239c2c84067c6b9c9c6c04e199cb81a95e72275ec5e20909a662",
+      "sha256": "c5f6d83de7e08cd1cbb1f873c98cb2fe426cca9841f124fb70a7e3225b0f231c",
       "asset": "files/archive-members/lcspeds/lcs_078.dff"
     },
     {
@@ -9018,7 +9018,7 @@
     {
       "path": "archive-members/lcspeds/lcs_079.dff",
       "size": 53704,
-      "sha256": "c860438db0a7888499fad115f5f075e65bb5aea82147ba4b251220ff650a55cb",
+      "sha256": "cb56eac2c5b239d3e7fd775cb559ca2f74406d740cef7e74db03e57869850715",
       "asset": "files/archive-members/lcspeds/lcs_079.dff"
     },
     {
@@ -9030,7 +9030,7 @@
     {
       "path": "archive-members/lcspeds/lcs_080.dff",
       "size": 54392,
-      "sha256": "af69d0ebb3e408fb74b78b51849b2bbc4183c9770626495a870acb89b6b11fc0",
+      "sha256": "941bcd78c9b7b1df2ab7fcf79b36b4109b584dfdadc564fb7dfc1362fe3f9b11",
       "asset": "files/archive-members/lcspeds/lcs_080.dff"
     },
     {
@@ -9042,7 +9042,7 @@
     {
       "path": "archive-members/lcspeds/lcs_081.dff",
       "size": 55392,
-      "sha256": "6088ddba584a6ca40e0e3e927e2ca1ac64ffc69a94b002fe1b79a0a8bee420b9",
+      "sha256": "4605a685c7fbffe8f1267fbee6e752227eb31a1bfd546ed18cb06a5498a89c85",
       "asset": "files/archive-members/lcspeds/lcs_081.dff"
     },
     {
@@ -9054,7 +9054,7 @@
     {
       "path": "archive-members/lcspeds/lcs_082.dff",
       "size": 57656,
-      "sha256": "985d4e176eefd51b9abe78e4be2d9a3e5796200d63165365ce4dec2bad93eb36",
+      "sha256": "71dcb8b8f7a7c7c176c7fddde7f52929ea72f7b7e650638738c02d82e94dfe75",
       "asset": "files/archive-members/lcspeds/lcs_082.dff"
     },
     {
@@ -9066,7 +9066,7 @@
     {
       "path": "archive-members/lcspeds/lcs_083.dff",
       "size": 60564,
-      "sha256": "1858c3cf1dc50f84a1077605ab3bb56986da3f5123dfcaf8a291f28c524ebbd5",
+      "sha256": "dd99282eb3fc430db5613717507dea89c5651cb1ca8e062abac01abfc92b3c55",
       "asset": "files/archive-members/lcspeds/lcs_083.dff"
     },
     {
@@ -9078,7 +9078,7 @@
     {
       "path": "archive-members/lcspeds/lcs_084.dff",
       "size": 61768,
-      "sha256": "969ef2fb12453f0fa94909e99bb60c6599666f49a40afeb809dc47e1ee15aacd",
+      "sha256": "45cb895bc62616a05dcd8873cef421d92ae83f83f90cfcd31190810937afdf11",
       "asset": "files/archive-members/lcspeds/lcs_084.dff"
     },
     {
@@ -9090,7 +9090,7 @@
     {
       "path": "archive-members/lcspeds/lcs_085.dff",
       "size": 54880,
-      "sha256": "f90356800083821091958004b99a7a39caee730d0c513d69dea78dacb2ab084c",
+      "sha256": "07e9d32dffda266471901eb7a56117af704821d7720a1d481286c1fb7875fcc8",
       "asset": "files/archive-members/lcspeds/lcs_085.dff"
     },
     {
@@ -9102,7 +9102,7 @@
     {
       "path": "archive-members/lcspeds/lcs_086.dff",
       "size": 59816,
-      "sha256": "00dc7b283ad16401ebd0a288beb2aef4c0255419760558febf8e36b1d3a5f8fd",
+      "sha256": "cb1ec82c4707be246ec9e2ca3675f2867dfecc5a66c08b441e2f64a51b72bc21",
       "asset": "files/archive-members/lcspeds/lcs_086.dff"
     },
     {
@@ -9114,7 +9114,7 @@
     {
       "path": "archive-members/lcspeds/lcs_087.dff",
       "size": 56064,
-      "sha256": "4a9339ab3eb2bd3a77d77177cd58c73371212a95bd3cc04a53bff5815b8260bd",
+      "sha256": "d07d0d115d59ef47f2973ac0f4619cedb73066aa111328fcf24afba744f571af",
       "asset": "files/archive-members/lcspeds/lcs_087.dff"
     },
     {
@@ -9126,7 +9126,7 @@
     {
       "path": "archive-members/lcspeds/lcs_088.dff",
       "size": 54776,
-      "sha256": "be5fcf64b231c3d6f9be933295d6f763907431b29c41aec7241b285adef7023d",
+      "sha256": "c4a0141c067d306fd5cfdcaa23b22c7aaca2a2b349441ff23c4c372b033ce34c",
       "asset": "files/archive-members/lcspeds/lcs_088.dff"
     },
     {
@@ -9138,7 +9138,7 @@
     {
       "path": "archive-members/lcspeds/lcs_089.dff",
       "size": 56720,
-      "sha256": "b4e8a12b36ef52445d15a5099924d41086a6f62fbf8109bbe323ed6d4ea58844",
+      "sha256": "b57efafbc9fb215025fb4cb3a7113a3dca19bf02a626891fbe7e9c9cf9db5358",
       "asset": "files/archive-members/lcspeds/lcs_089.dff"
     },
     {
@@ -9150,7 +9150,7 @@
     {
       "path": "archive-members/lcspeds/lcs_090.dff",
       "size": 58824,
-      "sha256": "2890b8f3b01fa7e485703ca39aa42c3d127ba16b53a6f3efc53ddc0bd0d8b570",
+      "sha256": "34226ac396f0c0255f579b2d036f1073c738509b97f0af15d0bcceb5b91e4d33",
       "asset": "files/archive-members/lcspeds/lcs_090.dff"
     },
     {
@@ -9162,7 +9162,7 @@
     {
       "path": "archive-members/lcspeds/lcs_091.dff",
       "size": 78252,
-      "sha256": "26b4f472b21c5607f082839a820f9732777bf1d5964d4275eb669a92d4bc0b75",
+      "sha256": "81a5656130d2d99aaad0582f5e99d9124029a1fb5768df008acf5222b340acb6",
       "asset": "files/archive-members/lcspeds/lcs_091.dff"
     },
     {
@@ -9174,7 +9174,7 @@
     {
       "path": "archive-members/lcspeds/lcs_092.dff",
       "size": 72232,
-      "sha256": "265f3b10625c0f30f89ee6f11a7dd1422a353a9014e9dda5a8ec46d6c5c630d9",
+      "sha256": "574387e40c880fe166847b33f7e37551bb97794e86df3e760535446c38feb2a8",
       "asset": "files/archive-members/lcspeds/lcs_092.dff"
     },
     {
@@ -9186,7 +9186,7 @@
     {
       "path": "archive-members/lcspeds/lcs_093.dff",
       "size": 65668,
-      "sha256": "c200bab4f5738c51d9649388ea30e6b9e1043217364f1d32058004581b83d9d2",
+      "sha256": "1156bb9d46a325afe4454f0adc57551012f7abf2bad9c0e4f3cae2812a5626f8",
       "asset": "files/archive-members/lcspeds/lcs_093.dff"
     },
     {
@@ -9198,7 +9198,7 @@
     {
       "path": "archive-members/lcspeds/lcs_094.dff",
       "size": 56944,
-      "sha256": "664300e421eb3ad8a24ccd95b2d054e057f7bbeeade9ea01cf145c8e4cbe9715",
+      "sha256": "5eec715fd594491e8f48d51ed710861fe561f064689aba0287f9f93ead808978",
       "asset": "files/archive-members/lcspeds/lcs_094.dff"
     },
     {
@@ -9210,7 +9210,7 @@
     {
       "path": "archive-members/lcspeds/lcs_095.dff",
       "size": 71788,
-      "sha256": "b57057bd290953ef5cfffa6a1a19d02572cd32d9d0ebad9b1a4722a4192b16cd",
+      "sha256": "25c2ac07565965d5d02931ac17d5c597a2752bc708de410dfbcc1f31de02eb21",
       "asset": "files/archive-members/lcspeds/lcs_095.dff"
     },
     {
@@ -9222,7 +9222,7 @@
     {
       "path": "archive-members/lcspeds/lcs_096.dff",
       "size": 71132,
-      "sha256": "344b2689640d4569e42f113549463783a9b6d92b3a25059900c0ef089a35d18c",
+      "sha256": "711a099b23279a3a7f23e065971e3a38dcc73e38ac43d8fa4ebb3bdfaedce8d1",
       "asset": "files/archive-members/lcspeds/lcs_096.dff"
     },
     {
@@ -9234,7 +9234,7 @@
     {
       "path": "archive-members/lcspeds/lcs_097.dff",
       "size": 62284,
-      "sha256": "60796d1a0cd7b03b96f523777827a4f6c0c616cd99424be1592bfc3550ce5b3b",
+      "sha256": "2cb84a7a45820d900a4c94c090af51cd1a69543d21c7722a827af07af73e18e3",
       "asset": "files/archive-members/lcspeds/lcs_097.dff"
     },
     {
@@ -9246,7 +9246,7 @@
     {
       "path": "archive-members/lcspeds/lcs_098.dff",
       "size": 91916,
-      "sha256": "1778a961e3d345857fd21ac7ca16bf724e322aa06abdf2d2b0b7f43b5a64d50b",
+      "sha256": "a226124d06efb6107d52b6ed67a8077d7fdb5966aa4d24674957e409cfa3286f",
       "asset": "files/archive-members/lcspeds/lcs_098.dff"
     },
     {
@@ -9258,7 +9258,7 @@
     {
       "path": "archive-members/lcspeds/lcs_099.dff",
       "size": 72108,
-      "sha256": "0b23e6044b5d3dd99a0f8a7194ca45d47f49a34b34d0e7964c85603d91f08e71",
+      "sha256": "b93a92325d6312f20f087c823995a319d9591309f3fbad65d48c130c6cb0aff6",
       "asset": "files/archive-members/lcspeds/lcs_099.dff"
     },
     {
@@ -9270,7 +9270,7 @@
     {
       "path": "archive-members/lcspeds/lcs_100.dff",
       "size": 136336,
-      "sha256": "1d97aecb649bcc3cab14e998591bed5b866e559f995f72c69b518e7b4d7a1228",
+      "sha256": "8655e7f1c2a59681a31cfabf739f7f79240646a05e025c9af4722f2e0c978284",
       "asset": "files/archive-members/lcspeds/lcs_100.dff"
     },
     {
@@ -9282,7 +9282,7 @@
     {
       "path": "archive-members/lcspeds/lcs_101.dff",
       "size": 57344,
-      "sha256": "436d90ff3003507e50ade5f545c257d967062ec87cd53e534afb49367892f5ca",
+      "sha256": "f10512e31294860a4b76cbd5d556abd09bdaa243b2ad54ce74d3009512e2601b",
       "asset": "files/archive-members/lcspeds/lcs_101.dff"
     },
     {
@@ -9294,7 +9294,7 @@
     {
       "path": "archive-members/lcspeds/lcs_102.dff",
       "size": 61512,
-      "sha256": "e2565f8e9068a41f24ebc2d2e9eb25e97e08409e247a48c8e597ab3138cd62ec",
+      "sha256": "a506260ac693cea5275a0ef6bfb2f30962365ba7b421e074bb6564d65fec0af1",
       "asset": "files/archive-members/lcspeds/lcs_102.dff"
     },
     {
@@ -9306,7 +9306,7 @@
     {
       "path": "archive-members/lcspeds/lcs_103.dff",
       "size": 63208,
-      "sha256": "617fdc0917576e9b4235d5967c96d9bea3859eaabba437512047f0bdc004ae95",
+      "sha256": "82b3e7bbe31115f7d1b8e167342e2dbadc41aa67fcfcaf7c41ab169248884d6c",
       "asset": "files/archive-members/lcspeds/lcs_103.dff"
     },
     {
@@ -9318,7 +9318,7 @@
     {
       "path": "archive-members/lcspeds/lcs_104.dff",
       "size": 89600,
-      "sha256": "9f45902a1f767b3218005f5cabd4bab6422d0f0c25e14648b93cce8f579a54bc",
+      "sha256": "d0844893b55d001b048863324edcae949fb10af1e98a388c9ac6a539578692b5",
       "asset": "files/archive-members/lcspeds/lcs_104.dff"
     },
     {
@@ -9330,7 +9330,7 @@
     {
       "path": "archive-members/lcspeds/lcs_105.dff",
       "size": 68512,
-      "sha256": "1ef13ff4d68a61a2402d5ac424b06f844fc4990908cf5b1a6899ecc35a7a2ebc",
+      "sha256": "0c57562159bd710755e5a268ec7230225ce8046df5c5fae6ce308e8cc05c2acc",
       "asset": "files/archive-members/lcspeds/lcs_105.dff"
     },
     {
@@ -9342,7 +9342,7 @@
     {
       "path": "archive-members/lcspeds/lcs_106.dff",
       "size": 74644,
-      "sha256": "e548a638a25c4fdde71d62ad141f9d074371b6142e0fd24b46bebc78c40b22d9",
+      "sha256": "40d7e91f1e9ba17a0901bdafe375f243c27704ae98b467be7c58b86cebe3f9c1",
       "asset": "files/archive-members/lcspeds/lcs_106.dff"
     },
     {
@@ -9354,7 +9354,7 @@
     {
       "path": "archive-members/lcspeds/lcs_107.dff",
       "size": 103860,
-      "sha256": "9829497bf5bd3f308697dbc8df1f282e653d861708f82869622d38b13c7c8962",
+      "sha256": "f879b1911ce460d7d720c39b00fd8239dc19ad05da82cad010f9326618433025",
       "asset": "files/archive-members/lcspeds/lcs_107.dff"
     },
     {
@@ -9366,7 +9366,7 @@
     {
       "path": "archive-members/lcspeds/lcs_108.dff",
       "size": 101376,
-      "sha256": "be5a9d31288076911dfdaa442b7e6910a9af5244019e9465abd298c741dfe998",
+      "sha256": "5c3cb9d0ac475a7e3f886e5d078d1777ebc5d44f6aed0b7d73353310983eefa4",
       "asset": "files/archive-members/lcspeds/lcs_108.dff"
     },
     {
@@ -9378,7 +9378,7 @@
     {
       "path": "archive-members/lcspeds/lcs_109.dff",
       "size": 102740,
-      "sha256": "c395cc2a8813106b1c58a310ef813605774115308b7d16a47b31b804b93f354f",
+      "sha256": "df7025ca4246dbb7c17f8442dbbc55ed35ca432968a1f3692d3dd7c13c283d31",
       "asset": "files/archive-members/lcspeds/lcs_109.dff"
     },
     {
@@ -9390,7 +9390,7 @@
     {
       "path": "archive-members/lcspeds/lcs_110.dff",
       "size": 85532,
-      "sha256": "73daa742390eda63012eb73634c2ba6b8abd0551f64af672dc270904eb374b8d",
+      "sha256": "1de35ea22700b2aef6bad6073bd5b6e368c48ccfe94c4c73da468599e30f493c",
       "asset": "files/archive-members/lcspeds/lcs_110.dff"
     },
     {
@@ -9402,7 +9402,7 @@
     {
       "path": "archive-members/lcspeds/lcs_111.dff",
       "size": 89688,
-      "sha256": "9f66029ba6fafac1e24dc4ac2847eacfe2de72966b7f885d9925e2e0ec5cf04a",
+      "sha256": "02bd07722deb3eb9aec1f8ee768c6904b89b46036d66c761adf58919183ae36b",
       "asset": "files/archive-members/lcspeds/lcs_111.dff"
     },
     {
@@ -9414,7 +9414,7 @@
     {
       "path": "archive-members/lcspeds/lcs_112.dff",
       "size": 96708,
-      "sha256": "9ab4dbf318907486b54a927593a7458903d6b53c9fcf5add03afd5e164fd8dc8",
+      "sha256": "7a130b953cdff143896d1b3626bfbb4be9d7ef4b3b545f6324638c2ac424f7fc",
       "asset": "files/archive-members/lcspeds/lcs_112.dff"
     },
     {
@@ -9426,7 +9426,7 @@
     {
       "path": "archive-members/lcspeds/lcs_113.dff",
       "size": 74676,
-      "sha256": "663cb3cce5e246b09d0752f75b2b7869790b785cf5711a0d7a0dc5f2f9ae32d0",
+      "sha256": "f304994ab8fdb601949e88ac7ff238c6affc5de4e2e25a9b466a944b75e5ceeb",
       "asset": "files/archive-members/lcspeds/lcs_113.dff"
     },
     {
@@ -9438,7 +9438,7 @@
     {
       "path": "archive-members/lcspeds/lcs_114.dff",
       "size": 86868,
-      "sha256": "c8df24223a19adf7161b837a4b966c3bd803830dcda83dd50453886864285b37",
+      "sha256": "be1d5b0b05034670666e9c956db411318d164d26a24f9cbe30f09772112aaaae",
       "asset": "files/archive-members/lcspeds/lcs_114.dff"
     },
     {
@@ -9450,7 +9450,7 @@
     {
       "path": "archive-members/lcspeds/lcs_115.dff",
       "size": 74964,
-      "sha256": "c3caa64c0728e09807330ae6c9d2b50422e116101ca3ac0f0eaacd9689552839",
+      "sha256": "19fbc10b0cbdc3953d7c9c4e29cc49ad4d080b6c6c19e94548d3c9af46e54c1c",
       "asset": "files/archive-members/lcspeds/lcs_115.dff"
     },
     {
@@ -9462,7 +9462,7 @@
     {
       "path": "archive-members/lcspeds/lcs_116.dff",
       "size": 69552,
-      "sha256": "5545bf5b38eae81cadf822c0fa1844f00a1d9043185486cf573df34c5d77ad1f",
+      "sha256": "62a04ae2e389b1f52432d6dd18d28ee254380e366e532573807ab6a0e127ab06",
       "asset": "files/archive-members/lcspeds/lcs_116.dff"
     },
     {
@@ -9474,7 +9474,7 @@
     {
       "path": "archive-members/lcspeds/lcs_117.dff",
       "size": 78140,
-      "sha256": "3bbc5763de5465bcdd98e2f9d19c8422679ce2cf306da6219aa54f5b28adf94d",
+      "sha256": "5ff7f0f7e3ea0a3690d569b8800684d0b06c03829d49bccd7839beafda3cf0e3",
       "asset": "files/archive-members/lcspeds/lcs_117.dff"
     },
     {
@@ -9486,7 +9486,7 @@
     {
       "path": "archive-members/lcspeds/lcs_118.dff",
       "size": 61996,
-      "sha256": "1532c5aaac8376ed4bbdc4b01a789d718efbe1620bd3753debdca6dee9194389",
+      "sha256": "e73512e4ceaf37c1a47674a42589e47e1002e8b1a179701a5043ff881ecfdbb0",
       "asset": "files/archive-members/lcspeds/lcs_118.dff"
     },
     {
@@ -9498,7 +9498,7 @@
     {
       "path": "archive-members/lcspeds/lcs_119.dff",
       "size": 54088,
-      "sha256": "fbcaba9401744a33e92274af2e05ca017a3024c68216b013bffcdcbf2ca885fd",
+      "sha256": "ac0f6430294a9c03d1b22a9ba24513dd665d1001e100c0ac48e75d1ed7474a49",
       "asset": "files/archive-members/lcspeds/lcs_119.dff"
     },
     {
@@ -9510,7 +9510,7 @@
     {
       "path": "archive-members/lcspeds/lcs_120.dff",
       "size": 89024,
-      "sha256": "110728eef98d61b1f34c51638eedd252e3380ef003cc0430f640e9e6b507c539",
+      "sha256": "d036e4254c3925c1d0273b1f2d90a568de96d9f7d485c0bea447e0705d3d9e58",
       "asset": "files/archive-members/lcspeds/lcs_120.dff"
     },
     {
@@ -9522,7 +9522,7 @@
     {
       "path": "archive-members/lcspeds/lcs_121.dff",
       "size": 77904,
-      "sha256": "8adf30e8e03fa4654633dd1c4edaa032e5f1467160a4acc4518238ec6651b52b",
+      "sha256": "6d652184ddca63fb6628f3c7a866ab3f632dbb185c86a830728e83901cdb9f20",
       "asset": "files/archive-members/lcspeds/lcs_121.dff"
     },
     {
@@ -9534,7 +9534,7 @@
     {
       "path": "archive-members/lcspeds/lcs_122.dff",
       "size": 78684,
-      "sha256": "c9eca06d00ec77c6cb88bd6bec5a08bb0b86eed626962b3d5110a5eec1607a9a",
+      "sha256": "bcfc55ceae25229b217e0c8238af6982cf0b2fa8f1c83a8133bff200a858ed0b",
       "asset": "files/archive-members/lcspeds/lcs_122.dff"
     },
     {
@@ -9546,7 +9546,7 @@
     {
       "path": "archive-members/lcspeds/lcs_123.dff",
       "size": 75408,
-      "sha256": "8618f9891c5e16312b22a5f7ffdf805ceca65392eda71f31d5913d3ade0e2b14",
+      "sha256": "575fbb22bebf39003763765f9d8e485af16559883f2354b7365659ccf528bb2b",
       "asset": "files/archive-members/lcspeds/lcs_123.dff"
     },
     {
@@ -9558,7 +9558,7 @@
     {
       "path": "archive-members/lcspeds/lcs_124.dff",
       "size": 101808,
-      "sha256": "d4c6797bfe70340442c7eb7b6f8e13da05f7c6aeb1c434103434cb52cab02230",
+      "sha256": "2df4e97cfe6d4f42c1d956dbddc4139643101ab5f10e690fb4f350738c843d98",
       "asset": "files/archive-members/lcspeds/lcs_124.dff"
     },
     {
@@ -9570,7 +9570,7 @@
     {
       "path": "archive-members/lcspeds/lcs_125.dff",
       "size": 86860,
-      "sha256": "f43c5aec7b4e2110709ae0cff04a03a52179475597b3f772766f694543eab238",
+      "sha256": "4c7b70a258a94a5c3858d44ac6ed183d279cb5da6dd342fe12bd6dba02e50689",
       "asset": "files/archive-members/lcspeds/lcs_125.dff"
     },
     {
@@ -9582,7 +9582,7 @@
     {
       "path": "archive-members/lcspeds/lcs_126.dff",
       "size": 76172,
-      "sha256": "ee7e4784bf06791c004680b4267d69a155e98828201b53bd59acdb05d734d918",
+      "sha256": "c4a6e533c3d4884b3aa18435eab8276ab13bef25632037aed2790a876bfd2173",
       "asset": "files/archive-members/lcspeds/lcs_126.dff"
     },
     {
@@ -9594,7 +9594,7 @@
     {
       "path": "archive-members/lcspeds/lcs_127.dff",
       "size": 105252,
-      "sha256": "4f607c733ddc09a5c72a47b079b78aee9293fe2da68e8d184acf0b9cd2174387",
+      "sha256": "3ea64710b8282ef0905b3271b7f2f05135305367386f62a2105e4473a179762f",
       "asset": "files/archive-members/lcspeds/lcs_127.dff"
     },
     {

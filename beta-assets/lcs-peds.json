@@ -267,7 +267,7 @@
       "source": "beta/gang09.dff",
       "female": false,
       "source_dff_sha256": "c6ac1c793b6f2ddf655ac0808c55cb68d2107157c53b69a77f4dc3d51e164b78",
-      "dff_sha256": "121bf18ca9a78a0c2e09c1582e7947fd12d2bd8f7f6eabd3ae88953f410f17ba",
+      "dff_sha256": "61548270287e6c69e3fae1653ecd4e51075edfa7be8b6af1860d52eaeecc563a",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -277,7 +277,7 @@
       "source": "beta/m_hole.dff",
       "female": false,
       "source_dff_sha256": "8ca5a59002cf596c733dcc02b6280d9b080d4e879f8c2f57c1bd9ae6a7f5394b",
-      "dff_sha256": "f4cd53917c41c6a5ebe6bc79645c4a2d73d8406d8ebb7987a8acc65addb42a5c",
+      "dff_sha256": "f39770b344f9744277fb7dfb607644764fe8a5c1ad4a961aca5bec82462c99e5",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -287,7 +287,7 @@
       "source": "beta/sal_01.dff",
       "female": false,
       "source_dff_sha256": "8a292b8c5ecffe79f42a9c26029409dd38b6587808bbc0be20a20ced3853af4f",
-      "dff_sha256": "3ff443431fa707f1e4a63f3741fa6647a0a1e68616603390ab3bdad77127239b",
+      "dff_sha256": "04be72088760845203e7642327f103bd901381fea4fc43bda163feb93052da26",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -297,7 +297,7 @@
       "source": "females/b_wom1.dff",
       "female": true,
       "source_dff_sha256": "751637621a0990c8b72f6bac6eb90645c0aba2810c9e4fabe7f67d7a6d279d7c",
-      "dff_sha256": "31e9cbc4d4fd86bbcafcbb8544eb60a6d733c1e51dd19ce12a57ea6b127662be",
+      "dff_sha256": "b76fbaad51fadb9bc9f562e0fa73c27988f5d552ac9165f6b732e454ced22e6d",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -307,7 +307,7 @@
       "source": "females/b_wom2.dff",
       "female": true,
       "source_dff_sha256": "a100c4ec3313fc57a7f3c558741ddaf9b6cddc3125485c5ec331a6f0469c4c31",
-      "dff_sha256": "bf5f0ff461f27a819263db9d052601b3864680d7b64c8ccf0ec44934fdcd0207",
+      "dff_sha256": "4024146424a5d7ac5166102ec5dfd0df69cf562aa1867605fe32acdc96e3a33a",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -317,7 +317,7 @@
       "source": "females/b_wom3.dff",
       "female": true,
       "source_dff_sha256": "47e1b9c88c6a4a7dc44750403fc549d02166de1a37a07cc871df5d7ba443ae57",
-      "dff_sha256": "3f4c635fe7c45f26bc6b14d9e3a446f2db434933e8e77094a29d6a43117a529a",
+      "dff_sha256": "c5342c575f5f855054b1fc9ff8b1a7a32ba64657dac7658441c270f615a34aac",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -327,7 +327,7 @@
       "source": "females/cas_wom.dff",
       "female": true,
       "source_dff_sha256": "3ca7370930795f91f022a7ef6b96a169d328a7f4cbf611e5b8d81c9780492eee",
-      "dff_sha256": "2ae37de70549eb0406bdad031fed0aa8d51a37d24b018ce2f7063db1ae164a75",
+      "dff_sha256": "a0844a97b8be53199362a1c167b9b9824d19ab22ecd7c482eea24cf6efe977ec",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -337,7 +337,7 @@
       "source": "females/ct_wom1.dff",
       "female": true,
       "source_dff_sha256": "c3d2dca0822aa6a040b2f58dc5109dc6b4ccb7e4bd8bd954c127d635518151da",
-      "dff_sha256": "4ebdf69ba8ffd6dce427decf3ceeeb832a9c37524e12e431ee260418f17716de",
+      "dff_sha256": "d47ba52675fea2e5b00cfa770a424ab48f1191320a4530e047615c560733d9b9",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -347,7 +347,7 @@
       "source": "females/ct_wom2.dff",
       "female": true,
       "source_dff_sha256": "575f53c7fa473c53f7966c021db2cd6c36f70d5ebd4f008922a3ffda2a6c5efd",
-      "dff_sha256": "9fb00f1f8418228d28c0bb696dc48b55ed8dd295c7115730a29810080cfb90b1",
+      "dff_sha256": "127d03427ce2cc9f174182d5f162ef865bd9f0564f0f4b3da71dedebd836a587",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -357,7 +357,7 @@
       "source": "females/fan_wom.dff",
       "female": true,
       "source_dff_sha256": "267009221397c12b5b613448f977e7cc97f603b76dfe406f4b714cb75bd5bac2",
-      "dff_sha256": "40f3c97f2acd656a2c73a3d73c33f29a10c7a1cbee31836bcf482546e2c6f8db",
+      "dff_sha256": "6942794b8d15ede06557cef323b579d43f76506543f480cd42355ae7d8eb5e63",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -367,7 +367,7 @@
       "source": "females/fatfemale01.dff",
       "female": true,
       "source_dff_sha256": "3f994674abd85bdf02b823629982a72dd259978f09248fb67f1132f59ebd7cbc",
-      "dff_sha256": "d8ce1e012b7ea7d09cc0f8c64689d5e4b2007083f373dd5b9e8de89f9c52ae05",
+      "dff_sha256": "f50434161aa297af1a96f563d93a33c9fdd2cd6ea2113a955a8b9dcc7628d18e",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -377,7 +377,7 @@
       "source": "females/fatfemale02.dff",
       "female": true,
       "source_dff_sha256": "4901fc317ab43a1dd5a1c964403e0d5cfd3d782a68a76ea183bee84c1f41f0b1",
-      "dff_sha256": "de6702d982693a9be778214beaf1ef92374d4751427ed5888a550e69485256f2",
+      "dff_sha256": "5123228f44a88fe2c8b8315e58bb3f6aacaac53313811350b59940a452a4f69b",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -387,7 +387,7 @@
       "source": "females/female01.dff",
       "female": true,
       "source_dff_sha256": "e1415ec2311449e2750fb4da818e42beff0b5a088e09c2cc46afc5909552e559",
-      "dff_sha256": "30ce44c8b5891293f4df60dbe7a7f69c158cdcce30648d4bd8a7edaf867be240",
+      "dff_sha256": "169321535a7ba462736c80ddc62e6b1fbcc38fde9423390b5d68f523d76b1b6d",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -397,7 +397,7 @@
       "source": "females/female02.dff",
       "female": true,
       "source_dff_sha256": "14cb0a553e2638225aec366c8345bf84c0981322ee3fa8bf9cd937da8a0cf34f",
-      "dff_sha256": "70addbb2627720dd61d49da2a606549272827fa5f044d80fe348a11260b6bc25",
+      "dff_sha256": "e914953fa7ee02cef1d9af9fd31ab7b17d3f214c13edf925458d515f778d8406",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -407,7 +407,7 @@
       "source": "females/female03.dff",
       "female": true,
       "source_dff_sha256": "36f97e103a4fcfd50df548fea61702b2b1ba004c7821d8ff2baa80e649fe32c8",
-      "dff_sha256": "8acb266db162f124a69fb3ce8a098f86dae9e4d161ad5c4b7eda52ec6cc53c1e",
+      "dff_sha256": "f80cba44398aabc5b9e22c2d73131812e498c6709f45afe95514b7bba0d7da72",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -417,7 +417,7 @@
       "source": "females/hos_wom.dff",
       "female": true,
       "source_dff_sha256": "2d86773c4538921f2600c82354fcd6f226c969dd000c5812b793ab2c7e2696df",
-      "dff_sha256": "7704f53650e264a81d6a3fe128cdcf8ed3162fbed257e59550ebd149641d1955",
+      "dff_sha256": "35566e1a0b7b8c6be69c0fbd8e596f184c6e6582989d210125a966eb0e20f779",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -427,7 +427,7 @@
       "source": "females/li_wom1.dff",
       "female": true,
       "source_dff_sha256": "78d6b5567b935ecafaacb9c2bc81abb12b7f3669fbde93fd54828b461e4cba35",
-      "dff_sha256": "42cfc2bf19db5b1d2e10a0e76072701f341c259ae068026c9874316c37b46ab6",
+      "dff_sha256": "e90a105558b0d1a7fb304809f6292a782d69bd980c8bdebc8b99e2c959558f01",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -437,7 +437,7 @@
       "source": "females/li_wom2.dff",
       "female": true,
       "source_dff_sha256": "1936d0c40cd706eba0c06d724fcb0629456f1d0632c41b8aaa4c5435dc51a586",
-      "dff_sha256": "e0f011305ff17cc6455f13a4ca77dd39ee018d85102a7a07b5e64a7401191fbb",
+      "dff_sha256": "62a0af026173ae28bd91eae109af64e166ee89b6bb0a294c0d1ecf11636e3649",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -447,7 +447,7 @@
       "source": "females/mod_wom.dff",
       "female": true,
       "source_dff_sha256": "b266d0673bbc18a23ff7031e2bc010b150b5a06436093c3bae345fdeddaaf42d",
-      "dff_sha256": "168db87bb658e10fcf96f6d6b78e6a7c2bbf7167bfe5ba7bb88da1e35a107227",
+      "dff_sha256": "6e8f0ad7d14bd07334dfacc7373c21cc8c0a0fb3bca4f36e51335b88bff2eebc",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -457,7 +457,7 @@
       "source": "females/p_wom1.dff",
       "female": true,
       "source_dff_sha256": "5804cda370978a2942824e2d645ac09422209a30a97092d0862a70650b4c8299",
-      "dff_sha256": "091486dc2cca8dc5019c1f12202a94ab2426683b7aaa3f690ace8b1ae9ff6f2c",
+      "dff_sha256": "13f3c4eb14194cb80954fa57f5d0fc1764fef7c34d1414adac0e680cb5245d1c",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -467,7 +467,7 @@
       "source": "females/p_wom2.dff",
       "female": true,
       "source_dff_sha256": "efd31cfa2a4023139bc9dd0cec059ab09cc91d67b1eb3ed9a8bbd8d7e35ce21d",
-      "dff_sha256": "b2730e4f61a1e23ddbd0e7d2372519fb2eb8b2b7d4ca016909463bea35c04b4f",
+      "dff_sha256": "bec3d595d4ee8d714dafe9db1d98577485bbe60d05f07149721d10461de67d53",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -477,7 +477,7 @@
       "source": "females/prostitute.dff",
       "female": true,
       "source_dff_sha256": "1abd6a6f6d191afc6ca9d0bfe61b8022c496bb18fc2d89d0cd092d37d13acfe4",
-      "dff_sha256": "a913d992e0482c973155ebc893f5c6b0ce71fa9778411f54743e3ad337eecc9d",
+      "dff_sha256": "fe66ebe6b7ba6257ac85eb3c8471988f3d564c4f209364328f793ed5f837340a",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -487,7 +487,7 @@
       "source": "females/prostitute2.dff",
       "female": true,
       "source_dff_sha256": "a3c8dfccc31bdeb2530088092dcfd655b502902605d81b9bbbe0f96d4975de74",
-      "dff_sha256": "ccb1edaf7eb2fdc543f72318b67381fabbbc429965398d07ce693fedcf9093a7",
+      "dff_sha256": "7db3099d9e96cb98ef77741bc5ab5575f5d5955895d90d6f49400c2c647f8201",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -497,7 +497,7 @@
       "source": "females/scum_wom.dff",
       "female": true,
       "source_dff_sha256": "3f9eb023b31379e7e03233836d764aed15ee0427232a5362b3cee1a5e84ea620",
-      "dff_sha256": "befa049c0b4178efae444d3bb9b2b77ab70b4073738275da51f6858833075272",
+      "dff_sha256": "5aa6f4f2f25eb4d9f10123855508ab028629ab1eb49e4c82ec362569f24ac85a",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -507,7 +507,7 @@
       "source": "females/shopper1.dff",
       "female": true,
       "source_dff_sha256": "dbfb702de8ef892e6ee9747a53ff85618f7a1f1d30df062c9e1e03e4cd810ef7",
-      "dff_sha256": "c5c97947819f55a98071dfd96315e9e78c4b356423ca952a16111fc171a3d5d5",
+      "dff_sha256": "75fe50e9626466c45b0ec786990762b68b38be2fa2ffffe2cc3a0262db7f6a37",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -517,7 +517,7 @@
       "source": "females/shopper2.dff",
       "female": true,
       "source_dff_sha256": "3bbc6c2ed1777294c680c40507f52650b2e9ba329e66a17719cb330b4c5dea04",
-      "dff_sha256": "d81f698e484198531b0517ba382ca183e4ef48582487623b57d7d350271ff3f7",
+      "dff_sha256": "d2bf1bee7f667357b3c69da1176e8b8629ecede77d36bb662bcf5e98f30c3d23",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -527,7 +527,7 @@
       "source": "females/shopper3.dff",
       "female": true,
       "source_dff_sha256": "55d975bea3f2e58e878eb766114de8c31b5896dd6c9558c1a950ae78e3cb9450",
-      "dff_sha256": "f121796a29e0160a52e6c0e27f39fcba89e662832889358047a79e8d3598d7c0",
+      "dff_sha256": "04d6af0cf4d3649b6a43d2838ccc02b7122bd7eab44f35b3f8a399f6dbc75d3a",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -537,7 +537,7 @@
       "source": "females/st_wom.dff",
       "female": true,
       "source_dff_sha256": "7cab7d64de215ace010f7dfbbd49f8239a48543abcf07ce4efd5410e1ba141b2",
-      "dff_sha256": "db810f1dcef3776a18196759e328227f50a5273a06607386fc9b4b2840b31ad3",
+      "dff_sha256": "1eee3219e6e87cd96c82fd955b41c2646f983285ba1550555420d220f74e9a85",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -547,7 +547,7 @@
       "source": "females/stud_wom.dff",
       "female": true,
       "source_dff_sha256": "51a86dad9f243122aa4b31b12f60e06b9cf3d458a0dee5b8cbaa163e81ef2d09",
-      "dff_sha256": "f1ec90068e14b4a1a8e11663bd60a5e69438f39348b69eb9a99b6afc0f98b19a",
+      "dff_sha256": "e1c00485e22929e09adc2b97a4c17270ef5d51b52acb1edd2cba1aed46c39072",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -557,7 +557,7 @@
       "source": "gangs/gang01.dff",
       "female": false,
       "source_dff_sha256": "a912d144ca14cbb287e2558bd71ac40f60e0c6d7cda76dbed3143471dcdfd094",
-      "dff_sha256": "7fb89d493131bb50581aaeb65ed6226ab65a5fcf1bb72d2165f4a531cd4819ad",
+      "dff_sha256": "7aa37e2fc30b03b9e7ab46166677804bdd747dcaee65cd2133af16e3c11a95d1",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -567,7 +567,7 @@
       "source": "gangs/gang02.dff",
       "female": false,
       "source_dff_sha256": "8a9bb89d0052bcf95bc0ea66a60b012c2b69459626f6a3d327f6794b36e61483",
-      "dff_sha256": "2cae604ba57bb787a6f5e4009a8ce94ef05ac06910c1e5f7f7d39c653dbcd262",
+      "dff_sha256": "1a97de17d3976eee58300a7a95cc9d38d119a4c376c8a8d04e8cc04eea1a71eb",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -577,7 +577,7 @@
       "source": "gangs/gang03.dff",
       "female": false,
       "source_dff_sha256": "5b9c670b2912186dc10a3941b735758d1775eb158ef62528e351d82ad4d60d8f",
-      "dff_sha256": "3a032073d2d7c7952ffc9821694d719422fd84dcef26f023efabcd95e32f5d66",
+      "dff_sha256": "72156a75e09337c4979984d7a0ec99dc52f1f37a36b4f863324457749000565e",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -587,7 +587,7 @@
       "source": "gangs/gang04.dff",
       "female": false,
       "source_dff_sha256": "b3655f8e61d25f572d0b621b0395b88a0dbd55d944c170a88dfc1438fa0960ec",
-      "dff_sha256": "3448747c0acbb303518fef0179aa4a437915fe1522d2cd2f09a57f9ff34397dd",
+      "dff_sha256": "ad80048d5de01fec10e648149bc2e2ae1de7a88bc81b2dfe443a7c83f9b45f28",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -597,7 +597,7 @@
       "source": "gangs/gang05.dff",
       "female": false,
       "source_dff_sha256": "546ad127c9067962b000c8ed11efa7db1b2deb87cfc8e3a4818550dfd4dffce2",
-      "dff_sha256": "20353caacda44abd665bd2a056d9a6828d0d45b32dd620e5b9bd4549572b67d4",
+      "dff_sha256": "d65002344b5014450b44938895f077fa7bcb227bbc95c010e6fc63737fc1d394",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -607,7 +607,7 @@
       "source": "gangs/gang06.dff",
       "female": false,
       "source_dff_sha256": "3e473b90fa13d5414c77184ffc2d7378977f0870bf426cceca276a72e95e8312",
-      "dff_sha256": "efed6fe473354610446b98d0d0b73abadab83c27bdb83539587328abaaea033c",
+      "dff_sha256": "f939dd27d2d65263f64357bd716a2940118f58d8ba0e00f54db65cc478e9cd4c",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -617,7 +617,7 @@
       "source": "gangs/gang07.dff",
       "female": false,
       "source_dff_sha256": "078a967daf25b44326cb9fbed7e170655d6fd60b81e7fc9d5cbc2882992d47a8",
-      "dff_sha256": "cc720af7b8ac49cd17a32248a401cc7f89343ed46be524b3c4173eabc7e4afe8",
+      "dff_sha256": "86b7c53d9b4a201d28fd02bbf0bf7fa76dd96e0f2a5ca60fb5e181ab970f102d",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -627,7 +627,7 @@
       "source": "gangs/gang08.dff",
       "female": false,
       "source_dff_sha256": "7d37f369d88bca9ce88edee09cd25cc11834d35d2fa3201cb618fad914d48880",
-      "dff_sha256": "9551f389f8c41c91add5939209ce0e35c84d4c4663dc59b190b19dbdce35a929",
+      "dff_sha256": "f4d4fdee3fafb2b34c6896297f8a0dfdc56f06be3b97cf00ac3cfe5bacd523e2",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -637,7 +637,7 @@
       "source": "gangs/gang09.dff",
       "female": false,
       "source_dff_sha256": "ab50c8d17b2711264e12c1acf9de309a87450b3d9b8717018cf70bf0a45dfb2c",
-      "dff_sha256": "33bef07971fef8e5d571744d2dd770b936698c1de111019fe2804a78d2a78425",
+      "dff_sha256": "738aef5d7bde112736fa856b71e14b362385c890e5d060417e5a0857c4ef3f3a",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -647,7 +647,7 @@
       "source": "gangs/gang10.dff",
       "female": false,
       "source_dff_sha256": "427762738a0d5b834ec1eabd78e183d55a2653969d22c58e11181213deb2375f",
-      "dff_sha256": "24b8b002f3e6159e07f0c6ebbee862f104ca9ca1ff1913764301e3fbb5d11312",
+      "dff_sha256": "468bac590df285eb945f715b6e9a79dab9faab93bac3c3bc7bbf94cf43d453a1",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -657,7 +657,7 @@
       "source": "gangs/gang11.dff",
       "female": false,
       "source_dff_sha256": "254f43c607de97841efe56c57ace7c77c7fd09ee52b1014fb4ea361da3c89b0a",
-      "dff_sha256": "0a919414d2c997d509d083d6cf0d2c06946c1697a90ae6c71dcefc1ea0b526d1",
+      "dff_sha256": "1ec1b6d40d99a114dc41604261c8369e20013bb0f84a7f74b680e92536c30039",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -667,7 +667,7 @@
       "source": "gangs/gang12.dff",
       "female": false,
       "source_dff_sha256": "82e3c2073edf784684ab1343cc73e7fccd0a178d5a8b3344064a05145cb78a91",
-      "dff_sha256": "0fad2b9615017f270e103cecefd51e78ae46fe61b152d5c1d7604adb3212cee2",
+      "dff_sha256": "dc0f8051271dacfd01da40432aa6c9398bbdbd5bf82eec2d9d36f92855d8198b",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -677,7 +677,7 @@
       "source": "gangs/gang13.dff",
       "female": false,
       "source_dff_sha256": "c811dad31f97dd37367ecc285d044cf61fa74ca8496b8b48f0c63b3a46c31ceb",
-      "dff_sha256": "2d6a3bb7945ec1e5d59ad7634a51e0fa108afe26fe377a81436a65c637432e93",
+      "dff_sha256": "2f8389ce019e73163cc629b0e85b0ea8b9b9ee861590a036b96e181dfc6ea2aa",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -687,7 +687,7 @@
       "source": "gangs/gang14.dff",
       "female": false,
       "source_dff_sha256": "93dd8a94b7af51e656b17cdc5a7e5985785bd63a8f5a62c3736cb0193344f8b8",
-      "dff_sha256": "c81cb2de3a998058dde131a609a7e042fa828af7f3300020a5f8816046648076",
+      "dff_sha256": "616e8667a2718710b9932e100f1b76c2a8b549438c26675bbe284ddce563ed0b",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -697,7 +697,7 @@
       "source": "gangs/gang15.dff",
       "female": false,
       "source_dff_sha256": "39d4640b87763ef601ac2518c4bee85bffc500f2217c63fa4b77472ac31187e7",
-      "dff_sha256": "b483da43ac894e6988fa8544ce5b7765b16d14ca024e770c5f6d4320a430ad80",
+      "dff_sha256": "0f3daa1755525b62c11165a85e8e8bcf5f713371eb814ddac940fbe012fb08d8",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -707,7 +707,7 @@
       "source": "gangs/gang16.dff",
       "female": false,
       "source_dff_sha256": "418a9bb90c6d347b87cb724942862803bc5585a69580f1d7fe79b3a46b4e3129",
-      "dff_sha256": "436e6cd1f053d9260afa23996dcd09901a46560d08bf595940be64d7e5750d1c",
+      "dff_sha256": "9567b9250c3a514398b2f2a0b64e4951d6f16ca53903b9d9e78e4d209942b870",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -717,7 +717,7 @@
       "source": "gangs/gang17.dff",
       "female": false,
       "source_dff_sha256": "cffae28793cd3eae6126d44e4514c02a430a58d63ff98e9c0903a08d1a6b0471",
-      "dff_sha256": "f719878db230e4e1765534eae2cbc0a6e80a6ec3d336fa386ee07cb3a53273c3",
+      "dff_sha256": "cb17e0413a7b76e460b66b59b8d40f4f57ce301777cd5a5ec609ea858ef7e34f",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -727,7 +727,7 @@
       "source": "gangs/gang18.dff",
       "female": false,
       "source_dff_sha256": "30cd1acaf9e12c24fbb13130c8bafc54b763e6ca5b872d46308f34475063cb9d",
-      "dff_sha256": "2088beb398e398225a7a89238e304944272a91a4fac15b68c5593d62f0ffe830",
+      "dff_sha256": "8b88200dcf03cb212a4e5875c77c884d52089e19cc94cc2a3f6c24cce5cf1639",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -737,7 +737,7 @@
       "source": "gangs_lcs/biker1.dff",
       "female": false,
       "source_dff_sha256": "8bd3363273fb462d3c73b906df3be6107abacc7a6e40d5010d716c36c8c10d06",
-      "dff_sha256": "1f255178139d6fc47ccf231aefd4abd7e2edd3828283eeb114dc3c0636829690",
+      "dff_sha256": "65804e189c5a9ad3dabfd6ec6cf3ee586099a20d48cd4b9ff94cb2783601aa5e",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -747,7 +747,7 @@
       "source": "gangs_lcs/biker2.dff",
       "female": false,
       "source_dff_sha256": "9ac57bc4a93e788cbbfb8b0014553aafdde5d97abcc746b8162aca38d272c11e",
-      "dff_sha256": "142e8a4fd5f61288c8ffc49744149fda6914a1e7b007564195a20008919e9938",
+      "dff_sha256": "05585e1835ea09d7f9a4bafa328f0bc3b2051e9efdb34726ec37862f18f468a3",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -757,7 +757,7 @@
       "source": "gangs_lcs/grdang1.dff",
       "female": false,
       "source_dff_sha256": "2cd5373b0a7cb13ab720dbdbedb8223367faefd96eeeb73a6bc85b33ae6092b6",
-      "dff_sha256": "2bc018f1ef11a1cf48d07ae81d0df833865e634733c0c8cdcf8c56f3b30e439d",
+      "dff_sha256": "9a1f42ad02264edb6e48168b5cb7a0ef07abea05ce95df1f6b05ba30811ecb7f",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -767,7 +767,7 @@
       "source": "gangs_lcs/grdang2.dff",
       "female": false,
       "source_dff_sha256": "b4e4e3d789f85090756ca9ac84f2ae7b178a13e30fc6e8e45722fe495007e4b1",
-      "dff_sha256": "668cf7fe97370456d72c20c0b130e8fd6b5a6e03b4961e00c614585c9026053f",
+      "dff_sha256": "bdd1b1e07f428b2dbd6c2be9a8b834537e6f4bc41a79e5f318fa050cc266d956",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -777,7 +777,7 @@
       "source": "gangs_lcs/thug_01.dff",
       "female": false,
       "source_dff_sha256": "bac6e702c14a642b5a2cbb1c10752e87f682eff3f87fe258410e0728efe7f2e7",
-      "dff_sha256": "677cd956996d78c30e4c9c8a0ff5390cb265f972c4463acb40cbd60210407383",
+      "dff_sha256": "467895284c64ad53c197b2cdfb78a9f56e00f5b7ccdb003c00419265852ac89e",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -787,7 +787,7 @@
       "source": "gangs_lcs/thug_02.dff",
       "female": false,
       "source_dff_sha256": "55ed3ab67f00624fd3db60c50a92cf51a9632ba6af5953a7a67246276300b9cf",
-      "dff_sha256": "018d7c2c012c52768fa5ab2ec001a16b4905d1fba79e971f7aa2510a1ecbc17b",
+      "dff_sha256": "4cb89afb3d3e1b61f874fd12f6cb956720a1d1d4a437382a709d4cc81c5f8d98",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -797,7 +797,7 @@
       "source": "laws_emergency/army.dff",
       "female": false,
       "source_dff_sha256": "43d7b5c4f62f7cd5311a51d3de9ebf0174d13f4347ed0cdccedf5bb405ba4f7a",
-      "dff_sha256": "974aa502508ee232258352eaccbd08a1627a69e169f7a6b695f28f7a5704c3a4",
+      "dff_sha256": "e357cd42904d9b1d02ca8743cc0fa99eb999bc2a21c2b77868128527853c476b",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -807,7 +807,7 @@
       "source": "laws_emergency/cop.dff",
       "female": false,
       "source_dff_sha256": "75c5ae127d0e100d600842cd17cc88381be2ccdeb01b4b07a49705f7662b5a6a",
-      "dff_sha256": "10b52b00d94d1417f55f3bbc9b8f5224477c357bd880ca0750b3f59459302bba",
+      "dff_sha256": "608395d195f2ac1b59941d0b3aa075e1e5a913fec1688317143b7934a7751401",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -817,7 +817,7 @@
       "source": "laws_emergency/fbi.dff",
       "female": false,
       "source_dff_sha256": "0b142dfcadeeab90513a8d82a38e9095ff9f4c239f8a7d18c28df2f0cb71042e",
-      "dff_sha256": "c54b0e3c07cdca5ed97289c966b756b226d967dc3aacfee923dfe355e7246d2c",
+      "dff_sha256": "f36bd5f49ffa425bc6a344be1ef9d9fd459fcda41d9f7dd81adfbb7fc35e5dbf",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -827,7 +827,7 @@
       "source": "laws_emergency/fireman.dff",
       "female": false,
       "source_dff_sha256": "1986877afe0981accfaa0b82f7edcee8919894c85e1d8253bb07967c8dd5bc9a",
-      "dff_sha256": "80c992aff61076723c8f437eff4eeeaedaacb049dd6dbeb8079a662774a0da3e",
+      "dff_sha256": "e6e6e457bf71fe575f3dc0bbf68e1201af28da1277e1c722f9e380ad6c4e81b3",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -837,7 +837,7 @@
       "source": "laws_emergency/medic.dff",
       "female": false,
       "source_dff_sha256": "efc72f500eef453d7ae4d5f21178b9548ffaa80354773973f19d9e7065efd3e7",
-      "dff_sha256": "f0438a50e05dc53d1c825f153f295152ae8da061a2abcb6778d1bf5d793fe367",
+      "dff_sha256": "21722ae33e0264fd31431555ecf9690ac1854b70dab982b040f2cb8bc988e832",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -847,7 +847,7 @@
       "source": "laws_emergency/swat.dff",
       "female": false,
       "source_dff_sha256": "54d3bd11b81840c04e15501b4a075b4365fc5427b888d1b2159b394881059b76",
-      "dff_sha256": "898e5a5b0bb5520915b8a7e26ee16f855f039adba709c1999888ec0a2f0c4166",
+      "dff_sha256": "93c99b84c3dc7ba828dfede8321c78972b81e7b1f219e96b7145b5e886638082",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -857,7 +857,7 @@
       "source": "males/b_man1.dff",
       "female": false,
       "source_dff_sha256": "edc955483dfe6b2973a7dd5e37cb37f7e28962fdec814f035047ffbb4f61c36c",
-      "dff_sha256": "0fb70a85abafc5b2b85d7c6f538b3c3cf4dcd1672ca999c9c6dc73d3a8975ec0",
+      "dff_sha256": "51223198e8d85984ebe183692c1cfc1475372e1d3926cd8a9918902bba79391c",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -867,7 +867,7 @@
       "source": "males/b_man2.dff",
       "female": false,
       "source_dff_sha256": "0c5c65d5d8dd3680bd557c4ef923ada2081275f2648ca2cd2eeb1742a8994b06",
-      "dff_sha256": "27eec1d23be1d9af2c372a3b1b254d5fcfd944fdbef56825c2315afb348e9d06",
+      "dff_sha256": "e17be845228b70b6c890537d3825e249197d9e7d929b434ad3a719439a383bc8",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -877,7 +877,7 @@
       "source": "males/b_man3.dff",
       "female": false,
       "source_dff_sha256": "ba7d423e1f7a29e3f67bc08d2d4ea7884ea584ce6225592069f0250bf4d243d9",
-      "dff_sha256": "edc0d7ef38f2459ae2f1ceb8f60c0d602de2b04a0a2adaf67a51468d295b40dd",
+      "dff_sha256": "cd94b2ca1241a2dd42ae7422923158ece7e2efe3d058d5106d20fc832560d74b",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -887,7 +887,7 @@
       "source": "males/cas_man.dff",
       "female": false,
       "source_dff_sha256": "793d49afb48f682af83153c02949b0e5179b285cbd06cccc6422fdf124bac9d4",
-      "dff_sha256": "3f2f29c55b060caaddcde884656014ea2d4ca16f311c11cf5e7508621085dac9",
+      "dff_sha256": "bb605c38f6fb39c32faa6a080b62a706ca4d544cb82037fa1fb734119b00c98a",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -897,7 +897,7 @@
       "source": "males/const1.dff",
       "female": false,
       "source_dff_sha256": "545b99359a1077c43d52a72fd1ad6f5fdc050b9fdcad47ba654104a770eb95af",
-      "dff_sha256": "c9a2dc57c4b72eea7c15317c9f24e8651a4685911e92bce634ec907f8dfed545",
+      "dff_sha256": "f5a5bf6435f6134189dad08275b355b3919434bac2c9d38ffd0c05d5a0a81c9c",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -907,7 +907,7 @@
       "source": "males/const2.dff",
       "female": false,
       "source_dff_sha256": "4c00e3703ab1e1ae5df44bc05712a0cad8934b7bbfd576ca7a96e75aa52a2317",
-      "dff_sha256": "7be730be2a62d4a22ca013d692a84f77f35f2dd161589cb687d26ac008762197",
+      "dff_sha256": "27ee6411166a138d839551844f537c31b4a8bc4a58c17634ee13495c121fb35b",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -917,7 +917,7 @@
       "source": "males/criminal01.dff",
       "female": false,
       "source_dff_sha256": "c099f90a232f5a836052e82c92a4d34fe39758642a019a700b16f1954c9fa51c",
-      "dff_sha256": "552ec1d86d9bea428f4c7bb38b40d73f08a796af844a4fd9e834af41114a539b",
+      "dff_sha256": "1edab456528a838e80afd2583095ca2ce37528b13823ae75090420e05cba6e26",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -927,7 +927,7 @@
       "source": "males/criminal02.dff",
       "female": false,
       "source_dff_sha256": "0403180c81b4cc51d25c3d5b19563e3aee45515228b057a0ce48b010d91968a4",
-      "dff_sha256": "18ef2010080cdb1bbe562e33e32c74abe8ed890d0374052bf9b86bb050d42c57",
+      "dff_sha256": "ed2da05f9ca30fdfec090efde174ef3951863ee35d100d106ee488784226b8ea",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -937,7 +937,7 @@
       "source": "males/ct_man1.dff",
       "female": false,
       "source_dff_sha256": "219a7a0a895f0b624c5fe20154778ff5d343bd0f347d58fd0006ed848a1f5fb4",
-      "dff_sha256": "022d5623bf9d93a65b649b93c46b2ce04fdc9ecb4018872d7424e10f41395d84",
+      "dff_sha256": "7db3419d47dbef36c4bb81bc269f505b467b0c9b9c8efe8e11a8812398f8bf74",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -947,7 +947,7 @@
       "source": "males/ct_man2.dff",
       "female": false,
       "source_dff_sha256": "c26cc0a32a3b2b4bb4729d2953ec2b8417ab975805561aec06d7c79f0286a567",
-      "dff_sha256": "40109898f7bbb8ce2e0b49c9551e787e2b7eace3028c17fe1173d98902f80d2a",
+      "dff_sha256": "8aeb92aa87e35909a75d2b5d35acf7a18a4cac1d751f84d04f74f57670f99de2",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -957,7 +957,7 @@
       "source": "males/docker1.dff",
       "female": false,
       "source_dff_sha256": "b3ad88515d2fa0d0d7f03eaa8a86fb9aafd0ca652319da6e05a3d9e2ff8579e9",
-      "dff_sha256": "3ec7819d1943bca47572a5603192cfbfb1847e6e52c20c74548b87533d3b6e1d",
+      "dff_sha256": "2f29cce6a3069029e6368d8e04b7da0d7e08dfb995ef1fbbd4feacc63af11f9d",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -967,7 +967,7 @@
       "source": "males/docker2.dff",
       "female": false,
       "source_dff_sha256": "7818bd91c807d4d4d79caf9d211eb789e8b4863fd60835580f66ae014d535c35",
-      "dff_sha256": "a7ef85942c140d8691b80d5f0e6da391e61aae151d8b07102dc40fba5dec5519",
+      "dff_sha256": "b23f7eef3fad7c6e8c432b37761475e7571b665776f4ddef8d5f20e105d5fcf2",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -977,7 +977,7 @@
       "source": "males/fan_man1.dff",
       "female": false,
       "source_dff_sha256": "10a591f34a38774fab3344d7165d4f54f60532b8cec1c96724b657f67daf7238",
-      "dff_sha256": "22fb0fd37502ec26db40dbfbedb318e4a2414db36230732a9789e408abf44373",
+      "dff_sha256": "42809f2a2c07c02c4c2b90d120eac971fce6cce38a7ef9345d2954e85317739a",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -987,7 +987,7 @@
       "source": "males/fan_man2.dff",
       "female": false,
       "source_dff_sha256": "7f044238a99cab1d857cc19559be8eb585001c2ff4a01642e8df87000966412d",
-      "dff_sha256": "1bd9f2c7076bf95d410da78633b5254cce077f438cbb1403ff98ce616ecf6a10",
+      "dff_sha256": "e1fa3e7674992f3254164fc6a49c757143c78150e2f52696f49baad518965baa",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -997,7 +997,7 @@
       "source": "males/fatmale01.dff",
       "female": false,
       "source_dff_sha256": "00b0e5934be37e55b3025ee7e1c1b86a31739331b0ca11c3300eaea65a1ec931",
-      "dff_sha256": "0e60ccab509371faf94c1847e0859d9bea4bc1748552c5c5c59f04b23b1866ee",
+      "dff_sha256": "c372e5ea5bbbd20738efd371bff6ceb10c55da4288da687823d4e3b4cf55bb41",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1007,7 +1007,7 @@
       "source": "males/fatmale02.dff",
       "female": false,
       "source_dff_sha256": "cbb4d7822aec9029262bfc21354798efa0d08b853db87e157c7b42f1e2f41b03",
-      "dff_sha256": "bbcfbcef529176efaa48638196e978512a2d0abda05d61dbfc49e8c458dcbd88",
+      "dff_sha256": "e0ba75d288402aac89c3f9f1647a2323dad12fcb7036c555fc61510aecf397a2",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1017,7 +1017,7 @@
       "source": "males/hos_man.dff",
       "female": false,
       "source_dff_sha256": "0fb831394a4cac1d3677927fb5e56250cb798708a87bf844535f73828ba72906",
-      "dff_sha256": "2657261d2229423e70f177ebfda11ba6388a4234bbb965dfdac7cf880e281c1a",
+      "dff_sha256": "64642d63d3bf6406baa962aa37a2f1deb469cacfa989a550dd84e2444c10b4c6",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1027,7 +1027,7 @@
       "source": "males/li_man1.dff",
       "female": false,
       "source_dff_sha256": "7c49d9619823a29908e80ce2656a7ae9731419b75545803137085217bf74bd89",
-      "dff_sha256": "b00a26a176ee3413d1ceace2422891ebc0cbcf7a96da987ca04fe773477d4ca3",
+      "dff_sha256": "d207d678b3764c547210564e0a84918f96366fcfdc799396c8b42b99386518fb",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1037,7 +1037,7 @@
       "source": "males/li_man2.dff",
       "female": false,
       "source_dff_sha256": "cda55917baf78ff01a83e47f5d6aebdbbd5c1142f054d537f951d4d97a508c38",
-      "dff_sha256": "a45cd3e429f2b7cf7a574645b5eec288ee076d21fa61d4f4194e69c83e490e5b",
+      "dff_sha256": "b4a2335dda882f9074bdc427bd2e3b0842e95de1c57382c2bb2a182fb42cc156",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1047,7 +1047,7 @@
       "source": "males/male01.dff",
       "female": false,
       "source_dff_sha256": "74b7d796c70f80bb89a750026827a5baa24ca0b3e0854b222a7c0ad938e116d2",
-      "dff_sha256": "74a6c344964c239c2c84067c6b9c9c6c04e199cb81a95e72275ec5e20909a662",
+      "dff_sha256": "c5f6d83de7e08cd1cbb1f873c98cb2fe426cca9841f124fb70a7e3225b0f231c",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1057,7 +1057,7 @@
       "source": "males/male02.dff",
       "female": false,
       "source_dff_sha256": "bb658b62fe3073ed3c3c4ade7c59359e7198a12c7d6833c2adc0cc594db3baad",
-      "dff_sha256": "c860438db0a7888499fad115f5f075e65bb5aea82147ba4b251220ff650a55cb",
+      "dff_sha256": "cb56eac2c5b239d3e7fd775cb559ca2f74406d740cef7e74db03e57869850715",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1067,7 +1067,7 @@
       "source": "males/male03.dff",
       "female": false,
       "source_dff_sha256": "adb138859bfbcb36f0ee648f1b1c3063c0c30c768eadefb2d09163cb48194f9c",
-      "dff_sha256": "af69d0ebb3e408fb74b78b51849b2bbc4183c9770626495a870acb89b6b11fc0",
+      "dff_sha256": "941bcd78c9b7b1df2ab7fcf79b36b4109b584dfdadc564fb7dfc1362fe3f9b11",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1077,7 +1077,7 @@
       "source": "males/mod_man.dff",
       "female": false,
       "source_dff_sha256": "44cd44d46c56279ad14768efa195a01f50e0bf7af6037ec67b2a420b52dcecd8",
-      "dff_sha256": "6088ddba584a6ca40e0e3e927e2ca1ac64ffc69a94b002fe1b79a0a8bee420b9",
+      "dff_sha256": "4605a685c7fbffe8f1267fbee6e752227eb31a1bfd546ed18cb06a5498a89c85",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1087,7 +1087,7 @@
       "source": "males/p_man1.dff",
       "female": false,
       "source_dff_sha256": "c3356689bcb9ba7d7b00e6bd5bd63433149d090709131ec1c0380a2dc1b635f6",
-      "dff_sha256": "985d4e176eefd51b9abe78e4be2d9a3e5796200d63165365ce4dec2bad93eb36",
+      "dff_sha256": "71dcb8b8f7a7c7c176c7fddde7f52929ea72f7b7e650638738c02d82e94dfe75",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1097,7 +1097,7 @@
       "source": "males/p_man2.dff",
       "female": false,
       "source_dff_sha256": "388f07fd046bb2ce2948d3a900806f506738e937ac7879b487d98204cf686398",
-      "dff_sha256": "1858c3cf1dc50f84a1077605ab3bb56986da3f5123dfcaf8a291f28c524ebbd5",
+      "dff_sha256": "dd99282eb3fc430db5613717507dea89c5651cb1ca8e062abac01abfc92b3c55",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1107,7 +1107,7 @@
       "source": "males/pimp.dff",
       "female": false,
       "source_dff_sha256": "d6088c3f31900c2e96f1eb53fbf68d210b228a44451fa2ab6daa1f2b07702b22",
-      "dff_sha256": "969ef2fb12453f0fa94909e99bb60c6599666f49a40afeb809dc47e1ee15aacd",
+      "dff_sha256": "45cb895bc62616a05dcd8873cef421d92ae83f83f90cfcd31190810937afdf11",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1117,7 +1117,7 @@
       "source": "males/scum_man.dff",
       "female": false,
       "source_dff_sha256": "1230dc846afc61dc651d8b46a1ba21b49085f227ff2836fdeeb94cf0b9c48b03",
-      "dff_sha256": "f90356800083821091958004b99a7a39caee730d0c513d69dea78dacb2ab084c",
+      "dff_sha256": "07e9d32dffda266471901eb7a56117af704821d7720a1d481286c1fb7875fcc8",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1127,7 +1127,7 @@
       "source": "males/st_man.dff",
       "female": false,
       "source_dff_sha256": "71a44cc42fbcd6faf34ef33f732bef454666a383495353765b723c7465964220",
-      "dff_sha256": "00dc7b283ad16401ebd0a288beb2aef4c0255419760558febf8e36b1d3a5f8fd",
+      "dff_sha256": "cb1ec82c4707be246ec9e2ca3675f2867dfecc5a66c08b441e2f64a51b72bc21",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1137,7 +1137,7 @@
       "source": "males/stud_man.dff",
       "female": false,
       "source_dff_sha256": "0dfab611fc134e7e5397b7e89b8be2318aba886878c5c40a13d9e7c75d1be9ed",
-      "dff_sha256": "4a9339ab3eb2bd3a77d77177cd58c73371212a95bd3cc04a53bff5815b8260bd",
+      "dff_sha256": "d07d0d115d59ef47f2973ac0f4619cedb73066aa111328fcf24afba744f571af",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1147,7 +1147,7 @@
       "source": "males/taxi_d.dff",
       "female": false,
       "source_dff_sha256": "492029e707acc304093b94cab1fbc10358dc9be039b469646c767e89d768229e",
-      "dff_sha256": "be5fcf64b231c3d6f9be933295d6f763907431b29c41aec7241b285adef7023d",
+      "dff_sha256": "c4a0141c067d306fd5cfdcaa23b22c7aaca2a2b349441ff23c4c372b033ce34c",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1157,7 +1157,7 @@
       "source": "males/worker1.dff",
       "female": false,
       "source_dff_sha256": "cc3e448c3fde93a944b712bfbb86d5e4c1e26889205f5fdb1bc2c5439b9ea139",
-      "dff_sha256": "b4e8a12b36ef52445d15a5099924d41086a6f62fbf8109bbe323ed6d4ea58844",
+      "dff_sha256": "b57efafbc9fb215025fb4cb3a7113a3dca19bf02a626891fbe7e9c9cf9db5358",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1167,7 +1167,7 @@
       "source": "males/worker2.dff",
       "female": false,
       "source_dff_sha256": "d79be4eb576183991e042573862534c0e9a6b57dbb13590465143c25b1c51497",
-      "dff_sha256": "2890b8f3b01fa7e485703ca39aa42c3d127ba16b53a6f3efc53ddc0bd0d8b570",
+      "dff_sha256": "34226ac396f0c0255f579b2d036f1073c738509b97f0af15d0bcceb5b91e4d33",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1177,7 +1177,7 @@
       "source": "specials/avery.dff",
       "female": false,
       "source_dff_sha256": "cdc9f39fa2148f6a52b2f59766e6ac130bf97ed89cd11b1dd20933d8b8f97e0c",
-      "dff_sha256": "26b4f472b21c5607f082839a820f9732777bf1d5964d4275eb669a92d4bc0b75",
+      "dff_sha256": "81a5656130d2d99aaad0582f5e99d9124029a1fb5768df008acf5222b340acb6",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1187,7 +1187,7 @@
       "source": "specials/baby.dff",
       "female": false,
       "source_dff_sha256": "a20176782fdbaa6f25f907909b112bd89418e19e136c3821902a949f8bb4015c",
-      "dff_sha256": "265f3b10625c0f30f89ee6f11a7dd1422a353a9014e9dda5a8ec46d6c5c630d9",
+      "dff_sha256": "574387e40c880fe166847b33f7e37551bb97794e86df3e760535446c38feb2a8",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1197,7 +1197,7 @@
       "source": "specials/campman.dff",
       "female": false,
       "source_dff_sha256": "b13d82fb511cd899432fa290d09a1e4309c25928b89e59e081ddc983f14967c4",
-      "dff_sha256": "c200bab4f5738c51d9649388ea30e6b9e1043217364f1d32058004581b83d9d2",
+      "dff_sha256": "1156bb9d46a325afe4454f0adc57551012f7abf2bad9c0e4f3cae2812a5626f8",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1207,7 +1207,7 @@
       "source": "specials/campwom.dff",
       "female": true,
       "source_dff_sha256": "e8f7a19f8aafe4971d46ebb10754f2cceeee8f74c95ccdaacbc5f17c90f9d4a0",
-      "dff_sha256": "664300e421eb3ad8a24ccd95b2d054e057f7bbeeade9ea01cf145c8e4cbe9715",
+      "dff_sha256": "5eec715fd594491e8f48d51ed710861fe561f064689aba0287f9f93ead808978",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1217,7 +1217,7 @@
       "source": "specials/casa.dff",
       "female": false,
       "source_dff_sha256": "93c58f9897f997a38ec29a3980835596befc95004eb0cac8ebd7e95ea91349c9",
-      "dff_sha256": "b57057bd290953ef5cfffa6a1a19d02572cd32d9d0ebad9b1a4722a4192b16cd",
+      "dff_sha256": "25c2ac07565965d5d02931ac17d5c597a2752bc708de410dfbcc1f31de02eb21",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1227,7 +1227,7 @@
       "source": "specials/chauff.dff",
       "female": false,
       "source_dff_sha256": "d17ce04a91f05fc7d2914ae4d2b22a76f715cad237ee9744e47c1703ca019e8f",
-      "dff_sha256": "344b2689640d4569e42f113549463783a9b6d92b3a25059900c0ef089a35d18c",
+      "dff_sha256": "711a099b23279a3a7f23e065971e3a38dcc73e38ac43d8fa4ebb3bdfaedce8d1",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1237,7 +1237,7 @@
       "source": "specials/deliass.dff",
       "female": false,
       "source_dff_sha256": "c5fadf99fc7a6dc4331e6fa10f96fe73fba79b036bef7d38529241a017ccb037",
-      "dff_sha256": "60796d1a0cd7b03b96f523777827a4f6c0c616cd99424be1592bfc3550ce5b3b",
+      "dff_sha256": "2cb84a7a45820d900a4c94c090af51cd1a69543d21c7722a827af07af73e18e3",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1247,7 +1247,7 @@
       "source": "specials/donovan.dff",
       "female": false,
       "source_dff_sha256": "2545c4a0f2ef77cc41c5b18fec30a00aa994a825eacdd27453917679f1000c7f",
-      "dff_sha256": "1778a961e3d345857fd21ac7ca16bf724e322aa06abdf2d2b0b7f43b5a64d50b",
+      "dff_sha256": "a226124d06efb6107d52b6ed67a8077d7fdb5966aa4d24674957e409cfa3286f",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1257,7 +1257,7 @@
       "source": "specials/eight.dff",
       "female": false,
       "source_dff_sha256": "5c8f3a1df542cd45c3af3a9a8a517b980cbea4e25cd98cd145e916f135fb108d",
-      "dff_sha256": "0b23e6044b5d3dd99a0f8a7194ca45d47f49a34b34d0e7964c85603d91f08e71",
+      "dff_sha256": "b93a92325d6312f20f087c823995a319d9591309f3fbad65d48c130c6cb0aff6",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1267,7 +1267,7 @@
       "source": "specials/gimp.dff",
       "female": false,
       "source_dff_sha256": "a8ca03e12fb51257ae1b088ba53c2139bd1da9ce9e94184a26662a39168b6de0",
-      "dff_sha256": "1d97aecb649bcc3cab14e998591bed5b866e559f995f72c69b518e7b4d7a1228",
+      "dff_sha256": "8655e7f1c2a59681a31cfabf739f7f79240646a05e025c9af4722f2e0c978284",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1277,7 +1277,7 @@
       "source": "specials/grease.dff",
       "female": false,
       "source_dff_sha256": "09b4a8ac9af183eac62b767ebbfa716ef16fb3e0603e87331e282b9d8e97c195",
-      "dff_sha256": "436d90ff3003507e50ade5f545c257d967062ec87cd53e534afb49367892f5ca",
+      "dff_sha256": "f10512e31294860a4b76cbd5d556abd09bdaa243b2ad54ce74d3009512e2601b",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1287,7 +1287,7 @@
       "source": "specials/gun_ass.dff",
       "female": false,
       "source_dff_sha256": "5613cb25abf19326cfdc856771ccc27cba6fb23b5faa51b8841a33959f19c898",
-      "dff_sha256": "e2565f8e9068a41f24ebc2d2e9eb25e97e08409e247a48c8e597ab3138cd62ec",
+      "dff_sha256": "a506260ac693cea5275a0ef6bfb2f30962365ba7b421e074bb6564d65fec0af1",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1297,7 +1297,7 @@
       "source": "specials/hitman.dff",
       "female": false,
       "source_dff_sha256": "b657ab615ce3c5aa5378cdd473f26d57c18798c592262de8259d4957759fac3d",
-      "dff_sha256": "617fdc0917576e9b4235d5967c96d9bea3859eaabba437512047f0bdc004ae95",
+      "dff_sha256": "82b3e7bbe31115f7d1b8e167342e2dbadc41aa67fcfcaf7c41ab169248884d6c",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1307,7 +1307,7 @@
       "source": "specials/hobo_01.dff",
       "female": false,
       "source_dff_sha256": "333245110992d63c7bd0a9e1f7a58e2ffa499f5afdb2adcdd874bbab177cb9ce",
-      "dff_sha256": "9f45902a1f767b3218005f5cabd4bab6422d0f0c25e14648b93cce8f579a54bc",
+      "dff_sha256": "d0844893b55d001b048863324edcae949fb10af1e98a388c9ac6a539578692b5",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1317,7 +1317,7 @@
       "source": "specials/holejog.dff",
       "female": false,
       "source_dff_sha256": "5d16acb6435f207b039873f9491990351d02b0f257758d98f32a45468f07c1b7",
-      "dff_sha256": "1ef13ff4d68a61a2402d5ac424b06f844fc4990908cf5b1a6899ecc35a7a2ebc",
+      "dff_sha256": "0c57562159bd710755e5a268ec7230225ce8046df5c5fae6ce308e8cc05c2acc",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1327,7 +1327,7 @@
       "source": "specials/hopper.dff",
       "female": false,
       "source_dff_sha256": "707939f8611c29110758f1d042f811c62f4dad6dd1aea5e879ebf8fe1c341d1c",
-      "dff_sha256": "e548a638a25c4fdde71d62ad141f9d074371b6142e0fd24b46bebc78c40b22d9",
+      "dff_sha256": "40d7e91f1e9ba17a0901bdafe375f243c27704ae98b467be7c58b86cebe3f9c1",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1337,7 +1337,7 @@
       "source": "specials/jd_shot.dff",
       "female": false,
       "source_dff_sha256": "0fd2beb8add1fcfc041fa2531a742a40db1234ab18e088f5cbdaadea64149a74",
-      "dff_sha256": "9829497bf5bd3f308697dbc8df1f282e653d861708f82869622d38b13c7c8962",
+      "dff_sha256": "f879b1911ce460d7d720c39b00fd8239dc19ad05da82cad010f9326618433025",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1347,7 +1347,7 @@
       "source": "specials/jdmade.dff",
       "female": false,
       "source_dff_sha256": "b3b8a45eec2a6c2bd2ed5699cf25dfdb39c6b84533d0d5d2521bd0f28cdc11bb",
-      "dff_sha256": "be5a9d31288076911dfdaa442b7e6910a9af5244019e9465abd298c741dfe998",
+      "dff_sha256": "5c3cb9d0ac475a7e3f886e5d078d1777ebc5d44f6aed0b7d73353310983eefa4",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1357,7 +1357,7 @@
       "source": "specials/kas_01.dff",
       "female": true,
       "source_dff_sha256": "04e382d8f75ee8bea969cea0e42a5f1f8e8914e446b3d05b6bc940b0cc309942",
-      "dff_sha256": "c395cc2a8813106b1c58a310ef813605774115308b7d16a47b31b804b93f354f",
+      "dff_sha256": "df7025ca4246dbb7c17f8442dbbc55ed35ca432968a1f3692d3dd7c13c283d31",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1367,7 +1367,7 @@
       "source": "specials/kazuki.dff",
       "female": false,
       "source_dff_sha256": "0768e06d33d16b9f3afd1b8100bcbf6366ec55759e596ff5bb327685d8794c36",
-      "dff_sha256": "73daa742390eda63012eb73634c2ba6b8abd0551f64af672dc270904eb374b8d",
+      "dff_sha256": "1de35ea22700b2aef6bad6073bd5b6e368c48ccfe94c4c73da468599e30f493c",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1377,7 +1377,7 @@
       "source": "specials/love_01.dff",
       "female": false,
       "source_dff_sha256": "0f44e4d0f1ce990d4c96e5a8fd2f580854baf05becb3f9aa12c5dce4464fa3e5",
-      "dff_sha256": "9f66029ba6fafac1e24dc4ac2847eacfe2de72966b7f885d9925e2e0ec5cf04a",
+      "dff_sha256": "02bd07722deb3eb9aec1f8ee768c6904b89b46036d66c761adf58919183ae36b",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1387,7 +1387,7 @@
       "source": "specials/mar_01.dff",
       "female": true,
       "source_dff_sha256": "c5ae56b8c7f7828264793c1f37311b1e287f705b5cdb55fbd92ebe3ef508bf8b",
-      "dff_sha256": "9ab4dbf318907486b54a927593a7458903d6b53c9fcf5add03afd5e164fd8dc8",
+      "dff_sha256": "7a130b953cdff143896d1b3626bfbb4be9d7ef4b3b545f6324638c2ac424f7fc",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1397,7 +1397,7 @@
       "source": "specials/mastor.dff",
       "female": false,
       "source_dff_sha256": "95d5ae812a1322c51cffea531b47037ad5c5ef0b98378811baaddbf2d4210cef",
-      "dff_sha256": "663cb3cce5e246b09d0752f75b2b7869790b785cf5711a0d7a0dc5f2f9ae32d0",
+      "dff_sha256": "f304994ab8fdb601949e88ac7ff238c6affc5de4e2e25a9b466a944b75e5ceeb",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1407,7 +1407,7 @@
       "source": "specials/mcaffry.dff",
       "female": false,
       "source_dff_sha256": "e6663444d6c00b916ca40472d0db73ee080663621d04f50efcd26177506d8275",
-      "dff_sha256": "c8df24223a19adf7161b837a4b966c3bd803830dcda83dd50453886864285b37",
+      "dff_sha256": "be1d5b0b05034670666e9c956db411318d164d26a24f9cbe30f09772112aaaae",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1417,7 +1417,7 @@
       "source": "specials/mickeyh.dff",
       "female": false,
       "source_dff_sha256": "da431f907398329e7efa586fe05675b19a7b0c4022e1577ecea313cd54c7a41f",
-      "dff_sha256": "c3caa64c0728e09807330ae6c9d2b50422e116101ca3ac0f0eaacd9689552839",
+      "dff_sha256": "19fbc10b0cbdc3953d7c9c4e29cc49ad4d080b6c6c19e94548d3c9af46e54c1c",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1427,7 +1427,7 @@
       "source": "specials/miguel.dff",
       "female": false,
       "source_dff_sha256": "212946937376cfa372af60814340566ecbbd72bb3cba7822e395b583df502468",
-      "dff_sha256": "5545bf5b38eae81cadf822c0fa1844f00a1d9043185486cf573df34c5d77ad1f",
+      "dff_sha256": "62a04ae2e389b1f52432d6dd18d28ee254380e366e532573807ab6a0e127ab06",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1437,7 +1437,7 @@
       "source": "specials/ned_01.dff",
       "female": false,
       "source_dff_sha256": "ab1fb4dd10a04b2b98f32ecf20e186a7c451e6a163df316975a12828203642ef",
-      "dff_sha256": "3bbc5763de5465bcdd98e2f9d19c8422679ce2cf306da6219aa54f5b28adf94d",
+      "dff_sha256": "5ff7f0f7e3ea0a3690d569b8800684d0b06c03829d49bccd7839beafda3cf0e3",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1447,7 +1447,7 @@
       "source": "specials/paulie.dff",
       "female": false,
       "source_dff_sha256": "36fb7a8e720d85208f63da0f3be88c1a0cb79d2e2628c7670f69f7172a946841",
-      "dff_sha256": "1532c5aaac8376ed4bbdc4b01a789d718efbe1620bd3753debdca6dee9194389",
+      "dff_sha256": "e73512e4ceaf37c1a47674a42589e47e1002e8b1a179701a5043ff881ecfdbb0",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1457,7 +1457,7 @@
       "source": "specials/philc.dff",
       "female": false,
       "source_dff_sha256": "c7516903f7a50610bd55615e3b8a1007882a44ac02d5b41f695632168b8c6265",
-      "dff_sha256": "fbcaba9401744a33e92274af2e05ca017a3024c68216b013bffcdcbf2ca885fd",
+      "dff_sha256": "ac0f6430294a9c03d1b22a9ba24513dd665d1001e100c0ac48e75d1ed7474a49",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1467,7 +1467,7 @@
       "source": "specials/ray_01.dff",
       "female": false,
       "source_dff_sha256": "321cd3b19e61aebc350819f4883340b0021b56ea8e543bb83954c89c45d63a1d",
-      "dff_sha256": "110728eef98d61b1f34c51638eedd252e3380ef003cc0430f640e9e6b507c539",
+      "dff_sha256": "d036e4254c3925c1d0273b1f2d90a568de96d9f7d485c0bea447e0705d3d9e58",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1477,7 +1477,7 @@
       "source": "specials/sal_01.dff",
       "female": false,
       "source_dff_sha256": "f51a15e3e9823e0bd539209d772f9ab666a5e4a63b7b9bd02f066375821ed8e6",
-      "dff_sha256": "8adf30e8e03fa4654633dd1c4edaa032e5f1467160a4acc4518238ec6651b52b",
+      "dff_sha256": "6d652184ddca63fb6628f3c7a866ab3f632dbb185c86a830728e83901cdb9f20",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1487,7 +1487,7 @@
       "source": "specials/sal_con.dff",
       "female": false,
       "source_dff_sha256": "36013911c6298e2ddfe215be40336c1163a540a88f9612dd519b3f926cd3d7d1",
-      "dff_sha256": "c9eca06d00ec77c6cb88bd6bec5a08bb0b86eed626962b3d5110a5eec1607a9a",
+      "dff_sha256": "bcfc55ceae25229b217e0c8238af6982cf0b2fa8f1c83a8133bff200a858ed0b",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1497,7 +1497,7 @@
       "source": "specials/salboot.dff",
       "female": false,
       "source_dff_sha256": "bed7a955c3c7e86e779819c71f0f5d577632bc9310102e60eb3de55b04aa1363",
-      "dff_sha256": "8618f9891c5e16312b22a5f7ffdf805ceca65392eda71f31d5913d3ade0e2b14",
+      "dff_sha256": "575fbb22bebf39003763765f9d8e485af16559883f2354b7365659ccf528bb2b",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1507,7 +1507,7 @@
       "source": "specials/tool_01.dff",
       "female": false,
       "source_dff_sha256": "80cd7bbe1d9de9e111590fdeb33f4c51537e4ed43b0d16ff98a25e7f86c344d7",
-      "dff_sha256": "d4c6797bfe70340442c7eb7b6f8e13da05f7c6aeb1c434103434cb52cab02230",
+      "dff_sha256": "2df4e97cfe6d4f42c1d956dbddc4139643101ab5f10e690fb4f350738c843d98",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1517,7 +1517,7 @@
       "source": "specials/vinc_01.dff",
       "female": false,
       "source_dff_sha256": "3d5175baea6816dd326ffe5fa3826e65d25706e8090539e88661eb3e612122b1",
-      "dff_sha256": "f43c5aec7b4e2110709ae0cff04a03a52179475597b3f772766f694543eab238",
+      "dff_sha256": "4c7b70a258a94a5c3858d44ac6ed183d279cb5da6dd342fe12bd6dba02e50689",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1527,7 +1527,7 @@
       "source": "specials/wayne.dff",
       "female": false,
       "source_dff_sha256": "087049b32912593f2c2e3f7ea49881dc35d837725acc43ff34136f8734bf084b",
-      "dff_sha256": "ee7e4784bf06791c004680b4267d69a155e98828201b53bd59acdb05d734d918",
+      "dff_sha256": "c4a6e533c3d4884b3aa18435eab8276ab13bef25632037aed2790a876bfd2173",
       "native_animation_order": true,
       "native_bind_axes": true
     },
@@ -1537,10 +1537,10 @@
       "source": "specials/wkas_01.dff",
       "female": false,
       "source_dff_sha256": "c0e57faa11066b106151f13bd0817414bd1745314a4d4287b447e1c372a99c14",
-      "dff_sha256": "4f607c733ddc09a5c72a47b079b78aee9293fe2da68e8d184acf0b9cd2174387",
+      "dff_sha256": "3ea64710b8282ef0905b3271b7f2f05135305367386f62a2105e4473a179762f",
       "native_animation_order": true,
       "native_bind_axes": true
     }
   ],
-  "retarget_version": 3
+  "retarget_version": 4
 }

@@ -48,6 +48,8 @@ RE3BETA_TEXT = {
     "RB_TRFE": "Traffic enhanced",
     "RB_PEDX": "Pedestrians enhanced",
     "RB_LCSC": "LCS Peds addon - ForeverL",
+    "RB_AIRC": "Destroyable Airtrain - Silent",
+    "RB_AIRV": "Airtrain beta reference - Vadim M.",
     "RB_LOGO": "On screen logo",
     "R3_OPT": "re3 Options",
     "R3_GFX": "Rendering options",

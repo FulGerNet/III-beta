@@ -1,0 +1,11 @@
+{
+  "author": "Silent (CookiePLMonster)",
+  "acknowledgment": "Vadim M.",
+  "source_url": "https://github.com/CookiePLMonster/Destroyable-Airtrain/blob/master/Airtrain/dllmain.cpp",
+  "integration": "Native CPlane::TestRocketCollision, Beta On only; 15m Airtrain radius; existing Dodo behavior preserved.",
+  "original_asi_loaded": false,
+  "source_files": {
+    "Airtrain.asi": "d51cb9bc536066ca1a0f868c76ab5c46bb1e8bd65a6ef07ea36589e8e4f32195",
+    "ReadMe.txt": "64ad92ab856d67f807a0db5bd8c4c9287ee9db311c00a85ef0b8928348932f50"
+  }
+}

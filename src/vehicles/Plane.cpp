@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaRoadCrimes.h"
 #include "main.h"
 
 #include "General.h"
@@ -908,11 +909,13 @@ CPlane::TestRocketCollision(CVector *rocketPos)
 		CPlane *plane = (CPlane*)CPools::GetVehiclePool()->GetSlot(i);
 		if(plane &&
 #ifdef EXPLODING_AIRTRAIN
-		   (plane->GetModelIndex() == MI_AIRTRAIN || plane->GetModelIndex() == MI_DEADDODO) &&
+		   ((BetaRoadCrimes::Enabled() && plane->GetModelIndex() == MI_AIRTRAIN) || plane->GetModelIndex() == MI_DEADDODO) &&
 #else
 		   plane->GetModelIndex() != MI_AIRTRAIN && plane->GetModelIndex() == MI_DEADDODO &&	// strange check
 #endif
-		   !plane->m_bHasBeenHit && (*rocketPos - plane->GetPosition()).Magnitude() < 25.0f){
+		   // Silent's Destroyable Airtrain: 15m Airtrain radius; preserve re3's Dodo test.
+		   !plane->m_bHasBeenHit && (*rocketPos - plane->GetPosition()).Magnitude() <
+		   (plane->GetModelIndex() == MI_AIRTRAIN ? 15.0f : 25.0f)){
 			plane->m_nFrameWhenHit = CTimer::GetFrameCounter();
 			plane->m_bHasBeenHit = true;
 			CWorld::Players[CWorld::PlayerInFocus].m_pPed->m_pWanted->RegisterCrime_Immediately(CRIME_DESTROYED_CESSNA,

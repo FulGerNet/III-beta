@@ -44,6 +44,7 @@ Saves are separated: `userfiles-darkel` for Beta On, `userfiles` for Beta Off. D
 
 ## Contents
 
+- Restored road crimes: red-light running (dispatch 9), speeding above 80 km/h for two seconds (48), and three significant vehicle/object impacts in ten seconds (29). Each offence grants at least one wanted star and queues its original radio sample. Silent's Destroyable Airtrain is integrated natively with its 15m rocket radius and credits. These features require Beta On; see [detection rules and verification](docs/restored-road-crimes.md). LCS retarget version 4 also corrects the arm surface and elbow/hand offsets left in the original T-pose.
 - Tony uses `betatonyface.png`; both Eightball variants use `betaeightballface.jpg` from `beta-assets/sources/betaeightandtony`. Their cutscene heads are updated while retaining the other textures.
 - With Beta On and Claude Beta selected, `playerp` also uses Claude Beta's model and textures. The skin archive contains both slots; Beta Off retains the original assets.
 - Both menu GTA logos use `grandtheftauto3logo.png`, preserving transparency and aspect ratio.

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "BetaNoclip.h"
+#include "BetaRoadCrimes.h"
 #include "BetaFirstPerson.h"
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 #include "Re3Paths.h"
@@ -38,6 +39,7 @@ const uint32 CPlayerPed::nSaveStructSize =
 
 CPlayerPed::~CPlayerPed()
 {
+	if (this == FindPlayerPed()) BetaRoadCrimes::Reset();
 	if (this == FindPlayerPed()) BetaNoclip::Reset();
 	delete m_pWanted;
 }
@@ -1347,6 +1349,7 @@ CPlayerPed::ProcessControl(void)
 		}
 	}
 	m_pWanted->Update();
+	BetaRoadCrimes::Update(this);
 	CEntity::PruneReferences();
 
 	if (m_nMoveState != PEDMOVE_RUN && m_nMoveState != PEDMOVE_SPRINT)

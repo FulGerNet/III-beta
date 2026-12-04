@@ -60,10 +60,10 @@ def pose_skin(data,sequences,fraction):
   factor=np.sum(weights*(indices==bone),axis=1)
   transform=worlds[bone]@inverses[bone]
   xyz+=(vertices@transform[:3,:3].T+transform[:3,3])*factor[:,None]
- for bone in (3,6,9):
+ for bone in (3,6,9,10,12,13,15):
   selected=np.sum(weights*(indices==bone),axis=1)>.5
   if not np.any(selected):selected=np.sum(weights*(indices==bone),axis=1)>.1
-  centres[BONE_NAMES[bone]]=xyz[selected].mean(axis=0)
+  if np.any(selected):centres[BONE_NAMES[bone]]=xyz[selected].mean(axis=0)
  return centres
 class LcsAnimation(unittest.TestCase):
  def test_walk_and_run_keep_feet_under_head(self):
@@ -82,6 +82,11 @@ class LcsAnimation(unittest.TestCase):
      centres=pose_skin(data,clips[name],phase)
      head=centres['shead'][2];foot=max(centres['sfootl'][2],centres['sfootr'][2])
      self.assertGreater(head-foot,.35,(file.name,name,phase,head,foot))
+     for hand in ('srhand','slhand'):
+      if hand in centres:
+       # Running legitimately raises a hand with the stride; walking must relax both arms.
+       margin=.1 if 'run' in name else .45
+       self.assertGreater(head-centres[hand][2],margin,(file.name,name,phase,hand,centres))
      checked+=1
   print('Native IFP pose samples checked:',checked,'clips:',names)
 if __name__=='__main__':unittest.main()

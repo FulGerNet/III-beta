@@ -9,6 +9,7 @@
 #include "DMAudio.h"
 #include "CopPed.h"
 #include "Wanted.h"
+#include "BetaRoadCrimes.h"
 #include "General.h"
 #ifdef PEDS_REPORT_CRIMES_ON_PHONE
 #include "Phones.h"
@@ -279,8 +280,12 @@ CWanted::ReportCrimeNow(eCrimeType type, const CVector &coors, bool policeDoesnt
 	//	Error("Undefined crime type, RegisterCrime, Crime.cpp");	// different file for some reason
 		Error("Undefined crime type, RegisterCrime, Wanted.cpp");
 	}
-	DMAudio.ReportCrime(type, coors);
+	// These restored offences must reach one star before audio checks wanted level.
+	if (BetaRoadCrimes::Enabled() && !IsIgnored() && !policeDoesntCare && chaos > 0.0f &&
+	    (type == CRIME_RUN_REDLIGHT || type == CRIME_SPEEDING || type == CRIME_RECKLESS_DRIVING))
+		m_nChaos = Max(m_nChaos, 60);
 	UpdateWantedLevel();
+	DMAudio.ReportCrime(type, coors);
 }
 
 void

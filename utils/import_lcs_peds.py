@@ -80,7 +80,7 @@ def import_pack(source, bundle):
     manifest['archives'] = [a for a in manifest['archives'] if a['path'] != 'models/lcspeds/lcs']
     manifest['archives'].append(dict(path='models/lcspeds/lcs', members=members))
     manifest_path.write_text(json.dumps(manifest, indent=2)+'\n')
-    (bundle/'lcs-peds.json').write_text(json.dumps(dict(author='ForeverL', pack='lcs_peds_by_ForeverL', retarget_version=3, files=files, models=models), indent=2)+'\n')
+    (bundle/'lcs-peds.json').write_text(json.dumps(dict(author='ForeverL', pack='lcs_peds_by_ForeverL', retarget_version=4, files=files, models=models), indent=2)+'\n')
     credit=bundle/'credits/LCS Peds/README.txt'
     credit.parent.mkdir(parents=True,exist_ok=True)
     credit.write_text('LCS Peds addon: lcs_peds_by_ForeverL\nPack author: ForeverL\nOriginal characters: Rockstar Games.\nAll 128 supplied variants use independent names and IDs 5200-5327; no existing pedestrian is replaced.\n')

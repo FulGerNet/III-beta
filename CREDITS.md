@@ -38,6 +38,7 @@ III Beta is maintained by **FulGerNet**. The integration combines contributions 
 | Claude Beta | **Supplied model author unverified** | Local `claudebetatofix` pack; rig adaptation and player/playerp integration |
 | Beta Tony and Eightball faces | **Attribution unverified** | Supplied `betaeightandtony` textures, also integrated into cutscene heads |
 | Cleo Cheat Menu | **Birds** | Integrated credits and local `cleo` pack; functions adapted to re3 source |
+| Destroyable Airtrain 1.0 | **Silent (CookiePLMonster)**; **Vadim M.** brought the beta feature to the author's attention | Supplied `destroyable-airtrain-10/ReadMe.txt` and [author's source](https://github.com/CookiePLMonster/Destroyable-Airtrain/blob/master/Airtrain/dllmain.cpp); native re3 integration, 15m rocket radius |
 | Menu logo / `grandtheftauto3logo.png`, in-game logo and weapon icons | **Artwork attribution unverified** | Images supplied with local project materials |
 
 Other Darkel pack content, including Dyablo, Buggys, Novy and Xmags, is credited to the pack as a whole: its readme does not identify an individual author for each asset. Presence in the local collection does not imply integration; this list covers assets used by the preparation script and documented in the notes.
