@@ -119,6 +119,8 @@ With Beta On, beta vehicle names are applied to GXT keys in every language, incl
 
 ## Initial preferences
 
+Graphics settings include **Show HUD: On / Off**, default On. The choice is saved as `[Graphics] ShowHUD` in `re3.ini`; restoring graphics defaults enables it again. Off hides the HUD, its messages and the on-screen beta logo.
+
 `gamefiles/re3-defaults.ini` captures the current development setup without a personal game path or saves. On first load without a readable `re3.ini`, the engine loads this distributed preset; subsequent preference writes still target the user's `re3.ini`. On Windows the preset is resolved next to the executable regardless of the selected data directory, including Beta Off. Existing preference files take precedence. Controller bindings are included. Restore-menu actions keep their existing engine defaults.
 
 ## Native first-person view and ambient passengers

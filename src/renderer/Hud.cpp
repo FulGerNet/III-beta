@@ -39,6 +39,7 @@ static const CHudLayout HudLayouts[NUM_HUD_POSITIONS] = {
 };
 
 int8 CHud::HudPosition = HUD_POSITION_PC;
+int8 CHud::ShowHud = 1;
 bool CHud::bHideLargeAmmoCount = false;
 
 const CHudLayout &
@@ -273,7 +274,7 @@ void CHud::Shutdown()
 void CHud::DrawBetaLogo()
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	if (!Re3OnScreenLogoEnabled() || !betaLogo.m_pTexture ||
+	if (!ShowHud || !Re3OnScreenLogoEnabled() || !betaLogo.m_pTexture ||
 	    FrontEndMenuManager.m_bMenuActive || FrontEndMenuManager.m_bGameNotLoaded)
 		return;
 	// Center the Beta III wordmark beneath the radar in either HUD layout.
@@ -371,6 +372,9 @@ void CHud::SetVehicleName(wchar *name)
 
 void CHud::Draw()
 {
+	if (!ShowHud)
+		return;
+
 	// disable hud via second controller
 	if (CPad::GetPad(1)->GetStartJustDown())
 		m_Wants_To_Draw_Hud = !m_Wants_To_Draw_Hud;
@@ -1351,7 +1355,7 @@ void CHud::Draw()
 
 void CHud::DrawAfterFade()
 {
-	if (CTimer::GetIsUserPaused() || CReplay::IsPlayingBack())
+	if (!ShowHud || CTimer::GetIsUserPaused() || CReplay::IsPlayingBack())
 		return;
 
 	if (m_HelpMessage[0]) {

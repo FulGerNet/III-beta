@@ -30,6 +30,7 @@ INFERNUS = (
     "0.25 -0.14 0.5 8181 0 1"
 )
 RE3BETA_TEXT = {
+    "FED_SHU": "Show HUD",
     "FEM_MP": "Multiplayer",
     "RB_MPO": "Beta maps - single player exploration",
     "RB_MP1": "Red Light",

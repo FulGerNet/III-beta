@@ -54,6 +54,7 @@ class CHud
 {
 public:
 	static int8 HudPosition;
+	static int8 ShowHud;
 	static bool bHideLargeAmmoCount;
 	static const CHudLayout &Layout(void);
 	static int16 m_ItemToFlash;
