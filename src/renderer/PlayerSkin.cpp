@@ -24,6 +24,7 @@ static bool skinAvailable[ARRAY_SIZE(skinImages)];
 static_assert(ARRAY_SIZE(skinImages) == ARRAY_SIZE(skinDirectories), "Skin archive paths differ");
 static int selectedSkin;
 static bool customActive;
+static int activeSkin;
 
 static bool
 HasSkinAssets(int skin)
@@ -42,6 +43,7 @@ bool CPlayerSkin::IsAlphaAvailable() { return skinAvailable[1]; }
 bool CPlayerSkin::IsBetaAvailable() { return skinAvailable[2]; }
 int CPlayerSkin::GetSelectedSkin() { return selectedSkin; }
 bool CPlayerSkin::IsCustomActive() { return customActive; }
+bool CPlayerSkin::IsBetaActive() { return customActive && activeSkin == 2; }
 
 bool
 CPlayerSkin::SetSelectedSkin(int skin)
@@ -57,6 +59,7 @@ CPlayerSkin::LoadSelectedModel()
 {
 	customActive = Re3BetaEnabled() && selectedSkin != 0 && HasSkinAssets(selectedSkin) && CdStreamGetNumImages() < MAX_CDIMAGES
 	    && CdStreamAddImage(skinImages[selectedSkin]);
+	activeSkin = customActive ? selectedSkin : 0;
 }
 #endif
 

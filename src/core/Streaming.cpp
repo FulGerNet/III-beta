@@ -280,7 +280,8 @@ CStreaming::Init(void)
 #ifdef GTA_PC
 	// Read the packaged textures directly, without writing them to the selected game's cache.
 	for (int i = 0; i < CdStreamGetNumImages(); i++) {
-		if (strcmp(CdStreamGetImageName(i), "MODELS\\RE3BETA\\BETA.IMG") == 0) {
+		if (strcmp(CdStreamGetImageName(i), "MODELS\\RE3BETA\\BETA.IMG") == 0 ||
+		    strcmp(CdStreamGetImageName(i), "MODELS\\LCSPEDS\\LCS.IMG") == 0) {
 			CStreaming::Init2();
 			return;
 		}

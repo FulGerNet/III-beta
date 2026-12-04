@@ -1,11 +1,16 @@
 """Blender background exporter for the definitive ClaudeBeta_fixed.blend.
 Exports evaluated meshes/materials without saving or modifying the source blend.
 """
-import bpy, struct, json, hashlib
+import bpy, struct, json, hashlib, sys, argparse
 from pathlib import Path
 from mathutils import Matrix, Vector
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'re3beta/beta-assets/sources/claudebetatofix/fixed'
+if '--' in sys.argv:
+ parser=argparse.ArgumentParser()
+ parser.add_argument('--output',type=Path,required=True)
+ OUT=parser.parse_args(sys.argv[sys.argv.index('--')+1:]).output
+OUT.mkdir(parents=True,exist_ok=True)
 VERSION=0x0800ffff
 
 def chunk(k,v):return struct.pack('<III',k,len(v),VERSION)+v

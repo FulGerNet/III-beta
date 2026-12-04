@@ -176,7 +176,7 @@ class CReplay
 		uint8 type;
 		uint8 index;
 		int8 heading;
-		int8 vehicle_index;
+		uint8 vehicle_index;
 		CStoredAnimationState anim_state;
 		CCompressedMatrixNotAligned matrix;
 		int8 assoc_group_id;

@@ -5,6 +5,16 @@
 #include <string>
 #include <set>
 int main(int argc,char **argv) {
+ if(argc>2 && std::string(argv[1])=="--peds") {
+  for(int i=2;i<argc;i++) {
+   std::ifstream file(argv[i],std::ios::binary);
+   std::vector<uint8_t> data((std::istreambuf_iterator<char>(file)),{});
+   if(!file || !BetaPedCatalog::IsPedClump(data.data(),data.size())) {
+    std::cerr<<"Invalid pedestrian hierarchy: "<<argv[i]<<"\n";return 8;
+   }
+  }
+  std::cout<<"Verified "<<argc-2<<" native pedestrian hierarchies.\n";return 0;
+ }
  if(argc!=2)return 2;
  std::ifstream dir(std::string(argv[1])+"/models/gta3.dir",std::ios::binary),img(std::string(argv[1])+"/models/gta3.img",std::ios::binary);
  if(!dir||!img)return 3;

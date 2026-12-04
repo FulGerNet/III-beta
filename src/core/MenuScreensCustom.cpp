@@ -1,5 +1,6 @@
 #include "common.h"
 #include "BetaMultiplayer.h"
+#include "BetaPopulation.h"
 #include "BetaFirstPerson.h"
 #if defined DETECT_JOYSTICK_MENU && defined XINPUT
 #include <windows.h>
@@ -68,14 +69,35 @@ static void ToggleBeta(int8 action) {
 static bool graphicStyleSaveFailed;
 static wchar *DrawGraphicStyle(bool *, bool)
 {
-	return TheText.Get(graphicStyleSaveFailed ? "RB_ERR" : Re3ClassicGraphicsEnabled() ? "RB_CLS" : "RB_MOD");
+	return TheText.Get(graphicStyleSaveFailed ? "RB_ERR" : Re3GraphicStyle() == 2 ? "RB_RMS" : Re3ClassicGraphicsEnabled() ? "RB_CLS" : "RB_MOD");
 }
 static void ToggleGraphicStyle(int8 action)
 {
 	if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT)
-		graphicStyleSaveFailed = !Re3SaveClassicGraphicsPreference(!Re3ClassicGraphicsEnabled());
+		graphicStyleSaveFailed = !Re3SaveGraphicStylePreference((Re3GraphicStyle() + (action == FEOPTION_ACTION_LEFT ? 2 : 1)) % 3);
 }
 
+static bool lcsSaveFailed;
+static wchar *DrawLcsPeds(bool *, bool) { return TheText.Get(lcsSaveFailed ? "RB_ERR" : Re3LcsPedsEnabled() ? "FEM_ON" : "FEM_OFF"); }
+static void ToggleLcsPeds(int8 action) {
+ if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT)
+  lcsSaveFailed = !Re3SaveLcsPedsPreference(!Re3LcsPedsEnabled());
+}
+static bool pedestriansSaveFailed;
+static wchar *DrawPedestriansEnhanced(bool *, bool) { return TheText.Get(pedestriansSaveFailed ? "RB_ERR" : Re3PedestriansEnhancedEnabled() ? "FEM_ON" : "FEM_OFF"); }
+static void TogglePedestriansEnhanced(int8 action) {
+ if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT) {
+  pedestriansSaveFailed = !Re3SavePedestriansEnhancedPreference(!Re3PedestriansEnhancedEnabled());
+  BetaPopulation::ApplyDensityPreferences();
+ }
+}
+static bool trafficSaveFailed;
+static wchar *DrawTrafficEnhanced(bool *, bool) { return TheText.Get(trafficSaveFailed ? "RB_ERR" : Re3TrafficEnhancedEnabled() ? "FEM_ON" : "FEM_OFF"); }
+static void ToggleTrafficEnhanced(int8 action) {
+ if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT)
+  trafficSaveFailed = !Re3SaveTrafficEnhancedPreference(!Re3TrafficEnhancedEnabled());
+ BetaPopulation::ApplyDensityPreferences();
+}
 static bool logoSaveFailed;
 static wchar *DrawOnScreenLogo(bool *, bool)
 {
@@ -355,10 +377,12 @@ void IslandLoadingAfterChange(int8 before, int8 after) {
 #ifdef PED_CAR_DENSITY_SLIDERS
 void PedDensityChange(float before, float after) {
 	CPopulation::MaxNumberOfPedsInUse = DEFAULT_MAX_NUMBER_OF_PEDS * after;
+ BetaPopulation::ApplyDensityPreferences();
 }
 
 void CarDensityChange(float before, float after) {
 	CCarCtrl::MaxNumberOfCarsInUse = DEFAULT_MAX_NUMBER_OF_CARS * after;
+ BetaPopulation::ApplyDensityPreferences();
 }
 #endif
 
@@ -953,8 +977,9 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 		MENUACTION_CHANGEMENU, "R3_OPT", { nil, SAVESLOT_NONE, MENUPAGE_RE3_OPTIONS },
 		MENUACTION_CHANGEMENU,		"RB_OPT", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_OPTIONS },
+#else
+		MENUACTION_CHANGEMENU, "FET_ENH", { nil, SAVESLOT_NONE, MENUPAGE_ENHANCEMENTS },
 #endif
-		MENUACTION_CHANGEMENU,		"FET_ENH", { nil, SAVESLOT_NONE, MENUPAGE_ENHANCEMENTS },
 		MENUACTION_CHANGEMENU,		"FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
    },
 
@@ -1120,6 +1145,7 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 		MENUACTION_CFO_SELECT,	"FEM_EHU", { new CCFOSelect((int8*)&CDraw::ms_bExtendHud, "Display", "ExtendHud", off_on, 2, false) },
 		MENUACTION_CFO_SELECT,	"FED_HUP", { new CCFOSelect(&CHud::HudPosition, "Display", "HudPosition", hudPositionTexts, ARRAY_SIZE(hudPositionTexts), false) },
 		MENUACTION_CFO_SELECT,	"FEM_SMA", { new CCFOSelect(&CMenuManager::m_PrefsSmoothAnims, "Graphics", "SmoothAnimations", off_on, 2, false) },
+        MENUACTION_CHANGEMENU, "FET_ENH", { nil, SAVESLOT_NONE, MENUPAGE_ENHANCEMENTS },
         MENUACTION_CHANGEMENU, "R3_GFX", { nil, SAVESLOT_NONE, MENUPAGE_RE3_RENDERING },
         MENUACTION_CFO_DYNAMIC, "FET_DEF", { new CCFODynamic(nil, nil, nil, nil, RestoreDefRe3) },
         MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
@@ -1143,6 +1169,9 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
         MENUACTION_CFO_DYNAMIC, "RB_ON", { new CCFODynamic(nil, nil, nil, DrawBetaEnabled, ToggleBeta) },
 		MENUACTION_CFO_DYNAMIC, "RB_GFX", { new CCFODynamic(nil, nil, nil, DrawGraphicStyle, ToggleGraphicStyle) },
+		MENUACTION_CFO_DYNAMIC, "RB_LCS", { new CCFODynamic(nil, nil, nil, DrawLcsPeds, ToggleLcsPeds) },
+		MENUACTION_CFO_DYNAMIC, "RB_TRFE", { new CCFODynamic(nil, nil, nil, DrawTrafficEnhanced, ToggleTrafficEnhanced) },
+		MENUACTION_CFO_DYNAMIC, "RB_PEDX", { new CCFODynamic(nil, nil, nil, DrawPedestriansEnhanced, TogglePedestriansEnhanced) },
 		MENUACTION_CFO_DYNAMIC, "RB_LOGO", { new CCFODynamic(nil, nil, nil, DrawOnScreenLogo, ToggleOnScreenLogo) },
 		MENUACTION_CHANGEMENU, "RB_SKIN", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_SKIN },
 		MENUACTION_CHANGEMENU, "RB_FP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_FIRSTPERSON },
@@ -1179,7 +1208,11 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 
 #endif
 	// MENUPAGE_ENHANCEMENTS
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	{ "FET_ENH", MENUPAGE_RE3_OPTIONS, MENUPAGE_RE3_OPTIONS,
+#else
 	{ "FET_ENH", MENUPAGE_OPTIONS, MENUPAGE_OPTIONS,
+#endif
 		SETTINGS_SCREEN_LAYOUT, nil,
 
 #ifdef MENU_MAP

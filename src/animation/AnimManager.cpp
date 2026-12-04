@@ -11,6 +11,16 @@
 #include "AnimBlendAssocGroup.h"
 #include "AnimManager.h"
 #include "BetaFirstPersonAnims.h"
+#include "NodeName.h"
+
+static void BindAddonAnimation(RpClump *clump, CAnimBlendAssociation *anim)
+{
+	if (CGeneral::faststricmp(GetFrameNodeName(RpClumpGetFrame(clump)), "lcsroot") != 0) return;
+	// Template associations are copied by node index. Bind addon sequences by
+	// bone name on the actual clump instead of relying on a template's order.
+	anim->FreeAnimBlendNodeArray();
+	anim->Init(clump, anim->hierarchy);
+}
 
 CAnimBlock CAnimManager::ms_aAnimBlocks[NUMANIMBLOCKS];
 CAnimBlendHierarchy CAnimManager::ms_aAnimations[NUMANIMATIONS];
@@ -677,6 +687,7 @@ CAnimBlendAssociation*
 CAnimManager::AddAnimation(RpClump *clump, AssocGroupId groupId, AnimationId animId)
 {
 	CAnimBlendAssociation *anim = CreateAnimAssociation(groupId, animId);
+	BindAddonAnimation(clump, anim);
 	CAnimBlendClumpData *clumpData = *RPANIMBLENDCLUMPDATA(clump);
 	if(anim->IsMovement()){
 		CAnimBlendAssociation *syncanim = nil;
@@ -702,6 +713,7 @@ CAnimBlendAssociation*
 CAnimManager::AddAnimationAndSync(RpClump *clump, CAnimBlendAssociation *syncanim, AssocGroupId groupId, AnimationId animId)
 {
 	CAnimBlendAssociation *anim = CreateAnimAssociation(groupId, animId);
+	BindAddonAnimation(clump, anim);
 	CAnimBlendClumpData *clumpData = *RPANIMBLENDCLUMPDATA(clump);
 	if (anim->IsMovement() && syncanim){
 		anim->SyncAnimation(syncanim);

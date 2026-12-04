@@ -81,6 +81,7 @@ static RwImVertexIndex Index[6] = { 0, 1, 2, 0, 2, 3 };
 #ifdef RW_D3D9
 void *colourfilterIII_PS;
 void *contrast_PS;
+void *remaster_PS;
 #endif
 #ifdef RW_OPENGL
 int32 u_blurcolor;
@@ -206,6 +207,8 @@ CPostFX::Open(RwCamera *cam)
 	colourfilterIII_PS = rw::d3d::createPixelShader(colourfilterIII_PS_cso);
 #include "shaders/obj/contrastPS.inc"
 	contrast_PS = rw::d3d::createPixelShader(contrastPS_cso);
+#include "shaders/obj/remasterPS.inc"
+	remaster_PS = rw::d3d::createPixelShader(remasterPS_cso);
 #endif
 #ifdef RW_OPENGL
 	using namespace rw::gl3;
@@ -250,6 +253,7 @@ CPostFX::Close(void)
 		rw::d3d::destroyPixelShader(colourfilterIII_PS);
 		colourfilterIII_PS = nil;
 	}
+	if(remaster_PS){ rw::d3d::destroyPixelShader(remaster_PS); remaster_PS = nil; }
 	if(contrast_PS){
 		rw::d3d::destroyPixelShader(contrast_PS);
 		contrast_PS = nil;
@@ -333,6 +337,18 @@ CPostFX::RenderOverlayShader(RwCamera *cam, int32 r, int32 g, int32 b, int32 a)
 {
 	RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pBackBuffer);
 
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ if (Re3RemasterGraphicsEnabled() && remaster_PS) {
+  float pixels[4] = { 1.0f/RwRasterGetWidth(pBackBuffer), 1.0f/RwRasterGetHeight(pBackBuffer),
+   float(RwRasterGetWidth(RwCameraGetRaster(cam)))/RwRasterGetWidth(pBackBuffer),
+   float(RwRasterGetHeight(RwCameraGetRaster(cam)))/RwRasterGetHeight(pBackBuffer) };
+  float tint[4] = { r/255.0f, g/255.0f, b/255.0f, a/255.0f };
+  rw::d3d::d3ddevice->SetPixelShaderConstantF(10, pixels, 1);
+  rw::d3d::d3ddevice->SetPixelShaderConstantF(11, tint, 1);
+  rw::d3d::im2dOverridePS = remaster_PS;
+  RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void*)rwFILTERLINEAR);
+ } else
+#endif
 	if(EffectSwitch == POSTFX_MOBILE){
 		float mult[3], add[3];
 		mult[0] = (r-64)/384.0f + 1.14f;
@@ -456,8 +472,13 @@ CPostFX::Render(RwCamera *cam, uint32 red, uint32 green, uint32 blue, uint32 blu
 		~RestoreFilter() { CPostFX::EffectSwitch = effect; CPostFX::MotionBlur = motion; CPostFX::Intensity = intensity; }
 	} restore = { EffectSwitch, MotionBlur, Intensity };
 	const bool classic = Re3ClassicGraphicsEnabled();
-	static bool previousClassic;
-	if (classic != previousClassic) { bJustInitialised = true; previousClassic = classic; }
+	static int previousStyle = -1;
+	if (Re3GraphicStyle() != previousStyle) { bJustInitialised = true; previousStyle = Re3GraphicStyle(); }
+ if (Re3RemasterGraphicsEnabled()) {
+  EffectSwitch = POSTFX_NORMAL;
+  MotionBlur = MBLUR_OFF;
+  Intensity = 1.0f;
+ }
 	if (classic) {
 		EffectSwitch = POSTFX_NORMAL;
 		MotionBlur = MBLUR_FAINT;

@@ -1,6 +1,8 @@
 #include "common.h"
 #include "BetaMultiplayer.h"
 #include "BetaNoclip.h"
+#include "BetaLcsPeds.h"
+#include "BetaPopulation.h"
 #include "platform.h"
 
 #include "Game.h"
@@ -572,6 +574,16 @@ bool CGame::Initialise(const char* datFile)
 	if (!CModelInfo::GetModelInfo("school", nil))
 		LoadSchoolBus();
 	LoadBetaModels();
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (Re3BetaEnabled() && !BetaMultiplayer::IsActive() && CdStreamGetNumImages() < MAX_CDIMAGES - 1) {
+		int file = CFileMgr::OpenFile("MODELS\\NEWPORTBETA\\TOWERS.DIR", "rb");
+		if (file > 0) {
+			CFileMgr::CloseFile(file);
+			CdStreamAddImage("MODELS\\NEWPORTBETA\\TOWERS.IMG");
+		}
+	}
+#endif
+	BetaLcsPeds::LoadModels();
 	if (!BetaMultiplayer::IsActive()) BetaBuskers::LoadModels();
 #endif
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
@@ -721,6 +733,8 @@ bool CGame::Initialise(const char* datFile)
 	LoadingScreen("Loading the Game", "Start script", nil);
 #ifdef PS2_MENU
 	if ( !TheMemoryCard.m_bWantToLoad )
+#else
+	if (!FrontEndMenuManager.m_bWantToLoad)
 #endif
 	{
 		CTheScripts::StartTestScript();
@@ -738,9 +752,13 @@ bool CGame::Initialise(const char* datFile)
 
 bool CGame::ShutDown(void)
 {
+ // Finish asynchronous conversions while their model/TXD stores still exist.
+ CStreaming::FlushChannels();
+ CStreaming::FlushRequestList();
 	BetaNoclip::Reset();
 	BirdsMenu::Reset();
 	BetaBuskers::Shutdown();
+	BetaLcsPeds::Reset();
 	CReplay::FinishPlayback();
 	CPlane::Shutdown();
 	CTrain::Shutdown();
@@ -909,8 +927,17 @@ void CGame::ReloadIPLs(void)
 
 void CGame::ShutDownForRestart(void)
 {
+ // Arena IPLs, paths, zones and model IDs cannot be reused by a story save.
+ // Do this here so every load entry point takes the same route.
+ if (FrontEndMenuManager.m_bWantToLoad && BetaMultiplayer::IsActive()) {
+  ShutDown();
+  BetaMultiplayer::selectedMap = -1;
+  Initialise("DATA\\GTA3.DAT");
+ }
+
 	BetaNoclip::Reset();
 	BetaBuskers::Reset();
+	BetaLcsPeds::Reset();
 	BirdsMenu::Reset();
 	CReplay::FinishPlayback();
 	CReplay::EmptyReplayBuffer();
@@ -1059,6 +1086,10 @@ void CGame::InitialiseWhenRestarting(void)
 	{
 		if ( GenericLoad() == true )
 		{
+   // GenericLoad restores camera, island and path flags. Resolve the final
+   // scene after those values, rather than only the save header, are applied.
+   CCollision::SortOutCollisionAfterLoad();
+   CStreaming::LoadScene(TheCamera.GetPosition());
 			DMAudio.ResetTimers(CTimer::GetTimeInMilliseconds());
 			if (!BetaMultiplayer::IsActive()) CTrain::InitTrains();
 			if (!BetaMultiplayer::IsActive()) CPlane::InitPlanes();
@@ -1089,6 +1120,7 @@ void CGame::InitialiseWhenRestarting(void)
 
 void CGame::Process(void) 
 {
+ BetaPopulation::ApplyDensityPreferences();
 	// with the menu up the game is paused and the pads and the menu run once per rendered
 	// frame instead, see Idle(), so the menu is as smooth as the game
 	if (!FrontEndMenuManager.m_bMenuActive) {
@@ -1114,6 +1146,7 @@ void CGame::Process(void)
 
 	CStreaming::Update();
 	if (!BetaMultiplayer::IsActive()) BetaBuskers::Process();
+	BetaLcsPeds::Process();
 	if (!CTimer::GetIsPaused())
 	{
 		CTheZones::Update();

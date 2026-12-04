@@ -1,0 +1,31 @@
+{
+  "model": 2182,
+  "name": "block4_scraperl0",
+  "placement": [
+    238.968,
+    -867.503,
+    102.713
+  ],
+  "removed_render_triangles": [
+    16,
+    16,
+    16
+  ],
+  "removed_collision": {
+    "triangles": 0,
+    "boxes": 0
+  },
+  "files": [
+    "archive-members/newportbeta/block4_scraperl0.dff",
+    "data/maps/comnbtm/comNbtm.col"
+  ],
+  "archive": {
+    "path": "models/newportbeta/towers",
+    "members": [
+      {
+        "name": "block4_scraperl0.dff",
+        "path": "archive-members/newportbeta/block4_scraperl0.dff"
+      }
+    ]
+  }
+}

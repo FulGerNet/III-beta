@@ -1,4 +1,8 @@
 #include "common.h"
+#include "BetaLcsPeds.h"
+#include "BetaTraffic.h"
+#include "BetaPopulation.h"
+#include "Clock.h"
 
 #include "Game.h"
 #include "General.h"
@@ -126,6 +130,8 @@ CPopulation::RemovePed(CPed *ent)
 int32
 CPopulation::ChooseCivilianOccupation(int32 group)
 {
+	int lcs = BetaLcsPeds::ChooseCivilian();
+	if (lcs >= 0) return lcs;
 	const PedGroup &peds = ms_pPedGroups[group];
 	return peds.count > 0 ? peds.models[CGeneral::GetRandomNumberInRange(0, peds.count)] : MI_MALE01;
 }
@@ -446,6 +452,7 @@ CPopulation::Update()
 				+ ms_nTotalGangPeds + ms_nNumCivFemale + ms_nNumCivMale;
 			if (!CCutsceneMgr::IsRunning()) {
 				float pcdm = PedCreationDistMultiplier();
+				for (int attempt = 0; attempt < (BetaPopulation::Enabled() ? 6 : 1); attempt++)
 				AddToPopulation(pcdm * (MIN_CREATION_DIST * TheCamera.GenerationDistMultiplier),
 					pcdm * ((MIN_CREATION_DIST + CREATION_RANGE) * TheCamera.GenerationDistMultiplier),
 					pcdm * (MIN_CREATION_DIST + CREATION_RANGE) * OFFSCREEN_CREATION_MULT - CREATION_RANGE,
@@ -609,9 +616,21 @@ CPopulation::AddToPopulation(float minDist, float maxDist, float minDistOffScree
 	}
 	// Yeah, float
 	float maxPossiblePedsForArea = (zoneInfo.pedDensity + zoneInfo.carDensity) * playerInfo->m_fRoadDensity * PedDensityMultiplier * CIniFile::PedNumberMultiplier;
-	maxPossiblePedsForArea = Min(maxPossiblePedsForArea, MaxNumberOfPedsInUse);
+	if (BetaPopulation::Enabled())
+  maxPossiblePedsForArea = BetaPopulation::Target(zoneInfo.pedDensity, CClock::GetHours(), playerInfo->m_fRoadDensity * PedDensityMultiplier);
+ else
+  maxPossiblePedsForArea = Min(maxPossiblePedsForArea, MaxNumberOfPedsInUse);
 
-	if (ms_nTotalPeds < maxPossiblePedsForArea || addCop) {
+	int pedsForDensity = ms_nTotalPeds;
+	if (BetaTraffic::Enabled() || BetaPopulation::Enabled()) {
+		// A dense stream of drivers must not consume the sidewalk population's
+		// density quota. Pool reservations still protect mission pedestrians.
+		for (int i = 0; i < CPools::GetPedPool()->GetSize(); i++) {
+			CPed *ped = CPools::GetPedPool()->GetSlot(i);
+			if (ped && ped->bInVehicle && ped->CharCreatedBy == RANDOM_CHAR) --pedsForDensity;
+		}
+	}
+	if (pedsForDensity < maxPossiblePedsForArea || addCop) {
 		int decisionThreshold = CGeneral::GetRandomNumberInRange(0, 1000);
 		if (decisionThreshold < zoneInfo.copDensity || addCop) {
 			pedTypeToAdd = PEDTYPE_COP;

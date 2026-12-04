@@ -8,6 +8,7 @@ x86_64-w64-mingw32-gcc -O2 -o "$tool/hlslc.exe" hlslc.c -ld3dcompiler_47 || exit
 [ $# -gt 0 ] || set -- *PS.hlsl *VS.hlsl
 for f in "$@"; do
 	case $f in
+	remasterPS.hlsl) profile=ps_3_0 ;;
 	*PS.hlsl) profile=ps_2_0 ;;
 	*VS.hlsl) profile=vs_2_0 ;;
 	*) echo "$f: not a PS or VS shader"; exit 1 ;;

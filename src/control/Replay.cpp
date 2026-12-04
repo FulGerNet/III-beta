@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaPopulation.h"
 #ifdef GTA_REPLAY
 #include "AnimBlendAssociation.h"
 #include "Boat.h"
@@ -236,6 +237,13 @@ void CReplay::EnableReplays(void)
 void PlayReplayFromHD(void);
 void CReplay::Update(void)
 {
+ static bool populationSuspended;
+ if (!BetaPopulation::ReplaySafe()) {
+  if (!populationSuspended) { FinishPlayback(); EmptyReplayBuffer(); }
+  populationSuspended = true;
+  return;
+ }
+ populationSuspended = false;
 	if (CCutsceneMgr::IsCutsceneProcessing() || CTimer::GetIsPaused())
 		return;
 	switch (Mode){
@@ -1074,6 +1082,7 @@ void CReplay::ProcessReplayCamera(void)
 
 void CReplay::TriggerPlayback(uint8 cam_mode, float cam_x, float cam_y, float cam_z, bool load_scene)
 {
+ if (!BetaPopulation::ReplaySafe()) return;
 	if (Mode != MODE_RECORD)
 		return;
 	CameraFixedX = cam_x;
@@ -1459,6 +1468,7 @@ void CReplay::SaveReplayToHD(void)
 
 void CReplay::PlayReplayFromHD(void)
 {
+	if (!BetaPopulation::ReplaySafe()) return;
 	CFileMgr::SetDirMyDocuments();
 	int fr = CFileMgr::OpenFile("replay.rep", "rb");
 	if (fr == 0) {

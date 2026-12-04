@@ -17,6 +17,7 @@ public:
 	static bool IsBetaAvailable();
 	static int GetSelectedSkin();
 	static bool IsCustomActive();
+	static bool IsBetaActive();
 	static bool SetSelectedSkin(int skin);
 	static void LoadSelectedModel();
 #endif

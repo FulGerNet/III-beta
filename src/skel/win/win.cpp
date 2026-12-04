@@ -1827,14 +1827,40 @@ static const wchar_t *const dataPathKey = L"DataPath";
 static bool betaEnabled = true;
 static bool betaSelected = true;
 static bool onScreenLogo;
-static bool classicGraphics;
-bool Re3ClassicGraphicsEnabled() { return classicGraphics; }
-bool Re3SaveClassicGraphicsPreference(bool classic)
+static int graphicStyle;
+static bool lcsPeds;
+static bool pedestriansEnhanced;
+bool Re3PedestriansEnhancedEnabled() { return pedestriansEnhanced; }
+bool Re3SavePedestriansEnhancedPreference(bool enabled) {
+ if (!WritePrivateProfileStringW(L"Beta", L"PedestriansEnhanced", enabled ? L"1" : L"0", settingsPath.c_str())) return false;
+ pedestriansEnhanced = enabled;
+ return true;
+}
+static bool trafficEnhanced;
+bool Re3TrafficEnhancedEnabled() { return trafficEnhanced; }
+bool Re3SaveTrafficEnhancedPreference(bool enabled) {
+ if (!WritePrivateProfileStringW(L"Beta", L"TrafficEnhanced", enabled ? L"1" : L"0", settingsPath.c_str())) return false;
+ trafficEnhanced = enabled;
+ return true;
+}
+int Re3GraphicStyle() { return graphicStyle; }
+bool Re3ClassicGraphicsEnabled() { return graphicStyle == 1; }
+bool Re3RemasterGraphicsEnabled() { return graphicStyle == 2; }
+bool Re3SaveGraphicStylePreference(int style)
 {
-	if (!WritePrivateProfileStringW(L"Beta", L"GraphicStyle", classic ? L"Classic" : L"Modern", settingsPath.c_str()))
-		return false;
-	classicGraphics = classic;
-	return true;
+ if (style < 0 || style > 2) return false;
+ const wchar_t *names[] = { L"Modern", L"Classic", L"Remaster" };
+ if (!WritePrivateProfileStringW(L"Beta", L"GraphicStyle", names[style], settingsPath.c_str())) return false;
+ graphicStyle = style;
+ return true;
+}
+bool Re3SaveClassicGraphicsPreference(bool classic) { return Re3SaveGraphicStylePreference(classic ? 1 : 0); }
+bool Re3LcsPedsEnabled() { return lcsPeds; }
+bool Re3SaveLcsPedsPreference(bool enabled)
+{
+ if (!WritePrivateProfileStringW(L"Beta", L"LCSPedsAddon", enabled ? L"1" : L"0", settingsPath.c_str())) return false;
+ lcsPeds = enabled;
+ return true;
 }
 bool Re3BetaEnabled() { return betaEnabled; }
 bool Re3BetaSelected() { return betaSelected; }
@@ -1891,10 +1917,11 @@ Re3ResourcePath(const char *path, char *buffer, unsigned int capacity)
 
 	const char *relative = fullPath + rootLength;
  // Keep the engine's menu translations available in classic mode as well.
- if (!betaEnabled && _strnicmp(relative, "TEXT\\", 5) != 0)
+ if (!betaEnabled && _strnicmp(relative, "TEXT\\", 5) != 0 &&
+     _strnicmp(relative, "MODELS\\LCSPEDS\\", 15) != 0 && _stricmp(relative, "DATA\\LCSPEDS.IDE") != 0)
   return path;
  int written = snprintf(buffer, capacity, "%s%s%s", packageDirectory,
-     betaEnabled ? "" : "classic\\", relative);
+     betaEnabled || _strnicmp(relative, "TEXT\\", 5) != 0 ? "" : "classic\\", relative);
 	if (written < 0 || (unsigned int)written >= capacity)
 		return path;
 
@@ -1996,7 +2023,10 @@ SelectGameDirectory(void)
 	settingsPath = executableDirectory + L"re3betamod.ini";
 	wchar_t graphicStyle[32];
 	GetPrivateProfileStringW(L"Beta", L"GraphicStyle", L"Modern", graphicStyle, ARRAYSIZE(graphicStyle), settingsPath.c_str());
-	classicGraphics = _wcsicmp(graphicStyle, L"Classic") == 0;
+	::graphicStyle = _wcsicmp(graphicStyle, L"Remaster") == 0 ? 2 : _wcsicmp(graphicStyle, L"Classic") == 0 ? 1 : 0;
+	lcsPeds = GetPrivateProfileIntW(L"Beta", L"LCSPedsAddon", 0, settingsPath.c_str()) != 0;
+	trafficEnhanced = GetPrivateProfileIntW(L"Beta", L"TrafficEnhanced", 0, settingsPath.c_str()) != 0;
+	pedestriansEnhanced = GetPrivateProfileIntW(L"Beta", L"PedestriansEnhanced", 0, settingsPath.c_str()) != 0;
 	betaEnabled = betaSelected = GetPrivateProfileIntW(L"Beta", L"Enabled", 1, settingsPath.c_str()) != 0;
 	onScreenLogo = GetPrivateProfileIntW(L"Beta", L"OnScreenLogo", 1, settingsPath.c_str()) != 0;
 	wchar_t savedFolder[MAX_PATH];
@@ -2559,13 +2589,6 @@ WinMain(HINSTANCE instance,
 #else
 		if ( FrontEndMenuManager.m_bWantToLoad )
 		{
-			// A restored map has a different static world. Rebuild Liberty City
-			// before applying any normal saved game.
-			if (BetaMultiplayer::IsActive()) {
-				CGame::ShutDown();
-				BetaMultiplayer::selectedMap = -1;
-				CGame::Initialise("DATA\\GTA3.DAT");
-			}
 			CGame::ShutDownForRestart();
 			CGame::InitialiseWhenRestarting();
 			DMAudio.ChangeMusicMode(MUSICMODE_GAME);

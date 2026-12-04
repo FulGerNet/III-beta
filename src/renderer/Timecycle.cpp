@@ -290,6 +290,19 @@ CTimeCycle::Update(void)
 	m_fCurrentBlurAlpha = INTERP(m_fBlurAlpha);
 
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ if (Re3RemasterGraphicsEnabled()) {
+  // Preserve weather and day/night interpolation; increase direct/ambient separation.
+  m_fCurrentAmbientRed *= 0.90f;
+  m_fCurrentAmbientGreen *= 0.94f;
+  m_fCurrentAmbientBlue *= 1.02f;
+  m_fCurrentDirectionalRed *= 1.18f;
+  m_fCurrentDirectionalGreen *= 1.14f;
+  m_fCurrentDirectionalBlue *= 1.08f;
+  m_fCurrentLightsOnGroundBrightness *= 1.5f;
+  m_nCurrentLightShadowStrength = Min(255, int(m_nCurrentLightShadowStrength * 1.2f));
+  m_fCurrentFarClip = Min(1800.0f, m_fCurrentFarClip * 1.6f);
+  m_fCurrentFogStart = Min(m_fCurrentFarClip * 0.8f, m_fCurrentFogStart * 1.3f);
+ }
 	if (Re3ClassicGraphicsEnabled()) {
 		// Reconstructed beta palette: cyan daylight, cool shadows and denser haze.
 		// Work on interpolated values, never mutate the weather/timecycle tables.

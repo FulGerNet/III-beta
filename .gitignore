@@ -28,6 +28,11 @@ x86/
 bld/
 [Bb]in/
 [Oo]bj/
+!src/extras/shaders/obj/
+src/extras/shaders/obj/*
+!src/extras/shaders/obj/remasterPS.inc
+!src/extras/shaders/obj/remasterRoad_VS.inc
+!src/extras/shaders/obj/remasterRoad_PS.inc
 [Ll]og/
 [Bb]uild/
 

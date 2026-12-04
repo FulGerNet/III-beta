@@ -210,6 +210,39 @@ def export_bundle(packs, base, destination):
         shutil.copyfile(map_report, destination / map_report.name)
         shutil.copytree(bundled / 'credits/Multiplayer Maps', destination / 'credits/Multiplayer Maps', dirs_exist_ok=True)
         (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    lcs_report = bundled / 'lcs-peds.json'
+    if lcs_report.exists():
+        previous = json.loads((bundled / 'manifest.json').read_text(encoding='utf-8'))
+        lcs_files = set(json.loads(lcs_report.read_text())['files'])
+        for entry in previous['files']:
+            if entry['path'] not in lcs_files:
+                continue
+            for asset in entry.get('assets', [entry.get('asset')]):
+                target = destination / asset
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(bundled / asset, target)
+            manifest['files'].append(entry)
+        manifest['archives'].extend(a for a in previous['archives'] if a['path'] == 'models/lcspeds/lcs')
+        shutil.copyfile(lcs_report, destination / lcs_report.name)
+        shutil.copytree(bundled / 'credits/LCS Peds', destination / 'credits/LCS Peds', dirs_exist_ok=True)
+        (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    newport_report = bundled / 'newport-bridges.json'
+    if newport_report.exists():
+        previous = json.loads((bundled / 'manifest.json').read_text(encoding='utf-8'))
+        report = json.loads(newport_report.read_text())
+        paths = {p.lower() for p in report['files']}
+        manifest['files'] = [e for e in manifest['files'] if e['path'].lower() not in paths]
+        for entry in previous['files']:
+            if entry['path'].lower() not in paths:
+                continue
+            for asset in entry.get('assets', [entry.get('asset')]):
+                target = destination / asset
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(bundled / asset, target)
+            manifest['files'].append(entry)
+        manifest['archives'].append(report['archive'])
+        shutil.copyfile(newport_report, destination / newport_report.name)
+        (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     return manifest
 
 

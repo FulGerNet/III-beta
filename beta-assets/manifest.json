@@ -3,66 +3,66 @@
   "files": [
     {
       "path": "TEXT/JAPANESE.gxt",
-      "sha256": "93f07808a759f626e1f18ac228759931271c518a2626ae08454b1144eaddf8e3",
-      "size": 134944,
+      "sha256": "efbfbc7c66c659a7c193055adad200e771ef069e8848f6e5a2c7c64af8d14a8e",
+      "size": 135198,
       "asset": "files/TEXT/JAPANESE.gxt"
     },
     {
       "path": "TEXT/american.gxt",
-      "sha256": "86d0f15c25574949b7b62bb96cbedf52e6fc3ef661561a2a0fe7fe76a76bce12",
-      "size": 234932,
+      "sha256": "4bea17ca2cdfe374aa6a2777da93d26236ab1b25db02e592aecd2fefb8f590f0",
+      "size": 235186,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/TEXT/american.gxt.json.gz"
     },
     {
       "path": "TEXT/english.gxt",
-      "sha256": "c8932ffe4e4548d2ab16a2c11a6946858ef034a6698875637bdc0a170b10a739",
-      "size": 218084,
+      "sha256": "e4516d64588fac61c3e73f517c0fe2ae1f198acc22c1f7bb79ed40c6ee257484",
+      "size": 218338,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/TEXT/english.gxt.json.gz"
     },
     {
       "path": "TEXT/french.gxt",
-      "sha256": "65455be5a350d1426adb464cb33091203e6e409375d7f3d10eeb6a088c324770",
-      "size": 260254,
+      "sha256": "8a99d63ae35670855a8205df2b06823e192b44c2f218ece97595e4dbcc79f6e6",
+      "size": 260508,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/TEXT/french.gxt.json.gz"
     },
     {
       "path": "TEXT/german.gxt",
-      "sha256": "c721e107ace661d538273e0eb28f339c62f7cada724ab1ad8cca56a105223350",
-      "size": 256282,
+      "sha256": "404def0873ef97c317061e3d15b214717f5f46fd23ea1ba165bf62785ddefc79",
+      "size": 256536,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/TEXT/german.gxt.json.gz"
     },
     {
       "path": "TEXT/italian.gxt",
-      "sha256": "8e43364b3c99dd2a66532a6bdd2849c429196a0579b6f4f2a36d9ea2fcaf69c8",
-      "size": 255656,
+      "sha256": "7f48def1dab17cf27c5f12e9c55cc2fb4ca132e551503399e5cf45074489ea7e",
+      "size": 255910,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "TEXT/polish.gxt",
-      "sha256": "e02e29bd0b3f618d52b2b5a12faca39076fd70d85e35b6d5ca3132d20c096865",
-      "size": 255224,
+      "sha256": "1e8b99a8728cae8292341dd2a644a277daa72542317990dee7b6093964adfb35",
+      "size": 255478,
       "asset": "files/TEXT/polish.gxt"
     },
     {
       "path": "TEXT/russian.gxt",
-      "sha256": "02edd4db7fac1be73b68089d079b2150985c46aa04d880bf4415f99965dfe3b6",
-      "size": 236082,
+      "sha256": "16978f152cc0617e83be150dc043c71b2c21f6289e9044a09ad3dbd88d1b59f1",
+      "size": 236336,
       "asset": "files/TEXT/russian.gxt"
     },
     {
       "path": "TEXT/spanish.gxt",
-      "sha256": "1b520423f2637aa2b85ac01b5fc42a74c38eb7264b6aa9aa201fcb6b31ccaeac",
-      "size": 249196,
+      "sha256": "a28de948915dc738e51582099bc11ff9211128fd12f74f70453b6158c6cda9b9",
+      "size": 249450,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/TEXT/spanish.gxt.json.gz"
@@ -795,66 +795,66 @@
     },
     {
       "path": "classic/TEXT/JAPANESE.gxt",
-      "sha256": "e19d7b446f5c4ea0acdb987e37bdea5041fa859ea5194a3a8aace38015df4eb2",
-      "size": 126746,
+      "sha256": "4a98589403cd9e5a8826099c0af931444ae50704a9c4a6a5a7b6851970122250",
+      "size": 127000,
       "asset": "files/classic/TEXT/JAPANESE.gxt"
     },
     {
       "path": "classic/TEXT/american.gxt",
-      "sha256": "ce62e514d33e9cd638593ee31ab485806da27ad378fb9869a73c04179a1629a7",
-      "size": 226202,
+      "sha256": "27efbc4ff70927fcc2e466ecccc7e0d46a2d0c46262ab688a85d9cd54dee877c",
+      "size": 226456,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/classic/TEXT/american.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/english.gxt",
-      "sha256": "2d9907fa02e24602222d77bec77cd32fa5a143ac40790cf184a88b3fea97b149",
-      "size": 209354,
+      "sha256": "7539f3d2619010af31617fe097dfea56a237bd60f492c820389a52d97c764ad1",
+      "size": 209608,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/classic/TEXT/english.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/french.gxt",
-      "sha256": "a1b92c4669aebb779bf93ee99abdbfb97983278ab9db7cfcdfb1d9c335e8d109",
-      "size": 252058,
+      "sha256": "3bcd95246a55bc0a7b3905a21350c50b2a06811ba7626f6cb867289e1dfb4c39",
+      "size": 252312,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/classic/TEXT/french.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/german.gxt",
-      "sha256": "92c687df62eae0d9ba055a91fa52c314146da43ceb9130c2964a4a8de1c2e1aa",
-      "size": 248080,
+      "sha256": "ab4272bb5c4e26734615542a367364094c66e9bb4136d25fb6c0bd2f82ace4f8",
+      "size": 248334,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/classic/TEXT/german.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/italian.gxt",
-      "sha256": "a62783799259da7059eb08d6f1e6a7221400f1aca0f23f5f4f79b1e32165617c",
-      "size": 247464,
+      "sha256": "d9025c28b3cd80f6d1e3ddc8986e08d3628e8e6a638c5b73ca47d37f101a212b",
+      "size": 247718,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/classic/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/polish.gxt",
-      "sha256": "4dbedeb62af72b13403ba2706bab61950edf278c48b4b7c0b9cd5aec804c29b0",
-      "size": 247058,
+      "sha256": "f91867ea8b57e169fc5c0a8d0528d2d75e57587de1e1d8df2a99f1b17a973489",
+      "size": 247312,
       "asset": "files/classic/TEXT/polish.gxt"
     },
     {
       "path": "classic/TEXT/russian.gxt",
-      "sha256": "bb9dbe17447607db633081c2514fdb00c803734e2d693cad4920e3a55605e4af",
-      "size": 227882,
+      "sha256": "2cd4c3e7a8632de23a6fd43edc1bac0c403e63a218756bdb36f2c0c68a46705d",
+      "size": 228136,
       "asset": "files/classic/TEXT/russian.gxt"
     },
     {
       "path": "classic/TEXT/spanish.gxt",
-      "sha256": "0d8b387eabae3b5b79200df2ac896bdc6dfac4d0198c063b04c1d21be0b88658",
-      "size": 241050,
+      "sha256": "c2251b449133b09b06b9ba00ffe53f2a0c9eea8a7bf252b01096867c3314fdcd",
+      "size": 241304,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/classic/TEXT/spanish.gxt.json.gz"
@@ -1011,7 +1011,7 @@
     },
     {
       "path": "models/re3beta/claudebeta.img",
-      "sha256": "6c2426591e9a752d6df05952fc32c80fd23163ac6f688e4d89e33885187d4af3",
+      "sha256": "e49061b38d44b3938105914e31bcb259ec382822a7c584fb7621a62fda3325f9",
       "size": 946176,
       "asset": "files/models/re3beta/claudebeta.img"
     },
@@ -8066,6 +8066,1556 @@
       "size": 734,
       "sha256": "21f5db5d34b7fc1d2e3518fbc8644a80c4ae20e8bdbfdb50172dbf8359dea119",
       "asset": "files/data/mpbeta/multi5.dat"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_000.dff",
+      "size": 60808,
+      "sha256": "121bf18ca9a78a0c2e09c1582e7947fd12d2bd8f7f6eabd3ae88953f410f17ba",
+      "asset": "files/archive-members/lcspeds/lcs_000.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_000.txd",
+      "size": 26536,
+      "sha256": "38070f35e566c2f1b0e7f47fa4f374e5b283d5fcc4e403e633c696cc41fffc6e",
+      "asset": "files/archive-members/lcspeds/lcs_000.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_001.dff",
+      "size": 70628,
+      "sha256": "f4cd53917c41c6a5ebe6bc79645c4a2d73d8406d8ebb7987a8acc65addb42a5c",
+      "asset": "files/archive-members/lcspeds/lcs_001.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_001.txd",
+      "size": 33960,
+      "sha256": "c5df8a8b66a1949b5329018133dbb52ab247254f58051cddd81e6968bb1401c9",
+      "asset": "files/archive-members/lcspeds/lcs_001.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_002.dff",
+      "size": 75468,
+      "sha256": "3ff443431fa707f1e4a63f3741fa6647a0a1e68616603390ab3bdad77127239b",
+      "asset": "files/archive-members/lcspeds/lcs_002.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_002.txd",
+      "size": 36520,
+      "sha256": "becfb5bafa6ee3ae315962413a456e54cf838c5af2badffb1d1da9e0d24da81e",
+      "asset": "files/archive-members/lcspeds/lcs_002.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_003.dff",
+      "size": 55296,
+      "sha256": "31e9cbc4d4fd86bbcafcbb8544eb60a6d733c1e51dd19ce12a57ea6b127662be",
+      "asset": "files/archive-members/lcspeds/lcs_003.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_003.txd",
+      "size": 15144,
+      "sha256": "a9be642ddf4cc6beb4bf6a9615bb08db377ec6b88f8a06e194b5cf351a8c3bee",
+      "asset": "files/archive-members/lcspeds/lcs_003.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_004.dff",
+      "size": 57388,
+      "sha256": "bf5f0ff461f27a819263db9d052601b3864680d7b64c8ccf0ec44934fdcd0207",
+      "asset": "files/archive-members/lcspeds/lcs_004.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_004.txd",
+      "size": 15144,
+      "sha256": "4dfca86d39b737c67ae9280b4cb1b72eced5d43c32d99c34fff51745c0bd4679",
+      "asset": "files/archive-members/lcspeds/lcs_004.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_005.dff",
+      "size": 62036,
+      "sha256": "3f4c635fe7c45f26bc6b14d9e3a446f2db434933e8e77094a29d6a43117a529a",
+      "asset": "files/archive-members/lcspeds/lcs_005.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_005.txd",
+      "size": 18856,
+      "sha256": "98c8fa8d272986e4f2bb738ef208b282c89871f5c8e5bf3e52654a549e722c76",
+      "asset": "files/archive-members/lcspeds/lcs_005.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_006.dff",
+      "size": 52188,
+      "sha256": "2ae37de70549eb0406bdad031fed0aa8d51a37d24b018ce2f7063db1ae164a75",
+      "asset": "files/archive-members/lcspeds/lcs_006.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_006.txd",
+      "size": 16936,
+      "sha256": "02d28e9d54b2d872f88a6d0c725173cf414ceec7281ee78d0ef85a1655241a8d",
+      "asset": "files/archive-members/lcspeds/lcs_006.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_007.dff",
+      "size": 52036,
+      "sha256": "4ebdf69ba8ffd6dce427decf3ceeeb832a9c37524e12e431ee260418f17716de",
+      "asset": "files/archive-members/lcspeds/lcs_007.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_007.txd",
+      "size": 13864,
+      "sha256": "a95f14aefaa54340a46d8d4908b54fdb33509fb08e215bba605fdd596e180edc",
+      "asset": "files/archive-members/lcspeds/lcs_007.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_008.dff",
+      "size": 53940,
+      "sha256": "9fb00f1f8418228d28c0bb696dc48b55ed8dd295c7115730a29810080cfb90b1",
+      "asset": "files/archive-members/lcspeds/lcs_008.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_008.txd",
+      "size": 14376,
+      "sha256": "e659869c289e56935d99b9efef5916aec295a881236c26031bf97e8604b84def",
+      "asset": "files/archive-members/lcspeds/lcs_008.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_009.dff",
+      "size": 52832,
+      "sha256": "40f3c97f2acd656a2c73a3d73c33f29a10c7a1cbee31836bcf482546e2c6f8db",
+      "asset": "files/archive-members/lcspeds/lcs_009.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_009.txd",
+      "size": 17960,
+      "sha256": "f0a41a6443608f442de8230567657f62ebaef77470692a9eabc12d633a3e1df6",
+      "asset": "files/archive-members/lcspeds/lcs_009.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_010.dff",
+      "size": 58216,
+      "sha256": "d8ce1e012b7ea7d09cc0f8c64689d5e4b2007083f373dd5b9e8de89f9c52ae05",
+      "asset": "files/archive-members/lcspeds/lcs_010.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_010.txd",
+      "size": 16680,
+      "sha256": "c2a71e0761f6120faeeddd4d67eff14633c5ee7f81cca0ccd4369b2d7158c853",
+      "asset": "files/archive-members/lcspeds/lcs_010.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_011.dff",
+      "size": 56072,
+      "sha256": "de6702d982693a9be778214beaf1ef92374d4751427ed5888a550e69485256f2",
+      "asset": "files/archive-members/lcspeds/lcs_011.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_011.txd",
+      "size": 14376,
+      "sha256": "01fbbc0bb996e4a4e5a7e608f0a7b431a280f255619dd03daf21302aff7f7a09",
+      "asset": "files/archive-members/lcspeds/lcs_011.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_012.dff",
+      "size": 62796,
+      "sha256": "30ce44c8b5891293f4df60dbe7a7f69c158cdcce30648d4bd8a7edaf867be240",
+      "asset": "files/archive-members/lcspeds/lcs_012.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_012.txd",
+      "size": 17448,
+      "sha256": "9ab7fe027638b78d2896c192cbb2062da625621c287752932b4829792177fca4",
+      "asset": "files/archive-members/lcspeds/lcs_012.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_013.dff",
+      "size": 59452,
+      "sha256": "70addbb2627720dd61d49da2a606549272827fa5f044d80fe348a11260b6bc25",
+      "asset": "files/archive-members/lcspeds/lcs_013.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_013.txd",
+      "size": 17576,
+      "sha256": "113d6bfc1e2f77206b34dd7f142a8f7cad9970005788900f99c39aae033b9b4d",
+      "asset": "files/archive-members/lcspeds/lcs_013.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_014.dff",
+      "size": 58104,
+      "sha256": "8acb266db162f124a69fb3ce8a098f86dae9e4d161ad5c4b7eda52ec6cc53c1e",
+      "asset": "files/archive-members/lcspeds/lcs_014.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_014.txd",
+      "size": 17448,
+      "sha256": "19ae04f43ea849c294b772f1f6f2115897ee78c9143a9385936d4a668d0da31d",
+      "asset": "files/archive-members/lcspeds/lcs_014.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_015.dff",
+      "size": 59720,
+      "sha256": "7704f53650e264a81d6a3fe128cdcf8ed3162fbed257e59550ebd149641d1955",
+      "asset": "files/archive-members/lcspeds/lcs_015.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_015.txd",
+      "size": 21288,
+      "sha256": "2fbcd21dcb50fc9d9d8099f5d8ba91dc742c964c55e38d5cc0fd494bdafb9c9f",
+      "asset": "files/archive-members/lcspeds/lcs_015.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_016.dff",
+      "size": 58488,
+      "sha256": "42cfc2bf19db5b1d2e10a0e76072701f341c259ae068026c9874316c37b46ab6",
+      "asset": "files/archive-members/lcspeds/lcs_016.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_016.txd",
+      "size": 15656,
+      "sha256": "e7fc628bcfccbf0ab38b5e2b8c664f11c2d84053baadf62cda916d54b394f970",
+      "asset": "files/archive-members/lcspeds/lcs_016.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_017.dff",
+      "size": 60160,
+      "sha256": "e0f011305ff17cc6455f13a4ca77dd39ee018d85102a7a07b5e64a7401191fbb",
+      "asset": "files/archive-members/lcspeds/lcs_017.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_017.txd",
+      "size": 15656,
+      "sha256": "905055518be439493bad6019544f43d1c8e0d0d6aa63cc17ee214803fbf49e8c",
+      "asset": "files/archive-members/lcspeds/lcs_017.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_018.dff",
+      "size": 48744,
+      "sha256": "168db87bb658e10fcf96f6d6b78e6a7c2bbf7167bfe5ba7bb88da1e35a107227",
+      "asset": "files/archive-members/lcspeds/lcs_018.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_018.txd",
+      "size": 12584,
+      "sha256": "3a60a1b9338e5cb0a5e9ebe2f58de22bb87f2e3509558c609da9dde1548920fd",
+      "asset": "files/archive-members/lcspeds/lcs_018.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_019.dff",
+      "size": 55364,
+      "sha256": "091486dc2cca8dc5019c1f12202a94ab2426683b7aaa3f690ace8b1ae9ff6f2c",
+      "asset": "files/archive-members/lcspeds/lcs_019.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_019.txd",
+      "size": 11304,
+      "sha256": "da566ec14f3c592d0af578052aa35d99fa09e5de1959331e8dd83da0fa0e9205",
+      "asset": "files/archive-members/lcspeds/lcs_019.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_020.dff",
+      "size": 56012,
+      "sha256": "b2730e4f61a1e23ddbd0e7d2372519fb2eb8b2b7d4ca016909463bea35c04b4f",
+      "asset": "files/archive-members/lcspeds/lcs_020.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_020.txd",
+      "size": 15144,
+      "sha256": "76637ba561746a0f02a1f07830059c8e61c6034c38ae668df370527460efaf5d",
+      "asset": "files/archive-members/lcspeds/lcs_020.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_021.dff",
+      "size": 62404,
+      "sha256": "a913d992e0482c973155ebc893f5c6b0ce71fa9778411f54743e3ad337eecc9d",
+      "asset": "files/archive-members/lcspeds/lcs_021.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_021.txd",
+      "size": 15144,
+      "sha256": "5d3b163c88f08d87805c106b02462fa4a04c4d2889d93df1205c2b74b8a36e96",
+      "asset": "files/archive-members/lcspeds/lcs_021.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_022.dff",
+      "size": 56992,
+      "sha256": "ccb1edaf7eb2fdc543f72318b67381fabbbc429965398d07ce693fedcf9093a7",
+      "asset": "files/archive-members/lcspeds/lcs_022.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_022.txd",
+      "size": 11816,
+      "sha256": "db51582de42ce6ee5d6fe6b10082a94f90f8cbc8584b3d611d1a2da81e39418c",
+      "asset": "files/archive-members/lcspeds/lcs_022.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_023.dff",
+      "size": 51452,
+      "sha256": "befa049c0b4178efae444d3bb9b2b77ab70b4073738275da51f6858833075272",
+      "asset": "files/archive-members/lcspeds/lcs_023.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_023.txd",
+      "size": 14376,
+      "sha256": "143625d011fd5e088cc5a613c002dd18741bc0b8cf077fa9967a6429ef7f035b",
+      "asset": "files/archive-members/lcspeds/lcs_023.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_024.dff",
+      "size": 61376,
+      "sha256": "c5c97947819f55a98071dfd96315e9e78c4b356423ca952a16111fc171a3d5d5",
+      "asset": "files/archive-members/lcspeds/lcs_024.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_024.txd",
+      "size": 15656,
+      "sha256": "e1f31347500ad5d8faa4b900c9f8e39bf0031a1b82a5fcedc4091386e2a95c61",
+      "asset": "files/archive-members/lcspeds/lcs_024.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_025.dff",
+      "size": 52452,
+      "sha256": "d81f698e484198531b0517ba382ca183e4ef48582487623b57d7d350271ff3f7",
+      "asset": "files/archive-members/lcspeds/lcs_025.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_025.txd",
+      "size": 15144,
+      "sha256": "3e359e7bd81068a8d60184a1ec65d704a9201a099e7a91a2c4c59bc6136b85d6",
+      "asset": "files/archive-members/lcspeds/lcs_025.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_026.dff",
+      "size": 54084,
+      "sha256": "f121796a29e0160a52e6c0e27f39fcba89e662832889358047a79e8d3598d7c0",
+      "asset": "files/archive-members/lcspeds/lcs_026.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_026.txd",
+      "size": 14312,
+      "sha256": "c65fda5e91e65ec4d790f249a94469c6203c61db61e8c9cb7507c4a619af784f",
+      "asset": "files/archive-members/lcspeds/lcs_026.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_027.dff",
+      "size": 55916,
+      "sha256": "db810f1dcef3776a18196759e328227f50a5273a06607386fc9b4b2840b31ad3",
+      "asset": "files/archive-members/lcspeds/lcs_027.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_027.txd",
+      "size": 14376,
+      "sha256": "17f71d02d792d3cdfeaaead8f727620028538d6658d21726e8193c5a864834d1",
+      "asset": "files/archive-members/lcspeds/lcs_027.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_028.dff",
+      "size": 54256,
+      "sha256": "f1ec90068e14b4a1a8e11663bd60a5e69438f39348b69eb9a99b6afc0f98b19a",
+      "asset": "files/archive-members/lcspeds/lcs_028.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_028.txd",
+      "size": 15656,
+      "sha256": "05a62ec668970cd870c49647e92d6290c81b957ab2e18513dc4c127652980120",
+      "asset": "files/archive-members/lcspeds/lcs_028.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_029.dff",
+      "size": 62656,
+      "sha256": "7fb89d493131bb50581aaeb65ed6226ab65a5fcf1bb72d2165f4a531cd4819ad",
+      "asset": "files/archive-members/lcspeds/lcs_029.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_029.txd",
+      "size": 16936,
+      "sha256": "13fa1fce8b102b31f347dc5730c0ee5e9539c90edcc39ac6b72b5b20a8789b3b",
+      "asset": "files/archive-members/lcspeds/lcs_029.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_030.dff",
+      "size": 63424,
+      "sha256": "2cae604ba57bb787a6f5e4009a8ce94ef05ac06910c1e5f7f7d39c653dbcd262",
+      "asset": "files/archive-members/lcspeds/lcs_030.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_030.txd",
+      "size": 16936,
+      "sha256": "73cbddb354c0bcd2bf06674dd71995f55d89e64ec02fc683bc3586dd4f16ce97",
+      "asset": "files/archive-members/lcspeds/lcs_030.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_031.dff",
+      "size": 61188,
+      "sha256": "3a032073d2d7c7952ffc9821694d719422fd84dcef26f023efabcd95e32f5d66",
+      "asset": "files/archive-members/lcspeds/lcs_031.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_031.txd",
+      "size": 24360,
+      "sha256": "c29816c4b4c1ef25630d24cf72f905c99c776e5c48ef63865ff6df00c604e505",
+      "asset": "files/archive-members/lcspeds/lcs_031.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_032.dff",
+      "size": 58728,
+      "sha256": "3448747c0acbb303518fef0179aa4a437915fe1522d2cd2f09a57f9ff34397dd",
+      "asset": "files/archive-members/lcspeds/lcs_032.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_032.txd",
+      "size": 18984,
+      "sha256": "b14fc866cbcb806c601410b6570e5858f896e614be462bf754322e858e24d00a",
+      "asset": "files/archive-members/lcspeds/lcs_032.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_033.dff",
+      "size": 53208,
+      "sha256": "20353caacda44abd665bd2a056d9a6828d0d45b32dd620e5b9bd4549572b67d4",
+      "asset": "files/archive-members/lcspeds/lcs_033.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_033.txd",
+      "size": 16680,
+      "sha256": "e40663d7106da3d5a4e52fd935765f5d2a83d993de2c03091bdf8d6dc59bdc6a",
+      "asset": "files/archive-members/lcspeds/lcs_033.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_034.dff",
+      "size": 54152,
+      "sha256": "efed6fe473354610446b98d0d0b73abadab83c27bdb83539587328abaaea033c",
+      "asset": "files/archive-members/lcspeds/lcs_034.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_034.txd",
+      "size": 16424,
+      "sha256": "fa49596e22ac674306b89032bfddd7cd2b65031bec200693dbdecf6dc221fbed",
+      "asset": "files/archive-members/lcspeds/lcs_034.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_035.dff",
+      "size": 58020,
+      "sha256": "cc720af7b8ac49cd17a32248a401cc7f89343ed46be524b3c4173eabc7e4afe8",
+      "asset": "files/archive-members/lcspeds/lcs_035.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_035.txd",
+      "size": 22824,
+      "sha256": "f502c8319315a7ea202864e81218bf5347c1b622e6f9be953bb9445a1ef3bc46",
+      "asset": "files/archive-members/lcspeds/lcs_035.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_036.dff",
+      "size": 56556,
+      "sha256": "9551f389f8c41c91add5939209ce0e35c84d4c4663dc59b190b19dbdce35a929",
+      "asset": "files/archive-members/lcspeds/lcs_036.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_036.txd",
+      "size": 22824,
+      "sha256": "a46204a94b7c49ce4a3caa5a0bf64c053a99734858ef7652e78934a4b088aa26",
+      "asset": "files/archive-members/lcspeds/lcs_036.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_037.dff",
+      "size": 60180,
+      "sha256": "33bef07971fef8e5d571744d2dd770b936698c1de111019fe2804a78d2a78425",
+      "asset": "files/archive-members/lcspeds/lcs_037.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_037.txd",
+      "size": 20264,
+      "sha256": "f0328cad5bb2093ad8a5fe5c462ebc0f40cbbfaf9b1003b70a55da91c1e987b4",
+      "asset": "files/archive-members/lcspeds/lcs_037.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_038.dff",
+      "size": 64912,
+      "sha256": "24b8b002f3e6159e07f0c6ebbee862f104ca9ca1ff1913764301e3fbb5d11312",
+      "asset": "files/archive-members/lcspeds/lcs_038.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_038.txd",
+      "size": 20264,
+      "sha256": "8229956bafa4818c8496e8a961af247df9501d9d560e6b127f5c724741514b22",
+      "asset": "files/archive-members/lcspeds/lcs_038.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_039.dff",
+      "size": 62148,
+      "sha256": "0a919414d2c997d509d083d6cf0d2c06946c1697a90ae6c71dcefc1ea0b526d1",
+      "asset": "files/archive-members/lcspeds/lcs_039.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_039.txd",
+      "size": 18984,
+      "sha256": "d0034cc2a593b8d75604778ef97d047142b851206510383060d6164e2f5397ef",
+      "asset": "files/archive-members/lcspeds/lcs_039.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_040.dff",
+      "size": 60424,
+      "sha256": "0fad2b9615017f270e103cecefd51e78ae46fe61b152d5c1d7604adb3212cee2",
+      "asset": "files/archive-members/lcspeds/lcs_040.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_040.txd",
+      "size": 18984,
+      "sha256": "d5a35e68ede2da52fcbd70056ea00fbd400bca75072fc747ec298ea7ce7622d7",
+      "asset": "files/archive-members/lcspeds/lcs_040.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_041.dff",
+      "size": 59056,
+      "sha256": "2d6a3bb7945ec1e5d59ad7634a51e0fa108afe26fe377a81436a65c637432e93",
+      "asset": "files/archive-members/lcspeds/lcs_041.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_041.txd",
+      "size": 21032,
+      "sha256": "a8f5a9450e0e7ff9f2e9a5cf651c5dac7ba747dfab275ddf4fc43829aafe8748",
+      "asset": "files/archive-members/lcspeds/lcs_041.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_042.dff",
+      "size": 61412,
+      "sha256": "c81cb2de3a998058dde131a609a7e042fa828af7f3300020a5f8816046648076",
+      "asset": "files/archive-members/lcspeds/lcs_042.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_042.txd",
+      "size": 21800,
+      "sha256": "0ca928d1ac12aae158bfede0b8f9198904c66d9adbb5c16f882e60b3defac1bd",
+      "asset": "files/archive-members/lcspeds/lcs_042.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_043.dff",
+      "size": 50884,
+      "sha256": "b483da43ac894e6988fa8544ce5b7765b16d14ca024e770c5f6d4320a430ad80",
+      "asset": "files/archive-members/lcspeds/lcs_043.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_043.txd",
+      "size": 19496,
+      "sha256": "1a0c67c54002deeec6d58284dcd3cdea9d34f8daf167b1c4160949f17fab4a19",
+      "asset": "files/archive-members/lcspeds/lcs_043.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_044.dff",
+      "size": 50884,
+      "sha256": "436e6cd1f053d9260afa23996dcd09901a46560d08bf595940be64d7e5750d1c",
+      "asset": "files/archive-members/lcspeds/lcs_044.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_044.txd",
+      "size": 19496,
+      "sha256": "6b1d0fab7a19e85759a16af626e6da410b9766ada910a0f4d0bf4a300b2251bb",
+      "asset": "files/archive-members/lcspeds/lcs_044.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_045.dff",
+      "size": 63936,
+      "sha256": "f719878db230e4e1765534eae2cbc0a6e80a6ec3d336fa386ee07cb3a53273c3",
+      "asset": "files/archive-members/lcspeds/lcs_045.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_045.txd",
+      "size": 25768,
+      "sha256": "44b7c914c047937e415fd714b0941f58a7090d78e2a272c9a7012e6e8de70789",
+      "asset": "files/archive-members/lcspeds/lcs_045.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_046.dff",
+      "size": 59844,
+      "sha256": "2088beb398e398225a7a89238e304944272a91a4fac15b68c5593d62f0ffe830",
+      "asset": "files/archive-members/lcspeds/lcs_046.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_046.txd",
+      "size": 24104,
+      "sha256": "8b57ca4b9550e121fa38f76326eb8fdb0e7b6692ba0697da759deabca29d4a48",
+      "asset": "files/archive-members/lcspeds/lcs_046.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_047.dff",
+      "size": 70080,
+      "sha256": "1f255178139d6fc47ccf231aefd4abd7e2edd3828283eeb114dc3c0636829690",
+      "asset": "files/archive-members/lcspeds/lcs_047.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_047.txd",
+      "size": 41768,
+      "sha256": "b4cd78b1be76ea05d3eb8b109947be2c28bfb6f8fc7ca630c00d6f126d08aa7d",
+      "asset": "files/archive-members/lcspeds/lcs_047.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_048.dff",
+      "size": 60100,
+      "sha256": "142e8a4fd5f61288c8ffc49744149fda6914a1e7b007564195a20008919e9938",
+      "asset": "files/archive-members/lcspeds/lcs_048.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_048.txd",
+      "size": 33064,
+      "sha256": "84c3a16ed1e24e8f2ce6e42ee7e8656bf380052025ccb103dc3fd6ca91620818",
+      "asset": "files/archive-members/lcspeds/lcs_048.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_049.dff",
+      "size": 61248,
+      "sha256": "2bc018f1ef11a1cf48d07ae81d0df833865e634733c0c8cdcf8c56f3b30e439d",
+      "asset": "files/archive-members/lcspeds/lcs_049.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_049.txd",
+      "size": 16936,
+      "sha256": "2f45bc56277e99fe90a96e61c5c71684322c66e49519f5a2cbbbb44f09eaa696",
+      "asset": "files/archive-members/lcspeds/lcs_049.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_050.dff",
+      "size": 64288,
+      "sha256": "668cf7fe97370456d72c20c0b130e8fd6b5a6e03b4961e00c614585c9026053f",
+      "asset": "files/archive-members/lcspeds/lcs_050.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_050.txd",
+      "size": 21288,
+      "sha256": "523af2c7738bfb3acec394472b754c0206a5273c953a3be8c7efe7e877a6e6ca",
+      "asset": "files/archive-members/lcspeds/lcs_050.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_051.dff",
+      "size": 64748,
+      "sha256": "677cd956996d78c30e4c9c8a0ff5390cb265f972c4463acb40cbd60210407383",
+      "asset": "files/archive-members/lcspeds/lcs_051.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_051.txd",
+      "size": 19240,
+      "sha256": "375fd617089839efd44ca546bc4d74e1968f6b44b3513dd55917529b31c80c4d",
+      "asset": "files/archive-members/lcspeds/lcs_051.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_052.dff",
+      "size": 65968,
+      "sha256": "018d7c2c012c52768fa5ab2ec001a16b4905d1fba79e971f7aa2510a1ecbc17b",
+      "asset": "files/archive-members/lcspeds/lcs_052.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_052.txd",
+      "size": 19240,
+      "sha256": "9bba5abae54732deac41951b557f515a35c2d778364e29b6e7f379e7879efc5b",
+      "asset": "files/archive-members/lcspeds/lcs_052.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_053.dff",
+      "size": 64228,
+      "sha256": "974aa502508ee232258352eaccbd08a1627a69e169f7a6b695f28f7a5704c3a4",
+      "asset": "files/archive-members/lcspeds/lcs_053.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_053.txd",
+      "size": 15400,
+      "sha256": "2c991ab9e02ecf6f63f377e9fd2abea34150404dbddaa6730531ba65e62ac649",
+      "asset": "files/archive-members/lcspeds/lcs_053.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_054.dff",
+      "size": 55360,
+      "sha256": "10b52b00d94d1417f55f3bbc9b8f5224477c357bd880ca0750b3f59459302bba",
+      "asset": "files/archive-members/lcspeds/lcs_054.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_054.txd",
+      "size": 14696,
+      "sha256": "cf947a5c742fed8f69d664cad7c7b771dd95f759589e22d89e0f3d9d3fa6528e",
+      "asset": "files/archive-members/lcspeds/lcs_054.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_055.dff",
+      "size": 58292,
+      "sha256": "c54b0e3c07cdca5ed97289c966b756b226d967dc3aacfee923dfe355e7246d2c",
+      "asset": "files/archive-members/lcspeds/lcs_055.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_055.txd",
+      "size": 20136,
+      "sha256": "dcf68a6238f3d8638065788bd2106410e734fde23df8651cce99c259078388ef",
+      "asset": "files/archive-members/lcspeds/lcs_055.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_056.dff",
+      "size": 55052,
+      "sha256": "80c992aff61076723c8f437eff4eeeaedaacb049dd6dbeb8079a662774a0da3e",
+      "asset": "files/archive-members/lcspeds/lcs_056.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_056.txd",
+      "size": 17192,
+      "sha256": "6afc9eeef9b739263922642b45d05bca54a53b649b1bb41292062882c48fcc03",
+      "asset": "files/archive-members/lcspeds/lcs_056.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_057.dff",
+      "size": 67724,
+      "sha256": "f0438a50e05dc53d1c825f153f295152ae8da061a2abcb6778d1bf5d793fe367",
+      "asset": "files/archive-members/lcspeds/lcs_057.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_057.txd",
+      "size": 17192,
+      "sha256": "a2ed0d09afa54cf3affbc2086e3b06f150898fb49205c18cb07833c2eb2dc7e2",
+      "asset": "files/archive-members/lcspeds/lcs_057.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_058.dff",
+      "size": 61180,
+      "sha256": "898e5a5b0bb5520915b8a7e26ee16f855f039adba709c1999888ec0a2f0c4166",
+      "asset": "files/archive-members/lcspeds/lcs_058.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_058.txd",
+      "size": 13608,
+      "sha256": "d34a71a21701647b0f0d0ebaedbba2e48bddb29d120f60df235e7169bcbff000",
+      "asset": "files/archive-members/lcspeds/lcs_058.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_059.dff",
+      "size": 60664,
+      "sha256": "0fb70a85abafc5b2b85d7c6f538b3c3cf4dcd1672ca999c9c6dc73d3a8975ec0",
+      "asset": "files/archive-members/lcspeds/lcs_059.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_059.txd",
+      "size": 16424,
+      "sha256": "44e6f26549d8806ee45b6584bdb897304a8395850eec6af7f6cd8ab097abe7cc",
+      "asset": "files/archive-members/lcspeds/lcs_059.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_060.dff",
+      "size": 70148,
+      "sha256": "27eec1d23be1d9af2c372a3b1b254d5fcfd944fdbef56825c2315afb348e9d06",
+      "asset": "files/archive-members/lcspeds/lcs_060.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_060.txd",
+      "size": 20776,
+      "sha256": "86417e006f025f93707b2e1ac299761a7979cd1d1d1d24e3aee333411c4f4d74",
+      "asset": "files/archive-members/lcspeds/lcs_060.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_061.dff",
+      "size": 64044,
+      "sha256": "edc0d7ef38f2459ae2f1ceb8f60c0d602de2b04a0a2adaf67a51468d295b40dd",
+      "asset": "files/archive-members/lcspeds/lcs_061.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_061.txd",
+      "size": 13608,
+      "sha256": "a0be9f2b3cf6f560413c1bf3eff7e55007d229b9ca0793b89a0678c0d4d29267",
+      "asset": "files/archive-members/lcspeds/lcs_061.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_062.dff",
+      "size": 56124,
+      "sha256": "3f2f29c55b060caaddcde884656014ea2d4ca16f311c11cf5e7508621085dac9",
+      "asset": "files/archive-members/lcspeds/lcs_062.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_062.txd",
+      "size": 14376,
+      "sha256": "ddc1657e8fe46118ffd5d004fef4576a13723f2820e24ef98b09e5e8186828e9",
+      "asset": "files/archive-members/lcspeds/lcs_062.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_063.dff",
+      "size": 62036,
+      "sha256": "c9a2dc57c4b72eea7c15317c9f24e8651a4685911e92bce634ec907f8dfed545",
+      "asset": "files/archive-members/lcspeds/lcs_063.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_063.txd",
+      "size": 23080,
+      "sha256": "d77a95348e169cc7f50dfbf529e0ccf783f2d014a5c1991338bc380cfbbf713c",
+      "asset": "files/archive-members/lcspeds/lcs_063.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_064.dff",
+      "size": 62504,
+      "sha256": "7be730be2a62d4a22ca013d692a84f77f35f2dd161589cb687d26ac008762197",
+      "asset": "files/archive-members/lcspeds/lcs_064.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_064.txd",
+      "size": 23080,
+      "sha256": "f457bce605feeca750e9b99989830aa59638907a5d23dfcc049dd05fb695cb95",
+      "asset": "files/archive-members/lcspeds/lcs_064.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_065.dff",
+      "size": 60216,
+      "sha256": "552ec1d86d9bea428f4c7bb38b40d73f08a796af844a4fd9e834af41114a539b",
+      "asset": "files/archive-members/lcspeds/lcs_065.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_065.txd",
+      "size": 16168,
+      "sha256": "f777997df9473633ef5177967d3868540871bc8285fd6c4d1a684fcf29105e9e",
+      "asset": "files/archive-members/lcspeds/lcs_065.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_066.dff",
+      "size": 61748,
+      "sha256": "18ef2010080cdb1bbe562e33e32c74abe8ed890d0374052bf9b86bb050d42c57",
+      "asset": "files/archive-members/lcspeds/lcs_066.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_066.txd",
+      "size": 16680,
+      "sha256": "382c9b7fce6fae7948840d5e81c84535f14709f699edbe4bc866cd28640d649e",
+      "asset": "files/archive-members/lcspeds/lcs_066.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_067.dff",
+      "size": 58608,
+      "sha256": "022d5623bf9d93a65b649b93c46b2ce04fdc9ecb4018872d7424e10f41395d84",
+      "asset": "files/archive-members/lcspeds/lcs_067.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_067.txd",
+      "size": 15400,
+      "sha256": "6a39b7a58411a0f5f5f75affeb09e8a173102a33060089ed465c3b6af499339b",
+      "asset": "files/archive-members/lcspeds/lcs_067.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_068.dff",
+      "size": 61748,
+      "sha256": "40109898f7bbb8ce2e0b49c9551e787e2b7eace3028c17fe1173d98902f80d2a",
+      "asset": "files/archive-members/lcspeds/lcs_068.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_068.txd",
+      "size": 20008,
+      "sha256": "185e7c311dd5e740b6d726207f2e0e80679f0803601bdd952a127879597413c9",
+      "asset": "files/archive-members/lcspeds/lcs_068.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_069.dff",
+      "size": 55640,
+      "sha256": "3ec7819d1943bca47572a5603192cfbfb1847e6e52c20c74548b87533d3b6e1d",
+      "asset": "files/archive-members/lcspeds/lcs_069.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_069.txd",
+      "size": 16168,
+      "sha256": "126630eef2743afba73f004a13bacceeec805a219467f23db1cb5c01280208a6",
+      "asset": "files/archive-members/lcspeds/lcs_069.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_070.dff",
+      "size": 58744,
+      "sha256": "a7ef85942c140d8691b80d5f0e6da391e61aae151d8b07102dc40fba5dec5519",
+      "asset": "files/archive-members/lcspeds/lcs_070.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_070.txd",
+      "size": 20264,
+      "sha256": "8be891e0d553b2e2d0252d6ed93f6b172078df342871a2514b200f99158e62df",
+      "asset": "files/archive-members/lcspeds/lcs_070.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_071.dff",
+      "size": 54480,
+      "sha256": "22fb0fd37502ec26db40dbfbedb318e4a2414db36230732a9789e408abf44373",
+      "asset": "files/archive-members/lcspeds/lcs_071.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_071.txd",
+      "size": 22056,
+      "sha256": "d6860a89c3bfeab7bbd68f697b7e1e40634a2a68a23301955616c56cc37c0dd8",
+      "asset": "files/archive-members/lcspeds/lcs_071.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_072.dff",
+      "size": 52920,
+      "sha256": "1bd9f2c7076bf95d410da78633b5254cce077f438cbb1403ff98ce616ecf6a10",
+      "asset": "files/archive-members/lcspeds/lcs_072.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_072.txd",
+      "size": 18216,
+      "sha256": "25ac4767325e3518b4b83f0c375ec34c2ce94a24686c5cabd48f30e2ebae7f1c",
+      "asset": "files/archive-members/lcspeds/lcs_072.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_073.dff",
+      "size": 49776,
+      "sha256": "0e60ccab509371faf94c1847e0859d9bea4bc1748552c5c5c59f04b23b1866ee",
+      "asset": "files/archive-members/lcspeds/lcs_073.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_073.txd",
+      "size": 14376,
+      "sha256": "41d38ccbc8f4761ae2890b963327023dcebd758bf7d266a7c318a2a0598eab19",
+      "asset": "files/archive-members/lcspeds/lcs_073.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_074.dff",
+      "size": 56336,
+      "sha256": "bbcfbcef529176efaa48638196e978512a2d0abda05d61dbfc49e8c458dcbd88",
+      "asset": "files/archive-members/lcspeds/lcs_074.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_074.txd",
+      "size": 14376,
+      "sha256": "b4646a41f7c2d2cd3bf82bd4409073223ef8ec18d96e0f1bcea765556c5f5cab",
+      "asset": "files/archive-members/lcspeds/lcs_074.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_075.dff",
+      "size": 65992,
+      "sha256": "2657261d2229423e70f177ebfda11ba6388a4234bbb965dfdac7cf880e281c1a",
+      "asset": "files/archive-members/lcspeds/lcs_075.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_075.txd",
+      "size": 19496,
+      "sha256": "0917a6dfcdcedf09645393f96b99f4a91628f99c6f24a3b54071069d029af76b",
+      "asset": "files/archive-members/lcspeds/lcs_075.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_076.dff",
+      "size": 54912,
+      "sha256": "b00a26a176ee3413d1ceace2422891ebc0cbcf7a96da987ca04fe773477d4ca3",
+      "asset": "files/archive-members/lcspeds/lcs_076.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_076.txd",
+      "size": 13096,
+      "sha256": "1492801613173908ea1e1ee38f84421a3c5eefd7179edbed04f6e86dae186b30",
+      "asset": "files/archive-members/lcspeds/lcs_076.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_077.dff",
+      "size": 53908,
+      "sha256": "a45cd3e429f2b7cf7a574645b5eec288ee076d21fa61d4f4194e69c83e490e5b",
+      "asset": "files/archive-members/lcspeds/lcs_077.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_077.txd",
+      "size": 13096,
+      "sha256": "85fc222adc37ec689d50ae5c169ae4090f0b58b58c51f7947e39191695de7942",
+      "asset": "files/archive-members/lcspeds/lcs_077.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_078.dff",
+      "size": 56116,
+      "sha256": "74a6c344964c239c2c84067c6b9c9c6c04e199cb81a95e72275ec5e20909a662",
+      "asset": "files/archive-members/lcspeds/lcs_078.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_078.txd",
+      "size": 16168,
+      "sha256": "3abe1cbd13b0509a6e589bc180da334e5abb4e22fa45f94dc0a7a99674569968",
+      "asset": "files/archive-members/lcspeds/lcs_078.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_079.dff",
+      "size": 53704,
+      "sha256": "c860438db0a7888499fad115f5f075e65bb5aea82147ba4b251220ff650a55cb",
+      "asset": "files/archive-members/lcspeds/lcs_079.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_079.txd",
+      "size": 19496,
+      "sha256": "bf45dd98a7ef9ba1f3e4726a142c96b1e9edf2319811fa9ad5f0850f1f5dbc52",
+      "asset": "files/archive-members/lcspeds/lcs_079.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_080.dff",
+      "size": 54392,
+      "sha256": "af69d0ebb3e408fb74b78b51849b2bbc4183c9770626495a870acb89b6b11fc0",
+      "asset": "files/archive-members/lcspeds/lcs_080.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_080.txd",
+      "size": 17448,
+      "sha256": "5b145735a9ed6290aedde1a6a4d5cc2a3772c95e4ce9c0b604265ec7206677d0",
+      "asset": "files/archive-members/lcspeds/lcs_080.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_081.dff",
+      "size": 55392,
+      "sha256": "6088ddba584a6ca40e0e3e927e2ca1ac64ffc69a94b002fe1b79a0a8bee420b9",
+      "asset": "files/archive-members/lcspeds/lcs_081.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_081.txd",
+      "size": 17704,
+      "sha256": "8f7eb3e78aae0c7edd259b0ce9dc879ed502539764a980c8552578fc7c3ed8e0",
+      "asset": "files/archive-members/lcspeds/lcs_081.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_082.dff",
+      "size": 57656,
+      "sha256": "985d4e176eefd51b9abe78e4be2d9a3e5796200d63165365ce4dec2bad93eb36",
+      "asset": "files/archive-members/lcspeds/lcs_082.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_082.txd",
+      "size": 16424,
+      "sha256": "e60bdf0564a9e969626cf2af477577bc1a301af34c4a03cea6500bb2dae149e9",
+      "asset": "files/archive-members/lcspeds/lcs_082.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_083.dff",
+      "size": 60564,
+      "sha256": "1858c3cf1dc50f84a1077605ab3bb56986da3f5123dfcaf8a291f28c524ebbd5",
+      "asset": "files/archive-members/lcspeds/lcs_083.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_083.txd",
+      "size": 15144,
+      "sha256": "bb1fab32fe8f9c6c5f656deca462b2649cd53d15d2f9e2685aec08c87b006550",
+      "asset": "files/archive-members/lcspeds/lcs_083.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_084.dff",
+      "size": 61768,
+      "sha256": "969ef2fb12453f0fa94909e99bb60c6599666f49a40afeb809dc47e1ee15aacd",
+      "asset": "files/archive-members/lcspeds/lcs_084.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_084.txd",
+      "size": 21288,
+      "sha256": "2e42672a74b6934808a6d3bdd5069fd835813d03d00ccbfcea3da8d42739f05b",
+      "asset": "files/archive-members/lcspeds/lcs_084.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_085.dff",
+      "size": 54880,
+      "sha256": "f90356800083821091958004b99a7a39caee730d0c513d69dea78dacb2ab084c",
+      "asset": "files/archive-members/lcspeds/lcs_085.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_085.txd",
+      "size": 14376,
+      "sha256": "108ec831086e71765e5e64ba16bfef8f1b991bec64ae34afe62e4d70c7b62eba",
+      "asset": "files/archive-members/lcspeds/lcs_085.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_086.dff",
+      "size": 59816,
+      "sha256": "00dc7b283ad16401ebd0a288beb2aef4c0255419760558febf8e36b1d3a5f8fd",
+      "asset": "files/archive-members/lcspeds/lcs_086.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_086.txd",
+      "size": 18216,
+      "sha256": "1c6ad740015564cca8afab1e5fae457cb98cb43cba3437256ccaf38c10553a4c",
+      "asset": "files/archive-members/lcspeds/lcs_086.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_087.dff",
+      "size": 56064,
+      "sha256": "4a9339ab3eb2bd3a77d77177cd58c73371212a95bd3cc04a53bff5815b8260bd",
+      "asset": "files/archive-members/lcspeds/lcs_087.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_087.txd",
+      "size": 20776,
+      "sha256": "9b050290fc0ba6f1a1b13b14a2e224108c37c12919d8cf386e6f1259469e95a7",
+      "asset": "files/archive-members/lcspeds/lcs_087.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_088.dff",
+      "size": 54776,
+      "sha256": "be5fcf64b231c3d6f9be933295d6f763907431b29c41aec7241b285adef7023d",
+      "asset": "files/archive-members/lcspeds/lcs_088.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_088.txd",
+      "size": 14632,
+      "sha256": "50e965e7452814d8b9fb8b876f773aeac04e132e3df19c2c9164c59b41282498",
+      "asset": "files/archive-members/lcspeds/lcs_088.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_089.dff",
+      "size": 56720,
+      "sha256": "b4e8a12b36ef52445d15a5099924d41086a6f62fbf8109bbe323ed6d4ea58844",
+      "asset": "files/archive-members/lcspeds/lcs_089.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_089.txd",
+      "size": 17448,
+      "sha256": "bd08fa5f264f44517332f8d399217deec67279cb9d2e19277c8f754247afbba0",
+      "asset": "files/archive-members/lcspeds/lcs_089.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_090.dff",
+      "size": 58824,
+      "sha256": "2890b8f3b01fa7e485703ca39aa42c3d127ba16b53a6f3efc53ddc0bd0d8b570",
+      "asset": "files/archive-members/lcspeds/lcs_090.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_090.txd",
+      "size": 19496,
+      "sha256": "31d2465f9c89b4c7f6dee777df5043bb1f5889c0def6e4dd8e5cae75acc4a9f2",
+      "asset": "files/archive-members/lcspeds/lcs_090.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_091.dff",
+      "size": 78252,
+      "sha256": "26b4f472b21c5607f082839a820f9732777bf1d5964d4275eb669a92d4bc0b75",
+      "asset": "files/archive-members/lcspeds/lcs_091.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_091.txd",
+      "size": 18984,
+      "sha256": "170d2948fb42a0aa6ea8ebe058c3f9da9c66c06ad5db8fe3b75f9656c4fe859b",
+      "asset": "files/archive-members/lcspeds/lcs_091.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_092.dff",
+      "size": 72232,
+      "sha256": "265f3b10625c0f30f89ee6f11a7dd1422a353a9014e9dda5a8ec46d6c5c630d9",
+      "asset": "files/archive-members/lcspeds/lcs_092.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_092.txd",
+      "size": 40744,
+      "sha256": "b9f5ba06f12ef20f9fe649e5824cb1f371d0a93cfe37b3f04d3803bbab7814e9",
+      "asset": "files/archive-members/lcspeds/lcs_092.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_093.dff",
+      "size": 65668,
+      "sha256": "c200bab4f5738c51d9649388ea30e6b9e1043217364f1d32058004581b83d9d2",
+      "asset": "files/archive-members/lcspeds/lcs_093.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_093.txd",
+      "size": 19496,
+      "sha256": "d7e8afdde945a046f7bdc654f1bd694d60709b9037c1e921b5bbdf86da4ff2b5",
+      "asset": "files/archive-members/lcspeds/lcs_093.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_094.dff",
+      "size": 56944,
+      "sha256": "664300e421eb3ad8a24ccd95b2d054e057f7bbeeade9ea01cf145c8e4cbe9715",
+      "asset": "files/archive-members/lcspeds/lcs_094.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_094.txd",
+      "size": 17704,
+      "sha256": "713e039afcbc93a15189f9120fc25b2622640aaf889832e2a40278100e0cedb7",
+      "asset": "files/archive-members/lcspeds/lcs_094.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_095.dff",
+      "size": 71788,
+      "sha256": "b57057bd290953ef5cfffa6a1a19d02572cd32d9d0ebad9b1a4722a4192b16cd",
+      "asset": "files/archive-members/lcspeds/lcs_095.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_095.txd",
+      "size": 53032,
+      "sha256": "f80e59fa6d586ee9962bbbf1777af09d989a7d7045dc3a2a1a8cb98954494cc1",
+      "asset": "files/archive-members/lcspeds/lcs_095.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_096.dff",
+      "size": 71132,
+      "sha256": "344b2689640d4569e42f113549463783a9b6d92b3a25059900c0ef089a35d18c",
+      "asset": "files/archive-members/lcspeds/lcs_096.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_096.txd",
+      "size": 24872,
+      "sha256": "c80f6bdcc1dcaf50516b8c40b87c8ab9f06d5ad3c002e352cf75d7386242d65c",
+      "asset": "files/archive-members/lcspeds/lcs_096.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_097.dff",
+      "size": 62284,
+      "sha256": "60796d1a0cd7b03b96f523777827a4f6c0c616cd99424be1592bfc3550ce5b3b",
+      "asset": "files/archive-members/lcspeds/lcs_097.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_097.txd",
+      "size": 26792,
+      "sha256": "2f82e37631fa942341f0011cd19fcb5b053701584cb9629eeb22fef4ccd1f256",
+      "asset": "files/archive-members/lcspeds/lcs_097.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_098.dff",
+      "size": 91916,
+      "sha256": "1778a961e3d345857fd21ac7ca16bf724e322aa06abdf2d2b0b7f43b5a64d50b",
+      "asset": "files/archive-members/lcspeds/lcs_098.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_098.txd",
+      "size": 17576,
+      "sha256": "d1b5895fdaa69a1f5e35de2594d068745bb54d8612fe5d746d7af8b0a846a70e",
+      "asset": "files/archive-members/lcspeds/lcs_098.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_099.dff",
+      "size": 72108,
+      "sha256": "0b23e6044b5d3dd99a0f8a7194ca45d47f49a34b34d0e7964c85603d91f08e71",
+      "asset": "files/archive-members/lcspeds/lcs_099.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_099.txd",
+      "size": 21544,
+      "sha256": "38eece80fecf8870fac5285d574a1cd49602aad46f37fb217564df8d85e5ea62",
+      "asset": "files/archive-members/lcspeds/lcs_099.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_100.dff",
+      "size": 136336,
+      "sha256": "1d97aecb649bcc3cab14e998591bed5b866e559f995f72c69b518e7b4d7a1228",
+      "asset": "files/archive-members/lcspeds/lcs_100.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_100.txd",
+      "size": 17576,
+      "sha256": "9e6da47ea529dee53ab3fc228b978527f534d45b2c1a628e9dc0edd20595ac05",
+      "asset": "files/archive-members/lcspeds/lcs_100.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_101.dff",
+      "size": 57344,
+      "sha256": "436d90ff3003507e50ade5f545c257d967062ec87cd53e534afb49367892f5ca",
+      "asset": "files/archive-members/lcspeds/lcs_101.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_101.txd",
+      "size": 37288,
+      "sha256": "9fa3ed49a8e47ba559ac72c99ba8fcc26cca5f6466a72139c42836db3240c260",
+      "asset": "files/archive-members/lcspeds/lcs_101.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_102.dff",
+      "size": 61512,
+      "sha256": "e2565f8e9068a41f24ebc2d2e9eb25e97e08409e247a48c8e597ab3138cd62ec",
+      "asset": "files/archive-members/lcspeds/lcs_102.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_102.txd",
+      "size": 32552,
+      "sha256": "a51dddab42df91d05fc205423397c76e576fabfde74eb490e38e0c1923dbb2e8",
+      "asset": "files/archive-members/lcspeds/lcs_102.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_103.dff",
+      "size": 63208,
+      "sha256": "617fdc0917576e9b4235d5967c96d9bea3859eaabba437512047f0bdc004ae95",
+      "asset": "files/archive-members/lcspeds/lcs_103.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_103.txd",
+      "size": 44072,
+      "sha256": "87a4ebf9fc8413a788a4d47e53fe8d655401a2289fbc39213eae63e16fe58be3",
+      "asset": "files/archive-members/lcspeds/lcs_103.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_104.dff",
+      "size": 89600,
+      "sha256": "9f45902a1f767b3218005f5cabd4bab6422d0f0c25e14648b93cce8f579a54bc",
+      "asset": "files/archive-members/lcspeds/lcs_104.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_104.txd",
+      "size": 84264,
+      "sha256": "04e46ee3eb30c9c2cb53b75c813f2174675f38cb9cf53a53f828a285d3d3a0e6",
+      "asset": "files/archive-members/lcspeds/lcs_104.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_105.dff",
+      "size": 68512,
+      "sha256": "1ef13ff4d68a61a2402d5ac424b06f844fc4990908cf5b1a6899ecc35a7a2ebc",
+      "asset": "files/archive-members/lcspeds/lcs_105.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_105.txd",
+      "size": 14760,
+      "sha256": "617384a33daf57b1ff0d7a94bb7c4143556fd4db2ee31927156544790dcfb4af",
+      "asset": "files/archive-members/lcspeds/lcs_105.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_106.dff",
+      "size": 74644,
+      "sha256": "e548a638a25c4fdde71d62ad141f9d074371b6142e0fd24b46bebc78c40b22d9",
+      "asset": "files/archive-members/lcspeds/lcs_106.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_106.txd",
+      "size": 19880,
+      "sha256": "7ca6cf9bf387c3255d4917ff4aec81db8e3d9fbf8d69a73ff0347f5d7f1221fa",
+      "asset": "files/archive-members/lcspeds/lcs_106.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_107.dff",
+      "size": 103860,
+      "sha256": "9829497bf5bd3f308697dbc8df1f282e653d861708f82869622d38b13c7c8962",
+      "asset": "files/archive-members/lcspeds/lcs_107.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_107.txd",
+      "size": 26280,
+      "sha256": "3f0785357f524f8eedae18cf7d494c1afd136fd4761d746455c97ad09c6a6771",
+      "asset": "files/archive-members/lcspeds/lcs_107.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_108.dff",
+      "size": 101376,
+      "sha256": "be5a9d31288076911dfdaa442b7e6910a9af5244019e9465abd298c741dfe998",
+      "asset": "files/archive-members/lcspeds/lcs_108.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_108.txd",
+      "size": 22824,
+      "sha256": "3845f9cdbd06eb183b98e121521c90712e46ca6a73082c10ed086f98c559feb1",
+      "asset": "files/archive-members/lcspeds/lcs_108.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_109.dff",
+      "size": 102740,
+      "sha256": "c395cc2a8813106b1c58a310ef813605774115308b7d16a47b31b804b93f354f",
+      "asset": "files/archive-members/lcspeds/lcs_109.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_109.txd",
+      "size": 44200,
+      "sha256": "ea4851e525aced4cc6fed14c469b8fce1a8b10c3275b713be37e16034e99a402",
+      "asset": "files/archive-members/lcspeds/lcs_109.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_110.dff",
+      "size": 85532,
+      "sha256": "73daa742390eda63012eb73634c2ba6b8abd0551f64af672dc270904eb374b8d",
+      "asset": "files/archive-members/lcspeds/lcs_110.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_110.txd",
+      "size": 26280,
+      "sha256": "8350e91253fdb8851290fdd545230f785ae043eb54d3eb95415e4b1c9702c70a",
+      "asset": "files/archive-members/lcspeds/lcs_110.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_111.dff",
+      "size": 89688,
+      "sha256": "9f66029ba6fafac1e24dc4ac2847eacfe2de72966b7f885d9925e2e0ec5cf04a",
+      "asset": "files/archive-members/lcspeds/lcs_111.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_111.txd",
+      "size": 84264,
+      "sha256": "c8c7f9543f7ddffcb244414913961ae3a0294e11eeea9b08759bbe9b42c6a7d1",
+      "asset": "files/archive-members/lcspeds/lcs_111.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_112.dff",
+      "size": 96708,
+      "sha256": "9ab4dbf318907486b54a927593a7458903d6b53c9fcf5add03afd5e164fd8dc8",
+      "asset": "files/archive-members/lcspeds/lcs_112.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_112.txd",
+      "size": 23464,
+      "sha256": "92eab46c9b24116fb34a8de1f7e04633e71524e536f7be6183f2f877e96013d7",
+      "asset": "files/archive-members/lcspeds/lcs_112.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_113.dff",
+      "size": 74676,
+      "sha256": "663cb3cce5e246b09d0752f75b2b7869790b785cf5711a0d7a0dc5f2f9ae32d0",
+      "asset": "files/archive-members/lcspeds/lcs_113.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_113.txd",
+      "size": 71976,
+      "sha256": "7cd54eaba05d7426cb03d9700d894c79ea932dbc4b7c7c1ff9d114068da8b330",
+      "asset": "files/archive-members/lcspeds/lcs_113.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_114.dff",
+      "size": 86868,
+      "sha256": "c8df24223a19adf7161b837a4b966c3bd803830dcda83dd50453886864285b37",
+      "asset": "files/archive-members/lcspeds/lcs_114.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_114.txd",
+      "size": 22824,
+      "sha256": "9a0d1b8a7bc00a3684ac49d4ccf2c67aa0d546f636cb487b0844af509e03ccba",
+      "asset": "files/archive-members/lcspeds/lcs_114.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_115.dff",
+      "size": 74964,
+      "sha256": "c3caa64c0728e09807330ae6c9d2b50422e116101ca3ac0f0eaacd9689552839",
+      "asset": "files/archive-members/lcspeds/lcs_115.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_115.txd",
+      "size": 24872,
+      "sha256": "6534f1176e35fd4cecef61d48bd075237dad3fb700c5237c159b6752c4484df2",
+      "asset": "files/archive-members/lcspeds/lcs_115.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_116.dff",
+      "size": 69552,
+      "sha256": "5545bf5b38eae81cadf822c0fa1844f00a1d9043185486cf573df34c5d77ad1f",
+      "asset": "files/archive-members/lcspeds/lcs_116.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_116.txd",
+      "size": 22312,
+      "sha256": "8dbfd0d3cefe850d340d2a90e9d1263d44faa131db1743a45972f9801c874bdf",
+      "asset": "files/archive-members/lcspeds/lcs_116.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_117.dff",
+      "size": 78140,
+      "sha256": "3bbc5763de5465bcdd98e2f9d19c8422679ce2cf306da6219aa54f5b28adf94d",
+      "asset": "files/archive-members/lcspeds/lcs_117.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_117.txd",
+      "size": 25128,
+      "sha256": "3ee313fa7c1ae45771d654335a320e83d88bc38e646b064455702b8175cb12ab",
+      "asset": "files/archive-members/lcspeds/lcs_117.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_118.dff",
+      "size": 61996,
+      "sha256": "1532c5aaac8376ed4bbdc4b01a789d718efbe1620bd3753debdca6dee9194389",
+      "asset": "files/archive-members/lcspeds/lcs_118.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_118.txd",
+      "size": 32936,
+      "sha256": "340b2566ec8ce5a1e1797d1c8b49160ec96573bfdba7c2e1f55bc85fefeddd85",
+      "asset": "files/archive-members/lcspeds/lcs_118.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_119.dff",
+      "size": 54088,
+      "sha256": "fbcaba9401744a33e92274af2e05ca017a3024c68216b013bffcdcbf2ca885fd",
+      "asset": "files/archive-members/lcspeds/lcs_119.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_119.txd",
+      "size": 18856,
+      "sha256": "194824f5c48490216c4a507409643f14baf7f3151f12999cdf6145e0eb798765",
+      "asset": "files/archive-members/lcspeds/lcs_119.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_120.dff",
+      "size": 89024,
+      "sha256": "110728eef98d61b1f34c51638eedd252e3380ef003cc0430f640e9e6b507c539",
+      "asset": "files/archive-members/lcspeds/lcs_120.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_120.txd",
+      "size": 22824,
+      "sha256": "e35e2818afba0c9548a1cdc6d3aa011e42569f5ed7eba411604d3088dd84f583",
+      "asset": "files/archive-members/lcspeds/lcs_120.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_121.dff",
+      "size": 77904,
+      "sha256": "8adf30e8e03fa4654633dd1c4edaa032e5f1467160a4acc4518238ec6651b52b",
+      "asset": "files/archive-members/lcspeds/lcs_121.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_121.txd",
+      "size": 37928,
+      "sha256": "cf8bb57f9f1a878131bbdfc5a9417f75751d4d480435aa6ec9c0f91fd00f573c",
+      "asset": "files/archive-members/lcspeds/lcs_121.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_122.dff",
+      "size": 78684,
+      "sha256": "c9eca06d00ec77c6cb88bd6bec5a08bb0b86eed626962b3d5110a5eec1607a9a",
+      "asset": "files/archive-members/lcspeds/lcs_122.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_122.txd",
+      "size": 60328,
+      "sha256": "a0ae88ab46362846f3d7b9e80924d7cbafb2962a2340d5bbdbf52a907076b2e2",
+      "asset": "files/archive-members/lcspeds/lcs_122.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_123.dff",
+      "size": 75408,
+      "sha256": "8618f9891c5e16312b22a5f7ffdf805ceca65392eda71f31d5913d3ade0e2b14",
+      "asset": "files/archive-members/lcspeds/lcs_123.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_123.txd",
+      "size": 34472,
+      "sha256": "59fbaf5fabcb39c9c6e8409b8e8f2e27c8b97b057f13803e0700f051f2d893bb",
+      "asset": "files/archive-members/lcspeds/lcs_123.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_124.dff",
+      "size": 101808,
+      "sha256": "d4c6797bfe70340442c7eb7b6f8e13da05f7c6aeb1c434103434cb52cab02230",
+      "asset": "files/archive-members/lcspeds/lcs_124.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_124.txd",
+      "size": 22824,
+      "sha256": "8ad3a6669602e6c21f7a27b5472cdce20a0b4722e7ad55c8fd2426336da7861d",
+      "asset": "files/archive-members/lcspeds/lcs_124.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_125.dff",
+      "size": 86860,
+      "sha256": "f43c5aec7b4e2110709ae0cff04a03a52179475597b3f772766f694543eab238",
+      "asset": "files/archive-members/lcspeds/lcs_125.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_125.txd",
+      "size": 22824,
+      "sha256": "cbef0bb65ab277834e0439f0c25d889ebe2cbf41d47dc8ec2bdf0dd671666789",
+      "asset": "files/archive-members/lcspeds/lcs_125.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_126.dff",
+      "size": 76172,
+      "sha256": "ee7e4784bf06791c004680b4267d69a155e98828201b53bd59acdb05d734d918",
+      "asset": "files/archive-members/lcspeds/lcs_126.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_126.txd",
+      "size": 45608,
+      "sha256": "81c5af9d421a3c3245d1fdfba284fb7a678ad6be4252bfe1dc854827248a13b6",
+      "asset": "files/archive-members/lcspeds/lcs_126.txd"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_127.dff",
+      "size": 105252,
+      "sha256": "4f607c733ddc09a5c72a47b079b78aee9293fe2da68e8d184acf0b9cd2174387",
+      "asset": "files/archive-members/lcspeds/lcs_127.dff"
+    },
+    {
+      "path": "archive-members/lcspeds/lcs_127.txd",
+      "size": 41512,
+      "sha256": "37bd917406a6985fd62735e80fa7326813931c5d64f4e6f1d1493d2805b19101",
+      "asset": "files/archive-members/lcspeds/lcs_127.txd"
+    },
+    {
+      "path": "data/lcspeds.ide",
+      "size": 7888,
+      "sha256": "08c7bb11337332e77f4e6b5bb29523949d5a5bb5ee9d4ff8cc420cea96bfe167",
+      "asset": "files/data/lcspeds.ide"
+    },
+    {
+      "path": "archive-members/newportbeta/block4_scraperl0.dff",
+      "sha256": "80438464b1deaa7680028041fbae90ff40445ea7c5282c12aaebdae7232ba3a2",
+      "size": 94997,
+      "base": "img:block4_scraperl0.dff",
+      "base_sha256": "1db5560721c0fc39520d7f7c83c74e6b5b1b60fedb3d4339cfb0895ab1d3138e",
+      "asset": "patches/archive-members/newportbeta/block4_scraperl0.dff.json.gz"
     }
   ],
   "archives": [
@@ -13008,6 +14558,1044 @@
         {
           "name": "woodpile.txd",
           "path": "archive-members/mpbeta/woodpile.txd"
+        }
+      ]
+    },
+    {
+      "path": "models/lcspeds/lcs",
+      "members": [
+        {
+          "name": "lcs_000.dff",
+          "path": "archive-members/lcspeds/lcs_000.dff"
+        },
+        {
+          "name": "lcs_000.txd",
+          "path": "archive-members/lcspeds/lcs_000.txd"
+        },
+        {
+          "name": "lcs_001.dff",
+          "path": "archive-members/lcspeds/lcs_001.dff"
+        },
+        {
+          "name": "lcs_001.txd",
+          "path": "archive-members/lcspeds/lcs_001.txd"
+        },
+        {
+          "name": "lcs_002.dff",
+          "path": "archive-members/lcspeds/lcs_002.dff"
+        },
+        {
+          "name": "lcs_002.txd",
+          "path": "archive-members/lcspeds/lcs_002.txd"
+        },
+        {
+          "name": "lcs_003.dff",
+          "path": "archive-members/lcspeds/lcs_003.dff"
+        },
+        {
+          "name": "lcs_003.txd",
+          "path": "archive-members/lcspeds/lcs_003.txd"
+        },
+        {
+          "name": "lcs_004.dff",
+          "path": "archive-members/lcspeds/lcs_004.dff"
+        },
+        {
+          "name": "lcs_004.txd",
+          "path": "archive-members/lcspeds/lcs_004.txd"
+        },
+        {
+          "name": "lcs_005.dff",
+          "path": "archive-members/lcspeds/lcs_005.dff"
+        },
+        {
+          "name": "lcs_005.txd",
+          "path": "archive-members/lcspeds/lcs_005.txd"
+        },
+        {
+          "name": "lcs_006.dff",
+          "path": "archive-members/lcspeds/lcs_006.dff"
+        },
+        {
+          "name": "lcs_006.txd",
+          "path": "archive-members/lcspeds/lcs_006.txd"
+        },
+        {
+          "name": "lcs_007.dff",
+          "path": "archive-members/lcspeds/lcs_007.dff"
+        },
+        {
+          "name": "lcs_007.txd",
+          "path": "archive-members/lcspeds/lcs_007.txd"
+        },
+        {
+          "name": "lcs_008.dff",
+          "path": "archive-members/lcspeds/lcs_008.dff"
+        },
+        {
+          "name": "lcs_008.txd",
+          "path": "archive-members/lcspeds/lcs_008.txd"
+        },
+        {
+          "name": "lcs_009.dff",
+          "path": "archive-members/lcspeds/lcs_009.dff"
+        },
+        {
+          "name": "lcs_009.txd",
+          "path": "archive-members/lcspeds/lcs_009.txd"
+        },
+        {
+          "name": "lcs_010.dff",
+          "path": "archive-members/lcspeds/lcs_010.dff"
+        },
+        {
+          "name": "lcs_010.txd",
+          "path": "archive-members/lcspeds/lcs_010.txd"
+        },
+        {
+          "name": "lcs_011.dff",
+          "path": "archive-members/lcspeds/lcs_011.dff"
+        },
+        {
+          "name": "lcs_011.txd",
+          "path": "archive-members/lcspeds/lcs_011.txd"
+        },
+        {
+          "name": "lcs_012.dff",
+          "path": "archive-members/lcspeds/lcs_012.dff"
+        },
+        {
+          "name": "lcs_012.txd",
+          "path": "archive-members/lcspeds/lcs_012.txd"
+        },
+        {
+          "name": "lcs_013.dff",
+          "path": "archive-members/lcspeds/lcs_013.dff"
+        },
+        {
+          "name": "lcs_013.txd",
+          "path": "archive-members/lcspeds/lcs_013.txd"
+        },
+        {
+          "name": "lcs_014.dff",
+          "path": "archive-members/lcspeds/lcs_014.dff"
+        },
+        {
+          "name": "lcs_014.txd",
+          "path": "archive-members/lcspeds/lcs_014.txd"
+        },
+        {
+          "name": "lcs_015.dff",
+          "path": "archive-members/lcspeds/lcs_015.dff"
+        },
+        {
+          "name": "lcs_015.txd",
+          "path": "archive-members/lcspeds/lcs_015.txd"
+        },
+        {
+          "name": "lcs_016.dff",
+          "path": "archive-members/lcspeds/lcs_016.dff"
+        },
+        {
+          "name": "lcs_016.txd",
+          "path": "archive-members/lcspeds/lcs_016.txd"
+        },
+        {
+          "name": "lcs_017.dff",
+          "path": "archive-members/lcspeds/lcs_017.dff"
+        },
+        {
+          "name": "lcs_017.txd",
+          "path": "archive-members/lcspeds/lcs_017.txd"
+        },
+        {
+          "name": "lcs_018.dff",
+          "path": "archive-members/lcspeds/lcs_018.dff"
+        },
+        {
+          "name": "lcs_018.txd",
+          "path": "archive-members/lcspeds/lcs_018.txd"
+        },
+        {
+          "name": "lcs_019.dff",
+          "path": "archive-members/lcspeds/lcs_019.dff"
+        },
+        {
+          "name": "lcs_019.txd",
+          "path": "archive-members/lcspeds/lcs_019.txd"
+        },
+        {
+          "name": "lcs_020.dff",
+          "path": "archive-members/lcspeds/lcs_020.dff"
+        },
+        {
+          "name": "lcs_020.txd",
+          "path": "archive-members/lcspeds/lcs_020.txd"
+        },
+        {
+          "name": "lcs_021.dff",
+          "path": "archive-members/lcspeds/lcs_021.dff"
+        },
+        {
+          "name": "lcs_021.txd",
+          "path": "archive-members/lcspeds/lcs_021.txd"
+        },
+        {
+          "name": "lcs_022.dff",
+          "path": "archive-members/lcspeds/lcs_022.dff"
+        },
+        {
+          "name": "lcs_022.txd",
+          "path": "archive-members/lcspeds/lcs_022.txd"
+        },
+        {
+          "name": "lcs_023.dff",
+          "path": "archive-members/lcspeds/lcs_023.dff"
+        },
+        {
+          "name": "lcs_023.txd",
+          "path": "archive-members/lcspeds/lcs_023.txd"
+        },
+        {
+          "name": "lcs_024.dff",
+          "path": "archive-members/lcspeds/lcs_024.dff"
+        },
+        {
+          "name": "lcs_024.txd",
+          "path": "archive-members/lcspeds/lcs_024.txd"
+        },
+        {
+          "name": "lcs_025.dff",
+          "path": "archive-members/lcspeds/lcs_025.dff"
+        },
+        {
+          "name": "lcs_025.txd",
+          "path": "archive-members/lcspeds/lcs_025.txd"
+        },
+        {
+          "name": "lcs_026.dff",
+          "path": "archive-members/lcspeds/lcs_026.dff"
+        },
+        {
+          "name": "lcs_026.txd",
+          "path": "archive-members/lcspeds/lcs_026.txd"
+        },
+        {
+          "name": "lcs_027.dff",
+          "path": "archive-members/lcspeds/lcs_027.dff"
+        },
+        {
+          "name": "lcs_027.txd",
+          "path": "archive-members/lcspeds/lcs_027.txd"
+        },
+        {
+          "name": "lcs_028.dff",
+          "path": "archive-members/lcspeds/lcs_028.dff"
+        },
+        {
+          "name": "lcs_028.txd",
+          "path": "archive-members/lcspeds/lcs_028.txd"
+        },
+        {
+          "name": "lcs_029.dff",
+          "path": "archive-members/lcspeds/lcs_029.dff"
+        },
+        {
+          "name": "lcs_029.txd",
+          "path": "archive-members/lcspeds/lcs_029.txd"
+        },
+        {
+          "name": "lcs_030.dff",
+          "path": "archive-members/lcspeds/lcs_030.dff"
+        },
+        {
+          "name": "lcs_030.txd",
+          "path": "archive-members/lcspeds/lcs_030.txd"
+        },
+        {
+          "name": "lcs_031.dff",
+          "path": "archive-members/lcspeds/lcs_031.dff"
+        },
+        {
+          "name": "lcs_031.txd",
+          "path": "archive-members/lcspeds/lcs_031.txd"
+        },
+        {
+          "name": "lcs_032.dff",
+          "path": "archive-members/lcspeds/lcs_032.dff"
+        },
+        {
+          "name": "lcs_032.txd",
+          "path": "archive-members/lcspeds/lcs_032.txd"
+        },
+        {
+          "name": "lcs_033.dff",
+          "path": "archive-members/lcspeds/lcs_033.dff"
+        },
+        {
+          "name": "lcs_033.txd",
+          "path": "archive-members/lcspeds/lcs_033.txd"
+        },
+        {
+          "name": "lcs_034.dff",
+          "path": "archive-members/lcspeds/lcs_034.dff"
+        },
+        {
+          "name": "lcs_034.txd",
+          "path": "archive-members/lcspeds/lcs_034.txd"
+        },
+        {
+          "name": "lcs_035.dff",
+          "path": "archive-members/lcspeds/lcs_035.dff"
+        },
+        {
+          "name": "lcs_035.txd",
+          "path": "archive-members/lcspeds/lcs_035.txd"
+        },
+        {
+          "name": "lcs_036.dff",
+          "path": "archive-members/lcspeds/lcs_036.dff"
+        },
+        {
+          "name": "lcs_036.txd",
+          "path": "archive-members/lcspeds/lcs_036.txd"
+        },
+        {
+          "name": "lcs_037.dff",
+          "path": "archive-members/lcspeds/lcs_037.dff"
+        },
+        {
+          "name": "lcs_037.txd",
+          "path": "archive-members/lcspeds/lcs_037.txd"
+        },
+        {
+          "name": "lcs_038.dff",
+          "path": "archive-members/lcspeds/lcs_038.dff"
+        },
+        {
+          "name": "lcs_038.txd",
+          "path": "archive-members/lcspeds/lcs_038.txd"
+        },
+        {
+          "name": "lcs_039.dff",
+          "path": "archive-members/lcspeds/lcs_039.dff"
+        },
+        {
+          "name": "lcs_039.txd",
+          "path": "archive-members/lcspeds/lcs_039.txd"
+        },
+        {
+          "name": "lcs_040.dff",
+          "path": "archive-members/lcspeds/lcs_040.dff"
+        },
+        {
+          "name": "lcs_040.txd",
+          "path": "archive-members/lcspeds/lcs_040.txd"
+        },
+        {
+          "name": "lcs_041.dff",
+          "path": "archive-members/lcspeds/lcs_041.dff"
+        },
+        {
+          "name": "lcs_041.txd",
+          "path": "archive-members/lcspeds/lcs_041.txd"
+        },
+        {
+          "name": "lcs_042.dff",
+          "path": "archive-members/lcspeds/lcs_042.dff"
+        },
+        {
+          "name": "lcs_042.txd",
+          "path": "archive-members/lcspeds/lcs_042.txd"
+        },
+        {
+          "name": "lcs_043.dff",
+          "path": "archive-members/lcspeds/lcs_043.dff"
+        },
+        {
+          "name": "lcs_043.txd",
+          "path": "archive-members/lcspeds/lcs_043.txd"
+        },
+        {
+          "name": "lcs_044.dff",
+          "path": "archive-members/lcspeds/lcs_044.dff"
+        },
+        {
+          "name": "lcs_044.txd",
+          "path": "archive-members/lcspeds/lcs_044.txd"
+        },
+        {
+          "name": "lcs_045.dff",
+          "path": "archive-members/lcspeds/lcs_045.dff"
+        },
+        {
+          "name": "lcs_045.txd",
+          "path": "archive-members/lcspeds/lcs_045.txd"
+        },
+        {
+          "name": "lcs_046.dff",
+          "path": "archive-members/lcspeds/lcs_046.dff"
+        },
+        {
+          "name": "lcs_046.txd",
+          "path": "archive-members/lcspeds/lcs_046.txd"
+        },
+        {
+          "name": "lcs_047.dff",
+          "path": "archive-members/lcspeds/lcs_047.dff"
+        },
+        {
+          "name": "lcs_047.txd",
+          "path": "archive-members/lcspeds/lcs_047.txd"
+        },
+        {
+          "name": "lcs_048.dff",
+          "path": "archive-members/lcspeds/lcs_048.dff"
+        },
+        {
+          "name": "lcs_048.txd",
+          "path": "archive-members/lcspeds/lcs_048.txd"
+        },
+        {
+          "name": "lcs_049.dff",
+          "path": "archive-members/lcspeds/lcs_049.dff"
+        },
+        {
+          "name": "lcs_049.txd",
+          "path": "archive-members/lcspeds/lcs_049.txd"
+        },
+        {
+          "name": "lcs_050.dff",
+          "path": "archive-members/lcspeds/lcs_050.dff"
+        },
+        {
+          "name": "lcs_050.txd",
+          "path": "archive-members/lcspeds/lcs_050.txd"
+        },
+        {
+          "name": "lcs_051.dff",
+          "path": "archive-members/lcspeds/lcs_051.dff"
+        },
+        {
+          "name": "lcs_051.txd",
+          "path": "archive-members/lcspeds/lcs_051.txd"
+        },
+        {
+          "name": "lcs_052.dff",
+          "path": "archive-members/lcspeds/lcs_052.dff"
+        },
+        {
+          "name": "lcs_052.txd",
+          "path": "archive-members/lcspeds/lcs_052.txd"
+        },
+        {
+          "name": "lcs_053.dff",
+          "path": "archive-members/lcspeds/lcs_053.dff"
+        },
+        {
+          "name": "lcs_053.txd",
+          "path": "archive-members/lcspeds/lcs_053.txd"
+        },
+        {
+          "name": "lcs_054.dff",
+          "path": "archive-members/lcspeds/lcs_054.dff"
+        },
+        {
+          "name": "lcs_054.txd",
+          "path": "archive-members/lcspeds/lcs_054.txd"
+        },
+        {
+          "name": "lcs_055.dff",
+          "path": "archive-members/lcspeds/lcs_055.dff"
+        },
+        {
+          "name": "lcs_055.txd",
+          "path": "archive-members/lcspeds/lcs_055.txd"
+        },
+        {
+          "name": "lcs_056.dff",
+          "path": "archive-members/lcspeds/lcs_056.dff"
+        },
+        {
+          "name": "lcs_056.txd",
+          "path": "archive-members/lcspeds/lcs_056.txd"
+        },
+        {
+          "name": "lcs_057.dff",
+          "path": "archive-members/lcspeds/lcs_057.dff"
+        },
+        {
+          "name": "lcs_057.txd",
+          "path": "archive-members/lcspeds/lcs_057.txd"
+        },
+        {
+          "name": "lcs_058.dff",
+          "path": "archive-members/lcspeds/lcs_058.dff"
+        },
+        {
+          "name": "lcs_058.txd",
+          "path": "archive-members/lcspeds/lcs_058.txd"
+        },
+        {
+          "name": "lcs_059.dff",
+          "path": "archive-members/lcspeds/lcs_059.dff"
+        },
+        {
+          "name": "lcs_059.txd",
+          "path": "archive-members/lcspeds/lcs_059.txd"
+        },
+        {
+          "name": "lcs_060.dff",
+          "path": "archive-members/lcspeds/lcs_060.dff"
+        },
+        {
+          "name": "lcs_060.txd",
+          "path": "archive-members/lcspeds/lcs_060.txd"
+        },
+        {
+          "name": "lcs_061.dff",
+          "path": "archive-members/lcspeds/lcs_061.dff"
+        },
+        {
+          "name": "lcs_061.txd",
+          "path": "archive-members/lcspeds/lcs_061.txd"
+        },
+        {
+          "name": "lcs_062.dff",
+          "path": "archive-members/lcspeds/lcs_062.dff"
+        },
+        {
+          "name": "lcs_062.txd",
+          "path": "archive-members/lcspeds/lcs_062.txd"
+        },
+        {
+          "name": "lcs_063.dff",
+          "path": "archive-members/lcspeds/lcs_063.dff"
+        },
+        {
+          "name": "lcs_063.txd",
+          "path": "archive-members/lcspeds/lcs_063.txd"
+        },
+        {
+          "name": "lcs_064.dff",
+          "path": "archive-members/lcspeds/lcs_064.dff"
+        },
+        {
+          "name": "lcs_064.txd",
+          "path": "archive-members/lcspeds/lcs_064.txd"
+        },
+        {
+          "name": "lcs_065.dff",
+          "path": "archive-members/lcspeds/lcs_065.dff"
+        },
+        {
+          "name": "lcs_065.txd",
+          "path": "archive-members/lcspeds/lcs_065.txd"
+        },
+        {
+          "name": "lcs_066.dff",
+          "path": "archive-members/lcspeds/lcs_066.dff"
+        },
+        {
+          "name": "lcs_066.txd",
+          "path": "archive-members/lcspeds/lcs_066.txd"
+        },
+        {
+          "name": "lcs_067.dff",
+          "path": "archive-members/lcspeds/lcs_067.dff"
+        },
+        {
+          "name": "lcs_067.txd",
+          "path": "archive-members/lcspeds/lcs_067.txd"
+        },
+        {
+          "name": "lcs_068.dff",
+          "path": "archive-members/lcspeds/lcs_068.dff"
+        },
+        {
+          "name": "lcs_068.txd",
+          "path": "archive-members/lcspeds/lcs_068.txd"
+        },
+        {
+          "name": "lcs_069.dff",
+          "path": "archive-members/lcspeds/lcs_069.dff"
+        },
+        {
+          "name": "lcs_069.txd",
+          "path": "archive-members/lcspeds/lcs_069.txd"
+        },
+        {
+          "name": "lcs_070.dff",
+          "path": "archive-members/lcspeds/lcs_070.dff"
+        },
+        {
+          "name": "lcs_070.txd",
+          "path": "archive-members/lcspeds/lcs_070.txd"
+        },
+        {
+          "name": "lcs_071.dff",
+          "path": "archive-members/lcspeds/lcs_071.dff"
+        },
+        {
+          "name": "lcs_071.txd",
+          "path": "archive-members/lcspeds/lcs_071.txd"
+        },
+        {
+          "name": "lcs_072.dff",
+          "path": "archive-members/lcspeds/lcs_072.dff"
+        },
+        {
+          "name": "lcs_072.txd",
+          "path": "archive-members/lcspeds/lcs_072.txd"
+        },
+        {
+          "name": "lcs_073.dff",
+          "path": "archive-members/lcspeds/lcs_073.dff"
+        },
+        {
+          "name": "lcs_073.txd",
+          "path": "archive-members/lcspeds/lcs_073.txd"
+        },
+        {
+          "name": "lcs_074.dff",
+          "path": "archive-members/lcspeds/lcs_074.dff"
+        },
+        {
+          "name": "lcs_074.txd",
+          "path": "archive-members/lcspeds/lcs_074.txd"
+        },
+        {
+          "name": "lcs_075.dff",
+          "path": "archive-members/lcspeds/lcs_075.dff"
+        },
+        {
+          "name": "lcs_075.txd",
+          "path": "archive-members/lcspeds/lcs_075.txd"
+        },
+        {
+          "name": "lcs_076.dff",
+          "path": "archive-members/lcspeds/lcs_076.dff"
+        },
+        {
+          "name": "lcs_076.txd",
+          "path": "archive-members/lcspeds/lcs_076.txd"
+        },
+        {
+          "name": "lcs_077.dff",
+          "path": "archive-members/lcspeds/lcs_077.dff"
+        },
+        {
+          "name": "lcs_077.txd",
+          "path": "archive-members/lcspeds/lcs_077.txd"
+        },
+        {
+          "name": "lcs_078.dff",
+          "path": "archive-members/lcspeds/lcs_078.dff"
+        },
+        {
+          "name": "lcs_078.txd",
+          "path": "archive-members/lcspeds/lcs_078.txd"
+        },
+        {
+          "name": "lcs_079.dff",
+          "path": "archive-members/lcspeds/lcs_079.dff"
+        },
+        {
+          "name": "lcs_079.txd",
+          "path": "archive-members/lcspeds/lcs_079.txd"
+        },
+        {
+          "name": "lcs_080.dff",
+          "path": "archive-members/lcspeds/lcs_080.dff"
+        },
+        {
+          "name": "lcs_080.txd",
+          "path": "archive-members/lcspeds/lcs_080.txd"
+        },
+        {
+          "name": "lcs_081.dff",
+          "path": "archive-members/lcspeds/lcs_081.dff"
+        },
+        {
+          "name": "lcs_081.txd",
+          "path": "archive-members/lcspeds/lcs_081.txd"
+        },
+        {
+          "name": "lcs_082.dff",
+          "path": "archive-members/lcspeds/lcs_082.dff"
+        },
+        {
+          "name": "lcs_082.txd",
+          "path": "archive-members/lcspeds/lcs_082.txd"
+        },
+        {
+          "name": "lcs_083.dff",
+          "path": "archive-members/lcspeds/lcs_083.dff"
+        },
+        {
+          "name": "lcs_083.txd",
+          "path": "archive-members/lcspeds/lcs_083.txd"
+        },
+        {
+          "name": "lcs_084.dff",
+          "path": "archive-members/lcspeds/lcs_084.dff"
+        },
+        {
+          "name": "lcs_084.txd",
+          "path": "archive-members/lcspeds/lcs_084.txd"
+        },
+        {
+          "name": "lcs_085.dff",
+          "path": "archive-members/lcspeds/lcs_085.dff"
+        },
+        {
+          "name": "lcs_085.txd",
+          "path": "archive-members/lcspeds/lcs_085.txd"
+        },
+        {
+          "name": "lcs_086.dff",
+          "path": "archive-members/lcspeds/lcs_086.dff"
+        },
+        {
+          "name": "lcs_086.txd",
+          "path": "archive-members/lcspeds/lcs_086.txd"
+        },
+        {
+          "name": "lcs_087.dff",
+          "path": "archive-members/lcspeds/lcs_087.dff"
+        },
+        {
+          "name": "lcs_087.txd",
+          "path": "archive-members/lcspeds/lcs_087.txd"
+        },
+        {
+          "name": "lcs_088.dff",
+          "path": "archive-members/lcspeds/lcs_088.dff"
+        },
+        {
+          "name": "lcs_088.txd",
+          "path": "archive-members/lcspeds/lcs_088.txd"
+        },
+        {
+          "name": "lcs_089.dff",
+          "path": "archive-members/lcspeds/lcs_089.dff"
+        },
+        {
+          "name": "lcs_089.txd",
+          "path": "archive-members/lcspeds/lcs_089.txd"
+        },
+        {
+          "name": "lcs_090.dff",
+          "path": "archive-members/lcspeds/lcs_090.dff"
+        },
+        {
+          "name": "lcs_090.txd",
+          "path": "archive-members/lcspeds/lcs_090.txd"
+        },
+        {
+          "name": "lcs_091.dff",
+          "path": "archive-members/lcspeds/lcs_091.dff"
+        },
+        {
+          "name": "lcs_091.txd",
+          "path": "archive-members/lcspeds/lcs_091.txd"
+        },
+        {
+          "name": "lcs_092.dff",
+          "path": "archive-members/lcspeds/lcs_092.dff"
+        },
+        {
+          "name": "lcs_092.txd",
+          "path": "archive-members/lcspeds/lcs_092.txd"
+        },
+        {
+          "name": "lcs_093.dff",
+          "path": "archive-members/lcspeds/lcs_093.dff"
+        },
+        {
+          "name": "lcs_093.txd",
+          "path": "archive-members/lcspeds/lcs_093.txd"
+        },
+        {
+          "name": "lcs_094.dff",
+          "path": "archive-members/lcspeds/lcs_094.dff"
+        },
+        {
+          "name": "lcs_094.txd",
+          "path": "archive-members/lcspeds/lcs_094.txd"
+        },
+        {
+          "name": "lcs_095.dff",
+          "path": "archive-members/lcspeds/lcs_095.dff"
+        },
+        {
+          "name": "lcs_095.txd",
+          "path": "archive-members/lcspeds/lcs_095.txd"
+        },
+        {
+          "name": "lcs_096.dff",
+          "path": "archive-members/lcspeds/lcs_096.dff"
+        },
+        {
+          "name": "lcs_096.txd",
+          "path": "archive-members/lcspeds/lcs_096.txd"
+        },
+        {
+          "name": "lcs_097.dff",
+          "path": "archive-members/lcspeds/lcs_097.dff"
+        },
+        {
+          "name": "lcs_097.txd",
+          "path": "archive-members/lcspeds/lcs_097.txd"
+        },
+        {
+          "name": "lcs_098.dff",
+          "path": "archive-members/lcspeds/lcs_098.dff"
+        },
+        {
+          "name": "lcs_098.txd",
+          "path": "archive-members/lcspeds/lcs_098.txd"
+        },
+        {
+          "name": "lcs_099.dff",
+          "path": "archive-members/lcspeds/lcs_099.dff"
+        },
+        {
+          "name": "lcs_099.txd",
+          "path": "archive-members/lcspeds/lcs_099.txd"
+        },
+        {
+          "name": "lcs_100.dff",
+          "path": "archive-members/lcspeds/lcs_100.dff"
+        },
+        {
+          "name": "lcs_100.txd",
+          "path": "archive-members/lcspeds/lcs_100.txd"
+        },
+        {
+          "name": "lcs_101.dff",
+          "path": "archive-members/lcspeds/lcs_101.dff"
+        },
+        {
+          "name": "lcs_101.txd",
+          "path": "archive-members/lcspeds/lcs_101.txd"
+        },
+        {
+          "name": "lcs_102.dff",
+          "path": "archive-members/lcspeds/lcs_102.dff"
+        },
+        {
+          "name": "lcs_102.txd",
+          "path": "archive-members/lcspeds/lcs_102.txd"
+        },
+        {
+          "name": "lcs_103.dff",
+          "path": "archive-members/lcspeds/lcs_103.dff"
+        },
+        {
+          "name": "lcs_103.txd",
+          "path": "archive-members/lcspeds/lcs_103.txd"
+        },
+        {
+          "name": "lcs_104.dff",
+          "path": "archive-members/lcspeds/lcs_104.dff"
+        },
+        {
+          "name": "lcs_104.txd",
+          "path": "archive-members/lcspeds/lcs_104.txd"
+        },
+        {
+          "name": "lcs_105.dff",
+          "path": "archive-members/lcspeds/lcs_105.dff"
+        },
+        {
+          "name": "lcs_105.txd",
+          "path": "archive-members/lcspeds/lcs_105.txd"
+        },
+        {
+          "name": "lcs_106.dff",
+          "path": "archive-members/lcspeds/lcs_106.dff"
+        },
+        {
+          "name": "lcs_106.txd",
+          "path": "archive-members/lcspeds/lcs_106.txd"
+        },
+        {
+          "name": "lcs_107.dff",
+          "path": "archive-members/lcspeds/lcs_107.dff"
+        },
+        {
+          "name": "lcs_107.txd",
+          "path": "archive-members/lcspeds/lcs_107.txd"
+        },
+        {
+          "name": "lcs_108.dff",
+          "path": "archive-members/lcspeds/lcs_108.dff"
+        },
+        {
+          "name": "lcs_108.txd",
+          "path": "archive-members/lcspeds/lcs_108.txd"
+        },
+        {
+          "name": "lcs_109.dff",
+          "path": "archive-members/lcspeds/lcs_109.dff"
+        },
+        {
+          "name": "lcs_109.txd",
+          "path": "archive-members/lcspeds/lcs_109.txd"
+        },
+        {
+          "name": "lcs_110.dff",
+          "path": "archive-members/lcspeds/lcs_110.dff"
+        },
+        {
+          "name": "lcs_110.txd",
+          "path": "archive-members/lcspeds/lcs_110.txd"
+        },
+        {
+          "name": "lcs_111.dff",
+          "path": "archive-members/lcspeds/lcs_111.dff"
+        },
+        {
+          "name": "lcs_111.txd",
+          "path": "archive-members/lcspeds/lcs_111.txd"
+        },
+        {
+          "name": "lcs_112.dff",
+          "path": "archive-members/lcspeds/lcs_112.dff"
+        },
+        {
+          "name": "lcs_112.txd",
+          "path": "archive-members/lcspeds/lcs_112.txd"
+        },
+        {
+          "name": "lcs_113.dff",
+          "path": "archive-members/lcspeds/lcs_113.dff"
+        },
+        {
+          "name": "lcs_113.txd",
+          "path": "archive-members/lcspeds/lcs_113.txd"
+        },
+        {
+          "name": "lcs_114.dff",
+          "path": "archive-members/lcspeds/lcs_114.dff"
+        },
+        {
+          "name": "lcs_114.txd",
+          "path": "archive-members/lcspeds/lcs_114.txd"
+        },
+        {
+          "name": "lcs_115.dff",
+          "path": "archive-members/lcspeds/lcs_115.dff"
+        },
+        {
+          "name": "lcs_115.txd",
+          "path": "archive-members/lcspeds/lcs_115.txd"
+        },
+        {
+          "name": "lcs_116.dff",
+          "path": "archive-members/lcspeds/lcs_116.dff"
+        },
+        {
+          "name": "lcs_116.txd",
+          "path": "archive-members/lcspeds/lcs_116.txd"
+        },
+        {
+          "name": "lcs_117.dff",
+          "path": "archive-members/lcspeds/lcs_117.dff"
+        },
+        {
+          "name": "lcs_117.txd",
+          "path": "archive-members/lcspeds/lcs_117.txd"
+        },
+        {
+          "name": "lcs_118.dff",
+          "path": "archive-members/lcspeds/lcs_118.dff"
+        },
+        {
+          "name": "lcs_118.txd",
+          "path": "archive-members/lcspeds/lcs_118.txd"
+        },
+        {
+          "name": "lcs_119.dff",
+          "path": "archive-members/lcspeds/lcs_119.dff"
+        },
+        {
+          "name": "lcs_119.txd",
+          "path": "archive-members/lcspeds/lcs_119.txd"
+        },
+        {
+          "name": "lcs_120.dff",
+          "path": "archive-members/lcspeds/lcs_120.dff"
+        },
+        {
+          "name": "lcs_120.txd",
+          "path": "archive-members/lcspeds/lcs_120.txd"
+        },
+        {
+          "name": "lcs_121.dff",
+          "path": "archive-members/lcspeds/lcs_121.dff"
+        },
+        {
+          "name": "lcs_121.txd",
+          "path": "archive-members/lcspeds/lcs_121.txd"
+        },
+        {
+          "name": "lcs_122.dff",
+          "path": "archive-members/lcspeds/lcs_122.dff"
+        },
+        {
+          "name": "lcs_122.txd",
+          "path": "archive-members/lcspeds/lcs_122.txd"
+        },
+        {
+          "name": "lcs_123.dff",
+          "path": "archive-members/lcspeds/lcs_123.dff"
+        },
+        {
+          "name": "lcs_123.txd",
+          "path": "archive-members/lcspeds/lcs_123.txd"
+        },
+        {
+          "name": "lcs_124.dff",
+          "path": "archive-members/lcspeds/lcs_124.dff"
+        },
+        {
+          "name": "lcs_124.txd",
+          "path": "archive-members/lcspeds/lcs_124.txd"
+        },
+        {
+          "name": "lcs_125.dff",
+          "path": "archive-members/lcspeds/lcs_125.dff"
+        },
+        {
+          "name": "lcs_125.txd",
+          "path": "archive-members/lcspeds/lcs_125.txd"
+        },
+        {
+          "name": "lcs_126.dff",
+          "path": "archive-members/lcspeds/lcs_126.dff"
+        },
+        {
+          "name": "lcs_126.txd",
+          "path": "archive-members/lcspeds/lcs_126.txd"
+        },
+        {
+          "name": "lcs_127.dff",
+          "path": "archive-members/lcspeds/lcs_127.dff"
+        },
+        {
+          "name": "lcs_127.txd",
+          "path": "archive-members/lcspeds/lcs_127.txd"
+        }
+      ]
+    },
+    {
+      "path": "models/newportbeta/towers",
+      "members": [
+        {
+          "name": "block4_scraperl0.dff",
+          "path": "archive-members/newportbeta/block4_scraperl0.dff"
         }
       ]
     }

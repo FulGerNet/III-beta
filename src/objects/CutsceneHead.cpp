@@ -11,6 +11,36 @@
 #include "Streaming.h"
 #include "CutsceneHead.h"
 #include "CdStream.h"
+#include "General.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "PlayerSkin.h"
+#include "ModelInfo.h"
+#include "ModelIndices.h"
+#include "NodeName.h"
+
+static RpAtomic *FindBetaHead(RpAtomic *atomic, void *result)
+{
+	if (CGeneral::faststricmp(GetFrameNodeName(RpAtomicGetFrame(atomic)), "Shead") == 0)
+		*(RpAtomic**)result = atomic;
+	return atomic;
+}
+
+void CCutsceneHead::DeleteBetaHead()
+{
+	if (!m_betaHead) return;
+	RwFrame *frame = RpAtomicGetFrame(m_betaHead);
+	RpAtomicDestroy(m_betaHead);
+	RwFrameDestroy(frame);
+	m_betaHead = nil;
+}
+#endif
+
+CCutsceneHead::~CCutsceneHead()
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	DeleteBetaHead();
+#endif
+}
 
 #ifdef GTA_PS2_STUFF
 // this is a total hack to switch between PC and PS2 code
@@ -20,6 +50,9 @@ static bool lastLoadedSKA;
 CCutsceneHead::CCutsceneHead(CObject *obj)
 {
 	RpAtomic *atm;
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	m_betaHead = nil;
+#endif
 
 	assert(RwObjectGetType(obj->m_rwObject) == rpCLUMP);
 #ifdef PED_SKIN
@@ -51,11 +84,35 @@ CCutsceneHead::CreateRwObject(void)
 	assert(RwObjectGetType(m_rwObject) == rpCLUMP);
 	atm = GetFirstAtomic((RpClump*)m_rwObject);
 	RpSkinAtomicSetHAnimHierarchy(atm, RpHAnimFrameGetHierarchy(GetFirstChild(RpClumpGetFrame((RpClump*)m_rwObject))));
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	// The scripted playerh model is a separate retail head; it does not inherit
+	// the chosen gameplay appearance. Clone Beta's actual Shead geometry and
+	// attach it to the cutscene body's head transform when drawing.
+	DeleteBetaHead();
+	CBaseModelInfo *head = CModelInfo::GetModelInfo(GetModelIndex());
+	CBaseModelInfo *player = CModelInfo::GetModelInfo(MI_PLAYER);
+	if (CPlayerSkin::IsBetaActive() && head && player && player->GetRwObject() &&
+	    CGeneral::faststricmp(head->GetModelName(), "playerh") == 0) {
+		RpAtomic *source = nil;
+		RpClumpForAllAtomics((RpClump*)player->GetRwObject(), FindBetaHead, &source);
+		if (source) {
+			m_betaHead = RpAtomicClone(source);
+			if (m_betaHead) {
+				RpAtomicSetFrame(m_betaHead, RwFrameCreate());
+				RpAtomicSetFlags(m_betaHead, rpATOMICRENDER);
+				RpAtomicSetRenderCallBack(m_betaHead, nil);
+			}
+		}
+	}
+#endif
 }
 
 void
 CCutsceneHead::DeleteRwObject(void)
 {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	DeleteBetaHead();
+#endif
 	CEntity::DeleteRwObject();
 }
 
@@ -101,6 +158,27 @@ void
 CCutsceneHead::Render(void)
 {
 	RpAtomic *atm;
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (m_betaHead) {
+		const RwMatrix *matrix = nil;
+#ifdef PED_SKIN
+		if (bIsSkinned) {
+			RpHAnimHierarchy *hier = GetAnimHierarchyFromSkinClump(m_parentObject->GetClump());
+			RpHAnimHierarchyUpdateMatrices(hier);
+			int index = RpHAnimIDGetIndex(hier, BONE_head);
+			if (index >= 0) matrix = &RpHAnimHierarchyGetMatrixArray(hier)[index];
+		} else
+#endif
+			matrix = RwFrameGetLTM(m_pHeadNode);
+		if (matrix) {
+			RwFrame *frame = RpAtomicGetFrame(m_betaHead);
+			*RwFrameGetMatrix(frame) = *matrix;
+			RwFrameUpdateObjects(frame);
+			RpAtomicRender(m_betaHead);
+		}
+		return;
+	}
+#endif
 
 #ifdef PED_SKIN
 	if(bIsSkinned){

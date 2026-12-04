@@ -4,6 +4,7 @@
 #endif
 #define WITHWINDOWS
 #include "common.h"
+#include "BetaPopulation.h"
 #if defined DETECT_JOYSTICK_MENU && defined XINPUT
 #include <xinput.h>
 #if !defined(PSAPI_VERSION) || (PSAPI_VERSION > 1)
@@ -648,6 +649,7 @@ bool LoadINISettings()
 	CCarCtrl::MaxNumberOfCarsInUse = DEFAULT_MAX_NUMBER_OF_CARS * CIniFile::CarNumberMultiplier;
 #endif
 
+	BetaPopulation::ApplyDensityPreferences();
 	CPad::ClampSettings();
 
 	return true;

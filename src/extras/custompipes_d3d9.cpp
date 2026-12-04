@@ -83,7 +83,7 @@ vehicleRenderCB(rw::Atomic *atomic, rw::d3d9::InstanceDataHeader *header)
 	using namespace rw::d3d9;
 
 	// TODO: make this less of a kludge
-	if(VehiclePipeSwitch == VEHICLEPIPE_MATFX){
+	if(VehiclePipeSwitch == VEHICLEPIPE_MATFX && !RemasterEnabled()){
 		matFXGlobals.pipelines[rw::platform]->render(atomic);
 		return;
 	}
@@ -117,8 +117,8 @@ vehicleRenderCB(rw::Atomic *atomic, rw::d3d9::InstanceDataHeader *header)
 
 		SetRenderState(VERTEXALPHA, inst->vertexAlpha || m->color.alpha != 255);
 
-		reflProps[2] = m->surfaceProps.specular * VehicleShininess;
-		reflProps[3] = m->surfaceProps.specular == 0.0f ? 0.0f : VehicleSpecularity;
+		reflProps[2] = m->surfaceProps.specular * (RemasterEnabled() ? 1.05f : VehicleShininess);
+		reflProps[3] = m->surfaceProps.specular == 0.0f ? 0.0f : (RemasterEnabled() ? 1.35f : VehicleSpecularity);
 		d3ddevice->SetVertexShaderConstantF(VSLOC_reflProps, reflProps, 1);
 
 		setMaterial(flags, m->color, m->surfaceProps);
@@ -195,7 +195,7 @@ worldRenderCB(rw::Atomic *atomic, rw::d3d9::InstanceDataHeader *header)
 	using namespace rw::d3d;
 	using namespace rw::d3d9;
 
-	if(!LightmapEnable){
+	if(!LightmapEnable && !RemasterEnabled()){
 		defaultRenderCB_Shader(atomic, header);
 		return;
 	}
@@ -223,7 +223,7 @@ worldRenderCB(rw::Atomic *atomic, rw::d3d9::InstanceDataHeader *header)
 			if(dualtex == nil)
 				goto notex;
 			d3d::setTexture(1, dualtex);
-			lightfactor[0] = lightfactor[1] = lightfactor[2] = WorldLightmapBlend.Get()*LightmapMult;
+			lightfactor[0] = lightfactor[1] = lightfactor[2] = WorldLightmapBlend.Get()*(RemasterEnabled() ? 1.15f : LightmapMult);
 		}else{
 		notex:
 			setVertexShader(default_amb_VS);
@@ -297,6 +297,7 @@ DestroyWorldPipe(void)
  */
 
 static void *neoGloss_VS;
+static void *remasterRoad_VS, *remasterRoad_PS;
 static void *neoGloss_PS;
 
 static void
@@ -308,15 +309,31 @@ glossRenderCB(rw::Atomic *atomic, rw::d3d9::InstanceDataHeader *header)
 	using namespace rw::d3d;
 	using namespace rw::d3d9;
 
-	if(!GlossEnable)
+	if(!GlossEnable && !RemasterEnabled())
 		return;
+	if (RemasterEnabled() && bRenderingEnvMap) return;
 
 	setVertexShader(neoGloss_VS);
 	setPixelShader(neoGloss_PS);
+	const bool remaster = RemasterEnabled() && remasterRoad_VS && remasterRoad_PS && EnvMapTex;
+	if (remaster) {
+		setVertexShader(remasterRoad_VS);
+		setPixelShader(remasterRoad_PS);
+		d3d::setTexture(1, EnvMapTex);
+	}
 
 	V3d eyePos = rw::engine->currentCamera->getFrame()->getLTM()->pos;
 	d3ddevice->SetVertexShaderConstantF(VSLOC_eye, (float*)&eyePos, 1);
-	d3ddevice->SetPixelShaderConstantF(1, (float*)&GlossMult, 1);
+	float gloss[4] = { RemasterEnabled() ? 1.25f : GlossMult, 0, 0, 0 };
+	d3ddevice->SetPixelShaderConstantF(1, gloss, 1);
+	if (remaster) {
+		const CVector &sun = CTimeCycle::GetSunDirection();
+		float sunlight[4] = { sun.x, sun.y, sun.z, 0 };
+		d3ddevice->SetVertexShaderConstantF(42, sunlight, 1);
+		float road[4] = { CWeather::WetRoads, CTimeCycle::GetDirectionalRed(),
+			CTimeCycle::GetDirectionalGreen(), CTimeCycle::GetDirectionalBlue() };
+		d3ddevice->SetPixelShaderConstantF(1, road, 1);
+	}
 
 	SetRenderState(VERTEXALPHA, TRUE);
 	SetRenderState(SRCBLEND, BLENDONE);
@@ -329,7 +346,7 @@ glossRenderCB(rw::Atomic *atomic, rw::d3d9::InstanceDataHeader *header)
 		Material *m = inst->material;
 
 		if(m->texture){
-			Texture *tex = GetGlossTex(m);
+			Texture *tex = remaster ? m->texture : GetGlossTex(m);
 			if(tex){
 				d3d::setTexture(0, tex);
 				drawInst(header, inst);
@@ -339,6 +356,7 @@ glossRenderCB(rw::Atomic *atomic, rw::d3d9::InstanceDataHeader *header)
 	}
 
 	SetRenderState(ZWRITEENABLE, TRUE);
+	if (remaster) d3d::setTexture(1, nil);
 	SetRenderState(ALPHATESTFUNC, ALPHAGREATEREQUAL);
 	SetRenderState(SRCBLEND, BLENDSRCALPHA);
 	SetRenderState(DESTBLEND, BLENDINVSRCALPHA);
@@ -347,6 +365,10 @@ glossRenderCB(rw::Atomic *atomic, rw::d3d9::InstanceDataHeader *header)
 void
 CreateGlossPipe(void)
 {
+#include "shaders/obj/remasterRoad_VS.inc"
+	remasterRoad_VS = rw::d3d::createVertexShader(remasterRoad_VS_cso);
+#include "shaders/obj/remasterRoad_PS.inc"
+	remasterRoad_PS = rw::d3d::createPixelShader(remasterRoad_PS_cso);
 #include "shaders/obj/neoGloss_VS.inc"
 	neoGloss_VS = rw::d3d::createVertexShader(neoGloss_VS_cso);
 	assert(neoGloss_VS);
@@ -366,6 +388,9 @@ CreateGlossPipe(void)
 void
 DestroyGlossPipe(void)
 {
+	if (remasterRoad_VS) rw::d3d::destroyVertexShader(remasterRoad_VS);
+	if (remasterRoad_PS) rw::d3d::destroyPixelShader(remasterRoad_PS);
+	remasterRoad_VS = remasterRoad_PS = nil;
 	rw::d3d::destroyVertexShader(neoGloss_VS);
 	neoGloss_VS = nil;
 
@@ -397,7 +422,7 @@ uploadRimData(bool enable)
 	rimData[0] = Offset.Get();
 	rimData[1] = Scale.Get();
 	if(enable)
-		rimData[2] = Scaling.Get()*RimlightMult;
+		rimData[2] = Scaling.Get()*(RemasterEnabled() ? 1.2f : RimlightMult);
 	else
 		rimData[2] = 0.0f;
 	rimData[3] = 0.0f;
@@ -415,7 +440,7 @@ rimRenderCB(rw::Atomic *atomic, rw::d3d9::InstanceDataHeader *header)
 	using namespace rw::d3d;
 	using namespace rw::d3d9;
 
-	if(!RimlightEnable){
+	if(!RimlightEnable && !RemasterEnabled()){
 		defaultRenderCB_Shader(atomic, header);
 		return;
 	}
@@ -459,7 +484,7 @@ rimSkinRenderCB(rw::Atomic *atomic, rw::d3d9::InstanceDataHeader *header)
 	using namespace rw::d3d;
 	using namespace rw::d3d9;
 
-	if(!RimlightEnable){
+	if(!RimlightEnable && !RemasterEnabled()){
 		skinRenderCB(atomic, header);
 		return;
 	}

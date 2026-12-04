@@ -1,4 +1,6 @@
 #include "common.h"
+#include "BetaTraffic.h"
+#include "Clock.h"
 
 #include "CarCtrl.h"
 
@@ -97,8 +99,21 @@ CCarCtrl::GenerateRandomCars()
 	if (CCutsceneMgr::IsRunning())
 		return;
 	// Scale the old hard ceiling too; otherwise the density slider saturates.
-	const int32 trafficLimit = Min(NUMVEHICLES - 20, Max(30, int32(30 * CIniFile::CarNumberMultiplier)));
-	if (NumRandomCars < trafficLimit){
+	const int32 trafficLimit = Min(90, Max(30, int32(30 * CIniFile::CarNumberMultiplier)));
+ if (BetaTraffic::Enabled()) {
+  const CVector player = FindPlayerCentreOfWorld(CWorld::PlayerInFocus);
+  CZoneInfo zone;
+  CTheZones::GetZoneInfoForTimeOfDay(&player, &zone);
+  int target = BetaTraffic::Target(zone.carDensity, CClock::GetHours(),
+   CWorld::Players[CWorld::PlayerInFocus].m_fRoadDensity * CarDensityMultiplier, CIniFile::CarNumberMultiplier);
+  // Bounded work per logical frame; each attempt still uses the normal path,
+  // lane, visibility and collision checks and creates a real AI driver.
+  for (int attempt = 0; attempt < 16 && NumRandomCars < target; attempt++) {
+   if (CPools::GetVehiclePool()->GetNoOfFreeSpaces() <= 48 ||
+       CPools::GetPedPool()->GetNoOfFreeSpaces() <= 96) break;
+   GenerateOneRandomCar();
+  }
+ } else if (NumRandomCars < trafficLimit){
 		if (CountDownToCarsAtStart == 0){
 			GenerateOneRandomCar();
 		}
@@ -125,9 +140,12 @@ CCarCtrl::GenerateOneRandomCar()
 	CZoneInfo zone;
 	CTheZones::GetZoneInfoForTimeOfDay(&vecTargetPos, &zone);
 	pPlayer->m_nTrafficMultiplier = pPlayer->m_fRoadDensity * zone.carDensity;
-	if (NumRandomCars >= pPlayer->m_nTrafficMultiplier * CarDensityMultiplier * CIniFile::CarNumberMultiplier)
+ const bool enhanced = BetaTraffic::Enabled();
+ const float target = enhanced ? float(BetaTraffic::Target(zone.carDensity, CClock::GetHours(), pPlayer->m_fRoadDensity * CarDensityMultiplier, CIniFile::CarNumberMultiplier)) :
+  pPlayer->m_nTrafficMultiplier * CarDensityMultiplier * CIniFile::CarNumberMultiplier;
+ if (NumRandomCars >= target)
 		return;
-	if (NumFiretrucksOnDuty + NumAmbulancesOnDuty + NumParkedCars + NumMissionCars + NumLawEnforcerCars + NumRandomCars >= MaxNumberOfCarsInUse)
+	if (NumFiretrucksOnDuty + NumAmbulancesOnDuty + NumParkedCars + NumMissionCars + NumLawEnforcerCars + NumRandomCars >= (enhanced ? NUMVEHICLES - 48 : MaxNumberOfCarsInUse))
 		return;
 	CWanted* pWanted = pPlayer->m_pPed->m_pWanted;
 	int carClass;
@@ -273,12 +291,13 @@ CCarCtrl::GenerateOneRandomCar()
 			break;
 		}
 	}
+	if (enhanced && preferredDistance > 100.0f) preferredDistance *= 1.25f;
 	if (!ThePaths.NewGenerateCarCreationCoors(vecTargetPos.x, vecTargetPos.y, frontX, frontY,
 		preferredDistance, angleLimit, invertAngleLimitTest, &spawnPosition, &curNodeId, &nextNodeId,
 		&positionBetweenNodes, carClass == COPS && pWanted->GetWantedLevel() >= 1))
 		return;
 	int16 colliding;
-	CWorld::FindObjectsKindaColliding(spawnPosition, 10.0f, true, &colliding, 2, nil, false, true, true, false, false);
+	CWorld::FindObjectsKindaColliding(spawnPosition, enhanced ? 3.0f : 10.0f, true, &colliding, 2, nil, false, true, true, false, false);
 	if (colliding)
 		/* If something is already present in spawn position, do not create vehicle*/
 		return;
@@ -551,12 +570,12 @@ CCarCtrl::GenerateOneRandomCar()
 	}
 	CVisibilityPlugins::SetClumpAlpha(pVehicle->GetClump(), 0);
 	if (!pVehicle->GetIsOnScreen()){
-		if ((vecTargetPos - pVehicle->GetPosition()).Magnitude2D() > 50.0f) {
+		if ((vecTargetPos - pVehicle->GetPosition()).Magnitude2D() > (enhanced ? 160.0f : 50.0f)) {
 			/* Too far away cars that are not visible aren't needed. */
 			delete pVehicle;
 			return;
 		}
-	}else if((vecTargetPos - pVehicle->GetPosition()).Magnitude2D() > TheCamera.GenerationDistMultiplier * 130.0f ||
+	}else if((vecTargetPos - pVehicle->GetPosition()).Magnitude2D() > TheCamera.GenerationDistMultiplier * (enhanced ? 175.0f : 130.0f) ||
 		(vecTargetPos - pVehicle->GetPosition()).Magnitude2D() < TheCamera.GenerationDistMultiplier * 110.0f){
 		delete pVehicle;
 		return;
@@ -567,7 +586,7 @@ CCarCtrl::GenerateOneRandomCar()
 	CVehicleModelInfo* pVehicleModel = pVehicle->GetModelInfo();
 	float radiusToTest = pVehicleModel->GetColModel()->boundingSphere.radius;
 	if (testForCollision){
-		CWorld::FindObjectsKindaColliding(pVehicle->GetPosition(), radiusToTest + 20.0f, true, &colliding, 2, nil, false, true, false, false, false);
+		CWorld::FindObjectsKindaColliding(pVehicle->GetPosition(), radiusToTest + (enhanced ? 1.5f : 20.0f), true, &colliding, 2, nil, false, true, false, false, false);
 		if (colliding){
 			delete pVehicle;
 			return;
@@ -772,7 +791,7 @@ CCarCtrl::PossiblyRemoveVehicle(CVehicle* pVehicle)
 			)
 #endif
 		{
-			threshold = 130.0f * TheCamera.GenerationDistMultiplier;
+			threshold = (BetaTraffic::Enabled() ? 200.0f : 130.0f) * TheCamera.GenerationDistMultiplier;
 		}
 		if (pVehicle->bExtendedRange)
 			threshold *= 1.5f;
@@ -787,9 +806,9 @@ CCarCtrl::PossiblyRemoveVehicle(CVehicle* pVehicle)
 		}
 	}
 	if ((pVehicle->GetStatus() == STATUS_SIMPLE || pVehicle->GetStatus() == STATUS_PHYSICS && pVehicle->AutoPilot.m_nDrivingStyle == DRIVINGSTYLE_STOP_FOR_CARS) &&
-		CTimer::GetTimeInMilliseconds() - pVehicle->AutoPilot.m_nTimeToStartMission > 5000 &&
+		CTimer::GetTimeInMilliseconds() - pVehicle->AutoPilot.m_nTimeToStartMission > (BetaTraffic::Enabled() ? 25000 : 5000) &&
 		!pVehicle->GetIsOnScreen() &&
-		(pVehicle->GetPosition() - vecPlayerPos).Magnitude2D() > 25.0f &&
+		(pVehicle->GetPosition() - vecPlayerPos).Magnitude2D() > (BetaTraffic::Enabled() ? 100.0f : 25.0f) &&
 		!IsThisVehicleInteresting(pVehicle) &&
 		!pVehicle->bIsLocked &&
 		pVehicle->CanBeDeleted() &&

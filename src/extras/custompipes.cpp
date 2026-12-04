@@ -14,6 +14,9 @@
 #include "Renderer.h"
 #include "World.h"
 #include "custompipes.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #ifndef LIBRW
 #error "Need librw for EXTENDED_PIPELINES"
@@ -21,6 +24,13 @@
 
 namespace CustomPipes {
 
+bool RemasterEnabled() {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ return Re3RemasterGraphicsEnabled();
+#else
+ return false;
+#endif
+}
 rw::int32 CustomMatOffset;
 
 void*
@@ -120,11 +130,25 @@ RenderEnvMapScene(void)
 	CRenderer::RenderFadingInEntities();
 }
 
+static void EnvMapInit(void);
+static void EnvMapShutdown(void);
+
 void
 EnvMapRender(void)
 {
-	if(VehiclePipeSwitch != VEHICLEPIPE_NEO)
-		return;
+ if(VehiclePipeSwitch != VEHICLEPIPE_NEO && !RemasterEnabled()) return;
+ // Resize outside BeginScene and keep the original preference intact.
+ const int wanted = RemasterEnabled() ? 512 : EnvMapSize;
+ if (EnvMapCam && EnvMapCam->frameBuffer->width != wanted) {
+  RwCameraEndUpdate(Scene.camera);
+  EnvMapShutdown();
+  const int saved = EnvMapSize;
+  EnvMapSize = wanted;
+  EnvMapInit();
+  EnvMapSize = saved;
+  RwCameraBeginUpdate(Scene.camera);
+ }
+ if (!EnvMapCam) return;
 
 	RwCameraEndUpdate(Scene.camera);
 
@@ -170,6 +194,7 @@ EnvMapInit(void)
 		EnvMaskTex = neoTxd->find("CarReflectionMask");
 
 	EnvMapCam = CreateEnvMapCam(Scene.world);
+	if (!EnvMapCam) return;
 
 	int width = EnvMapCam->frameBuffer->width;
 	int height = EnvMapCam->frameBuffer->height;
@@ -216,6 +241,7 @@ EnvMapInit(void)
 static void
 EnvMapShutdown(void)
 {
+	if (!EnvMapCam) return;
 	EnvMapTex->raster = nil;
 	EnvMapTex->destroy();
 	EnvMapTex = nil;

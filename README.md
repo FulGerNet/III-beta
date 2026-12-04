@@ -14,6 +14,11 @@ The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re
 
 ## Features
 
+- **Traffic enhanced / Pedestrians enhanced**: optional dense district/time-based traffic and crowds, each automatically maximizing its re3 density slider. LCS models use corrected weighted skin bindings; Claude Beta supplies the separate cutscene head. Beta On removes the three Newport tower skybridges, and Enhancements is organized under re3 Options. [Details](docs/traffic-lcs-claude.md).
+
+- **Remaster (Custom)** graphic style: dedicated bloom/colour/sharpening shader, enhanced lighting, 512×512 vehicle environment reflections and weather-dependent wet-asphalt reflections. Select it in Beta III Options; Classic (PS2) and Modern (RE3) remain available.
+- **LCS peds addon**, Off by default: all 128 supplied appearances from **ForeverL**'s *lcs_peds_by_ForeverL* pack, using additional IDs and a separate archive. Original GTA III pedestrians remain in the population.
+
 - **Restored multiplayer maps**: five selectable maps for singleplayer exploration, converted to PC by Zmey20009. **F6 / Back+A** toggles noclip; **F5 / Back+B** opens the mod menu. [Controls and credits](docs/multiplayer-maps.md).
 
 - **Six Darkel missions** from *GTA 3 - Beta Cars in Action*, with changes to traffic, pedestrians and parked vehicles.
