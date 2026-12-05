@@ -1,4 +1,7 @@
 #include "common.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 #include "BetaNoclip.h"
 #include "BirdsMenu.h"
 #include "CutsceneMgr.h"
@@ -30,6 +33,9 @@ void Reset() {
  owner = nil;
 }
 void Toggle() {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ if (!Re3FeatureEnabled(BETA_Noclip)) return;
+#endif
  if (owner) {
   // A solid destination would trap the player. Return to the entry point instead.
   if (CWorld::TestSphereAgainstWorld(owner->GetPosition(), 0.4f, owner, true, true, false, true, false, false))

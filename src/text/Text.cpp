@@ -27,7 +27,7 @@ CText::Load(void)
 	size_t sectlen;
 
 	Unload();
-	filedata = new uint8[0x40000];
+	filedata = new uint8[0x80000];
 
 	CFileMgr::SetDir("TEXT");
 	switch(CMenuManager::m_PrefsLanguage){
@@ -59,7 +59,7 @@ CText::Load(void)
 #endif
 	}
 
-	length = CFileMgr::LoadFile(filename, filedata, 0x40000, "rb");
+	length = CFileMgr::LoadFile(filename, filedata, 0x80000, "rb");
 	CFileMgr::SetDir("");
 
 	offset = 0;

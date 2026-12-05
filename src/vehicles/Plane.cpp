@@ -1,5 +1,9 @@
 #include "common.h"
 #include "BetaRoadCrimes.h"
+#include "BetaMultiplayer.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 #include "main.h"
 
 #include "General.h"
@@ -909,7 +913,13 @@ CPlane::TestRocketCollision(CVector *rocketPos)
 		CPlane *plane = (CPlane*)CPools::GetVehiclePool()->GetSlot(i);
 		if(plane &&
 #ifdef EXPLODING_AIRTRAIN
-		   ((BetaRoadCrimes::Enabled() && plane->GetModelIndex() == MI_AIRTRAIN) || plane->GetModelIndex() == MI_DEADDODO) &&
+		   ((
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+             Re3FeatureEnabled(BETA_Airtrain) && !BetaMultiplayer::IsActive()
+#else
+             BetaRoadCrimes::Enabled()
+#endif
+             && plane->GetModelIndex() == MI_AIRTRAIN) || plane->GetModelIndex() == MI_DEADDODO) &&
 #else
 		   plane->GetModelIndex() != MI_AIRTRAIN && plane->GetModelIndex() == MI_DEADDODO &&	// strange check
 #endif

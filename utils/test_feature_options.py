@@ -1,0 +1,78 @@
+"""Behavioral checks for independently selected mod assets."""
+import json, struct, unittest
+from pathlib import Path
+from beta_bundle import original, digest
+from prepare_feature_options import FEATURES, IDS, render_template
+from prepare_beta_assets import read_gxt, CUT_AUDIO_TEXT_KEYS
+from test_lcs_animation import animations
+ROOT=Path(__file__).resolve().parents[1]
+BASE=ROOT.parent/'gta3pcdata'
+PACKAGE=ROOT/'artifacts/re3beta-win64-selettore'
+class FeatureOptions(unittest.TestCase):
+ def data(self,name):return (PACKAGE/'features/templates'/('data/'+name+'.bin')).read_bytes()
+ def test_all_on_and_all_off_reconstruct_exact_data(self):
+  for path in (PACKAGE/'features/templates').rglob('*.bin'):
+   relative=str(path.relative_to(PACKAGE/'features/templates'))[:-4]
+   with self.subTest(path=relative):
+    data=path.read_bytes()
+    self.assertEqual(render_template(data,lambda f:True),(PACKAGE/relative).read_bytes())
+    self.assertEqual(render_template(data,lambda f:False),original(BASE,relative))
+ def test_buskers_and_darkel_have_independent_definitions(self):
+  data=self.data('default.ide')
+  no_buskers=render_template(data,lambda f:f!=IDS['Buskers']).decode('latin1')
+  no_darkel=render_template(data,lambda f:f!=IDS['Darkel']).decode('latin1')
+  self.assertIn('83, novy',no_buskers)
+  self.assertNotIn('85, busker1',no_buskers)
+  self.assertIn('85, busker1',no_darkel)
+  self.assertNotIn('83, novy',no_darkel)
+ def test_custom_vehicles_can_be_disabled_separately(self):
+  data=self.data('default.ide')
+  for feature,model in [('Bug','bug'),('SchoolBus','school'),('PantoLuton','panto'),('BeamerHachura','hachura')]:
+   with self.subTest(feature=feature):
+    text=render_template(data,lambda f:f!=IDS[feature]).decode('latin1')
+    import re
+    self.assertIsNone(re.search(r'^\d+,\s*'+model+r'\s*,',text,re.M))
+    if feature!='Bug':self.assertIn('155, bug, bug',text)
+ def test_menu_ids_match_array_positions_and_all_links(self):
+  import re
+  header=(ROOT/'src/core/Frontend.h').read_text()
+  source=(ROOT/'src/core/MenuScreensCustom.cpp').read_text()
+  enum=header[header.index('MENUPAGE_RE3_OPTIONS,'):header.index('MENUPAGE_ENHANCEMENTS,')]
+  ids=re.findall(r'MENUPAGE_\w+',enum)
+  section=source[source.index('{ "R3_OPT",'):source.index('// MENUPAGE_ENHANCEMENTS')]
+  pages=re.findall(r'^\s*\{ "([^"]+)", MENUPAGE_',section,re.M)
+  mapping=dict(zip(ids,pages))
+  self.assertEqual(len(ids),len(pages))
+  self.assertEqual(mapping['MENUPAGE_RE3BETA_MULTIPLAYER'],'FEM_MP')
+  self.assertEqual(mapping['MENUPAGE_RE3BETA_EXPERIENCE'],'RB_EXP')
+  self.assertEqual(mapping['MENUPAGE_RE3BETA_EXTRAS'],'RB_EXT')
+  parent=section[section.index('{ "RB_OPT",'):section.index('{ "RB_SKIN",')]
+  self.assertEqual(re.findall(r'MENUACTION_(?:CFO_DYNAMIC|CHANGEMENU), "([^"]+)"',parent),['RB_ON','RB_EXP','RB_EXT','RB_INFO','FEDS_TB'])
+  experience=section[section.index('{ "RB_EXP",'):section.index('{ "FEM_MP",')]
+  self.assertIn('RE3_BETA_PACKAGES(BETA_ENTRY)',experience)
+  self.assertNotIn('RE3_BETA_FEATURES(BETA_ENTRY)',experience)
+  self.assertNotIn('"RB_ON"',experience)
+ def test_all_languages_contain_every_option_in_classic_and_beta(self):
+  for folder in ('TEXT','classic/TEXT'):
+   for path in (PACKAGE/folder).glob('*.gxt'):
+    with self.subTest(path=path):
+     entries=read_gxt(path)
+     for _,key,label in FEATURES:self.assertEqual(entries[key.encode().ljust(8,b'\0')],(label+'\0').encode('utf-16le'))
+     for key in ('RB_EXT','RB_EXP','RB_PASS'):self.assertIn(key.encode().ljust(8,b'\0'),entries)
+     self.assertLessEqual(path.stat().st_size,0x80000)
+ def test_names_and_restored_subtitles_are_independent(self):
+  for path in (PACKAGE/'TEXT').glob('*.gxt'):
+   on=read_gxt(path);classic=read_gxt(PACKAGE/'classic/TEXT'/path.name)
+   no_names=read_gxt(PACKAGE/'features/text-01/TEXT'/path.name)
+   no_audio=read_gxt(PACKAGE/'features/text-10/TEXT'/path.name)
+   for key in CUT_AUDIO_TEXT_KEYS:
+    if key in classic:
+     self.assertEqual(no_audio[key],classic[key]);self.assertEqual(no_names[key],on[key])
+   self.assertEqual(no_audio[b'MANANA\0\0'],on[b'MANANA\0\0'])
+   self.assertEqual(no_names[b'MANANA\0\0'],classic[b'MANANA\0\0'])
+ def test_ps2_animation_covers_every_pc_clip(self):
+  self.assertEqual(set(animations(PACKAGE/'anim/ped.ifp')),set(animations(BASE/'anim/ped.ifp')))
+  self.assertNotEqual(digest((PACKAGE/'anim/ped.ifp').read_bytes()),digest((BASE/'anim/ped.ifp').read_bytes()))
+  source=ROOT.parent/'da aggiungere/ps2 animation/ped.ifp'
+  if source.exists():self.assertEqual(source.read_bytes(),(PACKAGE/'anim/ped.ifp').read_bytes())
+if __name__=='__main__':unittest.main()

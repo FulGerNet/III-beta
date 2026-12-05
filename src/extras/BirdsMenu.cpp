@@ -739,7 +739,7 @@ void
 BirdsMenu::Process()
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	if (!Re3BetaEnabled()) return;
+	if (!Re3FeatureEnabled(BETA_BirdsMenu)) return;
 #endif
 	CPlayerPed *ped = FindPlayerPed();
 	if (!ped || FrontEndMenuManager.m_bMenuActive || CCutsceneMgr::IsCutsceneProcessing()

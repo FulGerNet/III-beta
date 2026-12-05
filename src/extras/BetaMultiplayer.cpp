@@ -32,7 +32,7 @@ const char *BeginSession(const char *normalDat)
  if (IsActive()) CWanted::SetMaximumWantedLevel(6);
  activeMap = selectedMap >= 0 && selectedMap < 5 && !FrontEndMenuManager.m_bWantToLoad ? selectedMap : -1;
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
- if (!Re3BetaEnabled()) activeMap = -1;
+ if (!Re3FeatureEnabled(BETA_MultiplayerMaps)) activeMap = -1;
 #endif
  static char dat[32];
  if (!IsActive()) return normalDat;

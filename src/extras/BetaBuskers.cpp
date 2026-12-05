@@ -585,7 +585,7 @@ void LoadModels()
 {
 	available = false;
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	if (!Re3BetaEnabled()) return;
+	if (!Re3FeatureEnabled(BETA_Buskers)) return;
 #endif
 	FILE *file = fopen("buskers.log", "w"); if (file) fclose(file);
 	static_assert(MI_BUSKER1 == 85 && MI_BUSKER4 == 88, "Busker IDs must match the packaged IDE");

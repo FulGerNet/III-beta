@@ -54,7 +54,9 @@ public: CWanted *m_pWanted; float m_fHealth=100; bool bInVehicle=true; CVehicle 
 extern CPlayerPed *player;
 inline CPlayerPed *FindPlayerPed(){return player;}
 inline bool beta=true,multiplayer=false,disabled=false,replay=false,cutscene=false;
-inline bool Re3BetaEnabled(){return beta;}
+#include "../../src/skel/win/BetaFeatures.h"
+inline bool roadsEnabled=true,airtrainEnabled=true;
+inline bool Re3FeatureEnabled(Re3BetaFeature feature){return beta && (feature==BETA_Airtrain ? airtrainEnabled : roadsEnabled);}
 namespace BetaMultiplayer { inline bool IsActive(){return multiplayer;} }
 struct CTimer { inline static uint32 now=100; static uint32 GetTimeInMilliseconds(){return now;} static uint32 GetFrameCounter(){return now/20;} };
 struct CReplay {static bool IsPlayingBack(){return replay;} };

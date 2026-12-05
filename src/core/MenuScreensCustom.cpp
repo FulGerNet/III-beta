@@ -50,13 +50,13 @@
 
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 static void StartBetaMap(int map, int8 action) {
- if (action != FEOPTION_ACTION_SELECT || !Re3BetaEnabled()) return;
+ if (action != FEOPTION_ACTION_SELECT || !Re3FeatureEnabled(BETA_MultiplayerMaps)) return;
  BetaMultiplayer::selectedMap = map;
  FrontEndMenuManager.m_bWantToLoad = false;
  FrontEndMenuManager.DoSettingsBeforeStartingAGame();
 }
 static wchar *DrawBetaMap(bool *disabled, bool) {
- *disabled = !Re3BetaEnabled();
+ *disabled = !Re3FeatureEnabled(BETA_MultiplayerMaps);
  return *disabled ? TheText.Get("RB_NA") : nil;
 }
 static bool skinSaveFailed;
@@ -66,47 +66,60 @@ static void ToggleBeta(int8 action) {
   skinSaveFailed = !Re3SaveBetaPreference(!Re3BetaSelected());
 }
 
+static bool featureSaveFailed[BETA_FEATURE_COUNT];
+#define BETA_CALLBACK(name, key, label) \
+ static wchar *DrawFeature##name(bool *, bool) { return TheText.Get(featureSaveFailed[BETA_##name] ? "RB_ERR" : Re3FeatureSelected(BETA_##name) ? "FEM_ON" : "FEM_OFF"); } \
+ static void ToggleFeature##name(int8 action) { if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT) featureSaveFailed[BETA_##name] = !Re3SaveFeaturePreference(BETA_##name, !Re3FeatureSelected(BETA_##name)); }
+RE3_BETA_FEATURES(BETA_CALLBACK)
+#undef BETA_CALLBACK
+static bool passengersSaveFailed;
+static wchar *DrawPassengers(bool *, bool) { return TheText.Get(passengersSaveFailed ? "RB_ERR" : Re3PassengersSelected() ? "FEM_ON" : "FEM_OFF"); }
+static void TogglePassengers(int8 action) {
+ if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT)
+  passengersSaveFailed = !Re3SavePassengersPreference(!Re3PassengersSelected());
+}
+
 static bool graphicStyleSaveFailed;
 static wchar *DrawGraphicStyle(bool *, bool)
 {
-	return TheText.Get(graphicStyleSaveFailed ? "RB_ERR" : Re3GraphicStyle() == 2 ? "RB_RMS" : Re3ClassicGraphicsEnabled() ? "RB_CLS" : "RB_MOD");
+	return TheText.Get(graphicStyleSaveFailed ? "RB_ERR" : Re3GraphicStyleSelected() == 2 ? "RB_RMS" : Re3GraphicStyleSelected() == 1 ? "RB_CLS" : "RB_MOD");
 }
 static void ToggleGraphicStyle(int8 action)
 {
 	if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT)
-		graphicStyleSaveFailed = !Re3SaveGraphicStylePreference((Re3GraphicStyle() + (action == FEOPTION_ACTION_LEFT ? 2 : 1)) % 3);
+		graphicStyleSaveFailed = !Re3SaveGraphicStylePreference((Re3GraphicStyleSelected() + (action == FEOPTION_ACTION_LEFT ? 2 : 1)) % 3);
 }
 
 static bool lcsSaveFailed;
-static wchar *DrawLcsPeds(bool *, bool) { return TheText.Get(lcsSaveFailed ? "RB_ERR" : Re3LcsPedsEnabled() ? "FEM_ON" : "FEM_OFF"); }
+static wchar *DrawLcsPeds(bool *, bool) { return TheText.Get(lcsSaveFailed ? "RB_ERR" : Re3LcsPedsSelected() ? "FEM_ON" : "FEM_OFF"); }
 static void ToggleLcsPeds(int8 action) {
  if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT)
-  lcsSaveFailed = !Re3SaveLcsPedsPreference(!Re3LcsPedsEnabled());
+  lcsSaveFailed = !Re3SaveLcsPedsPreference(!Re3LcsPedsSelected());
 }
 static bool pedestriansSaveFailed;
-static wchar *DrawPedestriansEnhanced(bool *, bool) { return TheText.Get(pedestriansSaveFailed ? "RB_ERR" : Re3PedestriansEnhancedEnabled() ? "FEM_ON" : "FEM_OFF"); }
+static wchar *DrawPedestriansEnhanced(bool *, bool) { return TheText.Get(pedestriansSaveFailed ? "RB_ERR" : Re3PedestriansEnhancedSelected() ? "FEM_ON" : "FEM_OFF"); }
 static void TogglePedestriansEnhanced(int8 action) {
  if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT) {
-  pedestriansSaveFailed = !Re3SavePedestriansEnhancedPreference(!Re3PedestriansEnhancedEnabled());
+  pedestriansSaveFailed = !Re3SavePedestriansEnhancedPreference(!Re3PedestriansEnhancedSelected());
   BetaPopulation::ApplyDensityPreferences();
  }
 }
 static bool trafficSaveFailed;
-static wchar *DrawTrafficEnhanced(bool *, bool) { return TheText.Get(trafficSaveFailed ? "RB_ERR" : Re3TrafficEnhancedEnabled() ? "FEM_ON" : "FEM_OFF"); }
+static wchar *DrawTrafficEnhanced(bool *, bool) { return TheText.Get(trafficSaveFailed ? "RB_ERR" : Re3TrafficEnhancedSelected() ? "FEM_ON" : "FEM_OFF"); }
 static void ToggleTrafficEnhanced(int8 action) {
  if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT)
-  trafficSaveFailed = !Re3SaveTrafficEnhancedPreference(!Re3TrafficEnhancedEnabled());
+  trafficSaveFailed = !Re3SaveTrafficEnhancedPreference(!Re3TrafficEnhancedSelected());
  BetaPopulation::ApplyDensityPreferences();
 }
 static bool logoSaveFailed;
 static wchar *DrawOnScreenLogo(bool *, bool)
 {
-	return TheText.Get(logoSaveFailed ? "RB_ERR" : Re3OnScreenLogoEnabled() ? "FEM_ON" : "FEM_OFF");
+	return TheText.Get(logoSaveFailed ? "RB_ERR" : Re3OnScreenLogoSelected() ? "FEM_ON" : "FEM_OFF");
 }
 static void ToggleOnScreenLogo(int8 action)
 {
 	if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT)
-		logoSaveFailed = !Re3SaveOnScreenLogoPreference(!Re3OnScreenLogoEnabled());
+		logoSaveFailed = !Re3SaveOnScreenLogoPreference(!Re3OnScreenLogoSelected());
 }
 
 static void
@@ -1169,19 +1182,14 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
         MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
     },
 	{ "RB_OPT", MENUPAGE_OPTIONS, MENUPAGE_OPTIONS,
-		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+        new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
         MENUACTION_CFO_DYNAMIC, "RB_ON", { new CCFODynamic(nil, nil, nil, DrawBetaEnabled, ToggleBeta) },
-		MENUACTION_CFO_DYNAMIC, "RB_GFX", { new CCFODynamic(nil, nil, nil, DrawGraphicStyle, ToggleGraphicStyle) },
-		MENUACTION_CFO_DYNAMIC, "RB_LCS", { new CCFODynamic(nil, nil, nil, DrawLcsPeds, ToggleLcsPeds) },
-		MENUACTION_CFO_DYNAMIC, "RB_TRFE", { new CCFODynamic(nil, nil, nil, DrawTrafficEnhanced, ToggleTrafficEnhanced) },
-		MENUACTION_CFO_DYNAMIC, "RB_PEDX", { new CCFODynamic(nil, nil, nil, DrawPedestriansEnhanced, TogglePedestriansEnhanced) },
-		MENUACTION_CFO_DYNAMIC, "RB_LOGO", { new CCFODynamic(nil, nil, nil, DrawOnScreenLogo, ToggleOnScreenLogo) },
-		MENUACTION_CHANGEMENU, "RB_SKIN", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_SKIN },
-		MENUACTION_CHANGEMENU, "RB_FP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_FIRSTPERSON },
-		MENUACTION_CHANGEMENU, "RB_INFO", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_CREDITS },
-		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
-	},
-	{ "RB_SKIN", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,
+        MENUACTION_CHANGEMENU, "RB_EXP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_EXPERIENCE },
+        MENUACTION_CHANGEMENU, "RB_EXT", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_EXTRAS },
+        MENUACTION_CHANGEMENU, "RB_INFO", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_CREDITS },
+        MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+    },
+	{ "RB_SKIN", MENUPAGE_RE3BETA_EXPERIENCE, MENUPAGE_RE3BETA_EXPERIENCE,
 		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 90, 40, 24, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), LeaveClaudeSkinPage,
 		MENUACTION_CFO_DYNAMIC, "RB_BET", { new CCFODynamic(nil, nil, nil, DrawBetaClaude, [](int8 action) { SelectClaudeSkin(2, action); }) },
 		MENUACTION_CFO_DYNAMIC, "RB_ALP", { new CCFODynamic(nil, nil, nil, DrawAlphaClaude, [](int8 action) { SelectClaudeSkin(1, action); }) },
@@ -1192,12 +1200,32 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 320, 304, 24, FONT_HEADING, FESCREEN_CENTER, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
 		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 	},
-	{ "RB_FP", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,
+	{ "RB_FP", MENUPAGE_RE3BETA_EXPERIENCE, MENUPAGE_RE3BETA_EXPERIENCE,
 		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
 		MENUACTION_CFO_SLIDER, "RB_FOV", { new CCFOSlider(&BetaFirstPersonFOV, "FirstPerson", "FOV", 50.0f, 110.0f, nil) },
 		MENUACTION_CFO_SELECT, "RB_FPB", { new CCFOSelect(&BetaFirstPersonHeadBob, "FirstPerson", "HeadBob", off_on, 2, false) },
 		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 	},
+    { "RB_EXT", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,
+        new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+        MENUACTION_CFO_DYNAMIC, "RB_LCS", { new CCFODynamic(nil, nil, nil, DrawLcsPeds, ToggleLcsPeds) },
+        MENUACTION_CFO_DYNAMIC, "RB_PASS", { new CCFODynamic(nil, nil, nil, DrawPassengers, TogglePassengers) },
+        MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+    },
+    { "RB_EXP", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,
+        new CCustomScreenLayout({MENUSPRITE_MAINMENU, 60, 0, 20, FONT_BANK, FESCREEN_LEFT_ALIGN, true, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+        MENUACTION_LABEL, "RB_RST", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+#define BETA_ENTRY(name, key, label) MENUACTION_CFO_DYNAMIC, key, { new CCFODynamic(nil, nil, nil, DrawFeature##name, ToggleFeature##name) },
+        RE3_BETA_PACKAGES(BETA_ENTRY)
+#undef BETA_ENTRY
+        MENUACTION_CFO_DYNAMIC, "RB_GFX", { new CCFODynamic(nil, nil, nil, DrawGraphicStyle, ToggleGraphicStyle) },
+        MENUACTION_CFO_DYNAMIC, "RB_TRFE", { new CCFODynamic(nil, nil, nil, DrawTrafficEnhanced, ToggleTrafficEnhanced) },
+        MENUACTION_CFO_DYNAMIC, "RB_PEDX", { new CCFODynamic(nil, nil, nil, DrawPedestriansEnhanced, TogglePedestriansEnhanced) },
+        MENUACTION_CFO_DYNAMIC, "RB_LOGO", { new CCFODynamic(nil, nil, nil, DrawOnScreenLogo, ToggleOnScreenLogo) },
+        MENUACTION_CHANGEMENU, "RB_SKIN", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_SKIN },
+        MENUACTION_CHANGEMENU, "RB_FP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_FIRSTPERSON },
+        MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+    },
     { "FEM_MP", MENUPAGE_START_MENU, MENUPAGE_PAUSE_MENU,
       new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
       MENUACTION_LABEL, "RB_MPO", { nil, SAVESLOT_NONE, MENUPAGE_NONE },

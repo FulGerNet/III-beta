@@ -23,7 +23,7 @@ static uint32 lastReport[3];
 static int impacts;
 bool Enabled() {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
- return Re3BetaEnabled() && !BetaMultiplayer::IsActive();
+ return Re3FeatureEnabled(BETA_RoadCrimes) && !BetaMultiplayer::IsActive();
 #else
  return false;
 #endif

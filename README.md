@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="grandtheftauto3logo.png" alt="Grand Theft Auto III" width="320">
+  <img src="beta3hdlogo.png" alt="Beta III" width="320">
 </p>
 
 # Beta III
@@ -30,8 +30,8 @@ The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re
 - **GTA 3 Beta Radios (Lite)** by **Pedro Alvarez / Pedro1601 / PedroAlvarez1601**: Head Radio and Lips 106, copied without resampling or re-encoding and active with Beta On.
 - **PS2 HUD and icons**, a red money counter in beta mode, the Newport sculpture with collision, a beta timecycle, intro movies and seven promotional loading screens.
 - **Native FirstPersonIII adaptation by GeniusZ**: on-foot and vehicle views, mouse/controller look, custom weapon animation assets and native settings; select the view through the normal camera cycle (keyboard camera binding or controller Back), retaining the selected first-person view across vehicle entry and exit. [Details and limits](docs/native-mods.md).
-- **Ambient traffic passengers**, a native adaptation inspired by Fire_Head's III Passengers, enabled with Beta On.
-- **Beta III Options**, a Beta On/Off switch, an optional on-screen logo (`betaIII.png`) and in-game credits.
+- **Ambient traffic passengers**, a native adaptation inspired by Fire_Head's III Passengers, optional in **Extra addons**, Off by default.
+- **Beta III Options**: a scrollable **Beta experience** submenu with complete mod-package switches (all On by default), **PS2 animations**, and **Extra addons** with Passengers and LCS peds (both Off by default).
 - **Beta vehicle names** in every language with Beta On, and beta faces for Tony and both Eightball variants, including their cutscene heads.
 - **A menu inspired by Birds' Cleo Cheat Menu**, integrated into the engine, and a middle-finger gesture on B/L3.
 - Improvements inherited from re3 and Hezkore's fork: widescreen and controller support, rendering options, interpolated animations and various fixes.
@@ -58,16 +58,22 @@ Open **Settings → Beta III Options**:
 
 | Option | Behavior |
 | --- | --- |
-| Beta III | On enables beta assets; Off uses the selected GTA III folder's assets. Requires a restart. |
-| Player skin | Claude Beta (default), Claude Alpha or Claude Final. Restart to apply a change made during a game. |
-| On screen logo | Immediately shows or hides the small re3beta logo below the map, at the bottom left; On by default. |
-| Info and credits | Pack attributions and acknowledgments. |
+| Beta III | Master On/Off switch. Off disables all mod packages and both extra addons after restart, retaining their individual preferences. |
+| Beta experience | Scrollable package list. Each switch enables/disables a complete mod package; all packages default On, including PS2 Animations. |
+| Extra addons | LCS Peds addon and Passengers addon, each Off by default. Both are also gated by the master Beta III switch. |
+| Info and credits | Mod attributions and acknowledgments. |
 
-Beta preferences are stored in `re3betamod.ini`; ordinary engine settings are stored in `re3.ini`. **re3 Options** contains engine extensions, with a separate rendering submenu.
+**Multiplayer** in the main menu opens the five restored multiplayer maps.
+
+Beta experience groups the supplied content by package: **GTA 3 - Beta Cars in Action** (Darkel missions, its vehicles and pedestrians), **Vehicles.dff Files** (the beta vehicle collection, models, textures and names), **Beta Tony and Eightball**, **Claude Beta / Claude Alpha**, **Street Musicians from Beta Version**, **Face of Liberty**, **Beta Timecycle**, **Beta Intro**, **Promotion Loading Screens**, **PS2 Mod** (HUD, radar and red money), **GTA 3 Audio Restoration**, **GTA 3 Beta Radios (Lite)**, **The First Person View for III**, **Cleo Cheat Menu - Birds**, **Restored Beta Features** (native restorations), **Destroyable Airtrain 1.0**, **PS2 Animations**, **Multiplayer Maps v2.3** (including exploration noclip) and **Beta Police Officer Texture**.
+
+Restart Beta III to apply package or master-switch changes. Darkel includes its own vehicles; no separate vehicle switches or external vehicle-package requirement are exposed. Turning Darkel Off uses the original mission script and original save directory. Start a new game when changing scripts and do not transfer saves between script modes. Graphics style, density, logo, skin selection and first-person settings remain under Beta experience.
+
+New installations use `beta-defaults.ini` for the supplied Beta III preset (Modern graphics, logo On, LCS/Passengers Off, traffic/pedestrian enhancements Off and all mod packages On). Personal values override these defaults per key. Beta preferences are stored in `re3betamod.ini`; ordinary engine settings are stored in `re3.ini`. **re3 Options** contains engine extensions, with a separate rendering submenu.
 
 Fresh installations without `re3.ini` load the distributed `re3-defaults.ini`, captured from FulGerNet's current setup: 1920×1080 fullscreen, VSync on, frame limiter off, draw distance 1.8, traffic and pedestrian density 3.4×, subtitles on, Italian language, and the included controller, audio and rendering preferences. Existing personal settings take precedence. Resolution availability still depends on the display. The on-screen logo defaults to On; Claude Beta and Beta mode remain the defaults. The selected game path and saves are not distributed. Traffic density remains adjustable from 0.2× to 3.4×. The controls restore action also uses the distributed personal control preset; other restore actions retain their engine defaults.
 
-Saves are stored under the selected data folder: **`userfiles-darkel` with Beta On**, **`userfiles` with Beta Off**. The two `main.scm` scripts differ: do not move saves between modes. Beta Off cannot restore original files that other mods have already overwritten in the external folder. Keep a clean copy of the game data.
+Saves are stored under the selected data folder: **`userfiles-darkel` with Darkel active**, **`userfiles` with Darkel disabled or Beta Off**. The two `main.scm` scripts differ: do not move saves between modes. Beta Off cannot restore original files that other mods have already overwritten in the external folder. Keep a clean copy of the game data.
 
 ## Additional controls
 

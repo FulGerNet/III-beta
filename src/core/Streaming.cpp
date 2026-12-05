@@ -40,6 +40,7 @@
 #include "MemoryHeap.h"
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 #include "PlayerSkin.h"
+#include "Re3Paths.h"
 #include "BetaBuskers.h"
 #endif
 
@@ -437,6 +438,9 @@ CStreaming::LoadCdDirectory(const char *dirname, int n)
 	imgSelector = n<<24;
 	assert(sizeof(direntry) == 32);
 	while(CFileMgr::Read(fd, (char*)&direntry, sizeof(direntry))){
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+        if (!Re3BetaArchiveMemberEnabled(dirname, direntry.name)) { lastID = -1; continue; }
+#endif
 		dot = strchr(direntry.name, '.');
 		assert(dot);
 		if(dot) *dot = '\0';

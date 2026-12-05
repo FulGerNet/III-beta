@@ -137,7 +137,7 @@ static void
 LoadSchoolBus(void)
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	if (!Re3BetaEnabled()) return;
+	if (!Re3FeatureEnabled(BETA_SchoolBus)) return;
 #endif
 	const char *files[] = {
 		"MODELS\\RE3BETA\\SCHOOL.IMG",
@@ -575,7 +575,7 @@ bool CGame::Initialise(const char* datFile)
 		LoadSchoolBus();
 	LoadBetaModels();
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	if (Re3BetaEnabled() && !BetaMultiplayer::IsActive() && CdStreamGetNumImages() < MAX_CDIMAGES - 1) {
+	if (Re3FeatureEnabled(BETA_Newport) && !BetaMultiplayer::IsActive() && CdStreamGetNumImages() < MAX_CDIMAGES - 1) {
 		int file = CFileMgr::OpenFile("MODELS\\NEWPORTBETA\\TOWERS.DIR", "rb");
 		if (file > 0) {
 			CFileMgr::CloseFile(file);

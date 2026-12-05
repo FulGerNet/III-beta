@@ -611,7 +611,7 @@ CCarCtrl::GenerateOneRandomCar()
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 		// Native adaptation of Fire_Head's IIIPassengers: give some ambient
 		// civilian cars passengers, without touching scripted or police crews.
-		if (Re3BetaEnabled() && driver && pVehicle->VehicleCreatedBy == RANDOM_VEHICLE &&
+		if (Re3PassengersEnabled() && driver && pVehicle->VehicleCreatedBy == RANDOM_VEHICLE &&
 		    pVehicle->IsCar() && !pVehicle->bIsBus && !pVehicle->bIsLawEnforcer &&
 		    (driver->m_nPedType == PEDTYPE_CIVMALE || driver->m_nPedType == PEDTYPE_CIVFEMALE) &&
 		    pVehicle->m_nNumPassengers == 0 && CGeneral::GetRandomNumberInRange(0, 100) < 35) {

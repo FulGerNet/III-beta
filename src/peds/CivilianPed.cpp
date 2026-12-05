@@ -461,7 +461,7 @@ CPed::RunToReportCrime(eCrimeType crimeToReport)
 {
 #ifdef PEDS_REPORT_CRIMES_ON_PHONE
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	if (!Re3BetaEnabled())
+	if (!Re3FeatureEnabled(BETA_PhoneReports))
 		return false;
 #endif
 	const uint32 now = CTimer::GetTimeInMilliseconds();

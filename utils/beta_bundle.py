@@ -243,6 +243,17 @@ def export_bundle(packs, base, destination):
         manifest['archives'].append(report['archive'])
         shutil.copyfile(newport_report, destination / newport_report.name)
         (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    previous = json.loads((bundled / 'manifest.json').read_text(encoding='utf-8'))
+    for entry in previous['files']:
+        if not (entry['path'].startswith('features/') or entry['path'].lower() == 'anim/ped.ifp'):
+            continue
+        manifest['files'] = [e for e in manifest['files'] if e['path'].lower() != entry['path'].lower()]
+        for asset in entry.get('assets', [entry.get('asset')]):
+            target = destination / asset
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(bundled / asset, target)
+        manifest['files'].append(entry)
+    (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     return manifest
 
 

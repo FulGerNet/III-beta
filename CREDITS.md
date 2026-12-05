@@ -97,3 +97,6 @@ LCS Peds addon: **ForeverL**, author of the supplied **lcs_peds_by_ForeverL** pa
 ## Restored multiplayer maps
 
 Original multiplayer map assets: Rockstar Games. PC conversion/restoration: **Zmey20009**, *Multiplayer Maps / mp_modV2.3*, 26 November 2015. Only the five maps and their asset dependencies are integrated. Original notices: `credits/Multiplayer Maps/`. [Project](https://gtaforums.com/topic/735138-multiplayer-maps/) · [Attribution](https://gta.fandom.com/wiki/Multiplayer_in_GTA_III).
+
+
+PS2 animations: supplied locally as `ps2 animation/ped.ifp`; original GTA III animation content by Rockstar Games. No additional author or version information was supplied. Integrated under Beta experience, On by default.

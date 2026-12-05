@@ -118,7 +118,7 @@ void BetaFirstPersonLoadAnimations()
 	loaded = wasActive = false;
 	for (int i = 0; i < 13; ++i) timing[i] = { 0.0f, 0.0f, -1.0f };
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	if (!Re3BetaEnabled()) return;
+	if (!Re3FeatureEnabled(BETA_FirstPerson)) return;
 #endif
 	int fd = CFileMgr::OpenFile("ANIM\\FPS.IFP", "rb");
 	if (fd <= 0) return;

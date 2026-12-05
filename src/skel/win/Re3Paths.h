@@ -22,3 +22,11 @@ bool Re3SaveClassicGraphicsPreference(bool classic);
 bool Re3OnScreenLogoEnabled();
 bool Re3SaveOnScreenLogoPreference(bool enabled);
 const char *Re3DefaultSettingsPath(char *buffer, unsigned int capacity);
+
+#include "BetaFeatures.h"
+
+bool Re3LcsPedsSelected();
+bool Re3PedestriansEnhancedSelected();
+bool Re3TrafficEnhancedSelected();
+bool Re3OnScreenLogoSelected();
+int Re3GraphicStyleSelected();

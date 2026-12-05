@@ -33,11 +33,14 @@ int main(){
  reset();disabled=true;car.position.y=1;step(20);require(DMAudio.crimes.empty(),"script control");disabled=false;
  reset();multiplayer=true;car.position.y=1;step(20);require(DMAudio.crimes.empty(),"map exploration");multiplayer=false;
  reset();car.position.y=200;step(20);require(DMAudio.crimes.empty(),"teleport");
+ reset();roadsEnabled=false;car.position.y=1;step(20);require(DMAudio.crimes.empty(),"road crimes individually Off");roadsEnabled=true;
  CPlane plane;CPools::pool.slots={&plane};CWorld::Players[0].m_pPed=player;
+ roadsEnabled=false;
  CVector rocket{14.9f,0,0};require(CPlane::TestRocketCollision(&rocket) && plane.m_bHasBeenHit,"Silent Airtrain 15m hit");
  require(!CPlane::TestRocketCollision(&rocket),"no duplicate plane explosion");
  plane.m_bHasBeenHit=false;rocket.x=15;require(!CPlane::TestRocketCollision(&rocket),"Airtrain radius boundary");
  beta=false;rocket.x=1;require(!CPlane::TestRocketCollision(&rocket),"Airtrain Beta Off");beta=true;
+ airtrainEnabled=false;require(!CPlane::TestRocketCollision(&rocket),"Airtrain individually Off");airtrainEnabled=true;
  plane.model=MI_DEADDODO;rocket.x=24;require(CPlane::TestRocketCollision(&rocket),"Dodo existing collision preserved");
  std::cout<<"Production road-crime detection, wanted level and dispatch ordering passed.\n";
 }

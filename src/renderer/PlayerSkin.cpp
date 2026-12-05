@@ -57,7 +57,7 @@ CPlayerSkin::SetSelectedSkin(int skin)
 void
 CPlayerSkin::LoadSelectedModel()
 {
-	customActive = Re3BetaEnabled() && selectedSkin != 0 && HasSkinAssets(selectedSkin) && CdStreamGetNumImages() < MAX_CDIMAGES
+	customActive = Re3FeatureEnabled(BETA_Claude) && selectedSkin != 0 && HasSkinAssets(selectedSkin) && CdStreamGetNumImages() < MAX_CDIMAGES
 	    && CdStreamAddImage(skinImages[selectedSkin]);
 	activeSkin = customActive ? selectedSkin : 0;
 }

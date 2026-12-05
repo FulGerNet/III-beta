@@ -45,7 +45,7 @@ RE3BETA_TEXT = {
     "RB_MOD": "Modern (RE3)",
     "RB_CLS": "Classic (PS2)",
     "RB_RMS": "Remaster (Custom)",
-    "RB_LCS": "LCS peds addon",
+    "RB_LCS": "LCS Peds addon",
     "RB_TRFE": "Traffic enhanced",
     "RB_PEDX": "Pedestrians enhanced",
     "RB_LCSC": "LCS Peds addon - ForeverL",
@@ -108,6 +108,11 @@ RE3BETA_TEXT = {
     "RB_T01": "Everyone who believes in this project and helps make it real.",
     "RB_T02": "re3beta was created with help from ChatGPT.",
 }
+
+# Keep feature names in the same stable registry as the native menu.
+for _name, _key, _label in re.findall(r'X\((\w+), "(RBX\d+)", "([^"]+)"\)', (Path(__file__).resolve().parents[1] / "src/skel/win/BetaFeatures.h").read_text()):
+    RE3BETA_TEXT[_key] = _label
+RE3BETA_TEXT.update(RB_EXP="Beta experience", RB_EXT="Extra addons", RB_PASS="Passengers addon", RB_RST="Restart Beta III to apply package changes.")
 
 # GXT vehicle display keys: retain model IDs, handling and script references.
 BETA_VEHICLE_NAMES = {
@@ -244,7 +249,7 @@ def write_gxt(output, name, strings):
         pool.write(value)
     data = (GXT_HEADER.pack(b"TKEY", keys.tell()) + keys.getvalue()
             + GXT_HEADER.pack(b"TDAT", pool.tell()) + pool.getvalue())
-    if len(data) > 0x40000:
+    if len(data) > 0x80000:
         raise ValueError(f"GXT troppo grande per il loader: {name}")
     write(output, f"TEXT/{name}", data)
 

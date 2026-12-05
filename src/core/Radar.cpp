@@ -145,7 +145,7 @@ bool
 CRadar::UsesPrereleaseMap()
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	return Re3BetaEnabled();
+	return Re3FeatureEnabled(BETA_Radar);
 #elif defined(GTA_PC) && defined(LIBRW)
 	return true;
 #else

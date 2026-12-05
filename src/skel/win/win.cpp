@@ -1824,28 +1824,100 @@ static std::wstring settingsPath;
 static const wchar_t *const gameSection = L"Game";
 static const wchar_t *const dataPathKey = L"DataPath";
 
+// Read shipped preferences first, then let personal settings override each key.
+static std::wstring BetaDefaultsPath() {
+ wchar_t directory[MAX_PATH];
+ if (!*packageDirectory || !MultiByteToWideChar(CP_ACP, 0, packageDirectory, -1, directory, ARRAYSIZE(directory))) return L"beta-defaults.ini";
+ return std::wstring(directory) + L"beta-defaults.ini";
+}
+static int BetaPreferenceInt(const wchar_t *section, const wchar_t *key, int fallback) {
+ int shipped = GetPrivateProfileIntW(section, key, fallback, BetaDefaultsPath().c_str());
+ return GetPrivateProfileIntW(section, key, shipped, settingsPath.c_str());
+}
+static void BetaPreferenceString(const wchar_t *section, const wchar_t *key, const wchar_t *fallback, wchar_t *buffer, unsigned int capacity) {
+ wchar_t shipped[256];
+ GetPrivateProfileStringW(section, key, fallback, shipped, ARRAYSIZE(shipped), BetaDefaultsPath().c_str());
+ GetPrivateProfileStringW(section, key, shipped, buffer, capacity, settingsPath.c_str());
+}
+
 static bool betaEnabled = true;
 static bool betaSelected = true;
+static bool featureActive[BETA_FEATURE_COUNT];
+static bool featureSelected[BETA_FEATURE_COUNT];
+static const wchar_t *featureNames[] = {
+#define BETA_WIDEN_(x) L##x
+#define BETA_WIDEN(x) BETA_WIDEN_(x)
+#define BETA_NAME(name, key, label) BETA_WIDEN(#name),
+ RE3_BETA_FEATURES(BETA_NAME)
+#undef BETA_NAME
+};
+static bool passengers;
+bool Re3PassengersSelected() { return passengers; }
+bool Re3PassengersEnabled() { return betaEnabled && passengers; }
+bool Re3SavePassengersPreference(bool enabled) {
+ if (!WritePrivateProfileStringW(L"ExtraAddons", L"Passengers", enabled ? L"1" : L"0", settingsPath.c_str())) return false;
+ passengers = enabled;
+ return true;
+}
+Re3BetaFeature Re3FeaturePackage(Re3BetaFeature feature) {
+ switch (feature) {
+ case BETA_SchoolBus: case BETA_PantoLuton: case BETA_BeamerHachura: case BETA_PoliceEnforcer:
+  return BETA_Darkel;
+ case BETA_Bobcat: case BETA_Taxi: case BETA_Cheetah: case BETA_Infernus: case BETA_Bug:
+ case BETA_VehicleNames: case BETA_VehicleTextures:
+  return BETA_VehiclePack;
+ case BETA_RedMoney: case BETA_Radar: return BETA_PS2Hud;
+ case BETA_Gesture: case BETA_PhoneReports: case BETA_Newport: return BETA_RoadCrimes;
+ case BETA_Noclip: return BETA_MultiplayerMaps;
+ default: return feature;
+ }
+}
+bool Re3FeatureSelected(Re3BetaFeature feature) {
+ return feature >= 0 && feature < BETA_FEATURE_COUNT && featureSelected[Re3FeaturePackage(feature)];
+}
+bool Re3FeatureEnabled(Re3BetaFeature feature) {
+ return betaEnabled && feature >= 0 && feature < BETA_FEATURE_COUNT && featureActive[Re3FeaturePackage(feature)];
+}
+bool Re3SaveFeaturePreference(Re3BetaFeature feature, bool enabled) {
+ if (feature < 0 || feature >= BETA_FEATURE_COUNT) return false;
+ feature = Re3FeaturePackage(feature);
+ if (!WritePrivateProfileStringW(L"BetaPackages", featureNames[feature], enabled ? L"1" : L"0", settingsPath.c_str())) return false;
+ featureSelected[feature] = enabled;
+ return true;
+}
+
+static void LoadBetaFeaturePreferences() {
+ for (int i = 0; i < BETA_FEATURE_COUNT; ++i) {
+  auto package = Re3FeaturePackage((Re3BetaFeature)i);
+  int previous = BetaPreferenceInt(L"BetaExperience", featureNames[package], 1);
+  featureActive[i] = featureSelected[i] = BetaPreferenceInt(L"BetaPackages", featureNames[package], previous) != 0;
+ }
+ passengers = BetaPreferenceInt(L"ExtraAddons", L"Passengers", 0) != 0;
+}
+
 static bool onScreenLogo;
 static int graphicStyle;
 static bool lcsPeds;
 static bool pedestriansEnhanced;
-bool Re3PedestriansEnhancedEnabled() { return pedestriansEnhanced; }
+bool Re3PedestriansEnhancedSelected() { return pedestriansEnhanced; }
+bool Re3PedestriansEnhancedEnabled() { return betaEnabled && pedestriansEnhanced; }
 bool Re3SavePedestriansEnhancedPreference(bool enabled) {
  if (!WritePrivateProfileStringW(L"Beta", L"PedestriansEnhanced", enabled ? L"1" : L"0", settingsPath.c_str())) return false;
  pedestriansEnhanced = enabled;
  return true;
 }
 static bool trafficEnhanced;
-bool Re3TrafficEnhancedEnabled() { return trafficEnhanced; }
+bool Re3TrafficEnhancedSelected() { return trafficEnhanced; }
+bool Re3TrafficEnhancedEnabled() { return betaEnabled && trafficEnhanced; }
 bool Re3SaveTrafficEnhancedPreference(bool enabled) {
  if (!WritePrivateProfileStringW(L"Beta", L"TrafficEnhanced", enabled ? L"1" : L"0", settingsPath.c_str())) return false;
  trafficEnhanced = enabled;
  return true;
 }
-int Re3GraphicStyle() { return graphicStyle; }
-bool Re3ClassicGraphicsEnabled() { return graphicStyle == 1; }
-bool Re3RemasterGraphicsEnabled() { return graphicStyle == 2; }
+int Re3GraphicStyleSelected() { return graphicStyle; }
+int Re3GraphicStyle() { return betaEnabled ? graphicStyle : 0; }
+bool Re3ClassicGraphicsEnabled() { return Re3GraphicStyle() == 1; }
+bool Re3RemasterGraphicsEnabled() { return Re3GraphicStyle() == 2; }
 bool Re3SaveGraphicStylePreference(int style)
 {
  if (style < 0 || style > 2) return false;
@@ -1855,7 +1927,8 @@ bool Re3SaveGraphicStylePreference(int style)
  return true;
 }
 bool Re3SaveClassicGraphicsPreference(bool classic) { return Re3SaveGraphicStylePreference(classic ? 1 : 0); }
-bool Re3LcsPedsEnabled() { return lcsPeds; }
+bool Re3LcsPedsSelected() { return lcsPeds; }
+bool Re3LcsPedsEnabled() { return betaEnabled && lcsPeds; }
 bool Re3SaveLcsPedsPreference(bool enabled)
 {
  if (!WritePrivateProfileStringW(L"Beta", L"LCSPedsAddon", enabled ? L"1" : L"0", settingsPath.c_str())) return false;
@@ -1872,7 +1945,8 @@ bool Re3SaveBetaPreference(bool enabled)
  return true;
 }
 
-bool Re3OnScreenLogoEnabled() { return onScreenLogo; }
+bool Re3OnScreenLogoSelected() { return onScreenLogo; }
+bool Re3OnScreenLogoEnabled() { return betaEnabled && onScreenLogo; }
 bool Re3SaveOnScreenLogoPreference(bool enabled)
 {
 	if (!WritePrivateProfileStringW(L"Beta", L"OnScreenLogo", enabled ? L"1" : L"0", settingsPath.c_str()))
@@ -1885,7 +1959,7 @@ int
 Re3LoadClaudePreference()
 {
 	wchar_t skin[16];
-	GetPrivateProfileStringW(L"Player", L"Skin", L"Default", skin, ARRAYSIZE(skin), settingsPath.c_str());
+	BetaPreferenceString(L"Player", L"Skin", L"Default", skin, ARRAYSIZE(skin));
 	// Default (including the old Default preference) is Claude Beta.
 	return _wcsicmp(skin, L"Final") == 0 ? 0 : _wcsicmp(skin, L"Alpha") == 0 ? 1 : 2;
 }
@@ -1903,6 +1977,90 @@ Re3DefaultSettingsPath(char *buffer, unsigned int capacity)
 	return written >= 0 && (unsigned int)written < capacity ? buffer : "re3-defaults.ini";
 }
 
+// These maps filter only the beta archive. Retail archive entries remain available.
+bool Re3BetaArchiveMemberEnabled(const char *archive, const char *member)
+{
+ if (_stricmp(archive, "MODELS\\RE3BETA\\BETA.DIR") != 0) return true;
+ static const struct { const char *name; Re3BetaFeature feature; } members[] = {
+#include "BetaArchiveFeatures.inc"
+ };
+ for (const auto &entry : members)
+  if (_stricmp(member, entry.name) == 0) return Re3FeatureEnabled(entry.feature);
+ return true;
+}
+
+static bool FeatureFileEnabled(const char *relative)
+{
+ struct Rule { const char *prefix; Re3BetaFeature feature; };
+ static const Rule rules[] = {
+  { "ANIM\\PED.IFP", BETA_PS2Animations }, { "ANIM\\FPS.IFP", BETA_FirstPerson },
+  { "FP_WEAPONS.DAT", BETA_FirstPerson },
+  { "DATA\\MAIN.SCM", BETA_Darkel }, { "DATA\\RE3BETA-DARKEL", BETA_Darkel },
+  { "DATA\\TIMECYC.DAT", BETA_Timecycle },
+  { "DATA\\MAPS\\COMNBTM\\COMNBTM.COL", BETA_Sculpture },
+  { "MOVIES\\", BETA_Intro }, { "TXD\\LOADSC", BETA_LoadingScreens },
+  { "MODELS\\MENU.TXD", BETA_PS2Hud }, { "MODELS\\RE3BETA\\HUD.TXD", BETA_PS2Hud },
+  { "MODELS\\RE3BETA\\ALPHA.", BETA_Claude }, { "MODELS\\RE3BETA\\CLAUDEBETA.", BETA_Claude },
+  { "DATA\\RE3BUSKERS", BETA_Buskers }, { "MODELS\\RE3BETA\\BUSKERS.", BETA_Buskers },
+  { "AUDIO\\RE3BETA\\BUSKERS.MP3", BETA_Buskers },
+  { "AUDIO\\A3_SS.WAV", BETA_AudioRestoration }, { "AUDIO\\C1_TEX.WAV", BETA_AudioRestoration },
+  { "AUDIO\\CLASS.WAV", BETA_AudioRestoration }, { "AUDIO\\POLICE.WAV", BETA_AudioRestoration },
+  { "AUDIO\\HEAD.WAV", BETA_BetaRadios }, { "AUDIO\\LIPS.WAV", BETA_BetaRadios },
+ };
+ for (const auto &rule : rules)
+  if (_strnicmp(relative, rule.prefix, strlen(rule.prefix)) == 0)
+   return Re3FeatureEnabled(rule.feature);
+ return true;
+}
+
+// A verified installer template contains exact On/Off byte spans. Compose once
+// per process so asset settings are frozen until restart, like the master switch.
+static bool FeatureDataPath(const char *relative, char *buffer, unsigned int capacity)
+{
+ static const char *paths[] = { "DATA\\DEFAULT.IDE", "DATA\\HANDLING.CFG", "DATA\\CARCOLS.DAT", "DATA\\PEDGRP.DAT", "MODELS\\COLL\\VEHICLES.COL" };
+ static bool prepared[ARRAYSIZE(paths)];
+ for (unsigned int i = 0; i < ARRAYSIZE(paths); ++i) {
+  if (_stricmp(relative, paths[i])) continue;
+  int count = snprintf(buffer, capacity, "%sfeatures\\cache%u.dat", packageDirectory, i);
+  if (count < 0 || (unsigned int)count >= capacity) return false;
+  if (prepared[i]) return true;
+  char source[MAX_PATH];
+  snprintf(source, sizeof(source), "%sfeatures\\templates\\%s.bin", packageDirectory, relative);
+  FILE *input = fopen(source, "rb");
+  if (!input) return false;
+  char magic[4];
+  if (fread(magic, 1, 4, input) != 4 || memcmp(magic, "BFT1", 4)) { fclose(input); return false; }
+  FILE *output = fopen(buffer, "wb");
+  if (!output) { fclose(input); return false; }
+  bool valid = true;
+  uint32 header[3];
+  for (;;) {
+   size_t read = fread(header, 1, sizeof(header), input);
+   if (!read) { if (ferror(input)) valid = false; break; }
+   if (read != sizeof(header) || header[0] >= BETA_FEATURE_COUNT || header[1] > 16*1024*1024 || header[2] > 16*1024*1024) { valid = false; break; }
+   bool enabled = Re3FeatureEnabled((Re3BetaFeature)header[0]);
+   for (int side = 0; side < 2; ++side) {
+    uint32 remaining = header[side+1];
+    char chunk[4096];
+    while (remaining) {
+     size_t size = remaining < sizeof(chunk) ? remaining : sizeof(chunk);
+     if (fread(chunk, 1, size, input) != size) { valid = false; break; }
+     if (enabled == (side == 0) && fwrite(chunk, 1, size, output) != size) { valid = false; break; }
+     remaining -= size;
+    }
+    if (!valid) break;
+   }
+   if (!valid) break;
+  }
+  fclose(input);
+  if (fclose(output)) valid = false;
+  if (!valid) { remove(buffer); return false; }
+  prepared[i] = true;
+  return true;
+ }
+ return false;
+}
+
 const char *
 Re3ResourcePath(const char *path, char *buffer, unsigned int capacity)
 {
@@ -1916,6 +2074,16 @@ Re3ResourcePath(const char *path, char *buffer, unsigned int capacity)
 		return path;
 
 	const char *relative = fullPath + rootLength;
+ if (betaEnabled) {
+  if (!FeatureFileEnabled(relative)) return path;
+  if (FeatureDataPath(relative, buffer, capacity)) return buffer;
+  if (_strnicmp(relative, "TEXT\\", 5) == 0 && (!Re3FeatureEnabled(BETA_VehicleNames) || !Re3FeatureEnabled(BETA_AudioRestoration))) {
+   int count = snprintf(buffer, capacity, "%sfeatures\\text-%d%d\\%s", packageDirectory,
+     Re3FeatureEnabled(BETA_VehicleNames) ? 1 : 0, Re3FeatureEnabled(BETA_AudioRestoration) ? 1 : 0, relative);
+   if (count >= 0 && (unsigned int)count < capacity && GetFileAttributesA(buffer) != INVALID_FILE_ATTRIBUTES) return buffer;
+  }
+ }
+
  // Keep the engine's menu translations available in classic mode as well.
  if (!betaEnabled && _strnicmp(relative, "TEXT\\", 5) != 0 &&
      _strnicmp(relative, "MODELS\\LCSPEDS\\", 15) != 0 && _stricmp(relative, "DATA\\LCSPEDS.IDE") != 0)
@@ -2021,14 +2189,15 @@ SelectGameDirectory(void)
 		return false;
 
 	settingsPath = executableDirectory + L"re3betamod.ini";
+ LoadBetaFeaturePreferences();
 	wchar_t graphicStyle[32];
-	GetPrivateProfileStringW(L"Beta", L"GraphicStyle", L"Modern", graphicStyle, ARRAYSIZE(graphicStyle), settingsPath.c_str());
+	BetaPreferenceString(L"Beta", L"GraphicStyle", L"Modern", graphicStyle, ARRAYSIZE(graphicStyle));
 	::graphicStyle = _wcsicmp(graphicStyle, L"Remaster") == 0 ? 2 : _wcsicmp(graphicStyle, L"Classic") == 0 ? 1 : 0;
-	lcsPeds = GetPrivateProfileIntW(L"Beta", L"LCSPedsAddon", 0, settingsPath.c_str()) != 0;
-	trafficEnhanced = GetPrivateProfileIntW(L"Beta", L"TrafficEnhanced", 0, settingsPath.c_str()) != 0;
-	pedestriansEnhanced = GetPrivateProfileIntW(L"Beta", L"PedestriansEnhanced", 0, settingsPath.c_str()) != 0;
-	betaEnabled = betaSelected = GetPrivateProfileIntW(L"Beta", L"Enabled", 1, settingsPath.c_str()) != 0;
-	onScreenLogo = GetPrivateProfileIntW(L"Beta", L"OnScreenLogo", 1, settingsPath.c_str()) != 0;
+	lcsPeds = BetaPreferenceInt(L"Beta", L"LCSPedsAddon", 0) != 0;
+	trafficEnhanced = BetaPreferenceInt(L"Beta", L"TrafficEnhanced", 1) != 0;
+	pedestriansEnhanced = BetaPreferenceInt(L"Beta", L"PedestriansEnhanced", 1) != 0;
+	betaEnabled = betaSelected = BetaPreferenceInt(L"Beta", L"Enabled", 1) != 0;
+	onScreenLogo = BetaPreferenceInt(L"Beta", L"OnScreenLogo", 1) != 0;
 	wchar_t savedFolder[MAX_PATH];
 	DWORD savedLength = GetPrivateProfileStringW(gameSection, dataPathKey, L"",
 	    savedFolder, ARRAYSIZE(savedFolder), settingsPath.c_str());

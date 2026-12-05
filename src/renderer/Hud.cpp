@@ -185,7 +185,11 @@ void CHud::Initialise()
 	bool loaded = false;
 #ifdef GTA_PC
 	const char *path = "MODELS/RE3BETA/HUD.TXD";
-	int fd = CFileMgr::OpenFile(path, "rb");
+	int fd = 0;
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ if (Re3FeatureEnabled(BETA_PS2Hud))
+#endif
+ fd = CFileMgr::OpenFile(path, "rb");
 	if (fd > 0) {
 		CFileMgr::CloseFile(fd);
 		loaded = CTxdStore::LoadTxd(HudTXD, path);
@@ -562,7 +566,7 @@ void CHud::Draw()
 		CFont::SetColor(CRGBA(0, 0, 0, 255));
 		CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(CHud::Layout().moneyX) + SCREEN_SCALE_X_FIX(2.0f), SCREEN_SCALE_Y(43.0f) + SCREEN_SCALE_Y_FIX(2.0f), sPrint);
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-		CFont::SetColor(Re3BetaEnabled() ? BETA_MONEY_COLOR : MONEY_COLOR);
+		CFont::SetColor(Re3FeatureEnabled(BETA_RedMoney) ? BETA_MONEY_COLOR : MONEY_COLOR);
 #else
 		CFont::SetColor(MONEY_COLOR);
 #endif
@@ -627,7 +631,7 @@ void CHud::Draw()
 			CFont::SetColor(AMMO_COLOR);
 			float ammoY = 73.0f;
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-			if (Re3BetaEnabled()) ammoY += 7.0f;
+			if (Re3FeatureEnabled(BETA_PS2Hud)) ammoY += 7.0f;
 #endif
 			CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(CHud::Layout().ammoX), SCREEN_SCALE_Y(ammoY), sPrint);
 		}

@@ -40,7 +40,7 @@ void BetaFirstPersonReset()
 bool BetaFirstPersonAvailable()
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	return Re3BetaEnabled();
+	return Re3FeatureEnabled(BETA_FirstPerson);
 #else
 	return false;
 #endif
@@ -64,7 +64,7 @@ bool BetaFirstPersonProcess(CCam &cam)
 	    ped->GetPedState() != PED_DEAD && ped->GetPedState() != PED_DIE &&
 	    ped->GetPedState() != PED_ARRESTED && !CTimer::GetIsPaused();
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	eligible = eligible && Re3BetaEnabled();
+	eligible = eligible && Re3FeatureEnabled(BETA_FirstPerson);
 #endif
 	eligible = eligible && cam.Mode == CCam::MODE_BETA_FIRSTPERSON &&
 	    &cam == &TheCamera.Cams[TheCamera.ActiveCam];

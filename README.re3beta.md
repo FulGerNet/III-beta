@@ -175,3 +175,19 @@ Beta III Options > Graphic style now cycles through Modern (RE3), Classic (PS2) 
 Loading a story save from an arena now rebuilds the static city in the common restart path, before any saved collision/island/path data is applied. Full shutdown drains streaming while the old model/TXD stores are valid. Rebuilding for a load skips starting the introductory script, and a successful save load resolves collisions and streams the final restored camera scene again. `utils/session-tests` compiles the production restart function with engine stubs and checks all five arenas, repeated story loads and ordinary restarts. This is an offline lifecycle test, not an in-game reproduction.
 
 Validation: Windows x64 Release build; all three added HLSL shaders compile; 128 native pedestrian skeletons pass the production catalog validator; LCS hashes, IDs, IDEs and archive roundtrip pass; existing multiplayer-map and bundle tests pass. Visual quality, performance and the reported map transition still require in-game confirmation.
+
+
+## Mod package options
+
+Beta III Options has four choices: Beta III On/Off, Beta experience, Extra addons and Info and credits. The ordinary Back row is retained. The main-menu Multiplayer link opens the map-selection screen. Page IDs must match the positional order in `MenuScreensCustom.cpp`; `test_menu_ids_match_array_positions_and_all_links` guards this relationship.
+
+`BetaFeatures.h` keeps stable internal component IDs for installed BFT1 templates, and `RE3_BETA_PACKAGES` defines the 19 user-facing complete packages. `Re3FeaturePackage` maps vehicle/component IDs to their owner. Darkel includes School Bus, Panto/Luton, Beamer/Hachura, Police/Enforcer, Dyablo, Buggys and its pedestrians. The separate beta vehicle package includes its models, compatible textures and beta names. PS2 Mod owns HUD, radar and red money; Multiplayer Maps owns exploration noclip. No component-level settings are exposed.
+
+Preferences are stored under `[BetaPackages]`, with migration from the old owning feature's setting. Old per-component settings cannot leave half a package enabled. Each package defaults On. LCS Peds and Passengers default Off and are gated by the master Beta III setting. Master Off also gates the density enhancements, logo and custom graphics style, while preserving all selected values. Package and master changes require a process restart.
+
+`prepare_feature_options.py` supplies verified manifest resources, menu labels in every language and archive-member routing. Shared data use BFT1 templates with per-component On/Off spans; each component resolves to its package at runtime. Both installers reconstruct these through the standard manifest. PS2 ped.ifp contains 236 clips, covers all PC clip names and is reconstructed unchanged. Text dictionaries support 512 KiB. Native Windows regression tests exercise production option/resource code; Python tests cover positional menu routing, exact data reconstruction, mixed data, labels and animations. In-game verification is left to FulGerNet.
+
+
+## Distributed user preset
+
+`gamefiles/re3-defaults.ini` captures the current re3 settings. `gamefiles/beta-defaults.ini` captures the current effective Beta III settings, with all 19 package values explicit and without the personal Game/DataPath. Beta preference readers use the shipped defaults as a per-key fallback and preserve existing personal values. Both files are copied by the existing gamefiles packaging step.

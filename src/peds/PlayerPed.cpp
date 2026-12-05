@@ -1330,7 +1330,7 @@ CPlayerPed::ProcessControl(void)
 	// The beta-style taunt reuses the game's middle-finger animation and hand.
 	if (
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-        Re3BetaEnabled() &&
+        Re3FeatureEnabled(BETA_Gesture) &&
 #endif
         padUsed && padUsed->BurpJustDown() && m_nPedState == PED_IDLE &&
 		!bInVehicle && bIsStanding && !bIsInTheAir && !bIsLanding &&
