@@ -1,5 +1,8 @@
 #include "common.h"
 #include "BetaMultiplayer.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #include "General.h"
 #include "Building.h"
@@ -35,6 +38,15 @@ bool CCullZones::bCullZonesDisabled;
 #define NUMUNCOMPRESSED (6000)
 #define NUMTEMPINDICES (140000)
 
+static bool
+UseAlternateCityVisibility(void)
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (Re3FeatureEnabled(BETA_GTA3DMap)) return true;
+#endif
+	return BetaMultiplayer::IsActive();
+}
+
 void
 CCullZones::Init(void)
 {
@@ -63,9 +75,9 @@ void
 CCullZones::ResolveVisibilities(void)
 {
 	// This cache contains pool indices into the retail city's IPL order.
-	// Arena pools have different contents, so neither loading nor rebuilding
-	// the retail cache is valid here. Keep the arena geometry visible.
-	if (BetaMultiplayer::IsActive()) {
+	// Alternate cities have different contents, so neither loading nor rebuilding
+	// the retail cache is valid here. Keep their geometry visible.
+	if (UseAlternateCityVisibility()) {
 		Init();
 		return;
 	}
@@ -80,7 +92,7 @@ CCullZones::ResolveVisibilities(void)
 		CFileMgr::Read(fd, (char*)aAttributeZones, sizeof(aAttributeZones));
 		CFileMgr::Read(fd, (char*)aIndices, sizeof(aIndices));
 		CFileMgr::Read(fd, (char*)aPointersToBigBuildingsForBuildings, sizeof(aPointersToBigBuildingsForBuildings));
-		CFileMgr::Read(fd, (char*)aPointersToBigBuildingsForTreadables, sizeof(aPointersToBigBuildingsForTreadables));
+		CFileMgr::Read(fd, (char*)aPointersToBigBuildingsForTreadables, 1214 * sizeof(int16));
 		CFileMgr::CloseFile(fd);
 	}else{
 #ifndef MASTER
@@ -261,7 +273,7 @@ CCullZones::DoVisibilityTestCullZone(int zoneId, bool findIndices)
 void
 CCullZones::Update(void)
 {
-	if (BetaMultiplayer::IsActive()) return;
+	if (UseAlternateCityVisibility()) return;
 	bool invisible;
 
 	if(bCullZonesDisabled)
@@ -295,7 +307,7 @@ CCullZones::Update(void)
 void
 CCullZones::ForceCullZoneCoors(CVector coors)
 {
-	if (BetaMultiplayer::IsActive()) return;
+	if (UseAlternateCityVisibility()) return;
 	int32 z;
 	z = FindCullZoneForCoors(coors);
 	if(z != OldCullZone){

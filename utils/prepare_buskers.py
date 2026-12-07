@@ -538,4 +538,8 @@ def prepare_buskers(packs, output):
     (output / "data/re3buskers.ide").write_text("\n".join(ide + ["end", ""]), encoding="ascii")
     audio = output / "audio/re3beta"
     audio.mkdir(parents=True, exist_ok=True)
-    copyfile(source / "Buskers song/buskers.mp3", audio / "buskers.mp3")
+    # Keep the instrument-specific prepared loops during full asset regeneration.
+    prepared = Path(__file__).resolve().parents[1] / "beta-assets/files/audio/re3beta"
+    for instrument in ("flute", "charango", "bongos", "sax"):
+        name = f"busker_{instrument}.mp3"
+        copyfile(prepared / name, audio / name)

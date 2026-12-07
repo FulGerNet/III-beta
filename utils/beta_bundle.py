@@ -244,8 +244,16 @@ def export_bundle(packs, base, destination):
         shutil.copyfile(newport_report, destination / newport_report.name)
         (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     previous = json.loads((bundled / 'manifest.json').read_text(encoding='utf-8'))
+    has_gta3d = any(e['path'] == 'data/gta3dmap.dat' for e in previous['files'])
     for entry in previous['files']:
-        if not (entry['path'].startswith('features/') or entry['path'].lower() == 'anim/ped.ifp'):
+        gta3d = has_gta3d and (entry['path'].lower().startswith((
+            'data/gta3dmap', 'data/paths/', 'models/re3beta/gta3d',
+            'archive-members/gta3dmap/', 'credits/gta3d', 'models/re3beta/alpha.'))
+            or entry['path'].lower() in ('data/default.ide', 'data/waterpro.dat'))
+        imported_character = entry['path'].lower().startswith(('archive-members/betaml/','credits/beta maria and luigi/'))
+        busker_audio = entry['path'].lower().startswith(('audio/re3beta/busker_', 'credits/busker solo audio/'))
+        presentation = entry['path'].lower() in ('models/menu.txd', 'txd/loadsc0.txd', 'txd/mainsc1.txd', 'txd/mainsc2.txd')
+        if not (entry['path'].startswith('features/') or entry['path'].lower() == 'anim/ped.ifp' or gta3d or imported_character or busker_audio or presentation):
             continue
         manifest['files'] = [e for e in manifest['files'] if e['path'].lower() != entry['path'].lower()]
         for asset in entry.get('assets', [entry.get('asset')]):
@@ -253,6 +261,10 @@ def export_bundle(packs, base, destination):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(bundled / asset, target)
         manifest['files'].append(entry)
+    for archive in previous['archives']:
+        if archive['path'] in ('models/re3beta/gta3dmap','models/re3beta/betaml'):
+            manifest['archives'] = [a for a in manifest['archives'] if a['path'] != archive['path']]
+            manifest['archives'].append(archive)
     (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     return manifest
 

@@ -1130,6 +1130,7 @@ CMenuManager::Draw()
 					"RB_C12", "RB_C13", "RB_C14", "RB_C15", "RB_C16", "RB_C17", "RB_C18", "RB_C19", "RB_C20", "RB_C21", "RB_C22",
 					"RB_V00", "RB_V01", "RB_V02", "RB_V03", "RB_V04", "RB_V05", "RB_V06", "RB_V07", "RB_V08",
 					"RB_FPC0", "RB_FPC1", "RB_FPC2", "RB_PASC", "RB_LCSC", "RB_AIRC", "RB_AIRV",
+					"RB_MLC", "RB_3DC0", "RB_3DC1", "RB_3DC2", "RB_3DC3", "RB_3DC4", "RB_3DC5",
 					"RB_THX", "RB_T01", "RB_T02",
 				};
                 static float scroll = 0.0f;
@@ -1414,16 +1415,21 @@ CMenuManager::Draw()
 		if (aScreens[m_nCurrScreen].m_aEntries[i].m_Action != MENUACTION_LABEL && aScreens[m_nCurrScreen].m_aEntries[i].m_EntryName[0] != '\0') {
 			wchar *rightText = nil;
 			wchar *leftText;
+            bool classicSaveMarker = false;
 
 			if (aScreens[m_nCurrScreen].m_aEntries[i].m_SaveSlot >= SAVESLOT_1 && aScreens[m_nCurrScreen].m_aEntries[i].m_SaveSlot <= SAVESLOT_8) {
 				CFont::SetRightJustifyOff();
-				leftText = GetNameOfSavedGame(i - 1);
+				int saveIndex = aScreens[m_nCurrScreen].m_aEntries[i].m_SaveSlot - SAVESLOT_1;
+                leftText = GetNameOfSavedGame(saveIndex);
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+                classicSaveMarker = C_PcSave::IsClassicSave(saveIndex);
+#endif
 
-				if (Slots[i] != SLOT_EMPTY)
-					rightText = GetSavedGameDateAndTime(i - 1);
+				if (Slots[saveIndex + 1] != SLOT_EMPTY)
+					rightText = GetSavedGameDateAndTime(saveIndex);
 
 				if (leftText[0] == '\0') {
-					sprintf(gString, "FEM_SL%d", i);
+					sprintf(gString, "FEM_SL%d", saveIndex);
 					leftText = TheText.Get(gString);
 				}
 			} else {
@@ -1797,8 +1803,18 @@ CMenuManager::Draw()
 							)
 							CFont::SetColor(CRGBA(DARKMENUOPTION_COLOR.r, DARKMENUOPTION_COLOR.g, DARKMENUOPTION_COLOR.b, FadeIn(255)));
 
-					CFont::PrintString(MENU_X_RIGHT_ALIGNED(columnWidth - textLayer), itemY, rightText);
+CFont::PrintString(MENU_X_RIGHT_ALIGNED(columnWidth - textLayer + (classicSaveMarker ? 16.0f : 0.0f)), itemY, rightText);
 				}
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+                if (!strcmp(aScreens[m_nCurrScreen].m_aEntries[i].m_EntryName,"RB_SAVE"))
+                    classicSaveMarker = C_PcSave::IsClassicSelectedSave();
+                if (classicSaveMarker) {
+                    wchar classicC[2] = { 'C', 0 };
+                    CFont::SetRightJustifyOn();
+                    CFont::SetColor(textLayer == 1 ? CRGBA(255,32,32,FadeIn(255)) : CRGBA(0,0,0,FadeIn(90)));
+                    CFont::PrintString(MENU_X_RIGHT_ALIGNED(columnWidth-textLayer),itemY,classicC);
+                }
+#endif
 				if (i == m_nCurrOption && itemsAreSelectable){
 					CFont::SetColor(CRGBA(SELECTEDMENUOPTION_COLOR.r, SELECTEDMENUOPTION_COLOR.g, SELECTEDMENUOPTION_COLOR.b, FadeIn(255)));
 				} else {
@@ -3008,7 +3024,7 @@ CMenuManager::DrawFrontEndNormal()
 		default:
 			CCustomScreenLayout *custom = aScreens[m_nCurrScreen].layout;
 			if (custom) {
-				previousSprite = custom->sprite;
+				currentSprite = custom->sprite;
 			}
 			break;
 #endif
@@ -4238,7 +4254,12 @@ CMenuManager::Process(void)
 				doingMissionRetry = false;
 			}
 #endif
-			if (CheckSlotDataValid(m_nCurrSaveSlot)) {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+            C_PcSave::PrepareLoadSlot();
+            if (CheckSlotDataValid(m_nCurrSaveSlot) && C_PcSave::ApplyLoadedProfile()) {
+#else
+            if (CheckSlotDataValid(m_nCurrSaveSlot)) {
+#endif
 #ifdef USE_DEBUG_SCRIPT_LOADER
 				CTheScripts::ScriptToLoad = 0;
 #endif
@@ -5004,6 +5025,9 @@ CMenuManager::ProcessButtonPresses(void)
 					break;
 				}
 				case MENUACTION_CHECKSAVE:
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+                    C_PcSave::ResetLoadSelection();
+#endif
 				{
 					int saveSlot = aScreens[m_nCurrScreen].m_aEntries[m_nCurrOption].m_SaveSlot;
 

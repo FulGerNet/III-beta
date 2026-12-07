@@ -5,6 +5,18 @@
 #include <string>
 #include <set>
 int main(int argc,char **argv) {
+ using namespace BetaPedCatalog;
+ // Categories are exclusive, including story aliases allocated above base slots.
+ if(CategoryFor(3,82,false,false)!=COMMON_PEDS ||
+    CategoryFor(82,82,false,false)!=COMMON_PEDS ||
+    CategoryFor(0,82,false,true)!=STORY_PEDS ||
+    CategoryFor(2000,82,true,false)!=STORY_PEDS ||
+    CategoryFor(83,82,false,false)!=EXTRA_PEDS ||
+    CategoryFor(85,82,false,false)!=EXTRA_PEDS ||
+    CategoryFor(3000,82,false,false)!=EXTRA_PEDS)return 9;
+ if(argc==2 && std::string(argv[1])=="--categories") {
+  std::cout<<"PASS: common peds, story characters and extras are separate.\n";return 0;
+ }
  if(argc>2 && std::string(argv[1])=="--peds") {
   for(int i=2;i<argc;i++) {
    std::ifstream file(argv[i],std::ios::binary);

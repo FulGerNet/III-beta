@@ -30,6 +30,10 @@ INFERNUS = (
     "0.25 -0.14 0.5 8181 0 1"
 )
 RE3BETA_TEXT = {
+    "RBX38": "Red 3D arrows",
+    "RBX39": "Beta Maria and Luigi",
+    "RB_MLC": "Beta Maria and Luigi - rebeldavid2010",
+    "RB_SAVE": "All saved games",
     "FED_SHU": "Show HUD",
     "FEM_MP": "Multiplayer",
     "RB_MPO": "Beta maps - single player exploration",
@@ -96,7 +100,7 @@ RE3BETA_TEXT = {
     "RB_V06": "GeneralSteve93 - Hum Vee handling edit",
     "RB_V07": "TheN00ster - texturing",
     "RB_V08": "Son Of Big Boss - modelling",
-    "RB_FP": "First person view",
+    "RB_FP": "First person settings",
     "RB_FPON": "First person",
     "RB_FOV": "Field of view",
     "RB_FPB": "Head bob",
@@ -298,11 +302,11 @@ def replace_txd_textures(data, images):
 
 def prepare_logos(base, output):
     """Replace both standalone GTA menu logos, retaining all other textures."""
-    logo_path = Path(__file__).resolve().parents[1] / "grandtheftauto3logo.png"
+    logo_path = Path(__file__).resolve().parents[1] / "gta3betalogo_real.png"
     with Image.open(logo_path) as source:
         logo = source.convert("RGBA")
     logo = logo.crop(logo.getbbox())
-    canvas = Image.new("RGBA", (1024, 512))
+    canvas = Image.new("RGBA", (2048, 1024))
     fitted = ImageOps.contain(logo, canvas.size, Image.Resampling.LANCZOS)
     canvas.paste(fitted, ((canvas.width - fitted.width) // 2,
                         (canvas.height - fitted.height) // 2))
@@ -450,6 +454,13 @@ def prepare(packs, base, output):
     for number in range(1, 5):
         name = f"busker{number}.dff"
         models[name] = normalize_busker_model(models[name])
+    # Keep the authored Blender performances when regenerating maintainer packs.
+    performances = packs / "busker-animation-blends" / "exported"
+    if performances.is_dir():
+        for number in range(1, 5):
+            name = f"busker{number}.dff"
+            models[name] = (performances / name).read_bytes()
+        (output / "data/re3buskers_anim.dat").write_bytes((performances / "re3buskers_anim.dat").read_bytes())
     bug = packs / "beta maggiolino/BUG"
     models["bug.dff"] = (bug / "Modloader/Vehicle models/idaho.dff").read_bytes()
     models["bug.txd"] = (bug / "Modloader/Vehicle models/idaho.txd").read_bytes()

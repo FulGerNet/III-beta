@@ -223,7 +223,9 @@ public:
 	void DisplayPathData(void);
 };
 
-VALIDATE_SIZE(CPathFind, 0x49bf4);
+VALIDATE_SIZE(CPathFind, 0x49bf4 + (NUM_PATHNODES - 4930) * sizeof(CPathNode) +
+    (NUM_CARPATHLINKS - 2076) * sizeof(CCarPathLink) +
+    (NUM_PATHCONNECTIONS - 10260) * (3 * sizeof(int16) + sizeof(CConnectionFlags)));
 
 extern CPathFind ThePaths;
 

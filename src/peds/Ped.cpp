@@ -1,5 +1,8 @@
 #include "common.h"
 #include "BetaFirstPerson.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #include "main.h"
 #include "Pools.h"
@@ -1062,6 +1065,11 @@ CPed::MoveHeadToLook(void)
 			animToPlay = ANIM_STD_PARTIAL_FUCKU;
 		}
 
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+		// With the dedicated gesture enabled, only its manual input starts this clip.
+		if (IsPlayer() && Re3FeatureEnabled(BETA_Gesture) && animToPlay == ANIM_STD_PARTIAL_FUCKU)
+			animToPlay = ANIM_STD_NUM;
+#endif
 		if (animToPlay != ANIM_STD_NUM) {
 			CAnimBlendAssociation *newAssoc = CAnimManager::BlendAnimation(GetClump(), ASSOCGRP_STD, animToPlay, 4.0f);
 

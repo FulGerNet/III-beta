@@ -14,6 +14,7 @@
 #include "General.h"
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 #include "PlayerSkin.h"
+#include "Re3Paths.h"
 #include "ModelInfo.h"
 #include "ModelIndices.h"
 #include "NodeName.h"
@@ -91,10 +92,19 @@ CCutsceneHead::CreateRwObject(void)
 	DeleteBetaHead();
 	CBaseModelInfo *head = CModelInfo::GetModelInfo(GetModelIndex());
 	CBaseModelInfo *player = CModelInfo::GetModelInfo(MI_PLAYER);
+	RpClump *replacement = nil;
 	if (CPlayerSkin::IsBetaActive() && head && player && player->GetRwObject() &&
-	    CGeneral::faststricmp(head->GetModelName(), "playerh") == 0) {
-		RpAtomic *source = nil;
-		RpClumpForAllAtomics((RpClump*)player->GetRwObject(), FindBetaHead, &source);
+	    CGeneral::faststricmp(head->GetModelName(), "playerh") == 0)
+        replacement = (RpClump*)player->GetRwObject();
+    if (Re3FeatureEnabled(BETA_MariaLuigi) && head &&
+        (CGeneral::faststricmp(head->GetModelName(), "luigih") == 0 || CGeneral::faststricmp(head->GetModelName(), "mariah") == 0)) {
+#ifdef PED_SKIN
+        if (m_parentObject) replacement = m_parentObject->GetClump();
+#endif
+    }
+    if (replacement) {
+        RpAtomic *source = nil;
+        RpClumpForAllAtomics(replacement, FindBetaHead, &source);
 		if (source) {
 			m_betaHead = RpAtomicClone(source);
 			if (m_betaHead) {

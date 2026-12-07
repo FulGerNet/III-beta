@@ -2,7 +2,7 @@
 import hashlib,json,shutil,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='0.1.0-beta.1'
+VERSION='0.2.0'
 NAME=f'Beta-III-v{VERSION}-windows-x64'
 DEST=ROOT/'artifacts/releases'/NAME
 def copy(source,target):
@@ -17,7 +17,7 @@ def main():
   copy(ROOT/source,DEST/Path(source).name)
  for name in ('README.md','README.re3beta.md','CREDITS.md'):
   copy(ROOT/name,DEST/name)
- for name in ('beta3hdlogo.png','betaIII.png'):
+ for name in ('beta3hdlogo.png','betaIII.png','gta3betalogo_real.png'):
   if (ROOT/name).exists():copy(ROOT/name,DEST/name)
  shutil.copytree(ROOT/'docs',DEST/'docs',ignore=shutil.ignore_patterns('*.yml','*.yaml'))
  shutil.copytree(ROOT/'beta-assets/credits',DEST/'credits',dirs_exist_ok=True)
@@ -45,14 +45,14 @@ Engine source and bundled asset notices: https://github.com/FulGerNet/III-beta
   'installation':'Avvia Beta III.cmd; Windows PowerShell 5.1 and .NET Framework; no Python required',
   'verification':'Automated build, asset reconstruction and regression tests; visual gameplay confirmation pending.'}
  (DEST/'release-info.json').write_text(json.dumps(metadata,indent=2)+'\n')
- (DEST/'LEGGIMI-PRIMA.txt').write_text('''BETA III v0.1.0-beta.1 - PRIMA RELEASE WINDOWS x64
+ (DEST/'LEGGIMI-PRIMA.txt').write_text('''BETA III v0.2.0 - WINDOWS x64
 
 1. Estrai TUTTO lo ZIP in una cartella scrivibile, separata da GTA III.
    Non avviare il gioco direttamente dentro lo ZIP.
 2. Apri "Avvia Beta III.cmd". Al primo avvio seleziona la cartella principale
    della tua copia originale di GTA III classico per PC (non Definitive Edition).
 3. Attendi la verifica e la preparazione degli asset. Occorrono alcuni minuti
-   e circa 3 GB liberi per estrazione, dati installati e file temporanei.
+   e circa 6 GB liberi per estrazione, dati installati e file temporanei.
    Non chiudere la finestra durante l'installazione.
 4. Il gioco si avvia. Per le missioni Darkel inizia una NUOVA PARTITA.
    Gli avvii successivi usano lo stesso collegamento, senza reinstallare.
@@ -69,9 +69,14 @@ LCS peds e traffico/pedoni enhanced sono opzionali, Off di default.
 Il massimo ricercato segue la progressione della storia.
 Salvataggi Beta e classici sono separati; non caricare salvataggi Darkel in Off.
 
-Corretti i ped LCS; ripristinati rosso (9), velocita (48), guida spericolata (29)
-e Airtrain distruttibile di Silent. Limite velocita: 80 km/h per 2 secondi;
-guida spericolata: 3 urti significativi in 10 secondi. Attivi con Beta On.
+GTA 3D Map e Peds sono attivi di default, con interruttori indipendenti.
+Nuovi artwork di caricamento/menu nell'opzione intro/schermate beta, logo HD
+e icona eseguibile. Selezione mappe sullo sfondo multiplayer24.
+Buskers solisti con animazioni Blender e quattro tracce libere per strumento.
+Claude Beta: testa aggiornata e sguardo indietro Caps Lock/R3 ripristinato.
+Gesto B/L3 solo manuale quando attivo; HUD arancione e munizioni rifinite.
+Torri senza ponti e pacchetti nascosti classici anche con GTA 3D Map.
+Salvataggi: selezione fra profili, indicatore C e gestione delle gru corretta.
 Release sperimentale: test automatici superati, verifica visiva in gioco da completare.
 Crediti completi: CREDITS.md e cartella credits. Dettagli: README.md e docs.
 
@@ -81,7 +86,7 @@ Run "Avvia Beta III.cmd", select your own classic PC game folder, and wait.
 The installer verifies and reconstructs mixed assets locally; no Python needed.
 Use the same launcher next time. Start a new game for Darkel missions.
 Windows 10/11 x64, Windows PowerShell 5.1 and .NET Framework are required.
-Experimental first release; see CREDITS.md, README.md and docs for details.
+Experimental release v0.2.0; see CREDITS.md, README.md and docs for details.
 ''',encoding='utf-8')
  sums=''.join(f'{sha(p)}  {p.relative_to(DEST).as_posix()}\n' for p in sorted(DEST.rglob('*')) if p.is_file())
  (DEST/'SHA256SUMS.txt').write_text(sums,encoding='utf-8')

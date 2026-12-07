@@ -41,7 +41,7 @@ enum Config {
 	NUMPEDS = 1024,        // 90 on PS2
 	NUMVEHICLES = 512,    // 70 on PS2
 	NUMBUILDINGS = 5500,  // 4915 on PS2
-	NUMTREADABLES = 1214,
+	NUMTREADABLES = 1536, // full retail city plus GTA 3D Portland roads
 	NUMOBJECTS = 450,
 	NUMDUMMIES = 2802, // 2368 on PS2
 	NUMAUDIOSCRIPTOBJECTS = 256,
@@ -53,10 +53,10 @@ enum Config {
 	NUMTEMPOBJECTS = 30,
 
 	// Path data
-	NUM_PATHNODES = 4930,
-	NUM_CARPATHLINKS = 2076,
+	NUM_PATHNODES = 8192, // combined retail city and beta Portland
+	NUM_CARPATHLINKS = 4096,
 	NUM_MAPOBJECTS = 1250,
-	NUM_PATHCONNECTIONS = 10260,
+	NUM_PATHCONNECTIONS = 16384,
 
 	// Link list lengths
 	NUMALPHALIST = 20,

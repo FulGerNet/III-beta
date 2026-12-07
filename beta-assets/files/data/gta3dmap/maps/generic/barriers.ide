@@ -1,0 +1,41 @@
+objs
+1275, bar_gatebar01, docentrance, 1, 84, 0
+1276, bar_gatebox01, portabarrier, 1, 46, 0
+1277, barrierturn, portabarrier, 1, 59, 0
+1278, Electricgate, electricgate, 1, 101, 4
+1279, fencesmallb, fences, 1, 52, 4
+1280, subwaygate, electricgate, 1, 60, 4
+1281, tunnelentrance, tunnel, 1, 250, 0
+1282, sub_roadbarrier, metal, 1, 100, 0
+1283, tall_fence, fences, 1, 100, 4
+1284, Columbiangate, electricgate, 1, 100, 4
+1285, phils_compnd_gate, electricgate, 1, 100, 4
+1286, newtowerdoor1, towerdoor, 1, 290, 0
+1287, sub_roadright, metal, 1, 100, 0
+1288, sub_roadleft, metal, 1, 100, 0
+1289, airportgate, electricgate, 1, 100, 4
+1290, bar_barrier12, fences, 2, 73, 39
+1291, bar_barrier16, metal, 2, 56, 56
+1292, bar_barriergate1, fences, 2, 61, 39
+1293, bar_barrier10b, fences, 2, 49, 39
+1294, lhouse_barrier1, metal, 2, 56, 56
+1295, lhouse_barrier2, metal, 2, 56, 56
+1296, lhouse_barrier3, metal, 2, 56, 56
+1297, Gdyn_barrier17, metal, 2, 56, 56
+1298, bar_barrier10, fences, 2, 73, 39
+1299, helix_barrier, helixbarrier, 1, 200, 0
+end
+tobj
+end
+path
+end
+2dfx
+1299, 14.1482, 0.0303955, 0.986919, 228, 145, 0, 200, 0, "corona", "shad_exp", 100, 0, 4, 0, 40, 1, 0, 0, 0
+1299, -9.17807, 0.0303955, 0.986919, 228, 145, 0, 200, 0, "corona", "shad_exp", 100, 0, 4, 0, 40, 1, 0, 0, 0
+1299, 10.8648, 0.0303955, 0.986919, 228, 145, 0, 200, 0, "corona", "shad_exp", 100, 0, 4, 0, 40, 1, 0, 0, 0
+1299, 9.08504, 0.0303955, 0.986919, 228, 145, 0, 200, 0, "corona", "shad_exp", 100, 0, 4, 0, 40, 1, 0, 0, 0
+1299, 5.74976, 0.0303955, 0.986919, 228, 145, 0, 200, 0, "corona", "shad_exp", 100, 18, 4, 8, 40, 1, 0, 0, 0
+1299, -5.78153, 0.0303955, 0.986919, 228, 145, 0, 200, 0, "corona", "shad_exp", 100, 18, 4, 8, 40, 1, 0, 0, 0
+1299, -10.9299, 0.0303955, 0.986919, 228, 145, 0, 200, 0, "corona", "shad_exp", 100, 0, 4, 0, 40, 1, 0, 0, 0
+1299, -14.2371, 0.0303955, 0.986919, 228, 145, 0, 200, 0, "corona", "shad_exp", 100, 18, 4, 8, 40, 1, 0, 0, 0
+end

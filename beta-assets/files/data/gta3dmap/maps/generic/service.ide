@@ -1,0 +1,85 @@
+objs
+1215, usedcardelrflgs01, usedcar, 1, 135, 0
+1216, gser_portacabin02, portacabin, 1, 92, 0
+1217, fraightback01, TRUCKTRAIL, 1, 140, 4
+1218, fraightback02, TRUCKTRAIL, 1, 140, 4
+1219, fraightback03, TRUCKTRAIL, 1, 140, 4
+1220, fraightback04, TRUCKTRAIL, 1, 140, 4
+1221, gate2, 8ballfence, 1, 64, 4
+1222, sidegate, 8ballfence, 1, 58, 4
+1223, gate, 8ballfence, 1, 64, 4
+1224, garage_oddjob, oddgar, 1, 100, 0
+1225, oddjgaragdoor, oddgar, 1, 60, 0
+1226, scaffold_pole, buildingsite, 1, 100, 0
+1227, mscp_topfloor, carpark, 1, 200, 0
+1228, mscp_barrier01, carpark, 1, 100, 0
+1229, mscp_midlfloor, carpark, 1, 200, 0
+1230, mscp_rampMDL, carpark, 1, 100, 0
+1231, carpark55, carpark, 1, 100, 0
+1232, carpark45, mscpbarrier, 1, 100, 0
+1233, ped_tunnel, buildingsite, 1, 100, 0
+1234, foundation, buildingsite, 1, 100, 0
+1235, liftdoor_left, door, 1, 100, 0
+1236, jump_box1, jumpbox, 1, 200, 0
+1237, powerbox1, powerbox, 1, 100, 0
+1238, apairporthangerA, airport, 1, 290, 4
+1239, apairprtbits, airport, 1, 290, 4
+1240, shedgaragedoor, subparts, 1, 290, 0
+1241, smal_outsidelight, smalllit, 1, 45, 0
+1242, basketballnet, bball, 1, 100, 0
+1243, smal_outsidelight2, smalllit, 1, 45, 0
+1244, singlelight, generic, 1, 100, 0
+1245, smal_outsidelight3, smalllit, 1, 45, 0
+1246, singlelight2, singlelight, 1, 100, 0
+1247, porthangerclosed, airport, 1, 290, 4
+1248, hangardoor1, airport, 1, 290, 0
+1249, hangardoor2, airport, 1, 100, 0
+1250, hotel_outsidelight, smalllit, 1, 50, 0
+1251, LODistancoast01, generic, 1, 3000, 0
+1252, plysav_lftdr_lft, base, 1, 100, 0
+1253, plysav_lftdr_rght, base, 1, 100, 0
+1254, plnt_pipepart01, pipesc, 1, 300, 0
+1255, plnt_pipjoin4way04, pipesc, 1, 290, 0
+1256, mscp_barriersup, mscpbarrier, 1, 100, 0
+1257, mscp_barrier, mscpbarrier, 1, 100, 0
+1258, sub_billboard1, billboard, 1, 290, 0
+1259, sub_tripbboard, billboard, 1, 150, 0
+1260, apairporthanger, airport, 1, 290, 4
+1261, Carparkbooth, carparkbooth, 1, 290, 4
+1262, LODage_oddjob, indust2, 1, 750, 0
+1263, sub_floodlite, docklight, 1, 150, 0
+1264, hangar_frate, subhangfrate, 1, 100, 0
+1265, hangar_boxes, subhangbox, 1, 100, 0
+1266, mak_billboardsrvc, billboard, 2, 100, 400
+1267, usedcardelrsign01, USEDCAR, 2, 111, 361
+1268, 3D8Ball, 3d8ball, 1, 60, 0
+end
+tobj
+end
+path
+end
+2dfx
+1233, 1.6235, -2.57428, 2.09734, 216, 41, 18, 200, 0, "corona", "shad_exp", 100, 3, 0.5, 3, 40, 1, 0, 0, 0
+1233, -3.66425, -2.57428, 2.09734, 216, 41, 18, 200, 0, "corona", "shad_exp", 100, 3, 0.5, 3, 40, 1, 0, 0, 0
+1241, 0.0115561, -0.170036, -0.185838, 226, 251, 255, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 1, 0, 0, 0
+1243, -0.015543, -0.170036, -0.185838, 252, 237, 210, 200, 0, "corona", "shad_exp", 120, 0, 1.5, 0, 40, 1, 0, 0, 0
+1244, -0.00866699, -0.185181, -0.00137901, 210, 209, 186, 200, 0, "corona", "shad_exp", 100, 1, 1, 2, 40, 1, 0, 0, 0
+1245, 0.020589, -0.170034, -0.185838, 207, 196, 183, 200, 0, "corona", "shad_exp", 200, 6, 1, 0, 40, 1, 0, 0, 4
+1250, 0.028567, 0.0927868, 0.126386, 207, 196, 183, 200, 0, "corona", "shad_exp", 100, 10, 2, 8, 40, 1, 0, 0, 0
+1258, -1.61174, 6.73242, 8.81813, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 2, 0, 40, 1, 0, 0, 0
+1258, -1.61174, 0.207489, 8.81813, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 2, 0, 40, 1, 0, 0, 2
+1258, -1.61174, -6.466, 8.81813, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 2, 0, 40, 1, 0, 0, 0
+1259, 6.23279, 5.95117, 12.6791, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 1, 0, 40, 1, 0, 0, 0
+1259, 4.23389, 6.90454, 12.6791, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 1, 0, 40, 1, 0, 0, 0
+1259, 2.79504, 7.59088, 12.6791, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 1, 0, 40, 1, 0, 0, 0
+1259, -8.04895, 2.79578, 12.6791, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 1, 0, 40, 1, 0, 0, 0
+1259, -8.04895, 0.290466, 12.6791, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 1, 0, 40, 1, 0, 0, 0
+1259, -8.04895, -2.2868, 12.6791, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 1, 0, 40, 1, 0, 0, 0
+1259, 1.68616, -8.01709, 12.6791, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 1, 0, 40, 1, 0, 0, 0
+1259, 4.2218, -6.83472, 12.6791, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 1, 0, 40, 1, 0, 0, 0
+1259, 6.409, -5.81482, 12.6791, 255, 255, 255, 200, 0, "corona", "shad_exp", 200, 0, 1, 0, 40, 1, 0, 0, 0
+1263, 1.5289, 0.101044, 13.8858, 255, 255, 255, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 1, 0, 0, 0
+1263, -1.5289, 0.101044, 13.8858, 255, 255, 255, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 1, 0, 0, 0
+1268, 2.59627e-005, -0.44772, 0.828455, 255, 0, 0, 200, 0, "corona", "shad_exp", 150, 2, 1, 8, 40, 4, 0, 0, 0
+1268, 2.5987e-005, -1.58433e-006, 3.97223e-007, 90, 90, 90, 200, 0, "corona", "shad_exp", 150, 0, 1, 0, 40, 1, 0, 0, 0
+end

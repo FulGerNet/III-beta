@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "changed_mesh": "Shead",
+  "body_geometries_preserved": 15,
+  "skeleton_unchanged": true,
+  "texture_pixels_match_submitted_jpeg": true,
+  "texture_size": [
+    1220,
+    1220
+  ],
+  "cutscene_gate": "Existing CPlayerSkin::IsBetaActive() and playerh replacement; no new setting",
+  "archive_members": {
+    "player.dff": "87d3e068455ba4cafb173fa55451630a463a28cfe03c8a2799643d91c940aea2",
+    "player.txd": "22904bae6843d5ea2a93388acdfa5cdab639c814c76670fbd62c4fb8a3bba602",
+    "playerp.dff": "87d3e068455ba4cafb173fa55451630a463a28cfe03c8a2799643d91c940aea2",
+    "playerp.txd": "22904bae6843d5ea2a93388acdfa5cdab639c814c76670fbd62c4fb8a3bba602"
+  },
+  "input": {
+    "source": "C:\\Users\\Admin\\Desktop\\gta3betaedition\\ClaudeBeta_modifica_testa\\ClaudeBeta_modifica_testa.blend",
+    "source_sha256": "d658d9696b9dba43a9ba626beacd0fb15933d9c96f1c6646442f5e0f94caedf3",
+    "texture": "C:\\Users\\Admin\\Desktop\\gta3betaedition\\ClaudeBeta_modifica_testa\\textures\\fatclaude.jpg",
+    "texture_sha256": "d63223c91e5f09612e70b989f7237ff0649c9264a41d05d79f5b6c441ec371f2",
+    "native_texture_name": "claudebeta_head",
+    "size": [
+      1220,
+      1220
+    ]
+  }
+}

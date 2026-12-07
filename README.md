@@ -2,7 +2,7 @@
   <img src="beta3hdlogo.png" alt="Beta III" width="320">
 </p>
 
-# Beta III
+# Beta III v0.2.0
 
 **Liberty City, reimagined through the content and atmosphere of early GTA III builds.**
 
@@ -12,7 +12,19 @@ The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re
 
 [Repository](https://github.com/FulGerNet/III-beta) · [Releases](https://github.com/FulGerNet/III-beta/releases) · [Issues](https://github.com/FulGerNet/III-beta/issues) · [Full credits](CREDITS.md)
 
-## Features
+## What's new in v0.2.0
+
+- **GTA 3D Map and Peds**, enabled by default with independent switches: early Portland geography and 78 pedestrian replacements retain retail IDs and behavior. Staunton/Shoreside layouts, full-world radar, water and train routes remain original. Claude Alpha uses the donor outfit; player selection stays independent. The three Newport skybridges remain removed with GTA 3D Map active, and hidden packages use their classic model and texture.
+- **Character updates**: revised Claude Beta head and texture, including its prison model and cutscene head; Beta Maria and Luigi form one package, with native skeleton/material corrections and their own mission archive. The save/map loader has larger path/road capacity, compatible retail visibility-cache serialization, and protection for saved cranes absent from the current city.
+- **Solo street musicians**: one randomly selected musician at a clear wall-backed sidewalk pitch, away from safehouses. Four editable Blender performances animate flute, guitar, bongos and saxophone, including the instruments. Each now plays its own freely licensed solo loop: Latin quena and saxophone under CC BY 4.0, charango and bongos under CC0. Source links, authors and adaptations ship in `credits/Busker solo audio`; the former shared music track is removed. Music pauses with menus/cutscenes/replays and stops on interruption.
+- **Controls and HUD**: holding Caps Lock/R3 restores Claude's rear-looking head/body behavior. When the dedicated B/L3 gesture is enabled, Claude no longer gives the finger automatically. Weapon icons are slightly darker orange; the raised, smaller ammo text matches their visible yellow-orange and has a black shadow. The PS2 save icon artwork is restored.
+- **Presentation**: new `loadsc0`, `mainsc1`, `mainsc2` and `mainmenu24` artwork belongs to the existing intro/loading-screen package. Backgrounds and PS2 HUD artwork remain independent, with original assets restored when their package is disabled. A new transparent 2048×1024 menu-logo texture replaces the old logo source. The multiplayer map selector uses `multiplayer24`, including during menu transitions. The executable has a new multi-size icon and v0.2.0 Windows metadata.
+- **Menus and saves**: pedestrian spawning has separate Peds, Story and Extra catalogs; red 3D mission arrows have their own switch. Save selection can browse the existing classic/Darkel and legacy GTA 3D save folders, marks classic saves with a red **C**, and restores the save's mission-script profile while keeping the selected map. New saves use the classic or Darkel directory; existing profile folders remain readable. Mod switches stay grouped into complete packages, with GTA 3D addons defaulting On.
+- **Distribution and tools**: the Windows ZIP includes the PowerShell/.NET asset installer, a clean default preset, source/asset notices and file hashes. New preparation and regression tools cover GTA 3D assets, character integration, busker export/audio, save profiles, cranes and artwork routing. Working-source backups remain local under `beta-assets/sources`; personal settings, saves and original game data are excluded from the release.
+
+This remains an experimental build. Automated checks cover code and asset reconstruction; visual gameplay testing is left to the user. See [technical notes](README.re3beta.md), [credits](CREDITS.md) and [release details](docs/RELEASE-v0.2.0.md).
+
+## Included content
 
 - **Traffic enhanced / Pedestrians enhanced**: optional dense district/time-based traffic and crowds, each automatically maximizing its re3 density slider. LCS models use corrected weighted skin bindings; Claude Beta supplies the separate cutscene head. Beta On removes the three Newport tower skybridges, and Enhancements is organized under re3 Options. [Details](docs/traffic-lcs-claude.md).
 
@@ -25,13 +37,13 @@ The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re
 - **Beta and reconstructed vehicles**: School Bus, Hachura, Beamer, Panto, Luton, Dyablo, Buggys, Police and Enforcer, plus Bobcat, Cheetah, Infernus, Taxi and Bug from dedicated packs.
 - **26 additional vehicle models** from the supplied *Vehicles.dff Files* pack, covering cars, utility and emergency vehicles, buses, a boat, helicopter, plane and subway train. Seven existing replacements are preserved. Derrick Keno's texture reconstructions supply 49 previously unresolved names. See the [vehicle integration notes](docs/vehicle-pack.md) before testing.
 - **Claude Beta** by default, with **Claude Alpha** and Claude Final available as alternatives. Claude Beta also replaces the prison outfit in the first mission.
-- **Street musicians**: groups of 2–4 NPCs in front of a wall, facing the street, with rigs compatible with civilian animations, reconstructed poses, positional music and reactions to attacks; automatic spawning or manual spawning from the F5 menu.
+- **Street musicians**: one solo musician at a time, randomly selected from four variants, in front of a wall facing the street. Authored animations, positional music and normal civilian reactions remain active; automatic spawning and the F5 menu both create one performer.
 - **VillageIdiot's GTA 3 Audio Restoration**: PS2 Asuka and Catalina dialogue, a restored Double Clef FM track and police radio from the supplied pack; the English subtitle is merged into the existing text.
 - **GTA 3 Beta Radios (Lite)** by **Pedro Alvarez / Pedro1601 / PedroAlvarez1601**: Head Radio and Lips 106, copied without resampling or re-encoding and active with Beta On.
 - **PS2 HUD and icons**, a red money counter in beta mode, the Newport sculpture with collision, a beta timecycle, intro movies and seven promotional loading screens.
 - **Native FirstPersonIII adaptation by GeniusZ**: on-foot and vehicle views, mouse/controller look, custom weapon animation assets and native settings; select the view through the normal camera cycle (keyboard camera binding or controller Back), retaining the selected first-person view across vehicle entry and exit. [Details and limits](docs/native-mods.md).
 - **Ambient traffic passengers**, a native adaptation inspired by Fire_Head's III Passengers, optional in **Extra addons**, Off by default.
-- **Beta III Options**: a scrollable **Beta experience** submenu with complete mod-package switches (all On by default), **PS2 animations**, and **Extra addons** with Passengers and LCS peds (both Off by default).
+- **Beta III Options**: a scrollable **Beta experience** submenu with complete mod-package switches (all On by default), **PS2 animations**, and **Extra addons** with Passengers and LCS peds (both On by default).
 - **Beta vehicle names** in every language with Beta On, and beta faces for Tony and both Eightball variants, including their cutscene heads.
 - **A menu inspired by Birds' Cleo Cheat Menu**, integrated into the engine, and a middle-finger gesture on B/L3.
 - Improvements inherited from re3 and Hezkore's fork: widescreen and controller support, rendering options, interpolated animations and various fixes.
@@ -60,14 +72,14 @@ Open **Settings → Beta III Options**:
 | --- | --- |
 | Beta III | Master On/Off switch. Off disables all mod packages and both extra addons after restart, retaining their individual preferences. |
 | Beta experience | Scrollable package list. Each switch enables/disables a complete mod package; all packages default On, including PS2 Animations. |
-| Extra addons | LCS Peds addon and Passengers addon, each Off by default. Both are also gated by the master Beta III switch. |
+| Extra addons | LCS Peds addon, Passengers addon, Traffic enhanced, Pedestrians enhanced, GTA 3D Peds and GTA 3D Map. The GTA 3D addons default On; the other addons default Off. All are also gated by the master Beta III switch. |
 | Info and credits | Mod attributions and acknowledgments. |
 
 **Multiplayer** in the main menu opens the five restored multiplayer maps.
 
 Beta experience groups the supplied content by package: **GTA 3 - Beta Cars in Action** (Darkel missions, its vehicles and pedestrians), **Vehicles.dff Files** (the beta vehicle collection, models, textures and names), **Beta Tony and Eightball**, **Claude Beta / Claude Alpha**, **Street Musicians from Beta Version**, **Face of Liberty**, **Beta Timecycle**, **Beta Intro**, **Promotion Loading Screens**, **PS2 Mod** (HUD, radar and red money), **GTA 3 Audio Restoration**, **GTA 3 Beta Radios (Lite)**, **The First Person View for III**, **Cleo Cheat Menu - Birds**, **Restored Beta Features** (native restorations), **Destroyable Airtrain 1.0**, **PS2 Animations**, **Multiplayer Maps v2.3** (including exploration noclip) and **Beta Police Officer Texture**.
 
-Restart Beta III to apply package or master-switch changes. Darkel includes its own vehicles; no separate vehicle switches or external vehicle-package requirement are exposed. Turning Darkel Off uses the original mission script and original save directory. Start a new game when changing scripts and do not transfer saves between script modes. Graphics style, density, logo, skin selection and first-person settings remain under Beta experience.
+**GTA 3D Peds** and **GTA 3D Map** are independent switches in Extra addons, both On by default. Map replaces Portland with the GTA 3D geography and applies its available beta textures across the city, while retaining the original Staunton and Shoreside models and layouts, full-world radar, water and train routes. Peds replaces all 78 ordinary retail pedestrian slots (including gangs and services), retaining their existing behavior and IDs. Player selection remains separate: only Claude Alpha receives the GTA 3D outfit, adapted to its existing mesh and UVs. Claude Beta and Final are preserved. The LCS addon remains additive. Restart Beta III to apply package or master-switch changes. Darkel includes its own vehicles; no separate vehicle switches or external vehicle-package requirement are exposed. Turning Darkel Off uses the original mission script and original save directory. Start a new game when changing scripts and do not transfer saves between script modes. Beta experience starts with Player skin, Graphic style and On screen logo, followed by the mod packages and first-person settings. Traffic enhanced and Pedestrians enhanced are under Extra addons.
 
 New installations use `beta-defaults.ini` for the supplied Beta III preset (Modern graphics, logo On, LCS/Passengers Off, traffic/pedestrian enhancements Off and all mod packages On). Personal values override these defaults per key. Beta preferences are stored in `re3betamod.ini`; ordinary engine settings are stored in `re3.ini`. **re3 Options** contains engine extensions, with a separate rendering submenu.
 
@@ -85,9 +97,10 @@ Saves are stored under the selected data folder: **`userfiles-darkel` with Darke
 | Numpad 5 | Confirms. |
 | Numpad 4 / 6 | Changes values. |
 | Backspace | Goes back. |
-| F5 → Pedestrians → Spawn buskers | Finds a clear sidewalk and spawns a band away from safehouses. |
+| F5 → Spawner → Pedestrians | Separate **Peds**, **Story** and **Extra** catalogs, each with model preview and spawning. |
+| F5 → Spawner → Street musician | Finds a clear sidewalk and spawns one solo musician away from safehouses. |
 | B / L3 | Middle-finger gesture while standing still, on foot and unarmed. L3 still operates the horn in vehicles. |
-| Caps Lock / R3 on foot | Rear view without rotating Claude. |
+| Hold Caps Lock / R3 on foot | Rear view with Claude's restored look-behind animation. |
 
 The menu is a native integration: CLEO is not required for these features. DLL/ASI mods and modifications targeting the original GTA III executable are not automatically compatible with re3.
 
@@ -144,3 +157,10 @@ The upstream fork's old nightly workflows are archived under `docs/upstream/` an
 The project builds on work by the re3 team, Hezkore and the mod authors listed in **[CREDITS.md](CREDITS.md)**. The additional vehicle pack credits **darthvader20011, Jeansowaty, Aztecas_5, CasualSergiu, ToyGT_one, GeneralSteve93, TheN00ster and Son Of Big Boss**; their individual roles are preserved in the full credits and in-game menu. Thanks to everyone supporting and testing Beta III. Integration development was assisted by ChatGPT.
 
 The upstream project does not assign a general license to the code and describes its use for study, documentation and modding, discouraging piracy and commercial use. This preparation introduces no new license for inherited code or mods. Dependencies retain their respective licenses; credits do not replace redistribution permission for external packs. Beta III is not affiliated with Rockstar Games or Take-Two Interactive.
+
+
+### Saved-game compatibility
+
+Saves are separated only by mission script: `userfiles` for classic missions and `userfiles-darkel` for Darkel. The GTA 3D Map option is independent and is preserved when a save is loaded. A red **C** at the right marks a classic (non-Darkel) save. Darkel saves have no extra type label. **All saved games** also finds files in the former GTA 3D folders without deleting them; new saves always use the two shared script folders. Legacy footer map bits are ignored.
+
+**Red 3D arrows** is in Beta experience. It changes only the 3D arrow markers to red. **Beta Maria and Luigi**, by rebeldavid2010, has one independent switch in the same list. The PS2 HUD/icons package includes the supplied PS2 save-house icon; no separate switch is added.

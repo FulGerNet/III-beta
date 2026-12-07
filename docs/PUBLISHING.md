@@ -12,6 +12,6 @@ git fetch origin
 
 Controllare la cronologia del repository remoto prima di integrare eventuali commit già presenti. Non usare push forzati per sostituirla. Verificare `git status`, includere nel commit anche i sorgenti dell'integrazione III Beta e i nuovi script in `utils/`, quindi pubblicare il branch scelto. Il nome locale può essere controllato con `git branch --show-current`; la scelta fra main e master deve essere coerente con il repository remoto.
 
-`README.md`, `CREDITS.md` e `grandtheftauto3logo.png` devono trovarsi nella radice del repository pubblicato. Le istruzioni di preparazione dei pacchetti sono nel README. Le build generate non entrano nei commit: eventuali release vanno preparate separatamente, controllando prima le condizioni delle risorse incluse e conservando i crediti degli autori.
+`README.md`, `CREDITS.md` e `gta3betalogo_real.png` devono trovarsi nella radice del repository pubblicato. Le istruzioni di preparazione dei pacchetti sono nel README. Le build generate non entrano nei commit: eventuali release vanno preparate separatamente, controllando prima le condizioni delle risorse incluse e conservando i crediti degli autori.
 
 Il repository ora include anche `beta-assets/`: pubblicare questa cartella insieme ai sorgenti e al manifesto. I dati originali restano esterni; non sostituire le patch con i file ricostruiti in `artifacts/`. Il remote `origin` punta a FulGerNet/III-beta e `upstream` conserva il fork Hezkore.

@@ -30,7 +30,11 @@ III Beta is maintained by **FulGerNet**. The integration combines contributions 
 | Bug / Beetle | **Reconstruction author unverified**; based on *Hurby* by **boesher gta freaks** (2002) | `beta maggiolino/BUG/Readme.txt`; the base model's author is not presented as the pack author |
 | Face of Liberty: Newport sculpture | **B_Smiles** | Local readme and [B_Smiles' Workshop](https://gtaforums.com/topic/892452-b_smiles-workshop/page/2/#comment-1070244611) |
 | Street Musicians from Beta Version | **Rockstar Games**, original assets; **Voider Dev**, restoration | [Pack page](https://libertycity.net/files/gta-3/222554-street-musicians-from-beta-version.html), already cited in the notes |
-| GTA III BUSKERS MOD for San Andreas: pose and music reference | **Pack author unverified**; track authorship and rights not separately verified | Local pack, including `Buskers song/buskers.mp3` |
+| GTA III BUSKERS MOD for San Andreas: pose reference | **Pack author unverified**; the former single music track is no longer used | Local pack |
+| Busker solo flute | **CarlosCarty**, CC BY 4.0 | [Quena Bamboo Flute Latin Loop 05](https://freesound.org/people/CarlosCarty/sounds/463716/) |
+| Busker solo charango | **luis_audp**, CC0 | [charanguito.mp3](https://freesound.org/people/luis_audp/sounds/196012/) |
+| Busker solo bongos | **MarleneAyni**, CC0 | [bongoes.wav](https://freesound.org/people/MarleneAyni/sounds/89608/) |
+| Busker solo saxophone | **MonahanMusic**, CC BY 4.0 | [Sax Clip.wav](https://freesound.org/people/MonahanMusic/sounds/689297/) |
 | Beta Timecycle | **Rockstar Games, Filipcreate** | [Pack page](https://gamemodding.com/en/gta-3/others/65395-beta-timecycle.html), already cited in the notes |
 | Beta Intro | **Jordan15** | [Pack page](https://pl.libertycity.net/files/gta-3/170130-beta-intro.html), already cited in the notes |
 | Promotion Loading Screens | **Author unverified** | Local `beta loading screens` pack |
@@ -39,7 +43,7 @@ III Beta is maintained by **FulGerNet**. The integration combines contributions 
 | Beta Tony and Eightball faces | **Attribution unverified** | Supplied `betaeightandtony` textures, also integrated into cutscene heads |
 | Cleo Cheat Menu | **Birds** | Integrated credits and local `cleo` pack; functions adapted to re3 source |
 | Destroyable Airtrain 1.0 | **Silent (CookiePLMonster)**; **Vadim M.** brought the beta feature to the author's attention | Supplied `destroyable-airtrain-10/ReadMe.txt` and [author's source](https://github.com/CookiePLMonster/Destroyable-Airtrain/blob/master/Airtrain/dllmain.cpp); native re3 integration, 15m rocket radius |
-| Menu logo / `grandtheftauto3logo.png`, in-game logo and weapon icons | **Artwork attribution unverified** | Images supplied with local project materials |
+| Menu logo / `gta3betalogo_real.png`, in-game logo and weapon icons | **Artwork attribution unverified** | Images supplied with local project materials |
 
 Other Darkel pack content, including Dyablo, Buggys, Novy and Xmags, is credited to the pack as a whole: its readme does not identify an individual author for each asset. Presence in the local collection does not imply integration; this list covers assets used by the preparation script and documented in the notes.
 
@@ -100,3 +104,28 @@ Original multiplayer map assets: Rockstar Games. PC conversion/restoration: **Zm
 
 
 PS2 animations: supplied locally as `ps2 animation/ped.ifp`; original GTA III animation content by Rockstar Games. No additional author or version information was supplied. Integrated under Beta experience, On by default.
+
+
+## GTA 3D Public Build 1 — Back to the Streets (3 January 2019)
+
+Used for the independently selectable GTA 3D Map and GTA 3D Peds packages and the replacement Claude Alpha outfit appearance.
+
+- Mr. Jago — leader.
+- Sergiu — consultant.
+- Son Of Big Boss — vehicle modelling.
+- The Hero/aap — coding, map design, tool creation and file hosting.
+- Fire_Head — particles and miscellaneous coding.
+- Jinx, Derrick Keno and Dwaine013 — vehicle model and texture updates/fixes.
+- guard3 — scripting and testing; Gamerjman19 — testing.
+- //XP// — car colors.
+- SpooferJahk — radio mixing and miscellaneous texturing.
+- R4gN0r0K — trailer creation and art design.
+- HM128 — HUD/frontend code and basic design.
+- Kalvin — trailer creation and character/HUD texture help.
+
+Original public-mod credits additionally name Silent (GInput, SilentPatch), Fire_Head (ParticleEx, IIITrainAnnouncement), and The Hero/aap (SkyGfx and related tools/plugins). Those external binaries are not imported by this integration. The full supplied ReadMe is retained and shipped as `credits/GTA3D-ReadMe.txt`. Source attribution: https://gtaforums.com/topic/740638-grand-theft-auto-3d/
+
+
+## Beta Maria and Luigi
+
+**rebeldavid2010** — author of the supplied Beta Maria and Luigi 3D models and textures (`BetaMariaandLuigi_by_rebeldavid2010`). Integrated as one selectable package in Beta experience. Maria uses the supplied early-beta variant; its alternate TXD is retained as a source alternative.

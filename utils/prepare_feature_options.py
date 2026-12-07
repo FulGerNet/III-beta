@@ -49,6 +49,11 @@ def template(before, after, binary=False):
   if op=='equal':
    for off,on in zip(a[i:j],b[k:l]):
     feature=row_feature(on[8:30] if binary else on)
+    # GTA 3D pedestrians keep retail IDs and only change their TXD binding.
+    if not binary and off != on:
+     old,new=off.split(b','),on.split(b',')
+     if len(old)>=4 and len(new)==len(old) and old[:2]==new[:2] and old[3:]==new[3:] and new[1].strip().lower()==new[2].strip().lower():
+      feature=IDS['GTA3DPeds']
     chunks.append((feature,on,off))
   else:
    # Separate every inserted/deleted row: adjacent mods can share a diff span
@@ -93,7 +98,7 @@ def prepare(base, output):
   assert render_template(data,lambda f:False)==before
   store('features/templates/'+path+'.bin',data,path)
  labels={key:label for _,key,label in FEATURES}
- labels.update(RB_EXP='Beta experience',RB_EXT='Extra addons',RB_PASS='Passengers addon',RB_LCS='LCS Peds addon',RB_RST='Restart Beta III to apply package changes.')
+ labels.update(RB_EXP='Beta experience',RB_EXT='Extra addons',RB_PASS='Passengers addon',RB_LCS='LCS Peds addon',RB_FP='First person settings',RB_RST='Restart Beta III to apply package changes.')
  # Preserve every language and all existing text when adding labels.
  for row in list(manifest['files']):
   path=row['path']

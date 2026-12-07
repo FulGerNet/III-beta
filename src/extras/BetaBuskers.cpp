@@ -5,6 +5,7 @@
 #include "AnimBlendAssociation.h"
 #include "AnimBlendClumpData.h"
 #include "AnimBlendSequence.h"
+#include "AnimBlendNode.h"
 #include "AnimManager.h"
 #include "RpAnimBlend.h"
 #include "Camera.h"
@@ -38,13 +39,22 @@ namespace BetaBuskers {
 namespace {
 const int COUNT = 4;
 const int JOINTS = 17;
+const int CLIP_FRAMES = 129;
+const float CLIP_DURATION = 3.2f;
+struct PerformanceKey { CQuaternion rotation; CVector translation; };
+PerformanceKey clipKeys[COUNT][JOINTS][CLIP_FRAMES];
+char clipNames[COUNT][JOINTS][24];
 struct Pose { char name[24]; int parent; CMatrix matrix; };
 struct Performer {
 	int32 handle;
 	int variant;
 	bool playing;
 	uint8 frameFlags[JOINTS];
-	Performer() : handle(-1), variant(0), playing(false) { memset(frameFlags, 0, sizeof(frameFlags)); }
+	RpClump *clump;
+	RwFrame *instrument;
+	CMatrix previousInstrument, currentInstrument;
+	bool instrumentStored;
+	Performer() : handle(-1), variant(0), playing(false), clump(nil), instrument(nil), instrumentStored(false) { memset(frameFlags, 0, sizeof(frameFlags)); }
 };
 Performer performers[COUNT];
 Pose poses[COUNT][JOINTS];
@@ -52,6 +62,7 @@ float originZ[COUNT];
 CAnimBlendHierarchy loops[COUNT];
 bool loopBuilt[COUNT], available, pending, audioAttempted;
 int groupSize, variants[COUNT];
+int audioVariant = -1;
 CVector pitches[COUNT], groupCentre;
 float groupHeading;
 uint32 nextAttempt, requestTime, interruptedAt, lastTime;
@@ -147,9 +158,9 @@ bool FacesRoad(const CVector &point, const CVector &facing)
 	return forward > 2.0f && forward > offset.Magnitude2D() * 0.5f;
 }
 
-bool FindGroup(bool manual, int wanted)
+bool FindSoloPitch(bool manual)
 {
-	struct Candidate { CVector centre, along, facing; float heading, distance; };
+	struct Candidate { CVector centre, facing; float heading, distance; };
 	std::vector<Candidate> candidates;
 	CVector player = FindPlayerCentreOfWorld(CWorld::PlayerInFocus);
 	float range = manual ? 160.0f : 95.0f;
@@ -160,8 +171,8 @@ bool FindGroup(bool manual, int wanted)
 			if (end <= id || ThePaths.ConnectionCrossesRoad(link)) continue;
 			CVector segment = ThePaths.m_pathNodes[end].pos - node.pos;
 			float length = Sqrt(segment.x * segment.x + segment.y * segment.y);
-			if (length < 7.0f) continue;
-			float t = Clamp(((player.x-node.pos.x)*segment.x + (player.y-node.pos.y)*segment.y) / SQR(length), 3.5f / length, 1.0f - 3.5f / length);
+			if (length < 2.5f) continue;
+			float t = Clamp(((player.x-node.pos.x)*segment.x + (player.y-node.pos.y)*segment.y) / SQR(length), 1.0f / length, 1.0f - 1.0f / length);
 			CVector along(segment.x / length, segment.y / length, 0);
 			CVector sidewalk = node.pos + segment * t;
 			// Reject distant links before doing any world collision queries.
@@ -182,37 +193,28 @@ bool FindGroup(bool manual, int wanted)
 				if (distance < SQR(manual ? 5.0f : 20.0f) || distance > SQR(range) || NearSafehouse(centre)) continue;
 				if (!manual && distance < SQR(30.0f) && TheCamera.IsSphereVisible(centre, 5.0f)) continue;
 				if (!FacesRoad(centre, facing)) continue;
-				CVector wallAlong(facing.y, -facing.x, 0);
-				candidates.push_back({centre, wallAlong, facing, facing.Heading(), distance});
+				candidates.push_back({centre, facing, facing.Heading(), distance});
 			}
 		}
 	}
 	std::sort(candidates.begin(), candidates.end(), [](const Candidate &a, const Candidate &b) { return a.distance < b.distance; });
-	for (int count = wanted; count >= 2; count--) {
-		for (const Candidate &candidate : candidates) {
-			bool free = true;
-			for (int i = 0; i < count; i++) {
-				pitches[i] = candidate.centre + candidate.along * ((i - (count - 1) * 0.5f) * 1.9f);
-				CColPoint obstruction;
-				CEntity *entity = nil;
-				if (!GroundPitch(pitches[i]) || !BackedByWall(pitches[i], candidate.facing) ||
-				    (i && Abs(pitches[i].z - pitches[0].z) > 0.3f) ||
-				    CWorld::ProcessLineOfSight(pitches[i] + CVector(0,0,0.8f),
-				        pitches[i] + candidate.facing * 2.2f + CVector(0,0,0.8f),
-				        obstruction, entity, true, true, true, true, true, false)) { free = false; break; }
-			}
-			if (!free) continue;
-			groupSize = count;
-			groupCentre = candidate.centre;
-			groupHeading = candidate.heading;
-			char message[192];
-			snprintf(message, sizeof(message), "wall-backed band: count=%d centre=(%.2f,%.2f,%.2f) facing=(%.3f,%.3f)",
-			    count, groupCentre.x, groupCentre.y, pitches[0].z, candidate.facing.x, candidate.facing.y);
-			Log(message);
-			int start = CGeneral::GetRandomNumberInRange(0, COUNT);
-			for (int i = 0; i < count; i++) variants[i] = (start + i) % COUNT;
-			return true;
-		}
+	for (const Candidate &candidate : candidates) {
+		pitches[0] = candidate.centre;
+		CColPoint obstruction;
+		CEntity *entity = nil;
+		if (!GroundPitch(pitches[0]) || !BackedByWall(pitches[0], candidate.facing) ||
+		    CWorld::ProcessLineOfSight(pitches[0] + CVector(0,0,0.8f),
+		        pitches[0] + candidate.facing * 2.2f + CVector(0,0,0.8f),
+		        obstruction, entity, true, true, true, true, true, false)) continue;
+		groupSize = 1;
+		groupCentre = candidate.centre;
+		groupHeading = candidate.heading;
+		variants[0] = CGeneral::GetRandomNumberInRange(0, COUNT);
+		char message[192];
+		snprintf(message, sizeof(message), "wall-backed solo musician: variant=%d centre=(%.2f,%.2f,%.2f)",
+		    variants[0], groupCentre.x, groupCentre.y, pitches[0].z);
+		Log(message);
+		return true;
 	}
 	return false;
 }
@@ -246,64 +248,64 @@ bool ReadPoses()
 	return valid;
 }
 
+bool ReadAnimations()
+{
+	int file = CFileMgr::OpenFile("DATA\\RE3BUSKERS_ANIM.DAT", "r");
+	if (!file) return false;
+	char *line = CFileLoader::LoadLine(file);
+	int version, count, tracks, frames; float duration;
+	bool valid = line && sscanf(line, "RE3BUSKER_ANIMS %d %d %d %d %f", &version, &count, &tracks, &frames, &duration) == 5 &&
+		version == 1 && count == COUNT && tracks == JOINTS && frames == CLIP_FRAMES && Abs(duration - CLIP_DURATION) < 0.0001f;
+	for (int i = 0; i < COUNT && valid; i++) {
+		int id; bool seen[JOINTS] = {};
+		line = CFileLoader::LoadLine(file);
+		valid = line && sscanf(line, "PERFORMER %d", &id) == 1 && id == i + 1;
+		for (int track = 0; track < JOINTS && valid; track++) {
+			line = CFileLoader::LoadLine(file);
+			valid = line && sscanf(line, "TRACK %23s", clipNames[i][track]) == 1;
+			if (valid && track == JOINTS - 1) valid = strcmp(clipNames[i][track], "re3busker_prop") == 0;
+			else if (valid) {
+				int joint;
+				for (joint = 1; joint < JOINTS; joint++) if (strcmp(clipNames[i][track], poses[i][joint].name) == 0) break;
+				valid = joint < JOINTS && !seen[joint];
+				if (valid) seen[joint] = true;
+			}
+			for (int k = 0; k < CLIP_FRAMES && valid; k++) {
+				PerformanceKey &key = clipKeys[i][track][k];
+				CQuaternion &q = key.rotation; CVector &p = key.translation;
+				line = CFileLoader::LoadLine(file);
+				valid = line && sscanf(line, "KEY %f %f %f %f %f %f %f", &q.x, &q.y, &q.z, &q.w, &p.x, &p.y, &p.z) == 7 &&
+					q.MagnitudeSqr() > 0.99f && q.MagnitudeSqr() < 1.01f && Abs(p.x) < 10 && Abs(p.y) < 10 && Abs(p.z) < 10;
+				if (valid) {
+					q.Normalise();
+					if (k && DotProduct(clipKeys[i][track][k-1].rotation, q) < 0) q = -q;
+				}
+			}
+		}
+	}
+	CFileMgr::CloseFile(file);
+	if (valid) Log("Blender performance clips loaded: 4 x 129 keys, 3.2 seconds, independent instruments");
+	return valid;
+}
+
 void BuildLoop(int variant, RpClump *clump)
 {
 	if (loopBuilt[variant]) return;
 	CAnimBlendHierarchy &loop = loops[variant];
 	loop.numSequences = JOINTS - 1;
 	loop.sequences = new CAnimBlendSequence[JOINTS - 1];
-	strcpy(loop.name, "busker_performance");
-	CMatrix world[JOINTS];
-	world[0].SetUnity();
-	for (int j = 1; j < JOINTS; j++)
-		world[j] = world[poses[variant][j].parent] * poses[variant][j].matrix;
-	const int frames = 33;
-	const float duration = 0.8f;
-	for (int joint = 1; joint < JOINTS; joint++) {
-		Pose &pose = poses[variant][joint];
-		CAnimBlendSequence &sequence = loop.sequences[joint-1];
-		sequence.SetName(pose.name);
-		sequence.SetNumFrames(frames, true);
-		AnimBlendFrameData *frame = RpAnimBlendClumpFindFrame(clump, pose.name);
+	strcpy(loop.name, "busker_blender");
+	for (int track = 0; track < JOINTS - 1; track++) {
+		CAnimBlendSequence &sequence = loop.sequences[track];
+		sequence.SetName(clipNames[variant][track]);
+		sequence.SetNumFrames(CLIP_FRAMES, true);
+		AnimBlendFrameData *frame = RpAnimBlendClumpFindFrame(clump, sequence.name);
 		CVector reset = frame ? CVector(frame->resetPos) : CVector(0,0,0);
-		for (int k = 0; k < frames; k++) {
-			float phase = k * TWOPI / (frames - 1);
-			CMatrix matrix = pose.matrix;
-			// Lift the free striking hand away from its contact pose. Rotating
-			// every forearm about local Z made hands sweep sideways through drums.
-			bool drumArm = variant == 2 && (joint == 13 || joint == 14);
-			bool tambourineArm = variant == 1 && joint == 13;
-			if (drumArm || tambourineArm) {
-				int hand = joint == 13 ? 15 : 16;
-				const CMatrix &base = world[joint];
-				CVector up(base.GetRight().z, base.GetForward().z, base.GetUp().z);
-				CVector lever = poses[variant][hand].matrix.GetPosition();
-				CVector axis = CrossProduct(lever, up);
-				if (axis.MagnitudeSqr() > 0.00001f) {
-					axis.Normalise();
-					float stroke = 0.5f - 0.5f * Cos(phase * 2 + (joint == 14 ? PI : 0));
-					CQuaternion rotation;
-					rotation.Set((RwV3d *)&axis, stroke * (drumArm ? 0.38f : 0.24f));
-					RwMatrix rwDelta; RwMatrixSetIdentity(&rwDelta);
-					rotation.Get(&rwDelta);
-					CMatrix delta(&rwDelta, false);
-					matrix = pose.matrix * delta;
-				}
-			}
-			// Wind-instrument hands stay in contact with the instrument; sway
-			// the torso and its children together instead of twisting wrists.
-			if (joint == 6 && variant != 2) {
-				CMatrix delta; delta.SetRotateZ(0.012f * Sin(phase));
-				matrix = pose.matrix * delta;
-			}
+		for (int k = 0; k < CLIP_FRAMES; k++) {
 			KeyFrameTrans *key = (KeyFrameTrans*)sequence.GetKeyFrame(k);
-			RwMatrix rw; RwMatrixSetIdentity(&rw);
-			rw.right = matrix.GetRight(); rw.up = matrix.GetForward(); rw.at = matrix.GetUp();
-			key->rotation.Set(rw);
-			key->rotation.Normalise();
-			// AnimBlend adds resetPos to every translated sequence.
-			key->translation = pose.matrix.GetPosition() - reset;
-			key->deltaTime = k == 0 ? 0.0f : duration / (frames - 1);
+			key->rotation = clipKeys[variant][track][k].rotation;
+			key->translation = clipKeys[variant][track][k].translation - reset;
+			key->deltaTime = k ? CLIP_DURATION / (CLIP_FRAMES - 1) : 0.0f;
 		}
 	}
 	loop.CalcTotalTime();
@@ -311,9 +313,29 @@ void BuildLoop(int variant, RpClump *clump)
 	loopBuilt[variant] = true;
 }
 
-void StartPerformance(int index, CPed *ped)
+struct InstrumentAtomicSearch { RwFrame *root; RpAtomic *atomic; int count; };
+RpAtomic *FindInstrumentAtomic(RpAtomic *atomic, void *data)
 {
-	int variant = performers[index].variant;
+	InstrumentAtomicSearch &search = *(InstrumentAtomicSearch*)data;
+	if (RpAtomicGetFrame(atomic) == search.root) { search.atomic = atomic; search.count++; }
+	return atomic;
+}
+
+bool StartPerformance(int index, CPed *ped)
+{
+	Performer &performer = performers[index];
+	int variant = performer.variant;
+	// This extra frame is deliberately created after CPed initialized AnimBlend.
+	// Locomotion associations keep their original 16 traversal-indexed nodes.
+	if ((*RPANIMBLENDCLUMPDATA(ped->GetClump()))->numFrames != JOINTS - 1) return false;
+	InstrumentAtomicSearch search = { RpClumpGetFrame(ped->GetClump()), nil, 0 };
+	RpClumpForAllAtomics(ped->GetClump(), FindInstrumentAtomic, &search);
+	if (search.count != 1) { Log("missing independent instrument atomic", variant); return false; }
+	performer.instrument = RwFrameCreate();
+	if (!performer.instrument) return false;
+	performer.clump = ped->GetClump();
+	RwFrameAddChild(search.root, performer.instrument);
+	RpAtomicSetFrame(search.atomic, performer.instrument);
 	BuildLoop(variant, ped->GetClump());
 	RpAnimBlendClumpRemoveAllAssociations(ped->GetClump());
 	for (int j = 1; j < JOINTS; j++) {
@@ -336,6 +358,7 @@ void StartPerformance(int index, CPed *ped)
 	ped->m_vecMoveSpeed.x = ped->m_vecMoveSpeed.y = 0;
 	ped->m_moved = CVector2D(0,0);
 	RpAnimBlendClumpUpdateAnimations(ped->GetClump(), 0.0f);
+	return true;
 }
 
 void EndPerformance(int index)
@@ -343,6 +366,20 @@ void EndPerformance(int index)
 	CPed *ped = GetActor(index);
 	if (!ped || !performers[index].playing) return;
 	performers[index].playing = false;
+	// Keep the instrument in the hand when a civilian is interrupted or flees.
+	Performer &performer = performers[index];
+	const char *holdingBone = performer.variant == 2 ? "Smid" : performer.variant == 1 ? "SLhand" : "SRhand";
+	AnimBlendFrameData *hand = RpAnimBlendClumpFindFrame(ped->GetClump(), holdingBone);
+	if (performer.instrument && hand) {
+		CMatrix handWorld(RwFrameGetLTM(hand->frame));
+		CMatrix rootWorld(RwFrameGetLTM(RpClumpGetFrame(ped->GetClump())));
+		CMatrix local = Invert(handWorld) * (rootWorld * performer.currentInstrument);
+		RwFrameRemoveChild(performer.instrument);
+		RwFrameAddChild(hand->frame, performer.instrument);
+		CMatrix attached(RwFrameGetMatrix(performer.instrument)); attached = local; attached.UpdateRW();
+		RwFrameUpdateObjects(performer.instrument);
+	}
+	performer.clump = nil;
 	int variant = performers[index].variant;
 	for (int j = 1; j < JOINTS; j++) {
 		AnimBlendFrameData *frame = RpAnimBlendClumpFindFrame(ped->GetClump(), poses[variant][j].name);
@@ -400,12 +437,17 @@ void StopSong()
 	}
 }
 
-void StartSong()
+void StartSong(int variant)
 {
 	StopSong();
 	// Resolve through the same packaged-asset overlay as the rest of the mod.
 	char path[1024];
-	const char *name = "audio\\re3beta\\buskers.mp3";
+	const char *tracks[COUNT] = {
+		"audio\\re3beta\\busker_flute.mp3", "audio\\re3beta\\busker_charango.mp3",
+		"audio\\re3beta\\busker_bongos.mp3", "audio\\re3beta\\busker_sax.mp3"
+	};
+	if (variant < 0 || variant >= COUNT) return;
+	const char *name = tracks[variant];
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 	name = Re3ResourcePath(name, path, sizeof(path));
 #endif
@@ -437,30 +479,35 @@ void StartSong()
 		StopSong();
 		return;
 	}
-	Log("busker MP3 stream started");
+	Log("instrument-specific busker MP3 stream started", variant);
 }
 #else
 void StopSong() {}
-void StartSong() {}
+void StartSong(int) {}
 #endif
 
 void UpdateAudio(bool paused)
 {
 	CPed *nearest = nil;
+	int nearestVariant = -1;
 	float distanceSquared = SQR(65.0f);
 	for (int i = 0; i < COUNT; i++) {
 		CPed *ped = GetActor(i);
 		if (!ped || !performers[i].playing || ped->DyingOrDead()) continue;
 		float distance = (ped->GetPosition() - TheCamera.GetPosition()).MagnitudeSqr();
-		if (distance < distanceSquared) { nearest = ped; distanceSquared = distance; }
+		if (distance < distanceSquared) { nearest = ped; nearestVariant = performers[i].variant; distanceSquared = distance; }
 	}
-	if (!nearest) { StopSong(); audioAttempted = false; return; }
-	if (!audioAttempted) { audioAttempted = true; StartSong(); }
+	if (!nearest) { StopSong(); audioAttempted = false; audioVariant = -1; return; }
+	if (!audioAttempted || audioVariant != nearestVariant) {
+		audioAttempted = true;
+		audioVariant = nearestVariant;
+		StartSong(audioVariant);
+	}
 #if defined(AUDIO_OAL)
 	if (!song || !source) {
 		if (CTimer::GetTimeInMilliseconds() >= nextAudioAttempt) {
 			nextAudioAttempt = CTimer::GetTimeInMilliseconds() + 5000;
-			StartSong();
+			StartSong(audioVariant);
 		}
 		return;
 	}
@@ -477,7 +524,7 @@ void UpdateAudio(bool paused)
 	if (state != AL_PLAYING) alSourcePlay(source);
 	CVector offset = nearest->GetPosition() - TheCamera.GetPosition();
 	float distance = offset.Magnitude();
-	// Full volume around the band; a smooth falloff only beyond 12 metres.
+	// Full volume around the performer; a smooth falloff only beyond 12 metres.
 	float fade = Clamp((65.0f - distance) / (65.0f - 12.0f), 0.0f, 1.0f);
 	fade = fade * fade * (3.0f - 2.0f * fade);
 	alSourcef(source, AL_GAIN, fade * CMenuManager::m_PrefsSfxVolume / 128.0f);
@@ -500,7 +547,7 @@ void StopBand(CEntity *threat)
 	}
 	interruptedAt = CTimer::GetTimeInMilliseconds();
 	StopSong(); audioAttempted = false;
-	Log("band interrupted; normal civilian damage and AI reactions restored");
+	Log("solo performance interrupted; normal civilian damage and AI reactions restored");
 }
 
 void RequestGroup()
@@ -525,7 +572,7 @@ int CreateGroup()
 		CPed *ped = new CCivilianPed(PEDTYPE_CIVMALE, MI_BUSKER1 + variant);
 		if (!ped || !ped->m_rwObject) {
 			if (ped) delete ped;
-			Reset(); // Never leave a solitary/half-created performance.
+			Reset(); // Remove a failed creation cleanly.
 			return 0;
 		}
 		performers[i].variant = variant;
@@ -540,7 +587,7 @@ int CreateGroup()
 		ped->bKindaStayInSamePlace = true;
 		CWorld::Add(ped);
 		performers[i].handle = CPools::GetPedRef(ped);
-		StartPerformance(i, ped);
+		if (!StartPerformance(i, ped)) { Reset(); return 0; }
 		Log("civilian NPC performing with joint animation and instrument", variant);
 	}
 	int count = groupSize;
@@ -549,6 +596,62 @@ int CreateGroup()
 	UpdateAudio(false);
 	return count;
 }
+}
+
+
+// Hooks run alongside the body animation, including render interpolation.
+void UpdateInstrument(RpClump *clump)
+{
+	for (int i = 0; i < COUNT; i++) {
+		Performer &p = performers[i];
+		if (!p.playing || p.clump != clump || !p.instrument) continue;
+		CAnimBlendAssociation *animation = RpAnimBlendClumpGetAssociation(clump, ANIM_STD_IDLE);
+		if (!animation || animation->hierarchy != &loops[p.variant]) return;
+		CAnimBlendNode *node = animation->GetNode(0);
+		if (!node->sequence || node->frameA < 0 || node->frameA >= CLIP_FRAMES || node->frameB < 0 || node->frameB >= CLIP_FRAMES) return;
+		float dt = node->sequence->GetKeyFrame(node->frameA)->deltaTime;
+		float t = dt > 0 ? Clamp((dt - node->remainingTime) / dt, 0.0f, 1.0f) : 0.0f;
+		PerformanceKey &a = clipKeys[p.variant][JOINTS - 1][node->frameA];
+		PerformanceKey &b = clipKeys[p.variant][JOINTS - 1][node->frameB];
+		float theta = Acos(Clamp(DotProduct(a.rotation, b.rotation), -1.0f, 1.0f));
+		CQuaternion q; q.Slerp(b.rotation, a.rotation, theta, theta > 0 ? 1.0f / Sin(theta) : 0.0f, t); q.Normalise();
+		RwMatrix matrix; RwMatrixSetIdentity(&matrix); q.Get(&matrix);
+		matrix.pos = b.translation + (a.translation - b.translation) * t;
+		p.currentInstrument = CMatrix(&matrix, false);
+		if (!p.instrumentStored) p.previousInstrument = p.currentInstrument;
+		CMatrix attached(RwFrameGetMatrix(p.instrument)); attached = p.currentInstrument; attached.UpdateRW();
+		return;
+	}
+}
+
+void StoreInstrumentFrames(RpClump *clump)
+{
+	for (int i = 0; i < COUNT; i++) if (performers[i].playing && performers[i].clump == clump) {
+		performers[i].previousInstrument = performers[i].currentInstrument;
+		performers[i].instrumentStored = true;
+		return;
+	}
+}
+
+void InterpolateInstrument(RpClump *clump, float t)
+{
+	for (int i = 0; i < COUNT; i++) {
+		Performer &p = performers[i];
+		if (!p.playing || p.clump != clump || !p.instrument || !p.instrumentStored) continue;
+		CMatrix drawn(RwFrameGetMatrix(p.instrument));
+		drawn.Interpolate(p.previousInstrument, p.currentInstrument, t); drawn.UpdateRW();
+		return;
+	}
+}
+
+void RestoreInstrument(RpClump *clump)
+{
+	for (int i = 0; i < COUNT; i++) {
+		Performer &p = performers[i];
+		if (!p.playing || p.clump != clump || !p.instrument) continue;
+		CMatrix attached(RwFrameGetMatrix(p.instrument)); attached = p.currentInstrument; attached.UpdateRW();
+		return;
+	}
 }
 
 bool OwnsPed(CPed *ped)
@@ -577,6 +680,7 @@ void OnPedDeleted(CPed *ped)
 		if (ped != GetActor(i)) continue;
 		performers[i].handle = -1;
 		performers[i].playing = false;
+		performers[i].clump = nil; performers[i].instrument = nil;
 		return;
 	}
 }
@@ -594,8 +698,8 @@ void LoadModels()
 		CBaseModelInfo *model = CModelInfo::GetModelInfo(MI_BUSKER1 + i);
 		if (!model || model->GetModelType() != MITYPE_PED || strcmp(model->GetModelName(), names[i]) != 0) { availabilityReason = "missing civilian busker model definitions"; Log(availabilityReason); return; }
 	}
-	available = ReadPoses();
-	availabilityReason = available ? "NPC band system ready; poses and packaged MP3 enabled" : "missing or invalid busker joint poses";
+	available = ReadPoses() && ReadAnimations();
+	availabilityReason = available ? "Solo busker system ready; Blender clips and independent instruments enabled" : "missing or invalid busker poses/Blender clips";
 	Log(availabilityReason);
 	nextAttempt = 0;
 }
@@ -626,7 +730,7 @@ int SpawnNearby()
 {
 	if (!available || !FindPlayerPed() || CReplay::IsPlayingBack() || CCutsceneMgr::IsCutsceneProcessing()) return 0;
 	Reset();
-	if (!FindGroup(true, COUNT)) { Log("manual group rejected: no safe wall-backed sidewalk facing a road outside safehouse areas"); return 0; }
+	if (!FindSoloPitch(true)) { Log("manual solo rejected: no safe wall-backed sidewalk facing a road outside safehouse areas"); return 0; }
 	RequestGroup();
 	CStreaming::LoadAllRequestedModels(false);
 	int count = CreateGroup();
@@ -642,13 +746,12 @@ void Process()
 	uint32 now = CTimer::GetTimeInMilliseconds();
 	if (now < lastTime) Reset();
 	lastTime = now;
-	int alive = 0, playing = 0;
+	int alive = 0;
 	for (int i = 0; i < COUNT; i++) {
 		CPed *ped = GetActor(i);
 		if (!ped) continue;
 		alive++;
 		if (performers[i].playing) {
-			playing++;
 			if (ped->DyingOrDead() || ped->GetPedState() != PED_IDLE ||
 			    (ped->GetPosition() - pitches[i]).Magnitude2D() > 1.0f) { StopBand(nil); break; }
 			ped->m_vecMoveSpeed.x = ped->m_vecMoveSpeed.y = 0;
@@ -660,7 +763,6 @@ void Process()
 		float distance = (groupCentre - FindPlayerCentreOfWorld(CWorld::PlayerInFocus)).Magnitude2D();
 		if ((distance > 115 && !TheCamera.IsSphereVisible(groupCentre, 6)) ||
 		    (interruptedAt && now - interruptedAt > 45000 && distance > 60)) Reset();
-		else if (playing == 1) StopBand(nil);
 		return;
 	}
 	if (FindPlayerPed()->m_fHealth <= 0) return;
@@ -674,6 +776,6 @@ void Process()
 	}
 	if (int32(now - nextAttempt) < 0) return;
 	nextAttempt = now + 4000;
-	if (FindGroup(false, CGeneral::GetRandomNumberInRange(2,5))) RequestGroup();
+	if (FindSoloPitch(false)) RequestGroup();
 }
 }

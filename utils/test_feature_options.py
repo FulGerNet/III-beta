@@ -9,6 +9,15 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT.parent/'gta3pcdata'
 PACKAGE=ROOT/'artifacts/re3beta-win64-selettore'
 class FeatureOptions(unittest.TestCase):
+ def test_distributed_package_defaults_match_menu(self):
+  import configparser,re
+  defaults=configparser.ConfigParser();defaults.optionxform=str
+  defaults.read(ROOT/'gamefiles/beta-defaults.ini')
+  registry=(ROOT/'src/skel/win/BetaFeatures.h').read_text().split('#define RE3_BETA_PACKAGES(X)')[1]
+  packages=set(re.findall(r'X\((\w+),',registry))
+  self.assertEqual(set(defaults['BetaPackages']),packages|{'GTA3DMap','GTA3DPeds'})
+  for name in packages:self.assertTrue(defaults.getboolean('BetaPackages',name))
+  for name in ('GTA3DMap','GTA3DPeds'):self.assertTrue(defaults.getboolean('BetaPackages',name))
  def data(self,name):return (PACKAGE/'features/templates'/('data/'+name+'.bin')).read_bytes()
  def test_all_on_and_all_off_reconstruct_exact_data(self):
   for path in (PACKAGE/'features/templates').rglob('*.bin'):
@@ -52,6 +61,14 @@ class FeatureOptions(unittest.TestCase):
   self.assertIn('RE3_BETA_PACKAGES(BETA_ENTRY)',experience)
   self.assertNotIn('RE3_BETA_FEATURES(BETA_ENTRY)',experience)
   self.assertNotIn('"RB_ON"',experience)
+  self.assertEqual(re.findall(r'MENUACTION_(?:CFO_DYNAMIC|CHANGEMENU), "([^"]+)"',experience)[:3],['RB_SKIN','RB_GFX','RB_LOGO'])
+  registry=(ROOT/'src/skel/win/BetaFeatures.h').read_text().split('#define RE3_BETA_PACKAGES(X)')[1]
+  packages=re.findall(r'X\((\w+),',registry)
+  self.assertEqual(len(packages),len(set(packages)))
+  self.assertEqual(packages[:4],['Darkel','RoadCrimes','VehiclePack','Faces'])
+  self.assertEqual(packages[-3:],['Airtrain','Red3DArrow','Gesture'])
+  self.assertTrue({'Noclip','Gesture'}.issubset(packages))
+  self.assertFalse({'MariaLuigi','PoliceTexture','Newport','LoadingScreens'}.intersection(packages))
  def test_all_languages_contain_every_option_in_classic_and_beta(self):
   for folder in ('TEXT','classic/TEXT'):
    for path in (PACKAGE/folder).glob('*.gxt'):

@@ -1687,6 +1687,10 @@ CPathFind::Save(uint8 *buf, uint32 *size)
 void
 CPathFind::Load(uint8 *buf, uint32 size)
 {
+    // Map visuals may be switched without changing save profiles. A different
+    // road graph has different node indices and cannot reuse these bitsets.
+    if (size != 2u * (m_numPathNodes / 8 + 1)) return;
+
 	int i;
 	int n = m_numPathNodes/8 + 1;
 

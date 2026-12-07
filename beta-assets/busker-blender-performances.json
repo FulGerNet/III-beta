@@ -1,0 +1,533 @@
+{
+  "installed_game": "C:\\Users\\Admin\\Desktop\\gta3betaedition\\re3beta\\artifacts\\re3beta-win64-selettore",
+  "backup": "C:\\Users\\Admin\\Desktop\\gta3betaedition\\re3beta\\build\\busker-blend-install-backup",
+  "unchanged_archive_members": 95,
+  "replaced_models": [
+    "busker1.dff",
+    "busker2.dff",
+    "busker3.dff",
+    "busker4.dff"
+  ],
+  "exe_sha256": "745110581f4d0483f52343e39be1ef1fcf6359eee88c4067ba9c4b05cbfb39f3",
+  "animation_sha256": "37c2a2cfbc425adf1fd908e42798865e1f46641335c5fa66c111da4d0c59a7dc",
+  "validation": [
+    {
+      "busker": 1,
+      "blender_native_max_error": 8.826860882216181e-07,
+      "body_frames": 16,
+      "samples": 7,
+      "loop_closed": true
+    },
+    {
+      "busker": 2,
+      "blender_native_max_error": 9.033316044765316e-07,
+      "body_frames": 16,
+      "samples": 7,
+      "loop_closed": true
+    },
+    {
+      "busker": 3,
+      "blender_native_max_error": 7.19080198607891e-07,
+      "body_frames": 16,
+      "samples": 7,
+      "loop_closed": true
+    },
+    {
+      "busker": 4,
+      "blender_native_max_error": 4.998336639028267e-07,
+      "body_frames": 16,
+      "samples": 7,
+      "loop_closed": true
+    }
+  ],
+  "sources": [
+    {
+      "busker": 1,
+      "blend": "C:\\Users\\Admin\\Desktop\\gta3betaedition\\Buskers_estratti\\busker1\\busker1.blend",
+      "blend_sha256": "2acf1240bf3844aeb03aa3cbc8747d7ed2f9f7cf2ca2e8300d764845b6a9d48e",
+      "dff_sha256": "47af12f98ece6c83f9a54f8703208ddef7fe4c7f8e5a7abc27d3c4ddc3163354",
+      "geometry": [
+        {
+          "object": "Flauto",
+          "frame": 0,
+          "vertices": 36,
+          "triangles": 12,
+          "instrument": true
+        },
+        {
+          "object": "SLhand_geometry",
+          "frame": 16,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "SRhand_geometry",
+          "frame": 14,
+          "vertices": 54,
+          "triangles": 18,
+          "instrument": false
+        },
+        {
+          "object": "Shead_geometry",
+          "frame": 12,
+          "vertices": 618,
+          "triangles": 206,
+          "instrument": false
+        },
+        {
+          "object": "Smid_geometry",
+          "frame": 2,
+          "vertices": 120,
+          "triangles": 40,
+          "instrument": false
+        },
+        {
+          "object": "sfootl_geometry",
+          "frame": 8,
+          "vertices": 117,
+          "triangles": 39,
+          "instrument": false
+        },
+        {
+          "object": "sfootr_geometry",
+          "frame": 6,
+          "vertices": 117,
+          "triangles": 39,
+          "instrument": false
+        },
+        {
+          "object": "slowerarml_geometry",
+          "frame": 15,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "slowerarmr_geometry",
+          "frame": 13,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "slowerlegl_geometry",
+          "frame": 7,
+          "vertices": 126,
+          "triangles": 42,
+          "instrument": false
+        },
+        {
+          "object": "slowerlegr_geometry",
+          "frame": 5,
+          "vertices": 126,
+          "triangles": 42,
+          "instrument": false
+        },
+        {
+          "object": "storso_geometry",
+          "frame": 9,
+          "vertices": 336,
+          "triangles": 112,
+          "instrument": false
+        },
+        {
+          "object": "supperarml_geometry",
+          "frame": 10,
+          "vertices": 114,
+          "triangles": 38,
+          "instrument": false
+        },
+        {
+          "object": "supperarmr_geometry",
+          "frame": 11,
+          "vertices": 102,
+          "triangles": 34,
+          "instrument": false
+        },
+        {
+          "object": "supperlegl_geometry",
+          "frame": 3,
+          "vertices": 222,
+          "triangles": 74,
+          "instrument": false
+        },
+        {
+          "object": "supperlegr_geometry",
+          "frame": 4,
+          "vertices": 222,
+          "triangles": 74,
+          "instrument": false
+        }
+      ],
+      "frames": 129,
+      "duration": 3.2
+    },
+    {
+      "busker": 2,
+      "blend": "C:\\Users\\Admin\\Desktop\\gta3betaedition\\Buskers_estratti\\busker2\\busker2.blend",
+      "blend_sha256": "34e793432743cacd4bd30fdffb0670835bc6632fe25df95ed768477a1a7c9f16",
+      "dff_sha256": "5de8a8bc9881042c662fd4fa04c5872a738ba52a82eafe037dcfe6cb5fb3ccd2",
+      "geometry": [
+        {
+          "object": "Chitarra",
+          "frame": 0,
+          "vertices": 120,
+          "triangles": 40,
+          "instrument": true
+        },
+        {
+          "object": "SLhand_geometry",
+          "frame": 16,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "SRhand_geometry",
+          "frame": 14,
+          "vertices": 54,
+          "triangles": 18,
+          "instrument": false
+        },
+        {
+          "object": "Shead_geometry",
+          "frame": 12,
+          "vertices": 618,
+          "triangles": 206,
+          "instrument": false
+        },
+        {
+          "object": "Smid_geometry",
+          "frame": 2,
+          "vertices": 120,
+          "triangles": 40,
+          "instrument": false
+        },
+        {
+          "object": "sfootl_geometry",
+          "frame": 8,
+          "vertices": 117,
+          "triangles": 39,
+          "instrument": false
+        },
+        {
+          "object": "sfootr_geometry",
+          "frame": 6,
+          "vertices": 117,
+          "triangles": 39,
+          "instrument": false
+        },
+        {
+          "object": "slowerarml_geometry",
+          "frame": 15,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "slowerarmr_geometry",
+          "frame": 13,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "slowerlegl_geometry",
+          "frame": 7,
+          "vertices": 126,
+          "triangles": 42,
+          "instrument": false
+        },
+        {
+          "object": "slowerlegr_geometry",
+          "frame": 5,
+          "vertices": 126,
+          "triangles": 42,
+          "instrument": false
+        },
+        {
+          "object": "storso_geometry",
+          "frame": 9,
+          "vertices": 336,
+          "triangles": 112,
+          "instrument": false
+        },
+        {
+          "object": "supperarml_geometry",
+          "frame": 10,
+          "vertices": 114,
+          "triangles": 38,
+          "instrument": false
+        },
+        {
+          "object": "supperarmr_geometry",
+          "frame": 11,
+          "vertices": 102,
+          "triangles": 34,
+          "instrument": false
+        },
+        {
+          "object": "supperlegl_geometry",
+          "frame": 3,
+          "vertices": 222,
+          "triangles": 74,
+          "instrument": false
+        },
+        {
+          "object": "supperlegr_geometry",
+          "frame": 4,
+          "vertices": 222,
+          "triangles": 74,
+          "instrument": false
+        }
+      ],
+      "frames": 129,
+      "duration": 3.2
+    },
+    {
+      "busker": 3,
+      "blend": "C:\\Users\\Admin\\Desktop\\gta3betaedition\\Buskers_estratti\\busker3\\busker3.blend",
+      "blend_sha256": "ba79a31db08e556b2aaee844f7acd76c28a3a90f8d9a14e8ad6d6a554eb11562",
+      "dff_sha256": "7937d8170ba3bc229b41d9f2af196c67c9058c20f4abf6977f6e7a2ec0d4435a",
+      "geometry": [
+        {
+          "object": "Bonghi",
+          "frame": 0,
+          "vertices": 168,
+          "triangles": 56,
+          "instrument": true
+        },
+        {
+          "object": "SLhand_geometry",
+          "frame": 16,
+          "vertices": 66,
+          "triangles": 22,
+          "instrument": false
+        },
+        {
+          "object": "SRhand_geometry",
+          "frame": 14,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "Shead_geometry",
+          "frame": 12,
+          "vertices": 678,
+          "triangles": 226,
+          "instrument": false
+        },
+        {
+          "object": "Smid_geometry",
+          "frame": 2,
+          "vertices": 108,
+          "triangles": 36,
+          "instrument": false
+        },
+        {
+          "object": "sfootl_geometry",
+          "frame": 8,
+          "vertices": 117,
+          "triangles": 39,
+          "instrument": false
+        },
+        {
+          "object": "sfootr_geometry",
+          "frame": 6,
+          "vertices": 117,
+          "triangles": 39,
+          "instrument": false
+        },
+        {
+          "object": "slowerarml_geometry",
+          "frame": 15,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "slowerarmr_geometry",
+          "frame": 13,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "slowerlegl_geometry",
+          "frame": 7,
+          "vertices": 135,
+          "triangles": 45,
+          "instrument": false
+        },
+        {
+          "object": "slowerlegr_geometry",
+          "frame": 5,
+          "vertices": 135,
+          "triangles": 45,
+          "instrument": false
+        },
+        {
+          "object": "storso_geometry",
+          "frame": 9,
+          "vertices": 306,
+          "triangles": 102,
+          "instrument": false
+        },
+        {
+          "object": "supperarml_geometry",
+          "frame": 10,
+          "vertices": 114,
+          "triangles": 38,
+          "instrument": false
+        },
+        {
+          "object": "supperarmr_geometry",
+          "frame": 11,
+          "vertices": 102,
+          "triangles": 34,
+          "instrument": false
+        },
+        {
+          "object": "supperlegl_geometry",
+          "frame": 3,
+          "vertices": 78,
+          "triangles": 26,
+          "instrument": false
+        },
+        {
+          "object": "supperlegr_geometry",
+          "frame": 4,
+          "vertices": 78,
+          "triangles": 26,
+          "instrument": false
+        }
+      ],
+      "frames": 129,
+      "duration": 3.2
+    },
+    {
+      "busker": 4,
+      "blend": "C:\\Users\\Admin\\Desktop\\gta3betaedition\\Buskers_estratti\\busker4\\busker4.blend",
+      "blend_sha256": "59fad952520a443af1bebfc4c09d35cc86c875d27688abedc24318c52613496e",
+      "dff_sha256": "f2b07972567e32891c7050f0b3bfea9ee33a1c4d3b3e8ecc4555d3a176dc49d3",
+      "geometry": [
+        {
+          "object": "SLhand_geometry",
+          "frame": 16,
+          "vertices": 66,
+          "triangles": 22,
+          "instrument": false
+        },
+        {
+          "object": "SRhand_geometry",
+          "frame": 14,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "Sassofono",
+          "frame": 0,
+          "vertices": 156,
+          "triangles": 52,
+          "instrument": true
+        },
+        {
+          "object": "Shead_geometry",
+          "frame": 12,
+          "vertices": 564,
+          "triangles": 188,
+          "instrument": false
+        },
+        {
+          "object": "Smid_geometry",
+          "frame": 2,
+          "vertices": 216,
+          "triangles": 72,
+          "instrument": false
+        },
+        {
+          "object": "sfootl_geometry",
+          "frame": 8,
+          "vertices": 117,
+          "triangles": 39,
+          "instrument": false
+        },
+        {
+          "object": "sfootr_geometry",
+          "frame": 6,
+          "vertices": 117,
+          "triangles": 39,
+          "instrument": false
+        },
+        {
+          "object": "slowerarml_geometry",
+          "frame": 15,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "slowerarmr_geometry",
+          "frame": 13,
+          "vertices": 60,
+          "triangles": 20,
+          "instrument": false
+        },
+        {
+          "object": "slowerlegl_geometry",
+          "frame": 7,
+          "vertices": 135,
+          "triangles": 45,
+          "instrument": false
+        },
+        {
+          "object": "slowerlegr_geometry",
+          "frame": 5,
+          "vertices": 135,
+          "triangles": 45,
+          "instrument": false
+        },
+        {
+          "object": "storso_geometry",
+          "frame": 9,
+          "vertices": 336,
+          "triangles": 112,
+          "instrument": false
+        },
+        {
+          "object": "supperarml_geometry",
+          "frame": 10,
+          "vertices": 114,
+          "triangles": 38,
+          "instrument": false
+        },
+        {
+          "object": "supperarmr_geometry",
+          "frame": 11,
+          "vertices": 102,
+          "triangles": 34,
+          "instrument": false
+        },
+        {
+          "object": "supperlegl_geometry",
+          "frame": 3,
+          "vertices": 174,
+          "triangles": 58,
+          "instrument": false
+        },
+        {
+          "object": "supperlegr_geometry",
+          "frame": 4,
+          "vertices": 174,
+          "triangles": 58,
+          "instrument": false
+        }
+      ],
+      "frames": 129,
+      "duration": 3.2
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 #include "NodeName.h"
 #include "VisibilityPlugins.h"
 #include "Bones.h"
+#include "BetaBuskers.h"
 #include "AnimBlendClumpData.h"
 #include "AnimBlendHierarchy.h"
 #include "AnimBlendAssociation.h"
@@ -467,6 +468,7 @@ RpAnimBlendClumpUpdateAnimations(RpClump *clump, float timeDelta)
 		float relSpeed = totalLength == 0.0f ? 1.0f : totalBlend/totalLength;
 		assoc->UpdateTime(timeDelta, relSpeed);
 	}
+	BetaBuskers::UpdateInstrument(clump);
 	RwFrameUpdateObjects(RpClumpGetFrame(clump));
 }
 
@@ -486,6 +488,7 @@ RpAnimBlendClumpStoreFrames(RpClump *clump)
 	for(i = 0; i < clumpData->numFrames; i++)
 		clumpData->prevMatrices[i] = *RwFrameGetMatrix(clumpData->frames[i].frame);
 	clumpData->prevMatricesValid = true;
+	BetaBuskers::StoreInstrumentFrames(clump);
 }
 
 // The first frame is the root and, with the entity matrix, puts the body in the world.
@@ -520,6 +523,7 @@ RpAnimBlendClumpInterpolateFrames(RpClump *clump, float t, const CMatrix *prevEn
 			drawn.UpdateRW();
 		}
 	}
+	BetaBuskers::InterpolateInstrument(clump, t);
 	RwFrameUpdateObjects(RpClumpGetFrame(clump));
 }
 
@@ -538,6 +542,7 @@ RpAnimBlendClumpRestoreFrames(RpClump *clump)
 		*mat = clumpData->realMatrices[i];
 		RwMatrixUpdate(mat);
 	}
+	BetaBuskers::RestoreInstrument(clump);
 	RwFrameUpdateObjects(RpClumpGetFrame(clump));
 }
 

@@ -1,0 +1,138 @@
+objs
+1306, big_rock, rock, 1, 120, 0
+1307, mid_rock, rock, 1, 120, 0
+1308, small_rock, rock, 1, 120, 0
+1309, tiny_rock, rock, 1, 100, 0
+1310, washer, dynjunk, 1, 40, 0
+1311, junk_tyre, junk, 1, 40, 0
+1312, cooker1, dynjunk, 1, 42, 0
+1313, slab_block, buildinsite, 1, 47, 0
+1314, wood_block, buildinsite, 1, 59, 0
+1315, firedoor, door, 1, 44, 0
+1316, Garagedr_oddjob, door, 1, 100, 0
+1317, warehousedoor, door, 1, 100, 0
+1318, vendmach, vend, 1, 44, 0
+1319, briefcase, breifcase, 1, 40, 0
+1320, floatpackge1, package, 1, 250, 0
+1321, package1, classicpkg, 1, 40, 0
+1322, fire_hydrant, dynhydrent, 1, 40, 0
+1323, Money, generic, 1, 40, 0
+1324, mine, mine, 1, 100, 0
+1325, donkeymag, porn, 1, 100, 0
+1326, laundrtdoor1, laundrette, 1, 100, 0
+1327, bollard, metal, 1, 40, 0
+1328, bollardlight, metal, 1, 40, 0
+1329, PoliceBallSigns, fuzzball, 1, 100, 0
+1330, fuzballdoor, door, 1, 100, 0
+1331, police_cell_wall, com_police, 1, 100, 0
+1332, police_celhole, com_police, 1, 100, 0
+1333, vheistlocdoor, door, 1, 100, 0
+1334, double_garage_dr, door, 1, 100, 0
+1335, phonebooth1, dynphn, 1, 42, 0
+1336, barrel2, dynbarrels, 1, 40, 0
+1337, barrel1, dynbarrels, 1, 40, 0
+1338, palette, woodpanels, 1, 46, 0
+1339, cardboardbox2, boxes, 1, 40, 0
+1340, cardboardbox4, boxes, 1, 40, 0
+1341, barrel3, dynbarrels, 1, 40, 0
+1342, lampost_coast, dynsigns, 1, 53, 0
+1343, woodenbox, boxes, 1, 41, 0
+1344, barrel4, dynbarrels, 1, 40, 0
+1345, lamppost3, dynsigns, 1, 62, 0
+1346, parkingmeter, signs, 1, 42, 0
+1347, bin1, metal, 1, 41, 0
+1348, dump1, dynbuket, 1, 45, 0
+1349, roadworkbarrier1, barrier, 1, 62, 0
+1350, bussign1, signs, 1, 46, 0
+1351, cardboardbox, boxes, 1, 40, 0
+1352, Streetlamp2, dynsigns, 1, 55, 0
+1353, Streetlamp1, dynsigns, 1, 55, 0
+1354, noparkingsign1, signs, 1, 46, 0
+1355, phonesign, signs, 1, 45, 0
+1356, wastebin, wastebin, 1, 40, 0
+1357, rcyclbank01, dynrecycle, 1, 45, 0
+1358, crbaskt02, fishmarket, 1, 42, 0
+1359, strtbarrier01, dyncones, 1, 71, 0
+1360, trafficcone, dyncones, 2, 40, 0
+1361, info, icons, 1, 100, 0
+1362, health, icons, 1, 100, 0
+1363, adrenaline, icons, 1, 100, 0
+1364, bodyarmour, icons, 1, 100, 0
+1365, magnet, metals, 1, 100, 0
+1366, packagelarge, drugs, 1, 100, 0
+1367, files, bodycast, 1, 100, 0
+1368, bullion, bullion, 1, 100, 0
+1369, rubble01, junk, 1, 100, 0
+1370, rubble02, junk, 1, 100, 0
+1371, Airportdoor1, airport, 1, 100, 0
+1372, Airportdoor2, airport, 1, 100, 0
+1373, bouy, buoy, 1, 250, 0
+1374, joey_door2, indjos_door, 1, 150, 0
+1375, joey_door1, indjos_door, 1, 150, 0
+1376, backdoor, luigiclub, 1, 20, 0
+1377, petrolpump, petrol, 1, 70, 0
+1378, newramp, newramp, 1, 100, 0
+1379, line, icons, 1, 100, 0
+1380, playersdoor, indredlitblk1b, 1, 50, 0
+1381, rockpatch1, rocky, 1, 299, 0
+1382, rockpatch03, rocky, 1, 299, 0
+1383, bribe, icons, 1, 100, 0
+1384, bonus, bonus, 1, 100, 0
+1385, faketarget, generic, 1, 1, 0
+1386, chnabankdoor, chinatowns, 1, 100, 0
+1387, smashbarpost, smashbarr, 1, 100, 0
+1388, smashbar, smashbarr, 1, 100, 0
+1389, barrelexpos, barrelexpos, 1, 100, 0
+1390, glassfx_composh, generic, 1, 70, 0
+1391, camerapickup, icons, 1, 100, 0
+1392, killfrenzy, icons, 1, 100, 0
+1393, lamppost1, dynsigns, 2, 59, 58
+1394, doublestreetlght1, dynsigns, 2, 71, 70
+1395, bodycast, bodycast, 2, 100, 90
+1396, postbox1, dynpostbx, 2, 42, 42
+1397, newsstand1, dynnewstnd, 2, 42, 42
+1398, parkbench1, benches, 2, 50, 46
+1399, fshcrte01, fishmarket, 2, 47, 47
+1400, papermachn01, dynnewstnd2, 2, 40, 40
+1401, fishstall04, fishmarket, 2, 46, 46
+1402, parktable1, benches, 2, 47, 47
+1403, coffee, coffee, 2, 100, 90
+1404, lamppost2, dynsigns, 3, 78, 250
+1405, trafficlight1, dynsigns, 2, 64, 60
+1406, noodlesbox, noodle, 2, 100, 90
+1407, fishstall03, fishmarket, 2, 46, 46
+1408, gardenbencha, benches, 2, 45, 45
+1409, fixed_inside, cunt, 1, 150, 0
+1410, broken_inside, cunt, 1, 150, 0
+1411, broken_outside, cunt, 1, 150, 0
+1412, fixed_outside, cunt, 1, 150, 0
+1413, fish01, fishmarket, 1, 40, 0
+end
+tobj
+end
+path
+end
+2dfx
+1320, 0.00840759, -0.0101948, 0.757212, 255, 255, 255, 200, 0, "corona", "shad_exp", 350, 8, 0.6, 0, 0, 6, 0, 0, 0
+1324, 0, -0.00692272, 0.0792043, 255, 0, 0, 200, 0, "corona", "shad_exp", 100, 18, 1, 0, 40, 4, 0, 0, 4
+1328, -0.0257463, -0.0584068, 0.319209, 255, 255, 255, 200, 0, "corona", "shad_exp", 180, 18, 0.75, 8, 40, 1, 0, 0, 0
+1342, 0.645042, 1.5273e-005, 4.41737, 255, 255, 255, 200, 0, "corona", "shad_exp", 150, 18, 1, 8, 40, 1, 0, 0, 0
+1345, -1.40575, 0.20891, 3.67026, 255, 148, 52, 200, 0, "corona", "shad_exp", 100, 18, 2, 8, 40, 1, 1, 0, 2
+1352, -0.340004, 0.0187225, 5.22465, 255, 255, 255, 200, 0, "corona", "shad_exp", 150, 5.4, 1, 8, 40, 1, 1, 0, 0
+1352, 0.537809, 0.0187225, 5.22465, 255, 255, 255, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 1, 1, 0, 0
+1353, -0.029808, 0.0239291, 5.22465, 255, 255, 255, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 1, 1, 0, 0
+1373, 0.0359154, 0.0584202, 10.2748, 255, 0, 0, 200, 0, "corona", "shad_exp", 300, 18, 2, 0, 40, 6, 0, 0, 2
+1373, 0.0359154, 0.0584202, 12.5429, 255, 0, 0, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 1, 0, 0, 0
+1389, -0.00298711, -0.266058, 0.185445, 255, 59, 59, 200, 0, "corona", "shad_exp", 100, 0, 0.3, 0, 40, 4, 0, 0, 0
+1393, -0.436392, 0.0448771, 3.202, 249, 145, 34, 200, 0, "corona", "shad_exp", 100, 18, 4, 8, 40, 1, 0, 0, 0
+1394, 2.7197, 1.03363, 4.80805, 220, 240, 240, 200, 0, "corona", "shad_exp", 150, 18, 5.5, 8, 40, 11, 1, 0, 2
+1404, 2.88123, -0.0623951, 5.4208, 255, 168, 17, 200, 0, "corona", "shad_exp", 300, 0, 4, 0, 40, 1, 1, 0, 0
+1404, -3.05613, -0.0623951, 5.4208, 255, 168, 17, 200, 0, "corona", "shad_exp", 300, 0, 4, 0, 40, 1, 1, 0, 0
+1404, 0.0287704, -0.0623951, 3.89494, 255, 231, 133, 200, 0, "corona", "shad_exp", 100, 18, 0, 8, 40, 1, 0, 0, 2
+1405, -3.68424, 0.769247, 2.82932, 255, 255, 255, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 12, 0, 0, 0
+1405, -3.68424, 0.769247, 2.48265, 255, 255, 255, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 12, 0, 0, 0
+1405, -3.71518, -0.418716, 3.1612, 255, 255, 255, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 12, 0, 0, 0
+1405, -3.71518, -0.418716, 2.82932, 255, 255, 255, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 12, 0, 0, 0
+1405, -3.71518, -0.418716, 2.48265, 255, 255, 255, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 12, 0, 0, 0
+1405, -3.68424, 0.769247, 3.1612, 255, 255, 255, 200, 0, "corona", "shad_exp", 100, 18, 1, 8, 40, 12, 0, 0, 0
+end

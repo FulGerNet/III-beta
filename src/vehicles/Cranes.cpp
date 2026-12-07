@@ -120,6 +120,8 @@ void CCranes::ActivateCrane(float fInfX, float fSupX, float fInfY, float fSupY, 
 	}
 	int index = 0;
 	for (int i = 0; i < NumCranes; i++) {
+		// Saved pool slots can be absent in an alternate city.
+		if (!aCranes[i].m_pCraneEntity) continue;
 		float distance = (CVector2D(X, Y) - aCranes[i].m_pCraneEntity->GetPosition()).Magnitude();
 		if (distance < fMinDistance && distance < MAX_DISTANCE_TO_FIND_CRANE) {
 			fMinDistance = distance;
@@ -166,6 +168,8 @@ void CCranes::DeActivateCrane(float X, float Y)
 	float fMinDistance = MAX_DISTANCE;
 	int index = 0;
 	for (int i = 0; i < NumCranes; i++) {
+		// Saved pool slots can be absent in an alternate city.
+		if (!aCranes[i].m_pCraneEntity) continue;
 		float distance = (CVector2D(X, Y) - aCranes[i].m_pCraneEntity->GetPosition()).Magnitude();
 		if (distance < fMinDistance && distance < MAX_DISTANCE_TO_FIND_CRANE) {
 			fMinDistance = distance;
@@ -185,6 +189,8 @@ bool CCranes::IsThisCarPickedUp(float X, float Y, CVehicle* pVehicle)
 	int index = 0;
 	bool result = false;
 	for (int i = 0; i < NumCranes; i++) {
+		// Saved pool slots can be absent in an alternate city.
+		if (!aCranes[i].m_pCraneEntity) continue;
 		float distance = (CVector2D(X, Y) - aCranes[i].m_pCraneEntity->GetPosition()).Magnitude();
 		if (distance < MAX_DISTANCE_TO_FIND_CRANE && aCranes[i].m_pVehiclePickedUp == pVehicle) {
 			if (aCranes[i].m_nCraneState == CCrane::LIFTING_TARGET || aCranes[i].m_nCraneState == CCrane::ROTATING_TARGET)
@@ -197,6 +203,8 @@ bool CCranes::IsThisCarPickedUp(float X, float Y, CVehicle* pVehicle)
 void CCranes::UpdateCranes(void)
 {
 	for (int i = 0; i < NumCranes; i++) {
+		// Saved pool slots can be absent in an alternate city.
+		if (!aCranes[i].m_pCraneEntity) continue;
 		if (aCranes[i].m_bIsTop || aCranes[i].m_bIsCrusher ||
 			(TheCamera.GetPosition().x + CRANE_UPDATE_RADIUS > aCranes[i].m_pCraneEntity->GetPosition().x &&
 				TheCamera.GetPosition().x - CRANE_UPDATE_RADIUS < aCranes[i].m_pCraneEntity->GetPosition().x &&
@@ -208,6 +216,7 @@ void CCranes::UpdateCranes(void)
 
 void CCrane::Update(void)
 {
+	if (!m_pCraneEntity) return;
 	if (CReplay::IsPlayingBack())
 		return;
 	if (((m_nCraneStatus == ACTIVATED || m_nCraneStatus == DEACTIVATED) &&
@@ -613,6 +622,8 @@ void CCrane::SetHookMatrix()
 bool CCranes::IsThisCarBeingCarriedByAnyCrane(CVehicle* pVehicle)
 {
 	for (int i = 0; i < NumCranes; i++) {
+		// Saved pool slots can be absent in an alternate city.
+		if (!aCranes[i].m_pCraneEntity) continue;
 		if (pVehicle == aCranes[i].m_pVehiclePickedUp) {
 			switch (aCranes[i].m_nCraneState) {
 			case CCrane::GOING_TOWARDS_TARGET_ONLY_HEIGHT:
@@ -630,6 +641,8 @@ bool CCranes::IsThisCarBeingCarriedByAnyCrane(CVehicle* pVehicle)
 bool CCranes::IsThisCarBeingTargettedByAnyCrane(CVehicle* pVehicle)
 {
 	for (int i = 0; i < NumCranes; i++) {
+		// Saved pool slots can be absent in an alternate city.
+		if (!aCranes[i].m_pCraneEntity) continue;
 		if (pVehicle == aCranes[i].m_pVehiclePickedUp)
 			return true;
 	}
@@ -750,6 +763,7 @@ void CCranes::Load(uint8* buf, uint32 size)
 #endif
 	}
 	for (int i = 0; i < NUM_CRANES; i++) {
+		if (i >= NumCranes || !aCranes[i].m_pCraneEntity) continue;
 		aCranes[i].m_nAudioEntity = DMAudio.CreateEntity(AUDIOTYPE_CRANE, &aCranes[i]);
 		if (aCranes[i].m_nAudioEntity != 0)
 			DMAudio.SetEntityStatus(aCranes[i].m_nAudioEntity, TRUE);

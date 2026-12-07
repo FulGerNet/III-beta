@@ -1,0 +1,52 @@
+objs
+3154, staircase, stairs, 1, 150, 0
+3155, Scffldng02bot, bigsign, 1, 100, 0
+3156, dragblock, dragblock, 1, 130, 4
+3157, adboard1, signs, 1, 130, 0
+3158, LOD_dragblock, templods, 1, 750, 0
+3159, rcyclbank02, dynrecycle, 1, 45, 0
+3160, sorry, generic, 1, 45, 0
+3161, Chinabuilds05SWshop, Chinabuilds05_shops, 1, 120, 0
+3162, Chinabuilds05SEshop, Chinabuilds05_shops, 1, 200, 0
+3163, railtrax_xcom1, railway, 1, 200, 4
+3164, railtrax_xcom2, railway, 1, 200, 4
+3165, railstnwhousing, railway, 1, 200, 4
+3166, railstnw_stairs, railway, 1, 200, 4
+3167, cardboardbox3, boxes, 1, 40, 0
+3168, cardboardbox5, boxes, 1, 40, 0
+3169, cardboardbox6, boxes, 1, 40, 0
+3170, chinaledge, indchinaredgreen, 1, 100, 0
+3171, rdsign18bk_hepburn, rdsign18bk_hepburn, 1, 100, 0
+3173, rdsign18bk_marks, rdsign18bk_marks, 1, 100, 0
+3174, bagelcart, bagelcart, 1, 90, 0
+3175, rd_Road1A5_NoGutter, generic, 1, 220, 0
+3176, kiosk, kiosk, 1, 90, 0
+3177, rplatform_shadows, railway, 1, 200, 4
+3178, LOD_buildind, indust_abuilds, 1, 750, 0
+3180, courthouse, chinatowns, 1, 110, 0
+3181, f_escape_side2, indchinablocks, 1, 100, 4
+3182, firescapa2, indchinablocks, 1, 100, 4
+3183, mak_Watertank4, watertower, 1, 174, 0
+3184, mak_ventchim2, pipes, 1, 131, 0
+3185, iten_chntown37d, chinagates, 1, 97, 0
+3186, iten_chntown37c, chinagates, 1, 97, 0
+3187, LODnardbits, indust1, 1, 750, 0
+3188, boatramp2, walkway, 1, 100, 4
+3189, LODnabuilds05SW, indust_abuilds, 1, 600, 0
+3190, LODnabuilds05SE, indust_abuilds, 1, 600, 0
+3191, LODhouse, indust_abuilds, 1, 600, 0
+end
+tobj
+3153, indhibuild2_lights, windowlit, 1, 295, 12, 19, 5
+3179, indmd2_lights, windowlit, 1, 295, 12, 19, 7
+end
+path
+#ped, 3166, railstnw_stairs
+#	2, 1, 0, 18.352, 52.304, -114.416, 160, 1, 1
+#	2, 2, 0, 18.352, -101.552, -26.368, 160, 1, 1
+#	2, 3, 0, -0.336, -147.44, -26.368, 160, 1, 1
+#	2, 4, 0, -22.272, -101.552, -26.368, 160, 1, 1
+#	2, 5, 0, -22.272, -10.864, 17.216, 160, 1, 1
+#	1, -1, 0, 23.12, 207.344, 17.2, 160, 1, 1
+#	0, -1, 0, 0, 0, 0, 0, 1, 1
+end

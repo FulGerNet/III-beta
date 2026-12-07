@@ -67,7 +67,8 @@ namespace
 	enum Page {
 		CLOSED, MAIN, PLAYER, VEHICLE, WEAPONS, TIME_WEATHER, GAME_OPTIONS, PEDS,
 		CHARACTERS1, CHEATS, TELEPORTS, WANTED, MONEY, CHARACTERS2, CHARACTERS3,
-		CHARACTERS4, SPAWNER, RESTART_OPTIONS, MISSION_SELECT, SPAWN_VEHICLES, SPAWN_PEDS, SPAWN_PROPS
+		CHARACTERS4, SPAWNER, RESTART_OPTIONS, MISSION_SELECT, SPAWN_VEHICLES, SPAWN_PEDS, SPAWN_PROPS,
+		SPAWN_COMMON_PEDS, SPAWN_STORY_PEDS, SPAWN_EXTRA_PEDS
 	};
 
 	struct Menu {
@@ -110,14 +111,17 @@ namespace
 			"OJG", "Next page" }, CHARACTERS2 },
 		{ "Characters 4", { "OJG 2", "OJG (prison)", "Claude", "Claude (prison)", "Claude (cutscene)", "Ray",
 			"Robber", "Sam", "Guard", "Tanner" }, CHARACTERS3 },
-		{ "Spawner", { "Vehicles", "Pedestrians", "Props", "Street musicians", "Remove my spawned entities" }, MAIN },
+		{ "Spawner", { "Vehicles", "Pedestrians", "Props", "Street musician", "Remove my spawned entities" }, MAIN },
 		{ "Restart options", { "No hospital fee", "No arrest fee" }, GAME_OPTIONS },
 		{ "Mission select", { "Previous mission", "Next mission", "Start selected mission" }, GAME_OPTIONS },
 		{ "Vehicles", {}, SPAWNER },
-		{ "Pedestrians", {}, SPAWNER },
+		{ "Pedestrians", { "Peds", "Story", "Extra" }, SPAWNER },
 		{ "Props", {}, SPAWNER },
+		{ "Peds", {}, SPAWN_PEDS },
+		{ "Story", {}, SPAWN_PEDS },
+		{ "Extra", {}, SPAWN_PEDS },
 	};
-	static_assert(ARRAY_SIZE(pages) == SPAWN_PROPS + 1, "Birds menu pages and IDs differ");
+	static_assert(ARRAY_SIZE(pages) == SPAWN_EXTRA_PEDS + 1, "Birds menu pages and IDs differ");
 
 	const char *const characters[][10] = {
 		{ "asuka", "bomber", "cat", "chunky", "col1", "col2", "col3", "colrob", "curly" },
@@ -154,7 +158,8 @@ namespace
 	bool previewGround;
 	CVector previewPosition;
 	float previewHeading;
-	bool IsCatalog(Page p) { return p >= SPAWN_VEHICLES && p <= SPAWN_PROPS; }
+	bool IsPedCatalog(Page p) { return p >= SPAWN_COMMON_PEDS && p <= SPAWN_EXTRA_PEDS; }
+	bool IsCatalog(Page p) { return p == SPAWN_VEHICLES || p == SPAWN_PROPS || IsPedCatalog(p); }
 	void ClearPreview();
 	void UpdatePreview();
 	void BuildCatalog();
@@ -275,7 +280,7 @@ namespace
 	void BuildCatalog()
 	{
 		catalogCount = 0;
-		if (page == SPAWN_PEDS) RegisterStoryPeds();
+		if (IsPedCatalog(page)) RegisterStoryPeds();
 		for (int id = 0; id < MODELINFOSIZE; id++) {
 			CBaseModelInfo *mi = CModelInfo::GetModelInfo(id);
 			if (!mi || !mi->GetModelName()[0] || !CStreaming::IsObjectInCdImage(id)) continue;
@@ -283,9 +288,13 @@ namespace
 			if (page == SPAWN_VEHICLES && mi->GetModelType() == MITYPE_VEHICLE) {
 				int type = static_cast<CVehicleModelInfo*>(mi)->m_vehicleType;
 				eligible = type == VEHICLE_TYPE_CAR || type == VEHICLE_TYPE_BOAT;
-			} else if (page == SPAWN_PEDS && mi->GetModelType() == MITYPE_PED) {
+			} else if (IsPedCatalog(page) && mi->GetModelType() == MITYPE_PED) {
 				// Special slots are rebound by missions; never borrow their identities.
-				eligible = !(id >= MI_SPECIAL01 && id <= MI_SPECIAL04);
+				BetaPedCatalog::SpawnCategory category = BetaPedCatalog::CategoryFor(id, MI_CAS_WOM, StoryPedName(id) != nil, id == MI_PLAYER);
+				eligible = !(id >= MI_SPECIAL01 && id <= MI_SPECIAL04) &&
+					((page == SPAWN_COMMON_PEDS && category == BetaPedCatalog::COMMON_PEDS) ||
+					 (page == SPAWN_STORY_PEDS && category == BetaPedCatalog::STORY_PEDS) ||
+					 (page == SPAWN_EXTRA_PEDS && category == BetaPedCatalog::EXTRA_PEDS));
 			} else if (page == SPAWN_PROPS) {
 				// Dynamic object definitions, not map buildings, LODs or roads.
 				eligible = mi->IsSimple() && mi->GetObjectID() >= 0;
@@ -405,7 +414,7 @@ namespace
 			spawned[slot] = vehicle;
 		} else {
 			if (!previewGround) { SetStatus("No ground here - choose another location"); return; }
-			if (page == SPAWN_PEDS) {
+			if (IsPedCatalog(page)) {
 				if (CPools::GetPedPool()->GetNoOfFreeSpaces() < 4) { SetStatus("Pedestrian pool is full"); return; }
 				ePedType type = static_cast<CPedModelInfo*>(CModelInfo::GetModelInfo(id))->m_pedType;
 				CCivilianPed *ped = new CCivilianPed(type == PEDTYPE_CIVFEMALE || type == PEDTYPE_PROSTITUTE ? PEDTYPE_CIVFEMALE : PEDTYPE_CIVMALE, id);
@@ -571,11 +580,16 @@ namespace
 			if (item < 3) SelectPage(static_cast<Page>(SPAWN_VEHICLES + item));
 			else if (item == 3) {
 				int count = BetaBuskers::SpawnNearby();
-				snprintf(status, sizeof(status), count ? "%d musicians on nearest sidewalk" : "No suitable wall or sidewalk nearby", count);
+				snprintf(status, sizeof(status), count ? "One musician on nearest sidewalk" : "No suitable wall or sidewalk nearby");
 			} else { RemoveSpawned(); SetStatus("Removed your spawns; occupied vehicle kept"); }
 			break;
-		case SPAWN_VEHICLES:
 		case SPAWN_PEDS:
+			SelectPage(static_cast<Page>(SPAWN_COMMON_PEDS + item));
+			break;
+		case SPAWN_VEHICLES:
+		case SPAWN_COMMON_PEDS:
+		case SPAWN_STORY_PEDS:
+		case SPAWN_EXTRA_PEDS:
 		case SPAWN_PROPS:
 			SpawnSelected();
 			break;
@@ -905,11 +919,11 @@ namespace
 		CBaseModelInfo *mi = CModelInfo::GetModelInfo(id);
 		const char *name = CatalogName(id);
 		if (id == MI_FBI) { snprintf(out,size,"FBI agent"); return; }
-		if (page == SPAWN_PEDS && StoryPedName(id)) {
+		if (IsPedCatalog(page) && StoryPedName(id)) {
 			for (int group=0;group<4;group++) for (int item=0;item<10;item++) {
 				if (!characters[group][item] || strcasecmp(characters[group][item],name)) continue;
 				Page source=group==0 ? CHARACTERS1 : static_cast<Page>(CHARACTERS2+group-1);
-				snprintf(out,size,"%s [Story]",pages[source].items[item]); return;
+				snprintf(out,size,"%s",pages[source].items[item]); return;
 			}
 		}
 		// Use beta vehicle display names when available; internal names for other models.

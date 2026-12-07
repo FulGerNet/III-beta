@@ -74,6 +74,9 @@ CHud::Layout(void)
 CRGBA MONEY_COLOR(89, 115, 150, 255);
 CRGBA BETA_MONEY_COLOR(180, 32, 32, 255);
 CRGBA AMMO_COLOR(0, 0, 0, 255);
+CRGBA BETA_WEAPON_ICON_TINT(240, 190, 145, 255);
+// Match the icon's yellow (255, 242, 49) after its render tint is applied.
+CRGBA BETA_AMMO_COLOR(240, 242 * 190 / 255, 49 * 145 / 255, 255);
 CRGBA HEALTH_COLOR(186, 101, 50, 255);
 CRGBA ARMOUR_COLOR(124, 140, 95, 255);
 CRGBA WANTED_COLOR(193, 164, 120, 255);
@@ -602,13 +605,17 @@ void CHud::Draw()
 		/*
 			DrawWeaponIcon
 		*/
+		bool betaWeaponHud = false;
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+		betaWeaponHud = Re3FeatureEnabled(BETA_PS2Hud);
+#endif
 		Sprites[WeaponType].Draw(
 			CRect(
 				SCREEN_SCALE_FROM_RIGHT(CHud::Layout().weaponX),
 				SCREEN_SCALE_Y(27.0f),
 				SCREEN_SCALE_FROM_RIGHT(CHud::Layout().weaponX)+SCREEN_SCALE_X(64.0f),
 				SCREEN_SCALE_Y(27.0f)+SCREEN_SCALE_Y(64.0f)),
-			CRGBA(255, 255, 255, 255),
+			betaWeaponHud ? BETA_WEAPON_ICON_TINT : CRGBA(255, 255, 255, 255),
 			0.015f,
 			0.015f,
 			1.0f,
@@ -619,7 +626,7 @@ void CHud::Draw()
 			1.0f);
 		
 		CFont::SetBackgroundOff();
-		CFont::SetScale(SCREEN_SCALE_X(0.4f), SCREEN_SCALE_Y(0.6f));
+		CFont::SetScale(SCREEN_SCALE_X(betaWeaponHud ? 0.35f : 0.4f), SCREEN_SCALE_Y(betaWeaponHud ? 0.525f : 0.6f));
 		CFont::SetJustifyOff();
 		CFont::SetCentreOn();
 		CFont::SetCentreSize(SCREEN_WIDTH);
@@ -628,12 +635,14 @@ void CHud::Draw()
 
 		// HIDE LARGE AMMO COUNT hides counts over four digits, as Vice City does
 		if (!CDarkel::FrenzyOnGoing() && (!bHideLargeAmmoCount || TotalAmmo <= MAX_SHOWN_AMMO) && WeaponType != WEAPONTYPE_UNARMED && WeaponType != WEAPONTYPE_BASEBALLBAT) {
-			CFont::SetColor(AMMO_COLOR);
-			float ammoY = 73.0f;
-#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-			if (Re3FeatureEnabled(BETA_PS2Hud)) ammoY += 7.0f;
-#endif
+			CFont::SetColor(betaWeaponHud ? BETA_AMMO_COLOR : AMMO_COLOR);
+			float ammoY = betaWeaponHud ? 70.0f : 73.0f;
+			if (betaWeaponHud) {
+				CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+				CFont::SetDropShadowPosition(1);
+			}
 			CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(CHud::Layout().ammoX), SCREEN_SCALE_Y(ammoY), sPrint);
+			if (betaWeaponHud) CFont::SetDropShadowPosition(0);
 		}
 
 		/*

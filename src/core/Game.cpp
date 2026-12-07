@@ -131,6 +131,12 @@ LoadBetaModels(void)
 	CFileMgr::CloseFile(fd);
 	if (CdStreamGetNumImages() < MAX_CDIMAGES)
 		CdStreamAddImage("MODELS\\RE3BETA\\BETA.IMG");
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+    if (Re3FeatureEnabled(BETA_MariaLuigi) && CdStreamGetNumImages() < MAX_CDIMAGES - 1) {
+        int npc = CFileMgr::OpenFile("MODELS\\RE3BETA\\BETAML.DIR", "rb");
+        if (npc > 0) { CFileMgr::CloseFile(npc); CdStreamAddImage("MODELS\\RE3BETA\\BETAML.IMG"); }
+    }
+#endif
 }
 
 static void
@@ -467,6 +473,10 @@ bool CGame::Initialise(const char* datFile)
 #if GTA_VERSION > GTA3_PS2_160
 	ResetLoadingScreenBar();
 	datFile = BetaMultiplayer::BeginSession(datFile);
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (!BetaMultiplayer::IsActive() && Re3FeatureEnabled(BETA_GTA3DMap))
+		datFile = "DATA\\GTA3DMAP.DAT";
+#endif
 	strcpy(aDatFile, datFile);
 	CPools::Initialise();	// done in CWorld on PS2
 #endif
@@ -580,6 +590,16 @@ bool CGame::Initialise(const char* datFile)
 		if (file > 0) {
 			CFileMgr::CloseFile(file);
 			CdStreamAddImage("MODELS\\NEWPORTBETA\\TOWERS.IMG");
+		}
+	}
+#endif
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	// Later archives take precedence over retail and other beta replacements.
+	if (Re3FeatureEnabled(BETA_GTA3DPeds) && !BetaMultiplayer::IsActive() && CdStreamGetNumImages() < MAX_CDIMAGES - 1) {
+		int file = CFileMgr::OpenFile("MODELS\\RE3BETA\\GTA3DPEDS.DIR", "rb");
+		if (file > 0) {
+			CFileMgr::CloseFile(file);
+			CdStreamAddImage("MODELS\\RE3BETA\\GTA3DPEDS.IMG");
 		}
 	}
 #endif

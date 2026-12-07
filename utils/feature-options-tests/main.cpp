@@ -9,6 +9,8 @@
 using uint32 = uint32_t;
 #define nil nullptr
 #include "Re3Paths.h"
+static bool multiplayerActive;
+namespace BetaMultiplayer { bool IsActive() { return multiplayerActive; } }
 #include "ProductionOptions.inc"
 static void check(bool result, const char *description) {
  if (!result) { fprintf(stderr, "FAIL: %s\n", description); exit(1); }
@@ -29,8 +31,47 @@ int main(int argc, char **argv) {
  DeleteFileW((scratch / "package/beta-defaults.ini").wstring().c_str());
  fs::current_path(scratch / "game");
  LoadBetaFeaturePreferences();
- for (int i=0;i<BETA_FEATURE_COUNT;++i) check(Re3FeatureSelected((Re3BetaFeature)i) && Re3FeatureEnabled((Re3BetaFeature)i), "all beta features default On");
+ for (int i=0;i<BETA_FEATURE_COUNT;++i) {
+  bool expected=true;
+  check(Re3FeatureSelected((Re3BetaFeature)i)==expected && Re3FeatureEnabled((Re3BetaFeature)i)==expected, "beta packages and GTA 3D map and peds default On");
+ }
+ // Package changes must affect every owned component without unrelated effects.
+ for (auto owner : { BETA_Faces, BETA_Sculpture, BETA_Intro, BETA_RoadCrimes, BETA_MultiplayerMaps }) {
+  check(Re3SaveFeaturePreference(owner,false), "save reorganized package Off");
+  LoadBetaFeaturePreferences();
+  for (int i=0;i<BETA_FEATURE_COUNT;++i)
+   if (Re3FeaturePackage((Re3BetaFeature)i)==owner)
+    check(!Re3FeatureEnabled((Re3BetaFeature)i), "all grouped components follow owner");
+  check(Re3FeatureEnabled(BETA_Gesture) && Re3FeatureEnabled(BETA_Noclip), "gesture and noclip remain independent");
+  if (owner==BETA_RoadCrimes) check(Re3FeatureEnabled(BETA_Newport), "crime settings preserve landmarks");
+  Re3SaveFeaturePreference(owner,true);LoadBetaFeaturePreferences();
+ }
+ check(Re3FeaturePackage(BETA_MariaLuigi)==BETA_Faces && Re3FeaturePackage(BETA_PoliceTexture)==BETA_Faces, "beta characters share a package");
+ check(Re3FeaturePackage(BETA_Newport)==BETA_Sculpture, "landmarks share a package");
+ check(Re3FeaturePackage(BETA_LoadingScreens)==BETA_Intro, "intro and loading screens share a package");
+ check(Re3SaveFeaturePreference(BETA_GTA3DPeds,true), "enable GTA 3D Peds explicitly");
  check(!Re3PassengersEnabled(), "passengers default Off");
+ check(strcmp(Re3SaveDirectoryName(),"userfiles-darkel")==0,"Darkel saves use their shared directory regardless of map");
+ featureActive[BETA_Darkel]=false;
+ check(strcmp(Re3SaveDirectoryName(),"userfiles")==0,"classic saves use their shared directory regardless of map");
+ featureActive[BETA_GTA3DMap]=false;
+ check(strcmp(Re3SaveDirectoryName(),"userfiles")==0,"original classic save directory preserved");
+ featureActive[BETA_Darkel]=true;
+ check(strcmp(Re3SaveDirectoryName(),"userfiles-darkel")==0,"original Darkel save directory preserved");
+ featureActive[BETA_GTA3DMap]=true;
+
+ check(Re3SaveFeaturePreference(BETA_GTA3DMap,false), "save GTA 3D Map Off");
+ LoadBetaFeaturePreferences();
+ check(!Re3FeatureEnabled(BETA_GTA3DMap) && Re3FeatureEnabled(BETA_GTA3DPeds), "GTA 3D Map Off preserves Peds On");
+ check(Re3SaveFeaturePreference(BETA_GTA3DPeds,false) && Re3SaveFeaturePreference(BETA_GTA3DMap,true), "save independent GTA 3D choices");
+ LoadBetaFeaturePreferences();
+ check(Re3FeatureEnabled(BETA_GTA3DMap) && !Re3FeatureEnabled(BETA_GTA3DPeds), "GTA 3D Peds Off preserves Map On");
+ check(FeatureFileEnabled("DATA\\GTA3DMAP.DAT") && !FeatureFileEnabled("MODELS\\RE3BETA\\GTA3DPEDS.IMG"), "GTA 3D file routing respects independent switches");
+ Re3SaveFeaturePreference(BETA_GTA3DPeds,true);LoadBetaFeaturePreferences();
+ multiplayerActive=true;
+ check(!Re3FeatureEnabled(BETA_GTA3DMap) && !Re3FeatureEnabled(BETA_GTA3DPeds), "multiplayer does not inherit GTA 3D geometry, routes or peds");
+ check(Re3FeatureSelected(BETA_GTA3DMap) && Re3FeatureSelected(BETA_GTA3DPeds), "multiplayer preserves GTA 3D selections");
+ multiplayerActive=false;
  check(GetPrivateProfileIntW(L"Beta",L"LCSPedsAddon",0,settingsPath.c_str()) == 0,"LCS default Off");
  check(Re3SavePassengersPreference(true) && Re3PassengersEnabled(), "passenger live On");
  check(Re3SavePassengersPreference(false) && !Re3PassengersEnabled(), "passenger live Off");
@@ -66,6 +107,20 @@ int main(int argc, char **argv) {
  write(scratch/"package/features/text-00/TEXT/american.gxt","retail names and subtitle");
  check(Re3ResourcePath("TEXT\\american.gxt",buffer,sizeof(buffer)) == buffer && strstr(buffer,"text-00"), "independent audio/name variant");
  // The actual composer selects each span independently, including zero-length insertions.
+ // Loading artwork and HUD artwork must remain independently selectable.
+ const char *menu="MODELS\\MENU.TXD";
+ for (int screens=0;screens<2;screens++) for (int hud=0;hud<2;hud++) {
+  featureActive[BETA_Intro]=screens!=0;featureActive[BETA_PS2Hud]=hud!=0;
+  char variant[64];snprintf(variant,sizeof(variant),"features/menu-%d%d/models/menu.txd",screens,hud);
+  write(scratch/"package"/variant,"menu variant");
+  const char *resolved=Re3ResourcePath(menu,buffer,sizeof(buffer));
+  if (!screens && !hud) check(resolved==menu,"both artwork packages Off restore original menu");
+  else { char expected[32];snprintf(expected,sizeof(expected),"menu-%d%d",screens,hud);
+   check(resolved==buffer && strstr(buffer,expected),"menu background follows loading package independently of HUD"); }
+  check(FeatureFileEnabled("TXD\\MAINSC1.TXD")==bool(screens),"mainsc follows loading package");
+  check(FeatureFileEnabled("TXD\\LOADSC0.TXD")==bool(screens),"loadsc0 follows loading package");
+ }
+ featureActive[BETA_Intro]=featureActive[BETA_PS2Hud]=true;
  std::string data="BFT1";
  auto span=[&](Re3BetaFeature f,std::string on,std::string off) {
   uint32 h[]={uint32(f),uint32(on.size()),uint32(off.size())};data.append((char*)h,sizeof(h));data+=on;data+=off;
@@ -75,6 +130,15 @@ int main(int argc, char **argv) {
  check(FeatureDataPath("DATA\\DEFAULT.IDE",buffer,sizeof(buffer)),"compose mixed feature data");
  std::ifstream input(buffer,std::ios::binary);std::string composed((std::istreambuf_iterator<char>(input)),{});
  check(composed=="retail bobcat\nDarkel school bus\n","only disabled mod data restored");
+ check(Re3ApplySaveProfile(0),"apply normal save profile before restart");
+ check(FeatureDataPath("DATA\\DEFAULT.IDE",buffer,sizeof(buffer)),"regenerate cached data for loaded profile");
+ std::ifstream fresh(buffer,std::ios::binary);std::string regenerated((std::istreambuf_iterator<char>(fresh)),{});
+ check(regenerated=="retail bobcat\nretail bus\n","save profile changes invalidate previously composed script/model data");
+ for(unsigned flags=0;flags<4;flags++) {
+  check(Re3ApplySaveProfile(flags),"apply recognized save profile");
+  check(Re3FeatureEnabled(BETA_GTA3DMap) && Re3FeatureEnabled(BETA_Darkel)==bool(flags&2),"loaded save selects scripts and preserves the chosen map");
+ }
+
  Re3SavePassengersPreference(true);Re3SaveLcsPedsPreference(true);
  Re3SaveTrafficEnhancedPreference(true);Re3SavePedestriansEnhancedPreference(true);
  Re3SaveOnScreenLogoPreference(true);Re3SaveGraphicStylePreference(2);
@@ -83,6 +147,7 @@ int main(int argc, char **argv) {
  check(Re3PassengersSelected() && Re3LcsPedsSelected(), "master Off preserves addon selections");
  check(!Re3TrafficEnhancedEnabled() && !Re3PedestriansEnhancedEnabled() && !Re3OnScreenLogoEnabled() && !Re3RemasterGraphicsEnabled(), "master Off disables enhancement and presentation mods");
  check(!Re3FeatureEnabled(BETA_Taxi), "master Off gates native features");
+ check(!Re3FeatureEnabled(BETA_GTA3DMap) && !Re3FeatureEnabled(BETA_GTA3DPeds), "master Off gates both GTA 3D packages");
  check(Re3ResourcePath(ped,buffer,sizeof(buffer))==ped,"master Off resolves original animations");
  // Distributed defaults apply per key; personal preferences always win.
  betaEnabled=true;

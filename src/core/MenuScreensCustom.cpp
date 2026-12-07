@@ -1,5 +1,6 @@
 #include "common.h"
 #include "BetaMultiplayer.h"
+#include "PCSave.h"
 #include "BetaPopulation.h"
 #include "BetaFirstPerson.h"
 #if defined DETECT_JOYSTICK_MENU && defined XINPUT
@@ -722,6 +723,9 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 	// MENUPAGE_CHOOSE_LOAD_SLOT = 8
 	{ "FET_LG", MENUPAGE_NEW_GAME, MENUPAGE_NEW_GAME, nil, nil,
 		MENUACTION_CHANGEMENU,	"FESZ_CA", { nil, SAVESLOT_NONE,	MENUPAGE_NEW_GAME },
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+        MENUACTION_CFO_DYNAMIC, "RB_SAVE", { new CCFODynamic(nil, nil, nil, C_PcSave::DrawAllSaveFiles, C_PcSave::SelectAllSaveFiles) },
+#endif
 		MENUACTION_CHECKSAVE,	"FEM_SL0", { nil, SAVESLOT_1,		MENUPAGE_LOAD_SLOT_CONFIRM },
 		MENUACTION_CHECKSAVE,	"FEM_SL1", { nil, SAVESLOT_2,		MENUPAGE_LOAD_SLOT_CONFIRM },
 		MENUACTION_CHECKSAVE,	"FEM_SL2", { nil, SAVESLOT_3,		MENUPAGE_LOAD_SLOT_CONFIRM },
@@ -1210,24 +1214,25 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
         new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
         MENUACTION_CFO_DYNAMIC, "RB_LCS", { new CCFODynamic(nil, nil, nil, DrawLcsPeds, ToggleLcsPeds) },
         MENUACTION_CFO_DYNAMIC, "RB_PASS", { new CCFODynamic(nil, nil, nil, DrawPassengers, TogglePassengers) },
+        MENUACTION_CFO_DYNAMIC, "RB_TRFE", { new CCFODynamic(nil, nil, nil, DrawTrafficEnhanced, ToggleTrafficEnhanced) },
+        MENUACTION_CFO_DYNAMIC, "RB_PEDX", { new CCFODynamic(nil, nil, nil, DrawPedestriansEnhanced, TogglePedestriansEnhanced) },
+        MENUACTION_CFO_DYNAMIC, "RBX37", { new CCFODynamic(nil, nil, nil, DrawFeatureGTA3DPeds, ToggleFeatureGTA3DPeds) },
+        MENUACTION_CFO_DYNAMIC, "RBX36", { new CCFODynamic(nil, nil, nil, DrawFeatureGTA3DMap, ToggleFeatureGTA3DMap) },
         MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
     },
     { "RB_EXP", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,
         new CCustomScreenLayout({MENUSPRITE_MAINMENU, 60, 0, 20, FONT_BANK, FESCREEN_LEFT_ALIGN, true, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
-        MENUACTION_LABEL, "RB_RST", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+        MENUACTION_CHANGEMENU, "RB_SKIN", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_SKIN },
+        MENUACTION_CFO_DYNAMIC, "RB_GFX", { new CCFODynamic(nil, nil, nil, DrawGraphicStyle, ToggleGraphicStyle) },
+        MENUACTION_CFO_DYNAMIC, "RB_LOGO", { new CCFODynamic(nil, nil, nil, DrawOnScreenLogo, ToggleOnScreenLogo) },
 #define BETA_ENTRY(name, key, label) MENUACTION_CFO_DYNAMIC, key, { new CCFODynamic(nil, nil, nil, DrawFeature##name, ToggleFeature##name) },
         RE3_BETA_PACKAGES(BETA_ENTRY)
 #undef BETA_ENTRY
-        MENUACTION_CFO_DYNAMIC, "RB_GFX", { new CCFODynamic(nil, nil, nil, DrawGraphicStyle, ToggleGraphicStyle) },
-        MENUACTION_CFO_DYNAMIC, "RB_TRFE", { new CCFODynamic(nil, nil, nil, DrawTrafficEnhanced, ToggleTrafficEnhanced) },
-        MENUACTION_CFO_DYNAMIC, "RB_PEDX", { new CCFODynamic(nil, nil, nil, DrawPedestriansEnhanced, TogglePedestriansEnhanced) },
-        MENUACTION_CFO_DYNAMIC, "RB_LOGO", { new CCFODynamic(nil, nil, nil, DrawOnScreenLogo, ToggleOnScreenLogo) },
-        MENUACTION_CHANGEMENU, "RB_SKIN", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_SKIN },
         MENUACTION_CHANGEMENU, "RB_FP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_FIRSTPERSON },
         MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
     },
     { "FEM_MP", MENUPAGE_START_MENU, MENUPAGE_PAUSE_MENU,
-      new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+      new CCustomScreenLayout({MENUSPRITE_MULTIPLAYER, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
       MENUACTION_LABEL, "RB_MPO", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
       MENUACTION_CFO_DYNAMIC, "RB_MP1", { new CCFODynamic(nil, nil, nil, DrawBetaMap, [](int8 a) { StartBetaMap(0, a); }) },
       MENUACTION_CFO_DYNAMIC, "RB_MP2", { new CCFODynamic(nil, nil, nil, DrawBetaMap, [](int8 a) { StartBetaMap(1, a); }) },

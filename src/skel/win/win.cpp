@@ -201,10 +201,7 @@ const char *_psGetUserFilesFolder()
 #else
 	static CHAR szUserFiles[256];
 #ifdef LIBRW
-	char resourcePath[MAX_PATH];
-	const char *marker = "DATA\\RE3BETA-DARKEL";
-	const char *darkel = Re3ResourcePath(marker, resourcePath, sizeof(resourcePath));
-	strcpy(szUserFiles, darkel != marker ? "userfiles-darkel" : "userfiles");
+	strcpy(szUserFiles, Re3SaveDirectoryName());
 #else
 	strcpy(szUserFiles, "userfiles");
 #endif
@@ -1867,8 +1864,10 @@ Re3BetaFeature Re3FeaturePackage(Re3BetaFeature feature) {
  case BETA_VehicleNames: case BETA_VehicleTextures:
   return BETA_VehiclePack;
  case BETA_RedMoney: case BETA_Radar: return BETA_PS2Hud;
- case BETA_Gesture: case BETA_PhoneReports: case BETA_Newport: return BETA_RoadCrimes;
- case BETA_Noclip: return BETA_MultiplayerMaps;
+ case BETA_PhoneReports: return BETA_RoadCrimes;
+ case BETA_MariaLuigi: case BETA_PoliceTexture: return BETA_Faces;
+ case BETA_Newport: return BETA_Sculpture;
+ case BETA_LoadingScreens: return BETA_Intro;
  default: return feature;
  }
 }
@@ -1876,7 +1875,21 @@ bool Re3FeatureSelected(Re3BetaFeature feature) {
  return feature >= 0 && feature < BETA_FEATURE_COUNT && featureSelected[Re3FeaturePackage(feature)];
 }
 bool Re3FeatureEnabled(Re3BetaFeature feature) {
+ if ((feature == BETA_GTA3DMap || feature == BETA_GTA3DPeds) && BetaMultiplayer::IsActive()) return false;
  return betaEnabled && feature >= 0 && feature < BETA_FEATURE_COUNT && featureActive[Re3FeaturePackage(feature)];
+}
+const char *Re3SaveDirectoryName() {
+ return Re3FeatureEnabled(BETA_Darkel) ? "userfiles-darkel" : "userfiles";
+}
+static unsigned int featureDataGeneration;
+bool Re3ApplySaveProfile(unsigned int flags) {
+ if (flags > 3) return false;
+ if (!Re3SaveFeaturePreference(BETA_Darkel, (flags & 2) != 0)) return false;
+ if ((flags & 2) && !Re3SaveBetaPreference(true)) return false;
+ featureActive[BETA_Darkel] = (flags & 2) != 0;
+ if (flags & 2) betaEnabled = true;
+ ++featureDataGeneration;
+ return true;
 }
 bool Re3SaveFeaturePreference(Re3BetaFeature feature, bool enabled) {
  if (feature < 0 || feature >= BETA_FEATURE_COUNT) return false;
@@ -1889,7 +1902,8 @@ bool Re3SaveFeaturePreference(Re3BetaFeature feature, bool enabled) {
 static void LoadBetaFeaturePreferences() {
  for (int i = 0; i < BETA_FEATURE_COUNT; ++i) {
   auto package = Re3FeaturePackage((Re3BetaFeature)i);
-  int previous = BetaPreferenceInt(L"BetaExperience", featureNames[package], 1);
+  int fallback = 1;
+  int previous = BetaPreferenceInt(L"BetaExperience", featureNames[package], fallback);
   featureActive[i] = featureSelected[i] = BetaPreferenceInt(L"BetaPackages", featureNames[package], previous) != 0;
  }
  passengers = BetaPreferenceInt(L"ExtraAddons", L"Passengers", 0) != 0;
@@ -1993,16 +2007,21 @@ static bool FeatureFileEnabled(const char *relative)
 {
  struct Rule { const char *prefix; Re3BetaFeature feature; };
  static const Rule rules[] = {
+  { "MODELS\\RE3BETA\\BETAML.", BETA_MariaLuigi },
+  { "DATA\\GTA3DMAP.DAT", BETA_GTA3DMap }, { "DATA\\GTA3DMAP\\", BETA_GTA3DMap },
+  { "MODELS\\RE3BETA\\GTA3DMAP.", BETA_GTA3DMap }, { "MODELS\\RE3BETA\\GTA3DMAPGEN.TXD", BETA_GTA3DMap },
+  { "MODELS\\RE3BETA\\GTA3DPEDS.", BETA_GTA3DPeds },
   { "ANIM\\PED.IFP", BETA_PS2Animations }, { "ANIM\\FPS.IFP", BETA_FirstPerson },
   { "FP_WEAPONS.DAT", BETA_FirstPerson },
   { "DATA\\MAIN.SCM", BETA_Darkel }, { "DATA\\RE3BETA-DARKEL", BETA_Darkel },
   { "DATA\\TIMECYC.DAT", BETA_Timecycle },
   { "DATA\\MAPS\\COMNBTM\\COMNBTM.COL", BETA_Sculpture },
   { "MOVIES\\", BETA_Intro }, { "TXD\\LOADSC", BETA_LoadingScreens },
-  { "MODELS\\MENU.TXD", BETA_PS2Hud }, { "MODELS\\RE3BETA\\HUD.TXD", BETA_PS2Hud },
+  { "TXD\\MAINSC", BETA_LoadingScreens },
+  { "MODELS\\RE3BETA\\HUD.TXD", BETA_PS2Hud },
   { "MODELS\\RE3BETA\\ALPHA.", BETA_Claude }, { "MODELS\\RE3BETA\\CLAUDEBETA.", BETA_Claude },
   { "DATA\\RE3BUSKERS", BETA_Buskers }, { "MODELS\\RE3BETA\\BUSKERS.", BETA_Buskers },
-  { "AUDIO\\RE3BETA\\BUSKERS.MP3", BETA_Buskers },
+  { "AUDIO\\RE3BETA\\BUSKER_", BETA_Buskers },
   { "AUDIO\\A3_SS.WAV", BETA_AudioRestoration }, { "AUDIO\\C1_TEX.WAV", BETA_AudioRestoration },
   { "AUDIO\\CLASS.WAV", BETA_AudioRestoration }, { "AUDIO\\POLICE.WAV", BETA_AudioRestoration },
   { "AUDIO\\HEAD.WAV", BETA_BetaRadios }, { "AUDIO\\LIPS.WAV", BETA_BetaRadios },
@@ -2019,11 +2038,12 @@ static bool FeatureDataPath(const char *relative, char *buffer, unsigned int cap
 {
  static const char *paths[] = { "DATA\\DEFAULT.IDE", "DATA\\HANDLING.CFG", "DATA\\CARCOLS.DAT", "DATA\\PEDGRP.DAT", "MODELS\\COLL\\VEHICLES.COL" };
  static bool prepared[ARRAYSIZE(paths)];
+ static unsigned int generations[ARRAYSIZE(paths)];
  for (unsigned int i = 0; i < ARRAYSIZE(paths); ++i) {
   if (_stricmp(relative, paths[i])) continue;
   int count = snprintf(buffer, capacity, "%sfeatures\\cache%u.dat", packageDirectory, i);
   if (count < 0 || (unsigned int)count >= capacity) return false;
-  if (prepared[i]) return true;
+  if (prepared[i] && generations[i] == featureDataGeneration) return true;
   char source[MAX_PATH];
   snprintf(source, sizeof(source), "%sfeatures\\templates\\%s.bin", packageDirectory, relative);
   FILE *input = fopen(source, "rb");
@@ -2056,6 +2076,7 @@ static bool FeatureDataPath(const char *relative, char *buffer, unsigned int cap
   if (fclose(output)) valid = false;
   if (!valid) { remove(buffer); return false; }
   prepared[i] = true;
+  generations[i] = featureDataGeneration;
   return true;
  }
  return false;
@@ -2075,6 +2096,16 @@ Re3ResourcePath(const char *path, char *buffer, unsigned int capacity)
 
 	const char *relative = fullPath + rootLength;
  if (betaEnabled) {
+  // Menu backgrounds share the intro/loading package; HUD artwork remains independent.
+  if (_stricmp(relative, "MODELS\\MENU.TXD") == 0) {
+   bool screens = Re3FeatureEnabled(BETA_LoadingScreens);
+   bool hud = Re3FeatureEnabled(BETA_PS2Hud);
+   if (!screens && !hud) return path;
+   int count = snprintf(buffer, capacity, "%sfeatures\\menu-%d%d\\models\\menu.txd", packageDirectory, screens ? 1 : 0, hud ? 1 : 0);
+   if (count >= 0 && (unsigned int)count < capacity && GetFileAttributesA(buffer) != INVALID_FILE_ATTRIBUTES) return buffer;
+   // Older packages only contain the HUD-owned menu dictionary.
+   if (!hud) return path;
+  }
   if (!FeatureFileEnabled(relative)) return path;
   if (FeatureDataPath(relative, buffer, capacity)) return buffer;
   if (_strnicmp(relative, "TEXT\\", 5) == 0 && (!Re3FeatureEnabled(BETA_VehicleNames) || !Re3FeatureEnabled(BETA_AudioRestoration))) {

@@ -1,0 +1,60 @@
+# GTA 3D Portland plus original Staunton and Shoreside.
+CDIMAGE MODELS\RE3BETA\GTA3DMAP.IMG
+TEXDICTION MODELS\RE3BETA\GTA3DMAPGEN.TXD
+IDE DATA\MAPS\generic.IDE
+IDE data\gta3dmap\maps\indroads\indroads.ide
+IDE data\gta3dmap\maps\industne\industne.ide
+IDE data\gta3dmap\maps\industnw\industnw.ide
+IDE data\gta3dmap\maps\industse\industse.ide
+IDE data\gta3dmap\maps\industsw\industsw.ide
+IDE data\gta3dmap\maps\making\making.ide
+IDE data\gta3dmap\maps\temppart\temppart.ide
+IDE data\gta3dmap\maps\generic\roadpart.ide
+IDE data\gta3dmap\maps\generic\service.ide
+IDE data\gta3dmap\maps\generic\barriers.ide
+IDE data\gta3dmap\maps\generic\dynamic.ide
+IDE data\gta3dmap\maps\generic\vegepart.ide
+IDE data\gta3dmap\maps\generic\shops.ide
+IDE data\gta3dmap\maps\new_objects\new_objects.ide
+IDE DATA\MAPS\COMNtop\COMNtop.ide
+IDE DATA\MAPS\COMNbtm\COMNbtm.ide
+IDE DATA\MAPS\COMSE\COMSE.ide
+IDE DATA\MAPS\COMSW\COMSW.ide
+IDE DATA\MAPS\COMROAD\COMROAD.ide
+IDE DATA\MAPS\LANDne\LANDne.ide
+IDE DATA\MAPS\LANDsw\LANDsw.ide
+IDE DATA\MAPS\SUBROADS\SUBROADS.ide
+COLFILE 0 MODELS\COLL\GENERIC.COL
+COLFILE 1 data\gta3dmap\maps\indroads\indroads.col
+COLFILE 1 data\gta3dmap\maps\industne\industne.col
+COLFILE 1 data\gta3dmap\maps\industnw\industnw.col
+COLFILE 1 data\gta3dmap\maps\industse\industse.col
+COLFILE 1 data\gta3dmap\maps\industsw\industsw.col
+COLFILE 1 data\gta3dmap\maps\making\making.col
+COLFILE 1 data\gta3dmap\maps\temppart\temppart.col
+COLFILE 1 data\gta3dmap\maps\new_objects\new_objects.col
+COLFILE 2 DATA\MAPS\COMNtop\COMNtop.col
+COLFILE 2 DATA\MAPS\COMNbtm\COMNbtm.col
+COLFILE 2 DATA\MAPS\COMSE\COMSE.col
+COLFILE 2 DATA\MAPS\COMSW\COMSW.col
+COLFILE 2 DATA\MAPS\COMROAD\COMROAD.col
+COLFILE 3 DATA\MAPS\LANDne\LANDne.col
+COLFILE 3 DATA\MAPS\LANDsw\LANDsw.col
+COLFILE 3 DATA\MAPS\SUBROADS\SUBROADS.col
+MAPZONE DATA\MAP.ZON
+IPL DATA\GTA3.ZON
+IPL DATA\MAPS\COMNtop\COMNtop.IPL
+IPL DATA\MAPS\COMNbtm\COMNbtm.IPL
+IPL DATA\MAPS\COMSE\COMSE.IPL
+IPL DATA\MAPS\COMSW\COMSW.IPL
+IPL DATA\MAPS\LANDne\LANDne.IPL
+IPL DATA\MAPS\LANDsw\LANDsw.IPL
+IPL data\gta3dmap\maps\industne\industne.ipl
+IPL data\gta3dmap\maps\industnw\industnw.ipl
+IPL data\gta3dmap\maps\industse\industse.ipl
+IPL data\gta3dmap\maps\industsw\industsw.ipl
+IPL data\gta3dmap\maps\merge.ipl
+IPL data\gta3dmap\maps\pipes.ipl
+IPL data\gta3dmap\maps\trees.ipl
+IPL data\gta3dmap\maps\overview.ipl
+IPL data\gta3dmap\maps\props.ipl

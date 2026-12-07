@@ -1,6 +1,9 @@
 #include "common.h"
 
 #include "SpecialFX.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 #include "RenderBuffer.h"
 #include "Timer.h"
 #include "Sprite.h"
@@ -521,6 +524,11 @@ C3dMarker *
 C3dMarkers::PlaceMarker(uint32 identifier, uint16 type, CVector &pos, float size, uint8 r, uint8 g, uint8 b, uint8 a, uint16 pulsePeriod, float pulseFraction, int16 rotateRate)
 {
 	C3dMarker *pMarker;
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (type == MARKERTYPE_ARROW && Re3FeatureEnabled(BETA_Red3DArrow)) {
+		r = 255; g = 0; b = 0;
+	}
+#endif
 
 	pMarker = nil;
 	float dist = Sqrt((pos.x - FindPlayerCentreOfWorld(0).x) * (pos.x - FindPlayerCentreOfWorld(0).x) + (pos.y - FindPlayerCentreOfWorld(0).y) * (pos.y - FindPlayerCentreOfWorld(0).y));

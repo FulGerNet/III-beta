@@ -1319,9 +1319,6 @@ CPlayerPed::ProcessControl(void)
 		else
 			bTryingToReachDryLand = false;
 	}
-	// The look-behind action changes only the camera, on keyboard and controller.
-	if (CPad::GetPad(0)->GetLookBehindForPed() && !bInVehicle)
-		ClearLookFlag();
 	CPed::ProcessControl();
 	if (bWasPostponed)
 		return;
@@ -1417,15 +1414,6 @@ CPlayerPed::ProcessControl(void)
 		case PED_ATTACK:
 		case PED_FIGHT:
 		case PED_AIM_GUN:
-			// Looking back is a camera action: keep Claude in his current heading.
-			if (padUsed && padUsed->GetLookBehindForPed() && !bInVehicle && bIsStanding &&
-			    !bIsInTheAir && (m_nPedState == PED_IDLE || m_nPedState == PED_NONE)) {
-				m_fRotationDest = m_fRotationCur;
-				m_fMoveSpeed = 0.0f;
-				m_nMoveState = PEDMOVE_STILL;
-				CAnimManager::BlendAnimation(GetClump(), m_animGroup, ANIM_STD_IDLE, 8.0f);
-				break;
-			}
 			if (!RpAnimBlendClumpGetFirstAssociation(GetClump(), ASSOC_BLOCK)) {
 				if (BetaFirstPersonActive() || (TheCamera.Cams[0].Using3rdPersonMouseCam()
 #ifdef FREE_CAM
@@ -1535,8 +1523,7 @@ CPlayerPed::ProcessControl(void)
 	ProcessAnimGroups();
 	if (padUsed) {
 		if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_FOLLOWPED
-			&& TheCamera.Cams[TheCamera.ActiveCam].DirectionWasLooking == LOOKING_BEHIND
-			&& !padUsed->GetLookBehindForPed()) {
+			&& TheCamera.Cams[TheCamera.ActiveCam].DirectionWasLooking == LOOKING_BEHIND) {
 
 			m_lookTimer = 0;
 			float camAngle = CGeneral::LimitRadianAngle(TheCamera.Cams[TheCamera.ActiveCam].Front.Heading());

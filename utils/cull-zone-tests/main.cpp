@@ -6,6 +6,7 @@ void CCullZones::MarkSubwayAsInvisible(bool){subwayChanges++;}
 static bool LoadRetail()
 {
  BetaMultiplayer::map=-1;
+ gta3dMapActive=false;
  CCullZones::Init();
  CCullZones::ResolveVisibilities();
  return CCullZones::NumCullZones>0 && CCullZones::NumCullZones<=NUMCULLZONES;
@@ -38,9 +39,21 @@ int main(int argc,char **argv)
   if(zoneEntries!=oldEntries || zoneExits!=oldExits || CFileMgr::opens!=oldOpens || subwayChanges!=oldSubway)return 9;
   if(CCullZones::bCurrentSubwayIsInvisible)return 10;
  }
+ // Reproduce the reported GTA 3D crash path with the actual retail cache:
+ // entering a zone before changing to a city with different building pools.
+ if(!LoadRetail())return 13;
+ CCullZones::ForceCullZoneCoors(spawns[0]);
+ int entriesBefore=zoneEntries,exitsBefore=zoneExits,opensBefore=CFileMgr::opens;
+ gta3dMapActive=true;
+ CCullZones::ResolveVisibilities();
+ if(CCullZones::NumCullZones || CCullZones::NumAttributeZones || CCullZones::OldCullZone!=-1)return 14;
+ for(auto p:spawns)CCullZones::ForceCullZoneCoors(p);
+ for(frameCounter=0;frameCounter<16;frameCounter++)CCullZones::Update();
+ if(zoneEntries!=entriesBefore || zoneExits!=exitsBefore || CFileMgr::opens!=opensBefore)return 15;
+ gta3dMapActive=false;
  if(!LoadRetail())return 11;
  int entries=zoneEntries;
  CCullZones::ForceCullZoneCoors(spawns[0]);
  if(zoneEntries!=entries+1)return 12;
- puts("PASS: real retail cache reproduces four spawn-zone hits and Tower descent at z=30; production map setup rejects stale indices, all five spawns and 160-to-minus80 descent stay safe, normal-game culling resumes. No game launched.");
+ puts("PASS: real retail cache reproduces four spawn-zone hits and Tower descent at z=30; production multiplayer and GTA 3D setup reject stale indices, all five spawns and 160-to-minus80 descent stay safe, normal-game culling resumes. No game launched.");
 }

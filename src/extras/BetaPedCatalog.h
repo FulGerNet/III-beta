@@ -4,6 +4,11 @@
 #include <cstring>
 
 namespace BetaPedCatalog {
+enum SpawnCategory { COMMON_PEDS, STORY_PEDS, EXTRA_PEDS };
+inline SpawnCategory CategoryFor(int model, int lastCommonModel, bool storyModel, bool playerModel) {
+ if (storyModel || playerModel) return STORY_PEDS;
+ return model > lastCommonModel ? EXTRA_PEDS : COMMON_PEDS;
+}
 inline uint32_t Word(const uint8_t *p) { uint32_t value; std::memcpy(&value,p,4); return value; }
 inline bool SameName(const uint8_t *p,size_t size,const char *name) {
  size_t n=std::strlen(name);if(size<n)return false;

@@ -35,6 +35,15 @@ public:
 	bool SaveSlot(int32 slot);
 	bool PcClassSaveRoutine(int32 file, uint8 *data, uint32 size);
 	static void SetSaveDirectory(const char *path);
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	static wchar *DrawAllSaveFiles(bool *disabled, bool userHovering);
+	static void SelectAllSaveFiles(int8 action);
+	static void ResetLoadSelection();
+	static void PrepareLoadSlot();
+	static bool ApplyLoadedProfile();
+    static bool IsClassicSave(int slot);
+    static bool IsClassicSelectedSave();
+#endif
 };
 
 extern C_PcSave PcSaveHelper;

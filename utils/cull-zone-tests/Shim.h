@@ -8,13 +8,16 @@ using int32=int32_t;
 using int16=int16_t;
 using uint16=uint16_t;
 #define nil nullptr
-constexpr int NUMBUILDINGS=5500, NUMTREADABLES=1214, NUMCULLZONES=512, NUMATTRIBZONES=288, NUMZONEINDICES=55000;
+constexpr int NUMBUILDINGS=5500, NUMTREADABLES=1536, NUMCULLZONES=512, NUMATTRIBZONES=288, NUMZONEINDICES=55000;
 struct CVector { float x=0,y=0,z=0; CVector()=default; CVector(float a,float b,float c):x(a),y(b),z(c){} };
 #include "ZoneCull.h"
 namespace BetaMultiplayer {
  inline int map=-1;
  inline bool IsActive(){return map>=0;}
 }
+enum Re3BetaFeature { BETA_GTA3DMap };
+inline bool gta3dMapActive=false;
+inline bool Re3FeatureEnabled(Re3BetaFeature) { return gta3dMapActive; }
 inline CVector cameraPosition;
 inline int frameCounter=0, zoneEntries=0, zoneExits=0, subwayChanges=0;
 struct Camera { CVector GetGameCamPosition(){return cameraPosition;} };

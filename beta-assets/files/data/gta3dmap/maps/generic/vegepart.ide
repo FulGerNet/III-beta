@@ -1,0 +1,33 @@
+objs
+1415, veg_tree1, trees, 1, 99, 4
+1416, veg_tree3, trees, 1, 299, 4
+1417, veg_treea1, trees, 1, 299, 4
+1418, veg_treeb1, trees, 1, 250, 4
+1419, veg_treea3, trees, 1, 140, 4
+1420, veg_treenew01, trees, 1, 99, 4
+1421, veg_treenew05, trees, 1, 99, 4
+1422, veg_treenew10, trees, 1, 99, 4
+1423, veg_treenew09, trees, 1, 99, 4
+1424, veg_bush14, trees, 1, 200, 4
+1425, veg_treenew06, trees, 1, 99, 4
+1426, veg_treenew08, trees, 1, 200, 4
+1427, veg_treenew03, trees, 1, 130, 4
+1428, veg_treenew17, trees, 1, 99, 4
+1429, veg_treenew16, trees, 1, 99, 4
+1430, veg_bush2, trees, 1, 200, 4
+1431, vegclubtree01, pinetrees, 1, 99, 4
+1432, condotree01, pinetrees, 1, 100, 0
+1433, pinetree_wide, pinetrees, 1, 100, 4
+1434, pinetree_narrow, pinetrees, 1, 120, 4
+1435, vegclubtree03, pinetrees, 1, 100, 4
+1436, vegclubtree02, pinetrees, 1, 250, 4
+1437, vegpathtree, pinetrees, 1, 250, 4
+1438, buildingalarm, boigalarm, 1, 100, 0
+end
+tobj
+end
+path
+end
+2dfx
+1438, 0.00336456, -0.0191307, 0.369995, 0, 54, 255, 200, 0, "corona", "shad_exp", 100, 5, 1, 8, 40, 9, 0, 0, 0
+end
