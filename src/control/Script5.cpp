@@ -1,4 +1,7 @@
 #include "common.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #include "Script.h"
 #include "ScriptCommands.h"
@@ -17,6 +20,15 @@
 #include "SpecialFX.h"
 #include "World.h"
 #include "main.h"
+
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+static CBuilding *ValidateSavedBuildingSwap(CBuilding *building, int32 originalModel)
+{
+	if (Re3FeatureEnabled(BETA_GTA3DMap) && building && building->GetModelIndex() != originalModel)
+		return nil;
+	return building;
+}
+#endif
 
 void CRunningScript::UpdateCompareFlag(bool flag)
 {
@@ -2041,6 +2053,12 @@ INITSAVEBUF
 		}
 		ReadSaveBuf(&BuildingSwapArray[i].m_nNewModel, buf);
 		ReadSaveBuf(&BuildingSwapArray[i].m_nOldModel, buf);
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+		// A save from another map/pool layout must not turn an unrelated building
+		// into a bridge segment. Validate the original model before replaying a swap.
+		BuildingSwapArray[i].m_pBuilding = ValidateSavedBuildingSwap(BuildingSwapArray[i].m_pBuilding,
+		                                                            BuildingSwapArray[i].m_nOldModel);
+#endif
 		if (BuildingSwapArray[i].m_pBuilding)
 			BuildingSwapArray[i].m_pBuilding->ReplaceWithNewModel(BuildingSwapArray[i].m_nNewModel);
 	}

@@ -13,6 +13,14 @@ BASE = ROOT.parent / 'gta3pcdata'
 
 
 class GTA3D(unittest.TestCase):
+    def test_callahan_bridge_preserves_save_pool_order_and_donor_mesh(self):
+        donor = (PACKAGE / 'data/gta3dmap/maps/industsw/industsw.ipl').read_text().lower()
+        # The closed-map blocker stays allocated but is disabled at runtime.
+        self.assertEqual(len(re.findall(r',\s*sorry\s*,', donor)), 1)
+        self.assertEqual(len(re.findall(r',\s*nbcom_roadkb01\s*,', donor)), 2)
+        self.assertEqual(self.map['nbcom_roadkb01.dff'],
+                         (ROOT / 'beta-assets/files/archive-members/gta3dmap/nbcom_roadkb01.dff').read_bytes())
+
     def test_hidden_packages_use_classic_model_and_texture(self):
         self.assertNotIn('package1.dff', self.map)
         self.assertEqual(self.map['classicpkg.txd'], original(BASE, 'img:drugs.txd'))

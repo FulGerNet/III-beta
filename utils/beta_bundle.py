@@ -265,6 +265,27 @@ def export_bundle(packs, base, destination):
         if archive['path'] in ('models/re3beta/gta3dmap','models/re3beta/betaml'):
             manifest['archives'] = [a for a in manifest['archives'] if a['path'] != archive['path']]
             manifest['archives'].append(archive)
+    # Keep the selective vehicle integration after all earlier import stages.
+    bcia_report = bundled / 'bcia-integration.json'
+    if bcia_report.exists():
+        report = json.loads(bcia_report.read_text())
+        paths = set(report['files'])
+        manifest['files'] = [e for e in manifest['files'] if e['path'] not in paths]
+        for entry in previous['files']:
+            if entry['path'] not in paths:
+                continue
+            for asset in entry.get('assets', [entry.get('asset')]):
+                target = destination / asset
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if target.resolve() != (bundled / asset).resolve():
+                    shutil.copyfile(bundled / asset, target)
+            manifest['files'].append(entry)
+        current = next(a for a in manifest['archives'] if a['path'] == 'models/re3beta/beta')
+        for member in next(a for a in previous['archives'] if a['path'] == current['path'])['members']:
+            if member['path'] in paths and not any(m['name'] == member['name'] for m in current['members']):
+                current['members'].append(member)
+        if bcia_report.resolve() != (destination / bcia_report.name).resolve():
+            shutil.copyfile(bcia_report, destination / bcia_report.name)
     (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     return manifest
 

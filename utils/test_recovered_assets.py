@@ -46,7 +46,8 @@ class RecoveredAssetsTests(unittest.TestCase):
                 self.assertEqual(rasters[key], raster, (name, key))
             required = set(textures((BUNDLE / 'files/archive-members/beta' / row['target']).read_bytes()))
             missing = sorted(required - rasters.keys())
-            self.assertEqual(missing, row.get('unresolved_texture_names', []), name)
+            resolved = {key for item in json.loads((BUNDLE / 'bcia-integration.json').read_text())['support_textures'] if item['model'] == row['target'] for key in item['textures']}
+            self.assertEqual(missing, sorted(set(row.get('unresolved_texture_names', [])) - resolved), name)
             if missing:
                 unresolved[name] = missing
             end = struct.unpack_from('<I', data, 4)[0] + 12
@@ -69,7 +70,7 @@ class RecoveredAssetsTests(unittest.TestCase):
                     cursor += 4 + size
                     width, height = max(1, width // 2), max(1, height // 2)
                 self.assertEqual(cursor, y)
-        self.assertEqual(unresolved, {'predator.txd': ['weath_board64hv', 'wood02'], 'rhino.txd': ['tankbits64']})
+        self.assertEqual(unresolved, {})
 
     def test_radios_survive_regeneration_with_exact_hashes_and_valid_pcm(self):
         with TemporaryDirectory() as temporary:

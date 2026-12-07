@@ -136,7 +136,7 @@ def integrate():
     map_archive['members'][:]=[m for m in map_archive['members'] if m['name'] in assets]
     write_models(output,'gta3dmap',assets)
 
-    labels={'RBX39':'Beta Maria and Luigi','RB_MLC':'Beta Maria and Luigi - rebeldavid2010'}
+    labels={'RBX39':'Beta Maria and Luigi','RB_MLC':'rebeldavid2010 - Beta Maria and Luigi; BetaCarsInActionWIP'}
     for row in list(manifest['files']):
         if not row['path'].lower().endswith('.gxt'):continue
         target=output/row['path'];target.write_bytes(read(row));entries=read_gxt(target)

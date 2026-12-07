@@ -378,9 +378,17 @@ CWorld::ProcessVerticalLine(const CVector &point1, float z2, CColPoint &point, C
                             bool checkVehicles, bool checkPeds, bool checkObjects, bool checkDummies,
                             bool ignoreSeeThrough, CStoredCollPoly *poly)
 {
+	// Ground probes outside the sector grid (including NaN/Inf coordinates) must
+	// miss instead of passing an invalid CPtrList to ProcessVerticalLineSectorList.
+	if (!(point1.x >= WORLD_MIN_X && point1.x < WORLD_MAX_X &&
+	      point1.y >= WORLD_MIN_Y && point1.y < WORLD_MAX_Y))
+		return false;
+	int sectorX = GetSectorIndexX(point1.x), sectorY = GetSectorIndexY(point1.y);
+	if (sectorX < 0 || sectorX >= NUMSECTORS_X || sectorY < 0 || sectorY >= NUMSECTORS_Y)
+		return false;
 	AdvanceCurrentScanCode();
 	CVector point2(point1.x, point1.y, z2);
-	return ProcessVerticalLineSector(*GetSector(GetSectorIndexX(point1.x), GetSectorIndexY(point1.y)),
+	return ProcessVerticalLineSector(*GetSector(sectorX, sectorY),
 	                                 CColLine(point1, point2), point, entity, checkBuildings, checkVehicles,
 	                                 checkPeds, checkObjects, checkDummies, ignoreSeeThrough, poly);
 }

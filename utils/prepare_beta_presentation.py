@@ -65,21 +65,18 @@ def main():
     image = Image.open(ROOT / 'res/beta-presentation/loadsc0eMainsc1e2.jpg').convert('RGBA')
     for name in ('loadsc0', 'mainsc1', 'mainsc2'):
         store('txd/' + name + '.txd', screen_dictionary(name, image))
-    background = Image.open(ROOT / 'res/beta-presentation/mainmenu24_beta.jpg').convert('RGBA')
     retail = original(base, 'models/menu.txd')
     with TemporaryDirectory() as temporary:
         prepare_logos(base, Path(temporary))
         logos = (Path(temporary) / 'models/menu.txd').read_bytes()
     for screens, hud in ((0, 1), (1, 0), (1, 1)):
         data = logos if hud else retail
-        if screens:
-            data = replace_txd_textures(data, {b'mainmenu24': background})
         store(f'features/menu-{screens}{hud}/models/menu.txd', data, 'models/menu.txd')
         if screens and hud:
             store('models/menu.txd', data, 'models/menu.txd')
     manifest['files'].sort(key=lambda row: row['path'])
     path.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
-    print('Prepared loadsc0, mainsc1/2, mainmenu24 and 2048x1024 menu logos; existing switches only')
+    print('Prepared loadsc0, mainsc1/2 and HD logos; original mainmenu24 preserved for every switch combination')
 
 
 if __name__ == '__main__':

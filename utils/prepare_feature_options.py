@@ -28,7 +28,7 @@ def row_feature(row, fallback='Darkel'):
  if any(t.decode() in VEHICLES for t in tokens): return IDS['VehiclePack']
  return IDS[fallback]
 
-VEHICLES = set('ambulan securica barracks moonbeam bfinject bus cabbie blista chopper coach dodo esperant firetruk linerun trash patriot mrwhoop kuruma stretch peren predator manana idaho train rhino rumpo'.split())
+VEHICLES = set('ambulan securica barracks moonbeam bfinject bus cabbie blista chopper coach dodo esperant firetruk linerun trash patriot mrwhoop kuruma stretch peren predator manana idaho train rhino rumpo stinger sentinel mule banshee stallion'.split())
 
 def template(before, after, binary=False):
  def records(data):

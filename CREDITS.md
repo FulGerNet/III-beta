@@ -128,4 +128,8 @@ Original public-mod credits additionally name Silent (GInput, SilentPatch), Fire
 
 ## Beta Maria and Luigi
 
-**rebeldavid2010** — author of the supplied Beta Maria and Luigi 3D models and textures (`BetaMariaandLuigi_by_rebeldavid2010`). Integrated as one selectable package in Beta experience. Maria uses the supplied early-beta variant; its alternate TXD is retained as a source alternative.
+**rebeldavid2010** — **Beta Maria and Luigi** and **BetaCarsInActionWIP**. Author of the supplied Beta Maria and Luigi 3D models and textures (`BetaMariaandLuigi_by_rebeldavid2010`). Integrated as one selectable package in Beta experience. Maria uses the supplied early-beta variant; its alternate TXD is retained as a source alternative.
+
+### BetaCarsInActionWIP
+
+**adv_enture1995** — BetaCarsInActionWIP vehicle pack, with the contributor credited above. Only missing retail replacements and compatible support resources are integrated under the existing Beta vehicles package.

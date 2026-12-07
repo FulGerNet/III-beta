@@ -361,25 +361,31 @@ bool StartPerformance(int index, CPed *ped)
 	return true;
 }
 
+struct InstrumentVisibility { RwFrame *frame; bool visible; };
+RpAtomic *SetInstrumentVisibilityCB(RpAtomic *atomic, void *data)
+{
+	InstrumentVisibility &setting = *(InstrumentVisibility*)data;
+	if (RpAtomicGetFrame(atomic) == setting.frame) {
+		uint32 flags = RpAtomicGetFlags(atomic);
+		RpAtomicSetFlags(atomic, setting.visible ? flags | rpATOMICRENDER : flags & ~rpATOMICRENDER);
+	}
+	return atomic;
+}
+
+void SetInstrumentVisibility(RpClump *clump, RwFrame *frame, bool visible)
+{
+	if (!clump || !frame) return;
+	InstrumentVisibility setting = { frame, visible };
+	RpClumpForAllAtomics(clump, SetInstrumentVisibilityCB, &setting);
+}
+
 void EndPerformance(int index)
 {
 	CPed *ped = GetActor(index);
 	if (!ped || !performers[index].playing) return;
 	performers[index].playing = false;
-	// Keep the instrument in the hand when a civilian is interrupted or flees.
-	Performer &performer = performers[index];
-	const char *holdingBone = performer.variant == 2 ? "Smid" : performer.variant == 1 ? "SLhand" : "SRhand";
-	AnimBlendFrameData *hand = RpAnimBlendClumpFindFrame(ped->GetClump(), holdingBone);
-	if (performer.instrument && hand) {
-		CMatrix handWorld(RwFrameGetLTM(hand->frame));
-		CMatrix rootWorld(RwFrameGetLTM(RpClumpGetFrame(ped->GetClump())));
-		CMatrix local = Invert(handWorld) * (rootWorld * performer.currentInstrument);
-		RwFrameRemoveChild(performer.instrument);
-		RwFrameAddChild(hand->frame, performer.instrument);
-		CMatrix attached(RwFrameGetMatrix(performer.instrument)); attached = local; attached.UpdateRW();
-		RwFrameUpdateObjects(performer.instrument);
-	}
-	performer.clump = nil;
+	SetInstrumentVisibility(ped->GetClump(), performers[index].instrument, false);
+	performers[index].clump = nil;
 	int variant = performers[index].variant;
 	for (int j = 1; j < JOINTS; j++) {
 		AnimBlendFrameData *frame = RpAnimBlendClumpFindFrame(ped->GetClump(), poses[variant][j].name);
@@ -667,6 +673,23 @@ bool IsPerforming(CPed *ped)
 	for (int i = 0; i < COUNT; i++)
 		if (ped == GetActor(i)) return performers[i].playing && ped->GetPedState() == PED_IDLE;
 	return false;
+}
+
+void RefreshInstrumentVisibility(CPed *ped)
+{
+	if (!ped || ped->GetModelIndex() < MI_BUSKER1 || ped->GetModelIndex() > MI_BUSKER4 || !ped->GetClump()) return;
+	RwFrame *frame = RpClumpGetFrame(ped->GetClump());
+	bool visible = false;
+	for (int i = 0; i < COUNT; i++) {
+		if (ped != GetActor(i)) continue;
+		if (performers[i].instrument) frame = performers[i].instrument;
+		CAnimBlendAssociation *animation = RpAnimBlendClumpGetAssociation(ped->GetClump(), ANIM_STD_IDLE);
+		visible = performers[i].playing && ped->GetPedState() == PED_IDLE && !ped->DyingOrDead() &&
+		          animation && animation->hierarchy == &loops[performers[i].variant];
+		break;
+	}
+	// Untracked/non-performing busker models also keep their root-owned prop hidden.
+	SetInstrumentVisibility(ped->GetClump(), frame, visible);
 }
 
 void OnPedDamaged(CPed *ped, CEntity *attacker)

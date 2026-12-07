@@ -2,7 +2,7 @@
   <img src="beta3hdlogo.png" alt="Beta III" width="320">
 </p>
 
-# Beta III v0.2.0
+# Beta III v0.2.0 — Vehicle Expansion & Stability Update
 
 **Liberty City, reimagined through the content and atmosphere of early GTA III builds.**
 
@@ -18,11 +18,17 @@ The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re
 - **Character updates**: revised Claude Beta head and texture, including its prison model and cutscene head; Beta Maria and Luigi form one package, with native skeleton/material corrections and their own mission archive. The save/map loader has larger path/road capacity, compatible retail visibility-cache serialization, and protection for saved cranes absent from the current city.
 - **Solo street musicians**: one randomly selected musician at a clear wall-backed sidewalk pitch, away from safehouses. Four editable Blender performances animate flute, guitar, bongos and saxophone, including the instruments. Each now plays its own freely licensed solo loop: Latin quena and saxophone under CC BY 4.0, charango and bongos under CC0. Source links, authors and adaptations ship in `credits/Busker solo audio`; the former shared music track is removed. Music pauses with menus/cutscenes/replays and stops on interruption.
 - **Controls and HUD**: holding Caps Lock/R3 restores Claude's rear-looking head/body behavior. When the dedicated B/L3 gesture is enabled, Claude no longer gives the finger automatically. Weapon icons are slightly darker orange; the raised, smaller ammo text matches their visible yellow-orange and has a black shadow. The PS2 save icon artwork is restored.
-- **Presentation**: new `loadsc0`, `mainsc1`, `mainsc2` and `mainmenu24` artwork belongs to the existing intro/loading-screen package. Backgrounds and PS2 HUD artwork remain independent, with original assets restored when their package is disabled. A new transparent 2048×1024 menu-logo texture replaces the old logo source. The multiplayer map selector uses `multiplayer24`, including during menu transitions. The executable has a new multi-size icon and v0.2.0 Windows metadata.
+- **Presentation**: new `loadsc0`, `mainsc1` and `mainsc2` artwork belongs to the existing intro/loading-screen package. Backgrounds and PS2 HUD artwork remain independent, with original assets restored when their package is disabled. A new transparent 2048×1024 menu-logo texture replaces the old logo source. The multiplayer map selector uses `multiplayer24`, including during menu transitions. The original `mainmenu24` background is restored. The executable has a new multi-size icon and v0.2.0 Windows metadata.
 - **Menus and saves**: pedestrian spawning has separate Peds, Story and Extra catalogs; red 3D mission arrows have their own switch. Save selection can browse the existing classic/Darkel and legacy GTA 3D save folders, marks classic saves with a red **C**, and restores the save's mission-script profile while keeping the selected map. New saves use the classic or Darkel directory; existing profile folders remain readable. Mod switches stay grouped into complete packages, with GTA 3D addons defaulting On.
 - **Distribution and tools**: the Windows ZIP includes the PowerShell/.NET asset installer, a clean default preset, source/asset notices and file hashes. New preparation and regression tools cover GTA 3D assets, character integration, busker export/audio, save profiles, cranes and artwork routing. Working-source backups remain local under `beta-assets/sources`; personal settings, saves and original game data are excluded from the release.
 
-This remains an experimental build. Automated checks cover code and asset reconstruction; visual gameplay testing is left to the user. See [technical notes](README.re3beta.md), [credits](CREDITS.md) and [release details](docs/RELEASE-v0.2.0.md).
+This remains an experimental build. The maintainer has approved the in-game tests of this update; automated checks additionally cover code and asset reconstruction. See [technical notes](README.re3beta.md), [credits](CREDITS.md) and [release details](docs/RELEASE-v0.2.0.md).
+
+## Latest approved update
+
+- BetaCarsInActionWIP adds Stinger/Shark, Sentinel, Mule, Banshee/Rumbler and the default bonus Stallion through the existing Beta vehicles switch. Existing beta models are preserved; Predator and Rhino receive their missing textures. Credits include adv_enture1995 and rebeldavid2010 without duplicate entries. Matching collision and handling data are applied only to the new replacements; shared handling remains protected. [Integration details](docs/vehicle-pack.md).
+- Beta Rhino entry now treats absent door frames as missing components and guards direct door animation calls, preventing access through the missing right-hand hatch node. The beta model is preserved.
+- Bridge fixes preserve map entity ordering and reject incompatible saved building swaps. Busker instruments are hidden whenever their performance animation stops. The original main-menu background is restored.
 
 ## Included content
 

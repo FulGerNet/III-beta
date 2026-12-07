@@ -3701,6 +3701,10 @@ CAutomobile::SetComponentRotation(int32 component, CVector rotation)
 void
 CAutomobile::OpenDoor(int32 component, eDoors door, float openRatio)
 {
+	// Some beta vehicles (notably Rhino) have no right-hand door frame.
+	if(m_aCarNodes[component] == nil)
+		return;
+
 	float wasClosed = false;
 
 	if(Doors[door].IsClosed()){
@@ -3870,7 +3874,20 @@ CAutomobile::IsDoorClosed(eDoors door)
 bool
 CAutomobile::IsDoorMissing(eDoors door)
 {
-	return Damage.GetDoorStatus(door) == DOOR_STATUS_MISSING;
+	if(Damage.GetDoorStatus(door) == DOOR_STATUS_MISSING)
+		return true;
+	// Damage status alone does not describe components omitted by the model.
+	int component;
+	switch(door){
+	case DOOR_BONNET: component = CAR_BONNET; break;
+	case DOOR_BOOT: component = CAR_BOOT; break;
+	case DOOR_FRONT_LEFT: component = CAR_DOOR_LF; break;
+	case DOOR_FRONT_RIGHT: component = CAR_DOOR_RF; break;
+	case DOOR_REAR_LEFT: component = CAR_DOOR_LR; break;
+	case DOOR_REAR_RIGHT: component = CAR_DOOR_RR; break;
+	default: return true;
+	}
+	return m_aCarNodes[component] == nil;
 }
 
 void
@@ -4402,6 +4419,9 @@ CAutomobile::StoreDoorAngles(void)
 void
 CAutomobile::SetDoorRotation(int32 component, eDoors door, float angle)
 {
+	if(m_aCarNodes[component] == nil)
+		return;
+
 	CMatrix mat(RwFrameGetMatrix(m_aCarNodes[component]));
 	CVector pos = mat.GetPosition();
 	float axes[3] = { 0.0f, 0.0f, 0.0f };

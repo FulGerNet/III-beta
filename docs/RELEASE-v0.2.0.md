@@ -1,33 +1,31 @@
-# Beta III v0.2.0
+# Beta III v0.2.0 — Vehicle Expansion & Stability Update
 
-Windows x64, Direct3D 9, OpenAL. Based on the existing integrated re3 checkout; no new upstream merge is included.
+Refreshed Windows x64 release: Direct3D 9 and OpenAL. This package replaces the earlier v0.2.0 archive and includes all of its content plus the approved fixes and vehicle expansion below. No new upstream merge is included.
 
-## Artwork and switches
+## Changes since the initial v0.2.0 package
 
-`res/beta-presentation/loadsc0eMainsc1e2.jpg` supplies the three named loading/menu splash textures. `mainmenu24_beta.jpg` supplies the main-menu background. The existing Beta Intro/loading-screen switch owns these images; no new switch is added. Three verified menu dictionaries cover loading-artwork/HUD On/Off combinations. The all-Off case resolves to the user's original dictionary.
+- **Callahan Bridge / GTA 3D Map:** retain the original donor bridge placement and model, and preserve entity allocation order used by saves. The oversized invisible donor blocker is hidden and has collision disabled without deleting its slot. Saved building swaps are rejected when their original model does not match the current building. Ground queries reject invalid world/sector coordinates.
+- **Street musicians:** separate instruments are visible only while the matching performance animation is active. They disappear on interruption, escape or death, preventing floating instruments. Existing solo music and body animation remain intact.
+- **Beta vehicles:** selectively integrate BetaCarsInActionWIP into the existing switch: Boxsta to Stinger/Shark, Beamer to Sentinel, Luton to Mule, Viper to Banshee/Rumbler, and the default bonus Stallion to Stallion. Existing beta meshes are preserved. Four matching collision records and three handling rows support the new replacements; shared Sentinel/Beamer and Stallion/Panto handling is preserved. Missing Predator and Rhino textures are appended without replacing existing rasters. Brigham, tanker, alternate Stallions and external car-sound loader files are excluded. Both contributors are credited once per author entry.
+- **Beta Rhino:** missing door frames count as absent components, and direct door-opening/rotation calls guard absent frames. This fixes entry through the missing right-hand hatch node while preserving the beta model.
+- **Main menu:** restore the original `mainmenu24` background and remove the rejected custom source. The beta loading splashes, high-resolution logo, executable icon and multiplayer map-selection background remain included under their existing options.
 
-`gta3betalogo_real.png` replaces the removed `grandtheftauto3logo.png` source. Both menu-logo textures use a transparent 2048Ã—1024 canvas, preserving the supplied artwork's aspect ratio. Logo selection retains the existing PS2 HUD package ownership. `res/nuovaiconadire3exe.png` generates the executable's seven icon sizes (16â€“128 px), and the executable reports product/file version 0.2.0.
+## Other v0.2.0 content
 
-The multiplayer map-selection page uses the existing `multiplayer24` artwork. Custom-page background selection now assigns the current sprite correctly, retaining the previous page's separate transition background.
+Independent GTA 3D Map/Peds switches default On. Early Portland geography and 78 pedestrian replacements retain retail IDs; original other-island layouts, water, radar and train routes remain. Claude Alpha and Claude Beta selections remain separate. Newport towers have no skybridges and hidden packages use their classic model even with GTA 3D Map active.
 
-## Gameplay and content carried into this release
+Claude Beta has the revised head/texture and selection-aware cutscene head. Beta Maria and Luigi form one package. Four Blender-authored busker performances use separate freely licensed flute/quena, saxophone, bongos and charango loops. Caps Lock/R3 look-behind is restored; the dedicated gesture package limits the player's middle-finger gesture to manual B/L3 input. Weapon icons and smaller, raised ammunition text share the orange-yellow HUD treatment with a black shadow.
 
-- Independent GTA 3D Map/Peds switches default On. Portland is replaced; original other-island layouts and full-world water/radar/routes are retained. The Alpha outfit, shared textures and native pedestrian material/skeleton handling are integrated separately from Claude Beta.
-- GTA 3D loading uses larger road/path capacities and skips retail visibility indices for the alternate city while preserving the original 1,214-entry road-cache serialization. Saved crane references absent from the city are checked before use; compatible crane state loading is corrected.
-- Newport towers retain the three-bridge removal with GTA 3D Map. Hidden packages resolve to the original model and a private copy of its original texture dictionary, reconstructed from the user's game.
-- Beta Maria/Luigi, Claude's revised head/texture and selection-aware cutscene heads are integrated. The HUD save icon is updated.
-- Four Blender-authored busker performances include articulated instruments. Solo spawning uses clear wall-backed sidewalks and safehouse exclusions. Instrument-specific mono MP3 streams follow effects volume, range, interruption and pause state. Licensed sources and processing metadata are distributed; the former single unverified track is removed.
-- The dedicated middle-finger package suppresses automatic player gestures while retaining manual B/L3 input. Caps Lock/R3 look-behind behavior is restored. Weapon tint, ammo size/placement and black shadow are refined.
-- Peds/Story/Extra catalogs, package organization, independent red mission arrows and cross-profile save browsing are included. Save headers/footers select the script profile without replacing the user's map preference; classic saves display a red C.
+The existing loading-screen option owns the new `loadsc0`, `mainsc1` and `mainsc2` artwork. The transparent high-resolution logo retains its existing HUD ownership. The multiplayer map selector uses `multiplayer24`. Pedestrian catalogs, independent red mission arrows, grouped mod packages and cross-profile save browsing are included. Save headers select the mission-script profile while retaining the user's map preference.
 
 ## Installation
 
-Extract `Beta-III-v0.2.0-windows-x64.zip` completely into a writable directory outside GTA III. Run `Avvia Beta III.cmd` and select a supported classic PC GTA III installation. Windows PowerShell 5.1 and .NET Framework perform verification/reconstruction; Python, CLEO and ASI loaders are not required. Original game files are not changed. Start a new game when changing Darkel mission scripts.
+Extract `Beta-III-v0.2.0-windows-x64.zip` completely into a writable directory outside GTA III. Run `Avvia Beta III.cmd` and select a supported classic PC GTA III installation. Windows PowerShell 5.1 and .NET Framework verify and reconstruct the assets; Python, CLEO and ASI loaders are not required. Original game files are unchanged. Start a new game when changing Darkel mission scripts.
 
-The package excludes local settings, saves, original GTA III archives, build intermediates, editable-workspace backups and downloaded source recordings. Only manifest-referenced integrated assets and their notices are shipped. `release-info.json` records the source commit and hashes; `SHA256SUMS.txt` covers staged files and a separate checksum accompanies the ZIP.
+The ZIP excludes personal settings, saves, original GTA III archives, build intermediates, editable-source backups and downloaded donor packs. It contains only manifest-referenced integrated assets, the installer and notices. `release-info.json` records the source commit, title and hashes; `SHA256SUMS.txt` covers staged files, with a separate checksum for the ZIP.
 
-## Verification scope
+## Verification
 
-Release compilation, native regression tools, Python asset tests and a clean run of the Windows asset installer are required before delivery. No in-game visual or gameplay verification is claimed.
+The maintainer approved the in-game tests before this refreshed package was prepared. Automated validation covers the Release build, bundled resource reconstruction, existing-switch rollback, preserved beta meshes/rasters, complete textures for the five new vehicles, author credits in all language variants, native model loading and regression fixtures for the bridge, busker visibility and Rhino door handling. The Windows PowerShell/.NET installer is also exercised against a clean output directory before delivery.
 
-Verified for this build: Release compilation; 47 Python tests with one legacy source-pack test skipped; eight native regression tools (including feature routing); four Blender/native geometry comparisons; pixel-exact artwork and embedded-icon checks; and clean Windows PowerShell/.NET reconstruction of all 3,496 resources and archives. In-game testing remains with the user.
+Validation result: 52 Python tests completed successfully, with one legacy source-pack test skipped because its original maintainer pack is unavailable. Native bridge/busker and vehicle-door fixtures pass; all five new vehicle models parse through the game's librw reader. The asset manifest contains 3,507 verified resources.

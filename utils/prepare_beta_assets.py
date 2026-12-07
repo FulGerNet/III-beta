@@ -32,7 +32,8 @@ INFERNUS = (
 RE3BETA_TEXT = {
     "RBX38": "Red 3D arrows",
     "RBX39": "Beta Maria and Luigi",
-    "RB_MLC": "Beta Maria and Luigi - rebeldavid2010",
+    "RB_MLC": "rebeldavid2010 - Beta Maria and Luigi; BetaCarsInActionWIP",
+    "RB_BCIA": "adv_enture1995 - BetaCarsInActionWIP",
     "RB_SAVE": "All saved games",
     "FED_SHU": "Show HUD",
     "FEM_MP": "Multiplayer",

@@ -4857,6 +4857,7 @@ CPed::ClearWeapons(void)
 void
 CPed::PreRender(void)
 {
+	BetaBuskers::RefreshInstrumentVisibility(this);
 	CShadows::StoreShadowForPed(this,
 		CTimeCycle::m_fShadowDisplacementX[CTimeCycle::m_CurrentStoredValue], CTimeCycle::m_fShadowDisplacementY[CTimeCycle::m_CurrentStoredValue],
 		CTimeCycle::m_fShadowFrontX[CTimeCycle::m_CurrentStoredValue], CTimeCycle::m_fShadowFrontY[CTimeCycle::m_CurrentStoredValue],

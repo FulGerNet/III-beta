@@ -3,6 +3,7 @@ import hashlib,json,shutil,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 VERSION='0.2.0'
+TITLE='Beta III v0.2.0 — Vehicle Expansion & Stability Update'
 NAME=f'Beta-III-v{VERSION}-windows-x64'
 DEST=ROOT/'artifacts/releases'/NAME
 def copy(source,target):
@@ -25,6 +26,7 @@ def main():
   copy(ROOT/source,DEST/'licenses'/(Path(source).parent.name+'-'+Path(source).name+'.txt'))
  manifest=json.loads((ROOT/'beta-assets/manifest.json').read_text())
  copy(ROOT/'beta-assets/manifest.json',DEST/'beta-assets/manifest.json')
+ copy(ROOT/'beta-assets/bcia-integration.json',DEST/'docs/bcia-integration.json')
  for row in manifest['files']:
   for asset in row.get('assets',[row.get('asset')]):copy(ROOT/'beta-assets'/asset,DEST/'beta-assets'/asset)
  for path in (ROOT/'utils/windows-release').iterdir():
@@ -40,10 +42,10 @@ librw, libogg, libopus and opusfile retain their included license notices.
 Engine source and bundled asset notices: https://github.com/FulGerNet/III-beta
 ''',encoding='utf-8')
  commit=subprocess.check_output(['git','-c','safe.directory='+ROOT.as_posix(),'-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
- metadata={'version':VERSION,'source_commit':commit,'platform':'Windows x64','renderer':'Direct3D 9','audio':'OpenAL',
+ metadata={'version':VERSION,'title':TITLE,'description':'docs/RELEASE-DESCRIPTION-v0.2.0.md','source_commit':commit,'platform':'Windows x64','renderer':'Direct3D 9','audio':'OpenAL',
   'exe_sha256':sha(DEST/'re3.exe'),'asset_manifest_sha256':sha(DEST/'beta-assets/manifest.json'),
   'installation':'Avvia Beta III.cmd; Windows PowerShell 5.1 and .NET Framework; no Python required',
-  'verification':'Automated build, asset reconstruction and regression tests; visual gameplay confirmation pending.'}
+  'verification':'Automated build, asset reconstruction and regression tests; maintainer-approved gameplay testing for the refreshed vehicle and stability update.'}
  (DEST/'release-info.json').write_text(json.dumps(metadata,indent=2)+'\n')
  (DEST/'LEGGIMI-PRIMA.txt').write_text('''BETA III v0.2.0 - WINDOWS x64
 
@@ -70,14 +72,16 @@ Il massimo ricercato segue la progressione della storia.
 Salvataggi Beta e classici sono separati; non caricare salvataggi Darkel in Off.
 
 GTA 3D Map e Peds sono attivi di default, con interruttori indipendenti.
-Nuovi artwork di caricamento/menu nell'opzione intro/schermate beta, logo HD
+Nuovi artwork di caricamento nell'opzione intro/schermate beta, logo HD
 e icona eseguibile. Selezione mappe sullo sfondo multiplayer24.
 Buskers solisti con animazioni Blender e quattro tracce libere per strumento.
 Claude Beta: testa aggiornata e sguardo indietro Caps Lock/R3 ripristinato.
 Gesto B/L3 solo manuale quando attivo; HUD arancione e munizioni rifinite.
 Torri senza ponti e pacchetti nascosti classici anche con GTA 3D Map.
 Salvataggi: selezione fra profili, indicatore C e gestione delle gru corretta.
-Release sperimentale: test automatici superati, verifica visiva in gioco da completare.
+Aggiornamento veicoli e stabilita: test in gioco approvati dal maintainer.
+Cinque nuovi veicoli beta; fix ponte GTA 3D, strumenti buskers e ingresso Rhino.
+Sfondo main menu originale ripristinato.
 Crediti completi: CREDITS.md e cartella credits. Dettagli: README.md e docs.
 
 ENGLISH QUICK START

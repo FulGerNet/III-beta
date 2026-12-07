@@ -1,0 +1,570 @@
+{
+  "pack": "BetaCarsInActionWIP",
+  "authors": [
+    "adv_enture1995",
+    "rebeldavid2010"
+  ],
+  "added": [
+    {
+      "source": "boxsta",
+      "target": "stinger",
+      "source_sha256": "6c7c4d04c73a738bc54390d9b25f6185f254eb2445c8481eae48dafa6af45713",
+      "sha256": "17505a53c3a2f9ce7c2972e98b37624764316f4b3fa4024dc3d90be527b74830",
+      "textures": [
+        "allcolor",
+        "beigeleather64",
+        "carbits64a",
+        "carlites64a",
+        "carlitesb64a",
+        "carundera64",
+        "enginetopa64",
+        "platesa64"
+      ],
+      "lighting": {
+        "glass_materials": 0,
+        "reflection_materials": 1,
+        "prelit_vertices": 0,
+        "material_modulation_geometries": 0
+      }
+    },
+    {
+      "source": "beamer",
+      "target": "sentinel",
+      "source_sha256": "0b0a9d4f7af6d70ea098b3e5a6f2f1f85352454474b1bff646466415d7c428b2",
+      "sha256": "63784522f8c50d4256de39b285e7e2f3eb3a3c6e32da29da0c3c13de8a0973bc",
+      "textures": [
+        "allcolor",
+        "beigeleather64",
+        "carbits64a",
+        "carlites64a",
+        "carlitesb64a",
+        "carundera64",
+        "enginetopb4bit64",
+        "sentinalbody64",
+        "sentinel8bit128"
+      ],
+      "lighting": {
+        "glass_materials": 0,
+        "reflection_materials": 94,
+        "prelit_vertices": 0,
+        "material_modulation_geometries": 0
+      }
+    },
+    {
+      "source": "luton",
+      "target": "mule",
+      "source_sha256": "1785a741197dcf526681ae87b944837e257b3a343e28b009df8c1bb9665e6170",
+      "sha256": "30eef6763c87efe8fefc0504d83f3489412769221cd4cf533ef95bf9e2eb908f",
+      "textures": [
+        "allcolor",
+        "beigeleather64",
+        "carbits64a",
+        "carlites64a",
+        "carlitesb64a",
+        "carundera64",
+        "enginetopb4bit64",
+        "platesa64",
+        "sentinel8bit128",
+        "sentinelbody64",
+        "sentinelbodyb64",
+        "shutter_64hv"
+      ],
+      "lighting": {
+        "glass_materials": 0,
+        "reflection_materials": 67,
+        "prelit_vertices": 0,
+        "material_modulation_geometries": 0
+      }
+    },
+    {
+      "source": "viper",
+      "target": "banshee",
+      "source_sha256": "c623ccf584be3dc90d7a6d4271f9a521a45cabb587b2120ce263c79a7b1c7cd5",
+      "sha256": "6a339d1e0cbe9d9bb36f2b41f20d1363ef71eec81b5ae5fc153dac6b93550adb",
+      "textures": [
+        "banshee8bit128",
+        "bansheebody64",
+        "carundera4bit64",
+        "carundera64",
+        "enginetopb4bit64",
+        "white64",
+        "whitea128"
+      ],
+      "lighting": {
+        "glass_materials": 0,
+        "reflection_materials": 38,
+        "prelit_vertices": 0,
+        "material_modulation_geometries": 1
+      }
+    },
+    {
+      "source": "stallion",
+      "target": "stallion",
+      "source_sha256": "3ee25139a8882ecd8daf99167d4b7d13be186ab490370b933845caa98538ce66",
+      "sha256": "14bbc29c4e2107b07f077f2e4567cf0960736517c51528e67c29bcfe25a912cd",
+      "textures": [
+        "carbits64a",
+        "carlites64a",
+        "carlitesb64a",
+        "carundera4bit64",
+        "enginetopb4bit64",
+        "platesa64",
+        "rust64",
+        "stallion8bit128",
+        "white64",
+        "whitea128"
+      ],
+      "lighting": {
+        "glass_materials": 0,
+        "reflection_materials": 57,
+        "prelit_vertices": 0,
+        "material_modulation_geometries": 0
+      }
+    }
+  ],
+  "source_archive_inventory": {
+    "idaho.dff": "ff2c84045b5d2ed85cf93d298871fcee507f3ead360adc05338999150ccb7559",
+    "ambul.dff": "26fe7a2145230547543043840ec9a4c63cc92d325a2f0478b9fe669c8974f20a",
+    "ambul.txd": "eba67f4919aa918e5e65987e637314c02f424605b104089cc7491f5aeb6113c3",
+    "armotrk.dff": "64b0ecfe5a84ea9da9cde96a06c5ef95ab2a875fe390f2ba57a31d74cd61d60d",
+    "armotrk.txd": "6dc5fb70d9c32242a1831f4fa73f201d294bad9da7d8ee15999027016174cecf",
+    "armytruk.dff": "51cade3e682cb48f47f6cb701f6b6b0294dc0fa4018d4df2c5b9df6f73e48bce",
+    "armytruk.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "astrovan.dff": "104369efee70e9bcaddf75ba6fc30466574c6d8d32885008d714783b16462452",
+    "astrovan.txd": "6113a83ddbdb951c5445365190343540236f746d107cd5befdf3a6c24ba5c448",
+    "beamer.dff": "0b0a9d4f7af6d70ea098b3e5a6f2f1f85352454474b1bff646466415d7c428b2",
+    "beamer.txd": "b7363f567ec9ed74cd35c9ab63f38f22a08c1ea1e6257e7ae26f5b07fca61f3f",
+    "boxsta.dff": "6c7c4d04c73a738bc54390d9b25f6185f254eb2445c8481eae48dafa6af45713",
+    "boxsta.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "brigham.dff": "d7d59152e6f593b1c5a212fac538d69718fc89e85bd8db4916aa01619e57ff4d",
+    "brigham.txd": "4ecf11b950bbda7ff9e18afe82ddab42cc1b06ac593136448370a3710a01ae33",
+    "buggynu.dff": "81ad654482c04e3f377c15863d361ea5ff3f68f2292272c2b7b0f3beba9df265",
+    "buggynu.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "cabbienu.dff": "b785a29ff47a1ebd67e568dc594e30404422f4b0f9a911a739b1a4c66b0ace31",
+    "cabbienu.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "carrier.dff": "4bfb1c2ebc1f74108ac57964edda4c09ce6dd0742ded958472e37c4ddae4c5da",
+    "carrier.txd": "5b125fc2e28091a5249c2b9eebcf5481001929fe086d8ebae6d8021b702a66ca",
+    "coach1.dff": "099dfb339dca2ec58dbe720b2a1c11e0c7ba4084a041addc0e649fa06d2cabc5",
+    "coach1.txd": "dcebb837dbda9ec1d7daca6cf9a55a670bd9c31122c3cb7513dd44675358c549",
+    "copcar.dff": "d46f3f259e7751fe847ada13b5f33003fe6ee74e0eda52e2755c2951859f2594",
+    "copcar.txd": "c5af150525dabe244565e8b2b5c1dff038f4a70ed0fe83469702752593210da4",
+    "eldorado.dff": "3c64e99077361b3afd405ee6ba02e1f7ba195f60b63ffdc7f516fe355aa155cd",
+    "eldorado.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "firetrk.dff": "dcd9a8484bd32c283e0b1e3a2babda46d89fab56d936eeddcefdf4eb060ab5b3",
+    "firetrk.txd": "03e4d91c4653de528bd14f7961fe0d16772d1c720a443f4fed74b4bb8c670825",
+    "freight.dff": "2d841cbf9581dd5654400b4c527832516d660d0e70b6c281931216d6c0457666",
+    "freight.txd": "eba67f4919aa918e5e65987e637314c02f424605b104089cc7491f5aeb6113c3",
+    "garbage.dff": "b803ed9db4af30c356704c2948731b692ea3bda617443569ecaf5ceec9caffed",
+    "garbage.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "humvee.dff": "9ffd381ba34f0a347df7faa6d60f75b5fed277be85d3669540fbbeafaed25698",
+    "humvee.txd": "745da350eb098f108c5b0ec601519b6dfc492b8964be68fcd2fc2493e3a324f5",
+    "icecream.dff": "0509f6a1464fadbfba9ba8ec903f6d46f05a1c82b8e30e14c282148b2b41dad7",
+    "icecream.txd": "4e0fb75d2ec08332bb514d141975ed3e805fa0bdcf5ac3be89321683428fad58",
+    "intrepid.dff": "7d47a68be4855241df6a89acdecba0fd14e7ee029e5bd32472b021e1f04e877c",
+    "intrepid.txd": "784302ca52ae8ef00a5c5fd501f04635f5756f043c5848d1e39e7f8ef7bd18ca",
+    "lambo1.dff": "ae43eab9be7650748b9afe25eb36a14a5714fa52cfc6cc131978d4b3500db7b5",
+    "lambo1.txd": "76267d5133ab6ccc5e1084bfc40e52a23c791272e6dcc9a7ad675b0f52590554",
+    "lambo2.dff": "b0ccda15c8b9e53fb891a3433e741d948cf94f1dba718bbf2138b89812a0cf6e",
+    "lambo2.txd": "a6caaeeebb93fc6a6c41f54a53817e90033437635e2c7f134716773767942068",
+    "limo.dff": "28221f58a24c126f74c51a26b676aaaec8f92c52c5855abfa31424258b50468c",
+    "limo.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "luton.dff": "1785a741197dcf526681ae87b944837e257b3a343e28b009df8c1bb9665e6170",
+    "luton.txd": "552c82428133f89865cfcf6cff019f899d6187aa0c4949e1e3e090d4411ffa33",
+    "nova.dff": "a5f68629b71b2ada7b57299b946227fe9d0865221642384e5441bf2cbbbfbd7d",
+    "nova.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "pickup.dff": "09d305cd63d944df72e87a48b4713ae8b02562238902145d002696c351b1482f",
+    "pickup.txd": "21384708e812155c312864e9a7d56f77805d14c1ca8fed4716ee97b7f8e2815e",
+    "polboat.dff": "e8297e5f881331a34e3f858e4e8a68113153342085c5b882b863877ee330aa83",
+    "polboat.txd": "b6f45dfa2279149fbcb1fd163ecfda6ebb76b2630758dc5f6b0d62ac22c0411f",
+    "reliant.dff": "750b179c6af29fd314e0d655d4da563ccec4613bb8e046e77a40a61ad9a34759",
+    "reliant.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "riviera.dff": "ac57ee3f33a47e93e77557e2ceb649fecf18a4610f59ef16b66431fca7245ed6",
+    "riviera.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "scbus.dff": "d91c75409221e3538572fccb0452f595a457e723c002f28b56492861ec5a61d2",
+    "scbus.txd": "6885cbf55420e62a9ae09a9d4332e3c3a0049a6f380343339686ce92612b56c0",
+    "swatvan.dff": "65b619389e4b47cb85fbd9e3f463225ff5fc4300db78d633b70004fee6bffe2a",
+    "swatvan.txd": "36cc1eec4c3b250869a35e4367e72b2d891ff73dc8dbcbb1855b85a6752a3425",
+    "tanker.dff": "9de31652ce95a07fdb644c4cead7328a9cca38114a46af8bdfc647d2232b9108",
+    "tanker.txd": "7907bc9584eb935347c5bb5a0aee015ac97363096f9d36437373c53b88188ec5",
+    "taxinu.dff": "0a913131eba44a647df45cf1ba4c0075714c24860e1cf1980b2bda22b7725771",
+    "taxinu.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "testeros.dff": "b7ba36dd12f396949d7e8546ed0815bb22b81e0957cac2a06bd1740625e86327",
+    "testeros.txd": "93efcfae4695202254d7e919e3983696092b92a2eca3fd77a9e20673a6f0b794",
+    "viper.dff": "c623ccf584be3dc90d7a6d4271f9a521a45cabb587b2120ce263c79a7b1c7cd5",
+    "viper.txd": "0f62a09906622fc60157eec1252237b7d37d9f7d45e7302ce58ee886e461523f"
+  },
+  "protected_models": {
+    "beamer.dff": "ebf1276e840e5449c1765ef1787fbb3b1f6bf55cadd04bd3fb288b53e814f33c",
+    "bobcat.dff": "a481195cbaf5cad5d020fecf6a53d14939fa4ab453137bc4643c7f93405322ca",
+    "bug.dff": "fcfb2f92be708192b521edd8e8dee8ecb4de6adec1b099ae512b13c58f79ee5d",
+    "buggys.dff": "a18af4ab09bf702347f79e479c6ed0019aae457dc91025b8373af53973c48ab9",
+    "busker1.dff": "47af12f98ece6c83f9a54f8703208ddef7fe4c7f8e5a7abc27d3c4ddc3163354",
+    "busker2.dff": "5de8a8bc9881042c662fd4fa04c5872a738ba52a82eafe037dcfe6cb5fb3ccd2",
+    "busker3.dff": "7937d8170ba3bc229b41d9f2af196c67c9058c20f4abf6977f6e7a2ec0d4435a",
+    "busker4.dff": "f2b07972567e32891c7050f0b3bfea9ee33a1c4d3b3e8ecc4555d3a176dc49d3",
+    "cheetah.dff": "63ba2d968d35fc048ddd193c7ed377c2bc19168e85c62b29ac5571eb70266703",
+    "dyablo.dff": "ca1e92a6e73bfb1bc653e5ac49edadf252d44e383af8a5bbcacdfbc78c19b067",
+    "enforcer.dff": "d353c24fc15b9f978d2a9be2b2fd2f3a0ce36eaaf7c3c99b592eb6bf87c86c98",
+    "hachura.dff": "0d47c89df2c195672201ed1d294f073059e4cd6a560846f63e6235f75f5bb07c",
+    "infernus.dff": "9101c02da07075b4b493fcfb29e9c62514073859942e5065d84575e53ae125ff",
+    "kb_scrap_6.dff": "6795ad3766fe2111fbfa8676da1fb4af123a01cb395f956951273eec757fbc08",
+    "luton.dff": "b6fedf8c3f4130d5945ac117d32108f03c5b69d58641d68ed2e3d74f960cef61",
+    "novy.dff": "714ddaacde5ae8a6a11d4e0c6051db7688943937ff28e6e13652b4c97ecd53a2",
+    "panto.dff": "e36128ee16bdadd456b5acb77629a1a4422fbcdf529243ca39c25822eb95f6b1",
+    "police.dff": "638c032e8ad2c34377d1f5bcccf027bf596d14ffd97746824a40e1aeea261659",
+    "school.dff": "15ecf6bcae10facce17354751829273661c78ec4e56ee1a5dfe5b46ed8fe47e5",
+    "taxi.dff": "fcdcfdc63ef5a2cef6d0eeb0e3e459c723205950c498016b5408f63f650d5a0d",
+    "xmags.dff": "83b09caf5e95179e9d45db893558c1f0ac21dae83d08067c827e5e2eff650b58",
+    "ambulan.dff": "40c8a5dae3778c2d69f59a236ae1f67684535ab54277ca4a240625d585e00521",
+    "securica.dff": "1f1f2c7307c61a15497935d62bbf77bc5128fb12373f05d7100d2ce39ca81327",
+    "barracks.dff": "cc27237227ac9c893b3a000f2d8da982d55864096b6be3565741864fb00a7ada",
+    "moonbeam.dff": "43c5c973cfd6fad43084075ee7f852e8a17786b7ba261f412a5ea3b8a8618397",
+    "bfinject.dff": "8a32e2876fb60ea2a50a5b309a8227f34f4585d757d24a0fcf5c5dcc717721ef",
+    "bus.dff": "800981ce7c21190a7db5b9cc3ec154ba82d0d283b4492204239c9bd92b2c9c63",
+    "cabbie.dff": "3c593430064eea0f67acb65209543753081c99427872e53bf2db250a652eb76d",
+    "blista.dff": "efafa37b225e2a75f31a36262d9dd8ce7836a292ed3893facde18b6a5917dd8e",
+    "chopper.dff": "5f4f5e9f9cb4cb6fa97f146f609181b402f175457fcd3a75671829295c638f47",
+    "coach.dff": "6b9a5a077d655920018131236395e258d657f5a33a458c2352c6d79c9daa43c4",
+    "dodo.dff": "4c51a84c2b3c1f8e3683ffe1befa5af2333a3847c2d983033ca97fc7c72ffc0b",
+    "esperant.dff": "fb139707eb361e75c0c4e3737e84ef1f6baba8c1bb4e82d9109fe4fc06119418",
+    "firetruk.dff": "9c4d7926231b070a937101f80233333745cbe590dff1430de7e6a37d8208cd9f",
+    "linerun.dff": "36b151f4ae1fc39c79b47750c607824aa51857ae21db3fcb95cf073e5312531e",
+    "trash.dff": "e0a3583b632f0697d29dae6414df58055e1bca3bb1d0bb8dbfe728c2e7f630b6",
+    "patriot.dff": "8fe9480ab09792180ff1cf2a12fdd99cbe7cdccb38227668f04345275bdb1be1",
+    "mrwhoop.dff": "11ba2dfe6963dfe6b19d920452e241b04433f911063939736c68aba34c6d228b",
+    "kuruma.dff": "ed06a4ed4a772425037dd61e15854f96f7192760c472e54f74a00e86e8f01c0e",
+    "stretch.dff": "d021ba1323548ad26e45c32bb0b8949897c7838c5288bc3a93f401a63183c4d0",
+    "peren.dff": "1e445d4b8904f0a493cfe5dbb1d9a7e660dbf24ff000fae2582b19a3c6dab77f",
+    "predator.dff": "acbe5dbc76fd1dc0523eef17192a74b1df90f9858c8006b83c6e5714f9f0b661",
+    "manana.dff": "4d453689146c37884195aa40f17ce815ffe62f2b1400cfcc7118821acf55c161",
+    "idaho.dff": "e6bd601aaa38458fe0c0a5c4bc097c43234bba88e736f5c32587d34a75b44275",
+    "train.dff": "3dd3d271963431a37142267006d88266ae1cb0a2d6821f7bf9f088ee0d306f4b",
+    "rhino.dff": "571a45b11d6a55661545729763202392272c451d1ac15ae571c342eced8a7ad4",
+    "rumpo.dff": "58102ea6f3c7e31e66ab42836004efae7f008d5252e475699c2f814b97da3559"
+  },
+  "support_textures": [
+    {
+      "model": "predator.dff",
+      "textures": {
+        "weath_board64hv": "armytruk.txd",
+        "wood02": "armytruk.txd"
+      },
+      "preserved_rasters": {
+        "predator8bitb128": "47f297a1659ea37ea95221f0f11cb1987e02b094baa314ae0a7cb8406f2e32c2",
+        "predator8bit128": "3b84a15246f847aaf015f12805551ce9e3a1dc358371ae15eb1894a8d4d21477",
+        "predatorbody64": "152eaaa35d67c08cf90bd1273ee0003b87bb8c5b6a68526114a00c0aee57d4c2",
+        "predatorbodyb64": "dfe8d172907ac4aa4b253eb4edce5f34ac42f68d87fab3ddf191137f6ad2e781",
+        "allcolor": "d9e345f5b6cf50e8e90873287e477ccbaa1e6897b1c15c583550539f8b188f92",
+        "lcpd64a": "fe6661a7cafc0028c680a23c69bac5a6ecc0d9e1fa9a633c51d405804d70bdde"
+      }
+    },
+    {
+      "model": "rhino.dff",
+      "textures": {
+        "tankbits64": "armytruk.txd"
+      },
+      "preserved_rasters": {
+        "white64": "4852bc71d40a08b2f53c4b3301eead1d85a8bcf389ef2394d2211816f54443d4",
+        "rhino8bit128": "3ae49ce9e28431c5bc43fd1b709796af89a6f2966393d62d238e02927d0d1b28",
+        "camo8bit128": "f66d688393c969d3f80e1b4a9ce8644ceedc4fd5ba5b5da1c8ada2a99a61fcdc",
+        "allcolor": "d9e345f5b6cf50e8e90873287e477ccbaa1e6897b1c15c583550539f8b188f92",
+        "beigeleather64": "de58294429ffd661ea6b23b1fab92fe6505be94bd99c5ce8dc2d962dbb995fcb",
+        "carlitesb64a": "537131edb89b8aa0d237ac5c414ba29ff37ed79fa393820e0c2024b2fb7ae4bb",
+        "carundera64": "4dacf5bfbabbfa400b7d19bfe70d0d90ceb37b5aea7517a57bacb87317954da8"
+      }
+    }
+  ],
+  "collisions": [
+    "banshee",
+    "mule",
+    "sentinel",
+    "stinger"
+  ],
+  "handling": [
+    "banshee",
+    "mule",
+    "stinger"
+  ],
+  "existing_vehicle_candidates": [
+    {
+      "source": "ambul",
+      "target": "ambulan",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "armotrk",
+      "target": "securica",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "armytruk",
+      "target": "barracks",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "astrovan",
+      "target": "moonbeam",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "buggynu",
+      "target": "bfinject",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "cabbienu",
+      "target": "cabbie",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "carrier",
+      "target": "blista",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "coach1",
+      "target": "coach",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "copcar",
+      "target": "police",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "eldorado",
+      "target": "esperant",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "firetrk",
+      "target": "firetruk",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "freight",
+      "target": "linerun",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "garbage",
+      "target": "trash",
+      "same_normalized_model": false,
+      "donor_collision": false,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "humvee",
+      "target": "patriot",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "icecream",
+      "target": "mrwhoop",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "intrepid",
+      "target": "kuruma",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "lambo1",
+      "target": "infernus",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "lambo2",
+      "target": "infernus",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "limo",
+      "target": "stretch",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "nova",
+      "target": "peren",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "pickup",
+      "target": "bobcat",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "polboat",
+      "target": "predator",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "reliant",
+      "target": "manana",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "riviera",
+      "target": "idaho",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "scbus",
+      "target": "school",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "swatvan",
+      "target": "enforcer",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "taxinu",
+      "target": "taxi",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "testeros",
+      "target": "cheetah",
+      "same_normalized_model": false,
+      "donor_collision": true,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    },
+    {
+      "source": "idaho",
+      "target": "idaho",
+      "same_normalized_model": false,
+      "donor_collision": false,
+      "decision": "Preserve existing tested model/handling/collision; append missing textures only"
+    }
+  ],
+  "shared_handling_preserved": [
+    "SENTINEL (Beamer)",
+    "STALLION (Panto)"
+  ],
+  "excluded": [
+    "Existing beta replacements",
+    "Brigham and tanker: no matching unmodified retail slot",
+    "Alternate Stallion variants",
+    "External carsound loader configuration",
+    "Global colour palette"
+  ],
+  "files": [
+    "TEXT/JAPANESE.gxt",
+    "TEXT/american.gxt",
+    "TEXT/english.gxt",
+    "TEXT/french.gxt",
+    "TEXT/german.gxt",
+    "TEXT/italian.gxt",
+    "TEXT/polish.gxt",
+    "TEXT/russian.gxt",
+    "TEXT/spanish.gxt",
+    "archive-members/beta/banshee.dff",
+    "archive-members/beta/banshee.txd",
+    "archive-members/beta/mule.dff",
+    "archive-members/beta/mule.txd",
+    "archive-members/beta/predator.txd",
+    "archive-members/beta/rhino.txd",
+    "archive-members/beta/sentinel.dff",
+    "archive-members/beta/sentinel.txd",
+    "archive-members/beta/stallion.dff",
+    "archive-members/beta/stallion.txd",
+    "archive-members/beta/stinger.dff",
+    "archive-members/beta/stinger.txd",
+    "classic/TEXT/JAPANESE.gxt",
+    "classic/TEXT/american.gxt",
+    "classic/TEXT/english.gxt",
+    "classic/TEXT/french.gxt",
+    "classic/TEXT/german.gxt",
+    "classic/TEXT/italian.gxt",
+    "classic/TEXT/polish.gxt",
+    "classic/TEXT/russian.gxt",
+    "classic/TEXT/spanish.gxt",
+    "credits/BetaCarsInActionWIP/README.txt",
+    "data/default.ide",
+    "data/handling.cfg",
+    "features/templates/data/default.ide.bin",
+    "features/templates/data/handling.cfg.bin",
+    "features/templates/models/Coll/vehicles.col.bin",
+    "features/text-00/TEXT/JAPANESE.gxt",
+    "features/text-00/TEXT/american.gxt",
+    "features/text-00/TEXT/english.gxt",
+    "features/text-00/TEXT/french.gxt",
+    "features/text-00/TEXT/german.gxt",
+    "features/text-00/TEXT/italian.gxt",
+    "features/text-00/TEXT/polish.gxt",
+    "features/text-00/TEXT/russian.gxt",
+    "features/text-00/TEXT/spanish.gxt",
+    "features/text-01/TEXT/JAPANESE.gxt",
+    "features/text-01/TEXT/american.gxt",
+    "features/text-01/TEXT/english.gxt",
+    "features/text-01/TEXT/french.gxt",
+    "features/text-01/TEXT/german.gxt",
+    "features/text-01/TEXT/italian.gxt",
+    "features/text-01/TEXT/polish.gxt",
+    "features/text-01/TEXT/russian.gxt",
+    "features/text-01/TEXT/spanish.gxt",
+    "features/text-10/TEXT/JAPANESE.gxt",
+    "features/text-10/TEXT/american.gxt",
+    "features/text-10/TEXT/english.gxt",
+    "features/text-10/TEXT/french.gxt",
+    "features/text-10/TEXT/german.gxt",
+    "features/text-10/TEXT/italian.gxt",
+    "features/text-10/TEXT/polish.gxt",
+    "features/text-10/TEXT/russian.gxt",
+    "features/text-10/TEXT/spanish.gxt",
+    "models/Coll/vehicles.col"
+  ]
+}

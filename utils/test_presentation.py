@@ -22,7 +22,6 @@ class PresentationTests(unittest.TestCase):
 
     def test_menu_variants_preserve_other_textures(self):
         retail = textures(original(BASE, 'models/menu.txd'))
-        background = Image.open(ROOT / 'res/beta-presentation/mainmenu24_beta.jpg').convert('RGBA')
         logo = Image.open(ROOT / 'gta3betalogo_real.png').convert('RGBA')
         logo = logo.crop(logo.getbbox())
         canvas = Image.new('RGBA', (2048, 1024))
@@ -33,10 +32,7 @@ class PresentationTests(unittest.TestCase):
             native = textures(path.read_bytes())
             decoded = images(path)
             for name in retail:
-                if name == 'mainmenu24' and screens:
-                    self.assertEqual(decoded[name].tobytes(), background.tobytes())
-                    self.assertEqual(decoded[name].size, background.size)
-                elif name in ('gta3logo256', 'gtalogo128') and hud:
+                if name in ('gta3logo256', 'gtalogo128') and hud:
                     actual = next(im for n, im in decoded.items() if n.lower() == name)
                     self.assertEqual((actual.size, actual.tobytes()), (canvas.size, canvas.tobytes()))
                 else:

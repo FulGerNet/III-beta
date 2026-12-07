@@ -1,6 +1,6 @@
 # Additional beta vehicle pack
 
-The supplied pack contains 33 DFF models. The integration adds 26 models to the separate beta archive and preserves seven existing replacements. Recovered community texture reconstructions now supply 49 previously unresolved texture names across 14 vehicle dictionaries. Model appearance has been tested by FulGerNet; the current material and texture corrections remain pending in-game testing.
+The supplied pack contains 33 DFF models. The integration adds 26 models to the separate beta archive and preserves seven existing replacements. Recovered community texture reconstructions now supply 49 previously unresolved texture names across 14 vehicle dictionaries. Model appearance has been tested by FulGerNet; the current material and texture corrections have been approved in gameplay testing by the maintainer.
 
 ## Vehicle mapping and material corrections
 
@@ -67,3 +67,31 @@ See [CREDITS.md](../CREDITS.md) and the [supplied notice](../beta-assets/credits
 ## Maintainer workflow
 
 The checked-in bundle includes the model additions and material corrections. Installation does not require the original external DFF folder. `prepare_beta_assets.py` retains the bundled DFFs and dictionaries during regeneration, and `beta_bundle.py export` preserves the vehicle report and pack credit notice. The initial importer refuses to overwrite an existing report or archive members.
+
+## BetaCarsInActionWIP selective integration
+
+The new source archive contains 35 DFFs and 34 TXDs. The default bonus Stallion is also available separately. Integration keeps every previously bundled beta mesh byte-for-byte and adds these five replacements under the existing **Beta vehicles** package:
+
+| Source | Retail slot | Collision | Handling |
+| --- | --- | --- | --- |
+| Boxsta | Stinger (Shark name) | matching donor | donor BOXSTA, mapped to STINGER |
+| Beamer | Sentinel | matching donor | existing SENTINEL, shared with the separate Beamer |
+| Luton | Mule | matching donor | donor LUTON, mapped to MULE |
+| Viper | Banshee (Rumbler name) | matching donor | donor VIPER, mapped to BANSHEE |
+| PreReleaseStyledStallion, default variant | Stallion | existing retail | existing STALLION, shared with Panto |
+
+Only textures referenced by each new model are packaged. The Sentinel's `sentinalbody64`, absent from the source TXD, is retained from the original game; the Viper's missing `carundera64` comes from the donor's shared textures. Existing lighting normalization is applied only to the five new meshes.
+
+The donor also supplies the last three unresolved textures on existing beta vehicles: `weath_board64hv` and `wood02` on Predator, and `tankbits64` on Rhino. Every pre-existing raster remains byte-for-byte identical. Existing vehicle handling and collisions are retained: the pack uses different model variants, and importing its entire IDE/COL/handling tables would overwrite already integrated vehicles or conflict with existing IDs. Shared Sentinel/Beamer and Stallion/Panto handling is explicitly protected. Wheel model changes are limited to the two new Sentinel and Mule replacements.
+
+Brigham and tanker have no corresponding unmodified retail slot; they are retained as local sources rather than assigned to unrelated vehicles. Existing beta replacements, alternate Stallions, the global colour palette and external car-sound loader configuration are not imported. No new mod switch or vehicle ID is introduced. VehiclePack-off reconstructs retail rows for the new replacements.
+
+Authors are credited in [CREDITS.md](../CREDITS.md) and all in-game language variants, with one entry per name. The reproducible importer is `utils/integrate_bcia_wip.py`; `beta-assets/bcia-integration.json` records source hashes, mappings, preserved mesh hashes, texture provenance and affected resources. Gameplay testing has been approved by the maintainer.
+
+## Beta Rhino entry fix
+
+The imported Rhino has `door_lf_dummy` but no `door_rf_dummy`; the original Rhino has both. Entry can select the right-hand side, while damage status still reports that absent door as intact. `CAutomobile::OpenDoor` previously passed that null frame to the RenderWare object iterator and door rotation code.
+
+`IsDoorMissing` now checks whether the corresponding frame exists as well as its damage status. Direct door-opening and rotation calls also return safely for absent frames. Existing hatches and retail vehicle doors keep their normal animation and damage behavior. The beta mesh, textures, handling and collision data are unchanged.
+
+`utils/vehicle-door-tests` compiles the three production methods into a native regression fixture. It checks missing-side entry, direct rotation, existing hatch opening/closing and retail/detached door behavior. Gameplay verification has been approved by the maintainer.

@@ -1,4 +1,7 @@
 #include "common.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 #include "main.h"
 
 #include "General.h"
@@ -1542,6 +1545,17 @@ CFileLoader::LoadScene(const char *filename)
 	debug("Finished loading IPL\n");
 }
 
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+static void DisableGTA3DBridgeBlocker(CEntity *entity, const char *model)
+{
+	if (Re3FeatureEnabled(BETA_GTA3DMap) && strcmp(model, "sorry") == 0) {
+		entity->bUsesCollision = false;
+		entity->bIsVisible = false;
+		entity->bDoNotRender = true;
+	}
+}
+#endif
+
 void
 CFileLoader::LoadObjectInstance(const char *line)
 {
@@ -1597,6 +1611,11 @@ CFileLoader::LoadObjectInstance(const char *line)
 		entity->m_level = CTheZones::GetLevelFromPosition(&entity->GetPosition());
 	}
 
+	// Retain the donor instance and its pool slot: saved building swaps refer to
+	// these indices. Only its closed-map placeholder collision/rendering is disabled.
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	DisableGTA3DBridgeBlocker(entity, mi->GetModelName());
+#endif
 	RwMatrixDestroy(xform);
 }
 
