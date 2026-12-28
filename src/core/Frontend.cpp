@@ -1,8 +1,12 @@
+#define WITHD3D
 #define FORCE_PC_SCALING
 #define WITHWINDOWS
 #define WITHDINPUT
 #include "common.h"
 #include "BetaMultiplayer.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 #ifndef PS2_MENU
 #include "crossplatform.h"
 #include "platform.h"
@@ -61,7 +65,8 @@ const CRGBA TEXT_COLOR = CRGBA(150, 110, 30, 255); // PS2 option color
 #endif
 
 #define TIDY_UP_PBP // ProcessButtonPresses
-#define MAX_VISIBLE_LIST_ROW 30
+static bool UsePS2Menu();
+#define MAX_VISIBLE_LIST_ROW (UsePS2Menu() ? 20 : 30)
 #define SCROLLBAR_MAX_HEIGHT 263.0f // not in end result
 #define SCROLLABLE_PAGES
 #define RED_DELETE_BACKGROUND
@@ -377,9 +382,9 @@ const char* MenuFilenames[][2] = {
 
 #define ProcessRadioIcon(sprite, x, y, radioId, hoverOpt) \
 	do { \
-		sprite.Draw(x, y, MENU_X(MENURADIO_ICON_SCALE), MENU_Y(MENURADIO_ICON_SCALE), radioId == m_PrefsRadioStation ? CRGBA(255, 255, 255, 255) : \
+		sprite.Draw(x, y, MENU_X(UsePS2Menu()?46.0f:MENURADIO_ICON_SCALE), MENU_Y(UsePS2Menu()?46.0f:MENURADIO_ICON_SCALE), radioId == m_PrefsRadioStation ? CRGBA(255, 255, 255, 255) : \
 			CRGBA(INACTIVE_RADIO_COLOR.r, INACTIVE_RADIO_COLOR.g, INACTIVE_RADIO_COLOR.b, INACTIVE_RADIO_COLOR.a)); \
-			if (CheckHover(x, x + MENU_X(MENURADIO_ICON_SCALE), y, y + MENU_Y(MENURADIO_ICON_SCALE))) \
+			if (CheckHover(x, x + MENU_X(UsePS2Menu()?46.0f:MENURADIO_ICON_SCALE), y, y + MENU_Y(UsePS2Menu()?46.0f:MENURADIO_ICON_SCALE))) \
 				m_nHoverOption = hoverOpt; \
 	} while (0)
 
@@ -971,6 +976,7 @@ CMenuManager::CheckSliderMovement(int value)
 void
 CMenuManager::DisplayHelperText()
 {
+ if(UsePS2Menu())return;
 	// there was a unused static bool
 	static uint32 LastFlash = 0;
 	int32 alpha;
@@ -1077,6 +1083,8 @@ CMenuManager::DoSettingsBeforeStartingAGame()
 	DMAudio.ResetTimers(CTimer::GetTimeInMilliseconds());
 }
 
+#include "FrontendPS2Beta.inc"
+
 void
 CMenuManager::Draw()
 {
@@ -1165,7 +1173,7 @@ CMenuManager::Draw()
 #ifdef PS2_SAVE_DIALOG
 	if(!m_bRenderGameInMenu)
 #endif
-	if (aScreens[m_nCurrScreen].m_ScreenName[0] != '\0') {
+	if (!UsePS2Menu() && aScreens[m_nCurrScreen].m_ScreenName[0] != '\0') {
 		
 		SET_FONT_FOR_MENU_HEADER
 		CFont::PrintString(PAGE_NAME_X(MENUHEADER_POS_X), SCREEN_SCALE_FROM_BOTTOM(MENUHEADER_POS_Y), TheText.Get(aScreens[m_nCurrScreen].m_ScreenName));
@@ -1345,6 +1353,15 @@ CMenuManager::Draw()
 			}
 			break;
 	}
+
+ if(UsePS2Menu()) {
+  columnWidth=85;headerHeight=0;lineHeight=21;nextYToUse=88;
+  if(m_nCurrScreen==MENUPAGE_NEW_GAME)nextYToUse=138;
+  if(m_nCurrScreen==MENUPAGE_START_MENU || m_nCurrScreen==MENUPAGE_PAUSE_MENU)nextYToUse=118;
+  CFont::SetCentreOff();CFont::SetRightJustifyOff();
+  CFont::SetFontStyle(FONT_LOCALE(FONT_BANK));
+  CFont::SetScale(MENU_X(MENU_TEXT_SIZE_X=0.46f),MENU_Y(MENU_TEXT_SIZE_Y=0.73f));
+ }
 
 #ifdef PS2_LIKE_MENU
 	CFont::SetFontStyle(FONT_LOCALE(FONT_BANK));
@@ -1768,7 +1785,7 @@ CMenuManager::Draw()
 #ifdef PS2_SAVE_DIALOG
 			if (!m_bRenderGameInMenu)
 #endif
-			if (i == m_nCurrOption && itemsAreSelectable) {
+			if (i == m_nCurrOption && itemsAreSelectable && !UsePS2Menu()) {
 #ifdef PS2_LIKE_MENU
 				CSprite2d::DrawRect(CRect(MENU_X_LEFT_ALIGNED(29.0f), MENU_Y(bitAboveNextItemY),
 											MENU_X_RIGHT_ALIGNED(29.0f), MENU_Y(usableLineHeight + nextItemY)),
@@ -1816,7 +1833,7 @@ CFont::PrintString(MENU_X_RIGHT_ALIGNED(columnWidth - textLayer + (classicSaveMa
                 }
 #endif
 				if (i == m_nCurrOption && itemsAreSelectable){
-					CFont::SetColor(CRGBA(SELECTEDMENUOPTION_COLOR.r, SELECTEDMENUOPTION_COLOR.g, SELECTEDMENUOPTION_COLOR.b, FadeIn(255)));
+					CFont::SetColor(UsePS2Menu()?CRGBA(255,210,35,FadeIn(255)):CRGBA(SELECTEDMENUOPTION_COLOR.r, SELECTEDMENUOPTION_COLOR.g, SELECTEDMENUOPTION_COLOR.b, FadeIn(255)));
 				} else {
 					CFont::SetColor(CRGBA(MENUOPTION_COLOR.r, MENUOPTION_COLOR.g, MENUOPTION_COLOR.b, FadeIn(255)));
 				}
@@ -1903,18 +1920,18 @@ CFont::PrintString(MENU_X_RIGHT_ALIGNED(columnWidth - textLayer + (classicSaveMa
 
 			// Radio icons
 			if (aScreens[m_nCurrScreen].m_aEntries[i].m_Action == MENUACTION_RADIO) {
-				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO1], MENU_X_LEFT_ALIGNED(30.0f), MENU_Y(nextYToUse), 0, HOVEROPTION_RADIO_0);
-				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO2], MENU_X_LEFT_ALIGNED(90.0f), MENU_Y(nextYToUse), 1, HOVEROPTION_RADIO_1);
-				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO5], MENU_X_LEFT_ALIGNED(150.0f), MENU_Y(nextYToUse), 2, HOVEROPTION_RADIO_2);
-				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO7], MENU_X_LEFT_ALIGNED(210.0f), MENU_Y(nextYToUse), 3, HOVEROPTION_RADIO_3);
-				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO8], MENU_X_LEFT_ALIGNED(270.0f), MENU_Y(nextYToUse), 4, HOVEROPTION_RADIO_4);
-				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO3], MENU_X_LEFT_ALIGNED(320.0f), MENU_Y(nextYToUse), 5, HOVEROPTION_RADIO_5);
-				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO4], MENU_X_LEFT_ALIGNED(360.0f), MENU_Y(nextYToUse), 6, HOVEROPTION_RADIO_6);
-				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO6], MENU_X_LEFT_ALIGNED(420.0f), MENU_Y(nextYToUse), 7, HOVEROPTION_RADIO_7);
-				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO9], MENU_X_LEFT_ALIGNED(480.0f), MENU_Y(nextYToUse), 8, HOVEROPTION_RADIO_8);
+				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO1], MENU_X_LEFT_ALIGNED(UsePS2Menu()?68.0f+0*50.0f:30.0f), MENU_Y(nextYToUse), 0, HOVEROPTION_RADIO_0);
+				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO2], MENU_X_LEFT_ALIGNED(UsePS2Menu()?68.0f+1*50.0f:90.0f), MENU_Y(nextYToUse), 1, HOVEROPTION_RADIO_1);
+				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO5], MENU_X_LEFT_ALIGNED(UsePS2Menu()?68.0f+2*50.0f:150.0f), MENU_Y(nextYToUse), 2, HOVEROPTION_RADIO_2);
+				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO7], MENU_X_LEFT_ALIGNED(UsePS2Menu()?68.0f+3*50.0f:210.0f), MENU_Y(nextYToUse), 3, HOVEROPTION_RADIO_3);
+				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO8], MENU_X_LEFT_ALIGNED(UsePS2Menu()?68.0f+4*50.0f:270.0f), MENU_Y(nextYToUse), 4, HOVEROPTION_RADIO_4);
+				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO3], MENU_X_LEFT_ALIGNED(UsePS2Menu()?68.0f+5*50.0f:320.0f), MENU_Y(nextYToUse), 5, HOVEROPTION_RADIO_5);
+				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO4], MENU_X_LEFT_ALIGNED(UsePS2Menu()?68.0f+6*50.0f:360.0f), MENU_Y(nextYToUse), 6, HOVEROPTION_RADIO_6);
+				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO6], MENU_X_LEFT_ALIGNED(UsePS2Menu()?68.0f+7*50.0f:420.0f), MENU_Y(nextYToUse), 7, HOVEROPTION_RADIO_7);
+				ProcessRadioIcon(m_aFrontEndSprites[FE_RADIO9], MENU_X_LEFT_ALIGNED(UsePS2Menu()?68.0f+8*50.0f:480.0f), MENU_Y(nextYToUse), 8, HOVEROPTION_RADIO_8);
 
 				if (DMAudio.IsMP3RadioChannelAvailable())
-					ProcessRadioIcon(m_aMenuSprites[MENUSPRITE_MP3LOGO], MENU_X_LEFT_ALIGNED(540.0f), MENU_Y(nextYToUse), 9, HOVEROPTION_RADIO_9);
+					ProcessRadioIcon(m_aMenuSprites[MENUSPRITE_MP3LOGO], MENU_X_LEFT_ALIGNED(UsePS2Menu()?68.0f+9*50.0f:540.0f), MENU_Y(nextYToUse), 9, HOVEROPTION_RADIO_9);
 
 				nextYToUse += 70.0f;
 			}
@@ -2710,6 +2727,9 @@ CMenuManager::DrawFrontEndSaveZone()
 void
 CMenuManager::DrawFrontEndNormal()
 {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ if (UsePS2Menu()) { DrawPS2Menu(); return; }
+#endif
 	CSprite2d::InitPerFrame();
 	CFont::InitPerFrame();
 	RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void*)rwFILTERLINEAR);
@@ -2915,6 +2935,9 @@ CMenuManager::DrawFrontEndNormal()
 void
 CMenuManager::DrawFrontEndNormal()
 {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ if (UsePS2Menu()) { DrawPS2Menu(); return; }
+#endif
 	CSprite2d::InitPerFrame();
 	CFont::InitPerFrame();
 	RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void*)rwFILTERLINEAR);
@@ -3733,6 +3756,9 @@ CMenuManager::LoadAllTextures()
 	CStreaming::IHaveUsedStreamingMemory();
 	CTimer::Update();
 #endif
+	#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	LoadPS2MenuTextures();
+	#endif
 	m_bSpritesLoaded = true;
 	CTxdStore::PopCurrentTxd();
 }
@@ -3995,7 +4021,7 @@ void DoRWStuffEndOfFrame(void);
 void
 CMenuManager::MessageScreen(const char *text)
 {
-	CSprite2d *splash = LoadSplash(nil);
+	CSprite2d *splash = LoadSplash(UsePS2Menu()?"splash3":nil);
 	if (!DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255))
 		return;
 
@@ -4417,6 +4443,9 @@ CMenuManager::ProcessButtonPresses(void)
 	if (m_nMousePosY < 0) m_nMousePosY = 0;
 	if (m_nMousePosY > SCREEN_HEIGHT) m_nMousePosY = SCREEN_HEIGHT;
 
+	#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if(ProcessPS2Tabs())return;
+	#endif
 	if (hasNativeList(m_nCurrScreen)) {
 		// Not split to seperate function in III as in VC, but we need it for scrollable pages :)
 		ProcessList(goBack, optionSelected);
@@ -5846,6 +5875,9 @@ CMenuManager::SwitchMenuOnAndOff()
 void
 CMenuManager::UnloadTextures()
 {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ UnloadPS2MenuTextures();
+#endif
 	if (!m_bSpritesLoaded)
 		return;
 

@@ -1,0 +1,21 @@
+{
+  "background": "retail txd/splash3.txd",
+  "panels": "retail models/frontend.txd: fe2_mainpanel_*",
+  "source": "menu.txd",
+  "logo_removed": true,
+  "panel_size": [
+    464,
+    446
+  ],
+  "illustrations": [
+    "connection24",
+    "findgame24",
+    "hostgame24",
+    "mainmenu24",
+    "playersetup24",
+    "singleplayer24",
+    "multiplayer24"
+  ],
+  "loading": "betaloadingsc1.png",
+  "fatfemale": "fatfemale01.txd"
+}

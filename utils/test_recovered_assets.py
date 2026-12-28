@@ -34,6 +34,7 @@ class RecoveredAssetsTests(unittest.TestCase):
     def test_texture_coverage_and_original_rasters_preserved(self):
         unresolved = {}
         report = json.loads((BUNDLE / 'vehicle-pack.json').read_text())
+        updated={r['target'] for r in json.loads((BUNDLE/'next-beta-integration.json').read_text())['vehicles']['updated']}
         for row in report:
             if row['status'] != 'added':
                 continue
@@ -41,6 +42,11 @@ class RecoveredAssetsTests(unittest.TestCase):
             entry = self.entries.get('archive-members/beta/' + name)
             data = self.load(entry) if entry else original(BASE, 'img:' + name)
             rasters = dictionary(data)
+            if Path(row['target']).stem in updated:
+                # Refreshed models intentionally replace the old mesh/UV/raster set.
+                required=set(textures((BUNDLE/'files/archive-members/beta'/row['target']).read_bytes()))
+                self.assertTrue(required<=rasters.keys(),name)
+                continue
             old = dictionary(original(BASE, 'img:' + name))
             for key, raster in old.items():
                 self.assertEqual(rasters[key], raster, (name, key))

@@ -1,8 +1,8 @@
-# Pubblicare III Beta su GitHub
+# Publishing III Beta on GitHub
 
-La radice Git è questa cartella (`re3beta` nell'ambiente locale), non la cartella superiore `gta3betaedition`. Pubblicare i sorgenti da qui; non aggiungere `gta3pcdata`, `beta-assets/sources`, build, salvataggi o impostazioni personali.
+The Git root is this re3beta directory, not the parent workspace. Publish engine sources, utils, documentation and beta-assets with its manifest. Keep original GTA III data, beta-assets/sources, builds, saves and personal settings out of version control. Reconstructed assets in artifacts must not replace the verified original-data patches.
 
-Il checkout locale proviene da Hezkore. Per conservare il riferimento e impostare la destinazione III Beta, verificare prima `git remote -v`, quindi, se origin punta ancora a Hezkore e non esiste già upstream:
+Check `git remote -v` and the remote history before integrating existing commits. The intended origin is FulGerNet/III-beta; upstream retains the Hezkore fork. If a fresh checkout still uses Hezkore as origin and has no upstream, use:
 
 ```powershell
 git remote rename origin upstream
@@ -10,8 +10,6 @@ git remote add origin https://github.com/FulGerNet/III-beta.git
 git fetch origin
 ```
 
-Controllare la cronologia del repository remoto prima di integrare eventuali commit già presenti. Non usare push forzati per sostituirla. Verificare `git status`, includere nel commit anche i sorgenti dell'integrazione III Beta e i nuovi script in `utils/`, quindi pubblicare il branch scelto. Il nome locale può essere controllato con `git branch --show-current`; la scelta fra main e master deve essere coerente con il repository remoto.
+Check git status and include integration sources, utilities, documentation, manifest and required bundled payloads in the chosen branch. Keep branch naming consistent with the remote. Preserve remote history rather than force-pushing over it.
 
-`README.md`, `CREDITS.md` e `gta3betalogo_real.png` devono trovarsi nella radice del repository pubblicato. Le istruzioni di preparazione dei pacchetti sono nel README. Le build generate non entrano nei commit: eventuali release vanno preparate separatamente, controllando prima le condizioni delle risorse incluse e conservando i crediti degli autori.
-
-Il repository ora include anche `beta-assets/`: pubblicare questa cartella insieme ai sorgenti e al manifesto. I dati originali restano esterni; non sostituire le patch con i file ricostruiti in `artifacts/`. Il remote `origin` punta a FulGerNet/III-beta e `upstream` conserva il fork Hezkore.
+README.md, CREDITS.md and gta3betalogo_real.png belong at the repository root. Asset preparation is documented in the README and docs/beta-options.md. Build outputs do not belong in source commits. Prepare release archives separately and retain source attribution and license notices.

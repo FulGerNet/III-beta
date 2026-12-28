@@ -26,7 +26,7 @@ class BundleTests(unittest.TestCase):
             install_bundle(bundle, base, output)
             self.assertEqual((output / 'audio/test.wav').read_bytes(), data)
             (bundle / assets['assets'][1]).write_bytes(b'corrupt')
-            with self.assertRaisesRegex(ValueError, 'Risorsa corrotta'):
+            with self.assertRaisesRegex(ValueError, 'Corrupt resource'):
                 install_bundle(bundle, base, root / 'failed')
             self.assertFalse((root / 'failed').exists())
 
@@ -51,13 +51,13 @@ class BundleTests(unittest.TestCase):
                 {'version': 1, 'files': [entry], 'archives': []}), encoding='utf-8')
             (bundle / 'patch.gz').write_bytes(gzip.compress(json.dumps(
                 {'operations': [base64.b64encode(target).decode('ascii')]}).encode()))
-            with self.assertRaisesRegex(ValueError, 'Dati originali diversi'):
+            with self.assertRaisesRegex(ValueError, 'Original data differs'):
                 install_bundle(bundle, base, output)
             self.assertFalse(output.exists())
             (base / 'test.dat').write_bytes(b'expected original')
             (bundle / 'patch.gz').write_bytes(gzip.compress(json.dumps(
                 {'operations': [base64.b64encode(b'corrupt').decode('ascii')]}).encode()))
-            with self.assertRaisesRegex(ValueError, 'Risorsa corrotta'):
+            with self.assertRaisesRegex(ValueError, 'Corrupt resource'):
                 install_bundle(bundle, base, output)
             self.assertFalse(output.exists())
 

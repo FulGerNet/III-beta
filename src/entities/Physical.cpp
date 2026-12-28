@@ -96,10 +96,11 @@ CPhysical::Add(void)
 	ystart = CWorld::GetSectorIndexY(bounds.top);
 	yend   = CWorld::GetSectorIndexY(bounds.bottom);
 	ymid   = CWorld::GetSectorIndexY((bounds.top + bounds.bottom)/2.0f);
-	assert(xstart >= 0);
-	assert(xend < NUMSECTORS_X);
-	assert(ystart >= 0);
-	assert(yend < NUMSECTORS_Y);
+ // Dynamic entities can cross world edges (including ambient bridge traffic).
+ // Clip the broadphase rectangle before touching the fixed sector array.
+ xstart=Clamp(xstart,0,NUMSECTORS_X-1); xend=Clamp(xend,0,NUMSECTORS_X-1);
+ ystart=Clamp(ystart,0,NUMSECTORS_Y-1); yend=Clamp(yend,0,NUMSECTORS_Y-1);
+ xmid=Clamp(xmid,xstart,xend); ymid=Clamp(ymid,ystart,yend);
 
 	for(y = ystart; y <= yend; y++)
 		for(x = xstart; x <= xend; x++){
@@ -161,10 +162,11 @@ CPhysical::RemoveAndAdd(void)
 	ystart = CWorld::GetSectorIndexY(bounds.top);
 	yend   = CWorld::GetSectorIndexY(bounds.bottom);
 	ymid   = CWorld::GetSectorIndexY((bounds.top + bounds.bottom)/2.0f);
-	assert(xstart >= 0);
-	assert(xend < NUMSECTORS_X);
-	assert(ystart >= 0);
-	assert(yend < NUMSECTORS_Y);
+ // Dynamic entities can cross world edges (including ambient bridge traffic).
+ // Clip the broadphase rectangle before touching the fixed sector array.
+ xstart=Clamp(xstart,0,NUMSECTORS_X-1); xend=Clamp(xend,0,NUMSECTORS_X-1);
+ ystart=Clamp(ystart,0,NUMSECTORS_Y-1); yend=Clamp(yend,0,NUMSECTORS_Y-1);
+ xmid=Clamp(xmid,xstart,xend); ymid=Clamp(ymid,ystart,yend);
 
 	// we'll try to recycle nodes from here
 	CEntryInfoNode *next = m_entryInfoList.first;

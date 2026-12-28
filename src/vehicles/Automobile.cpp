@@ -3458,6 +3458,8 @@ CAutomobile::VehicleDamage(float impulse, uint16 damagedPiece)
 				if(money > 2){
 					sprintf(gString, "$%d", money);
 					CWorld::Players[CWorld::PlayerInFocus].m_nMoney += money;
+					// The native reward was still awarded, but its formatted text was unused.
+					CMoneyMessages::RegisterBetaCollision(pos.MagnitudeSqr()>0.0f?pos:GetPosition(),gString);
 				}
 			}
 		}

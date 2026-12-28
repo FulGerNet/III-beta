@@ -74,9 +74,8 @@ CHud::Layout(void)
 CRGBA MONEY_COLOR(89, 115, 150, 255);
 CRGBA BETA_MONEY_COLOR(180, 32, 32, 255);
 CRGBA AMMO_COLOR(0, 0, 0, 255);
-CRGBA BETA_WEAPON_ICON_TINT(240, 190, 145, 255);
-// Match the icon's yellow (255, 242, 49) after its render tint is applied.
-CRGBA BETA_AMMO_COLOR(240, 242 * 190 / 255, 49 * 145 / 255, 255);
+// Dominant opaque gold in the supplied E3 HUD.TXD; icons retain their own pixels.
+CRGBA BETA_AMMO_COLOR(248, 177, 0, 255);
 CRGBA HEALTH_COLOR(186, 101, 50, 255);
 CRGBA ARMOUR_COLOR(124, 140, 95, 255);
 CRGBA WANTED_COLOR(193, 164, 120, 255);
@@ -615,7 +614,7 @@ void CHud::Draw()
 				SCREEN_SCALE_Y(27.0f),
 				SCREEN_SCALE_FROM_RIGHT(CHud::Layout().weaponX)+SCREEN_SCALE_X(64.0f),
 				SCREEN_SCALE_Y(27.0f)+SCREEN_SCALE_Y(64.0f)),
-			betaWeaponHud ? BETA_WEAPON_ICON_TINT : CRGBA(255, 255, 255, 255),
+			CRGBA(255, 255, 255, 255),
 			0.015f,
 			0.015f,
 			1.0f,
@@ -835,7 +834,11 @@ void CHud::Draw()
 					CFont::SetFontStyle(FONT_BANK);
 					CFont::SetColor(CRGBA(0, 0, 0, fZoneAlpha));
 					CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(32.0f) + SCREEN_SCALE_X_FIX(1.0f), SCREEN_SCALE_FROM_BOTTOM(CHud::Layout().zoneY) + SCREEN_SCALE_Y_FIX(1.0f), m_ZoneToPrint);
-					CFont::SetColor(CRGBA(ZONE_COLOR.r, ZONE_COLOR.g, ZONE_COLOR.b, fZoneAlpha));
+					CRGBA zoneColor(ZONE_COLOR.r, ZONE_COLOR.g, ZONE_COLOR.b, fZoneAlpha);
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+                    if (Re3FeatureEnabled(BETA_PS2Hud)) zoneColor = CRGBA(255, 255, 255, fZoneAlpha);
+#endif
+                    CFont::SetColor(zoneColor);
 					CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(32.0f), SCREEN_SCALE_FROM_BOTTOM(CHud::Layout().zoneY), m_ZoneToPrint);
 				}
 			}
@@ -929,7 +932,11 @@ void CHud::Draw()
 					CFont::SetFontStyle(FONT_BANK);
 					CFont::SetColor(CRGBA(0, 0, 0, fVehicleAlpha));
 					CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(32.0f) + SCREEN_SCALE_X_FIX(1.0f), SCREEN_SCALE_FROM_BOTTOM(CHud::Layout().vehicleY) + SCREEN_SCALE_Y_FIX(1.0f), m_pVehicleNameToPrint);
-					CFont::SetColor(CRGBA(VEHICLE_COLOR.r, VEHICLE_COLOR.g, VEHICLE_COLOR.b, fVehicleAlpha));
+					CRGBA vehicleColor(VEHICLE_COLOR.r, VEHICLE_COLOR.g, VEHICLE_COLOR.b, fVehicleAlpha);
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+                    if (Re3FeatureEnabled(BETA_PS2Hud)) vehicleColor = CRGBA(255,255,255,fVehicleAlpha);
+#endif
+                    CFont::SetColor(vehicleColor);
 					CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(32.0f), SCREEN_SCALE_FROM_BOTTOM(CHud::Layout().vehicleY), m_pVehicleNameToPrint);
 				}
 			}
@@ -1352,7 +1359,11 @@ void CHud::Draw()
 
 				CFont::SetColor(CRGBA(0, 0, 0, BigMessageAlpha[2]*0.75f));
 				CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(20.0f) + SCREEN_SCALE_X_FIX(4.0f), SCREEN_SCALE_FROM_BOTTOM(CHud::Layout().wastedBustedY) + SCREEN_SCALE_Y(4.0f), m_BigMessage[2]);
-				CFont::SetColor(CRGBA(WASTEDBUSTED_COLOR.r, WASTEDBUSTED_COLOR.g, WASTEDBUSTED_COLOR.b, BigMessageAlpha[2]));
+				CRGBA wastedColor(WASTEDBUSTED_COLOR.r,WASTEDBUSTED_COLOR.g,WASTEDBUSTED_COLOR.b,BigMessageAlpha[2]);
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+                if(Re3FeatureEnabled(BETA_PS2Hud)) wastedColor=CRGBA(255,255,255,BigMessageAlpha[2]);
+#endif
+                CFont::SetColor(wastedColor);
 				CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(20.0f), SCREEN_SCALE_FROM_BOTTOM(CHud::Layout().wastedBustedY), m_BigMessage[2]);
 			}
 			else {

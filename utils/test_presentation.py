@@ -15,7 +15,7 @@ BASE = ROOT.parent / 'gta3pcdata'
 
 class PresentationTests(unittest.TestCase):
     def test_loading_images_preserve_submitted_pixels(self):
-        expected = Image.open(ROOT / 'res/beta-presentation/loadsc0eMainsc1e2.jpg').convert('RGBA')
+        expected = Image.open(ROOT / 'res/beta-presentation/betaloadingsc1.png').convert('RGBA')
         for name in ('loadsc0', 'mainsc1', 'mainsc2'):
             actual = images(GAME / ('txd/' + name + '.txd'))[name]
             self.assertEqual((actual.size, actual.tobytes()), (expected.size, expected.tobytes()))

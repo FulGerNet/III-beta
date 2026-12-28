@@ -20,7 +20,6 @@ bool Re3SaveTrafficEnhancedPreference(bool enabled);
 bool Re3LcsPedsEnabled();
 bool Re3SaveLcsPedsPreference(bool enabled);
 bool Re3ClassicGraphicsEnabled();
-bool Re3SaveClassicGraphicsPreference(bool classic);
 bool Re3OnScreenLogoEnabled();
 bool Re3SaveOnScreenLogoPreference(bool enabled);
 const char *Re3DefaultSettingsPath(char *buffer, unsigned int capacity);

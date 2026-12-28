@@ -734,6 +734,7 @@ void BirdsMenu::RecordKey(int code)
 	bool held;
 	switch (code) {
 	case rsF5: held = CPad::TempKeyState.F[4] != 0; break;
+	case rsF7: held = CPad::TempKeyState.F[6] != 0; break;
 	case rsF6: held = CPad::TempKeyState.F[5] != 0; break;
 	case rsPADUP: held = CPad::TempKeyState.NUM8 != 0; break;
 	case rsPADDOWN: held = CPad::TempKeyState.NUM2 != 0; break;
@@ -743,7 +744,7 @@ void BirdsMenu::RecordKey(int code)
 	case rsBACKSP: held = CPad::TempKeyState.BACKSP != 0; break;
 	default: return;
 	}
-	if (held || (page == CLOSED && code != rsF5 && code != rsF6) || keyCount == ARRAY_SIZE(keyQueue)) return;
+	if (held || (page == CLOSED && code != rsF5 && code != rsF6 && code != rsF7) || keyCount == ARRAY_SIZE(keyQueue)) return;
 	keyQueue[keyWrite] = code;
 	keyWrite = (keyWrite + 1) % ARRAY_SIZE(keyQueue);
 	keyCount++;
@@ -779,13 +780,19 @@ BirdsMenu::Process()
 	// Back alone cycles the camera on release; chords consume all their buttons.
 	const CControllerState raw = pad.NewState;
 	bool toggleMenu = false, toggleNoclip = false;
+ static bool consumeFreecamButton;
+ bool toggleFreecam=raw.Select && raw.Square && !previousMenuPad.Square;
+ if(toggleFreecam)consumeFreecamButton=true;
+ if(!raw.Square)consumeFreecamButton=false;
+ if(consumeFreecamButton)pad.NewState.Square=0;
 	if (raw.Select) {
 		if (!backHeld) backUsed = false;
 		toggleMenu = raw.Circle && !previousMenuPad.Circle;
 		toggleNoclip = raw.Cross && !previousMenuPad.Cross;
-		backUsed = backUsed || toggleMenu || toggleNoclip;
+		backUsed = backUsed || toggleMenu || toggleNoclip || toggleFreecam;
 		consumeA = consumeA || toggleNoclip;
 		consumeB = consumeB || toggleMenu;
+		pad.NewState.Square = 0;
 		pad.NewState.Select = pad.NewState.Cross = pad.NewState.Circle = 0;
 	} else if (backHeld && !backUsed && page == CLOSED) pad.NewState.Select = 255;
 	backHeld = raw.Select != 0;
@@ -793,6 +800,7 @@ BirdsMenu::Process()
 	if (!raw.Circle) consumeB = false;
 	if (consumeA) pad.NewState.Cross = 0;
 	if (consumeB) pad.NewState.Circle = 0;
+	if(key==rsF7 || toggleFreecam){BetaNoclip::ToggleFreecam();previousMenuPad=raw;return;}
 	if (key == rsF6 || toggleNoclip) {
 		BetaNoclip::Toggle();
 		previousMenuPad = raw;

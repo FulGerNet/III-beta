@@ -33,7 +33,7 @@ COLFILE 1 data\gta3dmap\maps\industsw\industsw.col
 COLFILE 1 data\gta3dmap\maps\making\making.col
 COLFILE 1 data\gta3dmap\maps\temppart\temppart.col
 COLFILE 1 data\gta3dmap\maps\new_objects\new_objects.col
-COLFILE 2 DATA\MAPS\COMNtop\COMNtop.col
+COLFILE 2 DATA/GTA3DMAP/ALEX-STAUNTON.COL
 COLFILE 2 DATA\MAPS\COMNbtm\COMNbtm.col
 COLFILE 2 DATA\MAPS\COMSE\COMSE.col
 COLFILE 2 DATA\MAPS\COMSW\COMSW.col

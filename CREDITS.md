@@ -133,3 +133,9 @@ Original public-mod credits additionally name Silent (GInput, SilentPatch), Fire
 ### BetaCarsInActionWIP
 
 **adv_enture1995** — BetaCarsInActionWIP vehicle pack, with the contributor credited above. Only missing retail replacements and compatible support resources are integrated under the existing Beta vehicles package.
+
+## Next-release package refresh
+
+Updated BetaCarsInActionWIP vehicle assets: adv_enture1995 and rebeldavid2010. The Beta Collection supplies the selected early-beta pedestrian variants; individual source authors remain unverified. The two alpha-styled civilian women are by rebeldavid2010. Beta Stadium, Ammu-Nation, Carson Hospital and Duncans are by AlexMoreau888. Luigi's beta mesh remains credited to rebeldavid2010; its native facial-rig adaptation is an engine integration change.
+
+Classic lighting research: aap's SkyGfx VC (https://github.com/aap/skygfx_vc), with the existing librw PS2 clamp-before-material path. The native ambient-fill mood profile is a new adaptation; it is not the SkyGfx ASI or recovered beta lighting data. See docs/classic-lighting.md for scope and source references.

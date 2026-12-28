@@ -14,6 +14,8 @@ Subsequent launches use that path while the required files remain available. Mov
 
 ## Beta III options
 
+The authoritative package and configuration guide for the next release is [beta-options.md](docs/beta-options.md). It supersedes historical PS2 HUD labels and INI sections below. Every switch owns a complete package of related components.
+
 Under **Settings → Beta III Options**, **Player skin** selects **Claude Beta** (default), **Claude Final** or **Claude Alpha**. This is saved to `[Player] Skin` in `re3betamod.ini`. Restart to apply a skin change made during a game. Claude Beta also replaces the first mission's prison model, `playerp`.
 
 The first option is **Beta III: On / Off**, saved as `[Beta] Enabled=1/0`. Close and reopen the game to apply it: each session must use a consistent set of missions, model definitions, collisions and archives. Off uses the selected GTA III folder's assets and disables Claude Alpha, School Bus, beta models, street musicians, the B/L3 gesture and Birds' Cheat Menu. Engine menu translations remain available with Beta Off, without Darkel mission text. On restores beta assets and the selected skin. Ordinary user preferences, including density, remain personal settings.

@@ -13,6 +13,8 @@ int main(){
  {CCutsceneHead head;head.m_pHeadNode=&parentFrame;head.CreateRwObject();Check(!head.m_betaHead);head.Render();Check(retailRenders==1);}
  CPlayerSkin::beta=true;CModelInfo::headModel.name="asukah";
  {CCutsceneHead head;head.m_pHeadNode=&parentFrame;head.CreateRwObject();Check(!head.m_betaHead);}
+ CModelInfo::headModel.name="luigih";
+ {CCutsceneHead head;head.m_pHeadNode=&parentFrame;head.CreateRwObject();Check(!head.m_betaHead);head.Render();}
  Check(clones==1);
  CModelInfo::headModel.name="playerh";player.atomics.clear();
  {CCutsceneHead head;head.m_pHeadNode=&parentFrame;head.CreateRwObject();Check(!head.m_betaHead);}

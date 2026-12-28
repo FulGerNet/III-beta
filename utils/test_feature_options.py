@@ -15,9 +15,21 @@ class FeatureOptions(unittest.TestCase):
   defaults.read(ROOT/'gamefiles/beta-defaults.ini')
   registry=(ROOT/'src/skel/win/BetaFeatures.h').read_text().split('#define RE3_BETA_PACKAGES(X)')[1]
   packages=set(re.findall(r'X\((\w+),',registry))
-  self.assertEqual(set(defaults['BetaPackages']),packages|{'GTA3DMap','GTA3DPeds'})
-  for name in packages:self.assertTrue(defaults.getboolean('BetaPackages',name))
-  for name in ('GTA3DMap','GTA3DPeds'):self.assertTrue(defaults.getboolean('BetaPackages',name))
+  names={'PS2Hud':'E3Hud','GTA3DPeds':'BetaPeds','GTA3DMap':'BetaMap'}
+  self.assertEqual(list(defaults['BetaExperience']), ['Skin','GraphicStyle','OnScreenLogo']+[names.get(n,n) for n in re.findall(r'X\((\w+),',registry)])
+  for name in packages:self.assertTrue(defaults.getboolean('BetaExperience',names.get(name,name)))
+  self.assertFalse(defaults.getboolean('ExtraAddons','FirstPerson'))
+  self.assertEqual(list(defaults['ExtraAddons']),['LCSPedsAddon','Passengers','TrafficEnhanced','PedestriansEnhanced','FirstPerson'])
+ def test_e3_hud_is_unmodified_and_ammo_matches_native_gold(self):
+  source=ROOT.parent/'da aggiungere/The Beta Collection/HUD and UI/E3/HUD.TXD'
+  self.assertEqual(source.read_bytes(),(PACKAGE/'models/re3beta/HUD.TXD').read_bytes())
+  from extract_original_screens import images
+  from collections import Counter
+  colours=Counter(pixel for pixel in images(source)['pistol'].get_flattened_data() if pixel[3]==255 and max(pixel[:3])>0)
+  self.assertEqual(colours.most_common(1)[0][0],(248,177,0,255))
+  hud=(ROOT/'src/renderer/Hud.cpp').read_text()
+  self.assertNotIn('BETA_WEAPON_ICON_TINT',hud)
+  self.assertIn('BETA_AMMO_COLOR(248, 177, 0, 255)',hud)
  def data(self,name):return (PACKAGE/'features/templates'/('data/'+name+'.bin')).read_bytes()
  def test_all_on_and_all_off_reconstruct_exact_data(self):
   for path in (PACKAGE/'features/templates').rglob('*.bin'):
@@ -65,9 +77,15 @@ class FeatureOptions(unittest.TestCase):
   registry=(ROOT/'src/skel/win/BetaFeatures.h').read_text().split('#define RE3_BETA_PACKAGES(X)')[1]
   packages=re.findall(r'X\((\w+),',registry)
   self.assertEqual(len(packages),len(set(packages)))
-  self.assertEqual(packages[:4],['Darkel','RoadCrimes','VehiclePack','Faces'])
-  self.assertEqual(packages[-3:],['Airtrain','Red3DArrow','Gesture'])
-  self.assertTrue({'Noclip','Gesture'}.issubset(packages))
+  self.assertEqual(packages[:4],['Darkel','RoadCrimes','VehiclePack','GTA3DPeds'])
+  self.assertEqual(packages[-3:],['BirdsMenu','Airtrain','Gesture'])
+  self.assertTrue({'Noclip','Gesture','GTA3DPeds','GTA3DMap'}.issubset(packages))
+  self.assertNotIn('FirstPerson',packages)
+  self.assertNotIn('Red3DArrow',packages)
+  self.assertIn('PS2Menu',packages)
+  extras=section[section.index('{ "RB_EXT", MENUPAGE_RE3BETA_OPTIONS'):section.index('{ "RB_EXP", MENUPAGE_RE3BETA_OPTIONS')]
+  self.assertIn('DrawFeatureFirstPerson',extras)
+  self.assertNotIn('DrawFeatureGTA3DPeds',extras)
   self.assertFalse({'MariaLuigi','PoliceTexture','Newport','LoadingScreens'}.intersection(packages))
  def test_all_languages_contain_every_option_in_classic_and_beta(self):
   for folder in ('TEXT','classic/TEXT'):

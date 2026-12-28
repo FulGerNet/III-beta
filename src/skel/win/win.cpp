@@ -1827,14 +1827,42 @@ static std::wstring BetaDefaultsPath() {
  if (!*packageDirectory || !MultiByteToWideChar(CP_ACP, 0, packageDirectory, -1, directory, ARRAYSIZE(directory))) return L"beta-defaults.ini";
  return std::wstring(directory) + L"beta-defaults.ini";
 }
-static int BetaPreferenceInt(const wchar_t *section, const wchar_t *key, int fallback) {
- int shipped = GetPrivateProfileIntW(section, key, fallback, BetaDefaultsPath().c_str());
- return GetPrivateProfileIntW(section, key, shipped, settingsPath.c_str());
+static const wchar_t *BetaOptionSection(const wchar_t *section, const wchar_t *key) {
+ if (!_wcsicmp(section, L"BetaPackages"))
+  return !_wcsicmp(key, L"FirstPerson") ? L"ExtraAddons" : L"BetaExperience";
+ if (!_wcsicmp(section, L"Player")) return L"BetaExperience";
+ if (!_wcsicmp(section, L"Beta")) {
+  if (!_wcsicmp(key, L"Enabled")) return L"Beta";
+  if (!_wcsicmp(key, L"LCSPedsAddon") || !_wcsicmp(key, L"TrafficEnhanced") || !_wcsicmp(key, L"PedestriansEnhanced")) return L"ExtraAddons";
+  return L"BetaExperience";
+ }
+ return section;
+}
+static const wchar_t *BetaOptionKey(const wchar_t *key) {
+ if (!_wcsicmp(key, L"PS2Hud")) return L"E3Hud";
+ if (!_wcsicmp(key, L"GTA3DPeds")) return L"BetaPeds";
+ if (!_wcsicmp(key, L"GTA3DMap")) return L"BetaMap";
+ return key;
+}
+static bool WriteBetaPreference(const wchar_t *section, const wchar_t *key, const wchar_t *value) {
+ return WritePrivateProfileStringW(BetaOptionSection(section, key), BetaOptionKey(key), value, settingsPath.c_str()) != 0;
 }
 static void BetaPreferenceString(const wchar_t *section, const wchar_t *key, const wchar_t *fallback, wchar_t *buffer, unsigned int capacity) {
- wchar_t shipped[256];
- GetPrivateProfileStringW(section, key, fallback, shipped, ARRAYSIZE(shipped), BetaDefaultsPath().c_str());
- GetPrivateProfileStringW(section, key, shipped, buffer, capacity, settingsPath.c_str());
+ wchar_t shipped[256], legacy[256], moved[256];
+ const wchar_t *canonical = BetaOptionSection(section, key);
+ GetPrivateProfileStringW(canonical, BetaOptionKey(key), fallback, shipped, ARRAYSIZE(shipped), BetaDefaultsPath().c_str());
+ GetPrivateProfileStringW(section, key, shipped, legacy, ARRAYSIZE(legacy), settingsPath.c_str());
+ if (!_wcsicmp(key, L"GTA3DPeds") || !_wcsicmp(key, L"GTA3DMap"))
+  { GetPrivateProfileStringW(L"ExtraAddons", key, legacy, moved, ARRAYSIZE(moved), settingsPath.c_str()); wcscpy(legacy, moved); }
+ if (!_wcsicmp(key, L"FirstPerson"))
+  { GetPrivateProfileStringW(L"BetaExperience", key, legacy, moved, ARRAYSIZE(moved), settingsPath.c_str()); wcscpy(legacy, moved); }
+ GetPrivateProfileStringW(canonical, BetaOptionKey(key), legacy, buffer, capacity, settingsPath.c_str());
+}
+static int BetaPreferenceInt(const wchar_t *section, const wchar_t *key, int fallback) {
+ wchar_t value[32], text[32];
+ swprintf(text, ARRAYSIZE(text), L"%d", fallback);
+ BetaPreferenceString(section, key, text, value, ARRAYSIZE(value));
+ return _wtoi(value);
 }
 
 static bool betaEnabled = true;
@@ -1852,7 +1880,7 @@ static bool passengers;
 bool Re3PassengersSelected() { return passengers; }
 bool Re3PassengersEnabled() { return betaEnabled && passengers; }
 bool Re3SavePassengersPreference(bool enabled) {
- if (!WritePrivateProfileStringW(L"ExtraAddons", L"Passengers", enabled ? L"1" : L"0", settingsPath.c_str())) return false;
+ if (!WriteBetaPreference(L"ExtraAddons", L"Passengers", enabled ? L"1" : L"0")) return false;
  passengers = enabled;
  return true;
 }
@@ -1863,7 +1891,7 @@ Re3BetaFeature Re3FeaturePackage(Re3BetaFeature feature) {
  case BETA_Bobcat: case BETA_Taxi: case BETA_Cheetah: case BETA_Infernus: case BETA_Bug:
  case BETA_VehicleNames: case BETA_VehicleTextures:
   return BETA_VehiclePack;
- case BETA_RedMoney: case BETA_Radar: return BETA_PS2Hud;
+ case BETA_Red3DArrow: case BETA_RedMoney: case BETA_Radar: return BETA_PS2Hud;
  case BETA_PhoneReports: return BETA_RoadCrimes;
  case BETA_MariaLuigi: case BETA_PoliceTexture: return BETA_Faces;
  case BETA_Newport: return BETA_Sculpture;
@@ -1894,7 +1922,7 @@ bool Re3ApplySaveProfile(unsigned int flags) {
 bool Re3SaveFeaturePreference(Re3BetaFeature feature, bool enabled) {
  if (feature < 0 || feature >= BETA_FEATURE_COUNT) return false;
  feature = Re3FeaturePackage(feature);
- if (!WritePrivateProfileStringW(L"BetaPackages", featureNames[feature], enabled ? L"1" : L"0", settingsPath.c_str())) return false;
+ if (!WriteBetaPreference(L"BetaPackages", featureNames[feature], enabled ? L"1" : L"0")) return false;
  featureSelected[feature] = enabled;
  return true;
 }
@@ -1902,7 +1930,7 @@ bool Re3SaveFeaturePreference(Re3BetaFeature feature, bool enabled) {
 static void LoadBetaFeaturePreferences() {
  for (int i = 0; i < BETA_FEATURE_COUNT; ++i) {
   auto package = Re3FeaturePackage((Re3BetaFeature)i);
-  int fallback = 1;
+  int fallback = package == BETA_FirstPerson ? 0 : 1;
   int previous = BetaPreferenceInt(L"BetaExperience", featureNames[package], fallback);
   featureActive[i] = featureSelected[i] = BetaPreferenceInt(L"BetaPackages", featureNames[package], previous) != 0;
  }
@@ -1916,7 +1944,7 @@ static bool pedestriansEnhanced;
 bool Re3PedestriansEnhancedSelected() { return pedestriansEnhanced; }
 bool Re3PedestriansEnhancedEnabled() { return betaEnabled && pedestriansEnhanced; }
 bool Re3SavePedestriansEnhancedPreference(bool enabled) {
- if (!WritePrivateProfileStringW(L"Beta", L"PedestriansEnhanced", enabled ? L"1" : L"0", settingsPath.c_str())) return false;
+ if (!WriteBetaPreference(L"Beta", L"PedestriansEnhanced", enabled ? L"1" : L"0")) return false;
  pedestriansEnhanced = enabled;
  return true;
 }
@@ -1924,7 +1952,7 @@ static bool trafficEnhanced;
 bool Re3TrafficEnhancedSelected() { return trafficEnhanced; }
 bool Re3TrafficEnhancedEnabled() { return betaEnabled && trafficEnhanced; }
 bool Re3SaveTrafficEnhancedPreference(bool enabled) {
- if (!WritePrivateProfileStringW(L"Beta", L"TrafficEnhanced", enabled ? L"1" : L"0", settingsPath.c_str())) return false;
+ if (!WriteBetaPreference(L"Beta", L"TrafficEnhanced", enabled ? L"1" : L"0")) return false;
  trafficEnhanced = enabled;
  return true;
 }
@@ -1936,16 +1964,15 @@ bool Re3SaveGraphicStylePreference(int style)
 {
  if (style < 0 || style > 2) return false;
  const wchar_t *names[] = { L"Modern", L"Classic", L"Remaster" };
- if (!WritePrivateProfileStringW(L"Beta", L"GraphicStyle", names[style], settingsPath.c_str())) return false;
+ if (!WriteBetaPreference(L"Beta", L"GraphicStyle", names[style])) return false;
  graphicStyle = style;
  return true;
 }
-bool Re3SaveClassicGraphicsPreference(bool classic) { return Re3SaveGraphicStylePreference(classic ? 1 : 0); }
 bool Re3LcsPedsSelected() { return lcsPeds; }
 bool Re3LcsPedsEnabled() { return betaEnabled && lcsPeds; }
 bool Re3SaveLcsPedsPreference(bool enabled)
 {
- if (!WritePrivateProfileStringW(L"Beta", L"LCSPedsAddon", enabled ? L"1" : L"0", settingsPath.c_str())) return false;
+ if (!WriteBetaPreference(L"Beta", L"LCSPedsAddon", enabled ? L"1" : L"0")) return false;
  lcsPeds = enabled;
  return true;
 }
@@ -1953,7 +1980,7 @@ bool Re3BetaEnabled() { return betaEnabled; }
 bool Re3BetaSelected() { return betaSelected; }
 bool Re3SaveBetaPreference(bool enabled)
 {
- if (!WritePrivateProfileStringW(L"Beta", L"Enabled", enabled ? L"1" : L"0", settingsPath.c_str()))
+ if (!WriteBetaPreference(L"Beta", L"Enabled", enabled ? L"1" : L"0"))
   return false;
  betaSelected = enabled;
  return true;
@@ -1963,7 +1990,7 @@ bool Re3OnScreenLogoSelected() { return onScreenLogo; }
 bool Re3OnScreenLogoEnabled() { return betaEnabled && onScreenLogo; }
 bool Re3SaveOnScreenLogoPreference(bool enabled)
 {
-	if (!WritePrivateProfileStringW(L"Beta", L"OnScreenLogo", enabled ? L"1" : L"0", settingsPath.c_str()))
+	if (!WriteBetaPreference(L"Beta", L"OnScreenLogo", enabled ? L"1" : L"0"))
 		return false;
 	onScreenLogo = enabled;
 	return true;
@@ -1981,7 +2008,7 @@ Re3LoadClaudePreference()
 bool
 Re3SaveClaudePreference(int skin)
 {
-	return WritePrivateProfileStringW(L"Player", L"Skin", skin == 2 ? L"Default" : skin == 1 ? L"Alpha" : L"Final", settingsPath.c_str());
+	return WriteBetaPreference(L"Player", L"Skin", skin == 2 ? L"Default" : skin == 1 ? L"Alpha" : L"Final");
 }
 
 const char *
@@ -2019,6 +2046,7 @@ static bool FeatureFileEnabled(const char *relative)
   { "MOVIES\\", BETA_Intro }, { "TXD\\LOADSC", BETA_LoadingScreens },
   { "TXD\\MAINSC", BETA_LoadingScreens },
   { "MODELS\\RE3BETA\\HUD.TXD", BETA_PS2Hud },
+  { "MODELS\\RE3BETA\\PS2MENU.TXD", BETA_PS2Menu },
   { "MODELS\\RE3BETA\\ALPHA.", BETA_Claude }, { "MODELS\\RE3BETA\\CLAUDEBETA.", BETA_Claude },
   { "DATA\\RE3BUSKERS", BETA_Buskers }, { "MODELS\\RE3BETA\\BUSKERS.", BETA_Buskers },
   { "AUDIO\\RE3BETA\\BUSKER_", BETA_Buskers },
@@ -2096,15 +2124,11 @@ Re3ResourcePath(const char *path, char *buffer, unsigned int capacity)
 
 	const char *relative = fullPath + rootLength;
  if (betaEnabled) {
-  // Menu backgrounds share the intro/loading package; HUD artwork remains independent.
+  // Intro owns the complete menu presentation, independently of the in-game HUD.
   if (_stricmp(relative, "MODELS\\MENU.TXD") == 0) {
-   bool screens = Re3FeatureEnabled(BETA_LoadingScreens);
-   bool hud = Re3FeatureEnabled(BETA_PS2Hud);
-   if (!screens && !hud) return path;
-   int count = snprintf(buffer, capacity, "%sfeatures\\menu-%d%d\\models\\menu.txd", packageDirectory, screens ? 1 : 0, hud ? 1 : 0);
+   if (!Re3FeatureEnabled(BETA_Intro)) return path;
+   int count = snprintf(buffer, capacity, "%sfeatures\\menu-11\\models\\menu.txd", packageDirectory);
    if (count >= 0 && (unsigned int)count < capacity && GetFileAttributesA(buffer) != INVALID_FILE_ATTRIBUTES) return buffer;
-   // Older packages only contain the HUD-owned menu dictionary.
-   if (!hud) return path;
   }
   if (!FeatureFileEnabled(relative)) return path;
   if (FeatureDataPath(relative, buffer, capacity)) return buffer;
@@ -2247,8 +2271,8 @@ SelectGameDirectory(void)
 		DWORD options = 0;
 		dialog->GetOptions(&options);
 		dialog->SetOptions(options | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST);
-		dialog->SetTitle(L"re3beta - Scegli la cartella di GTA III");
-		dialog->SetOkButtonLabel(L"Usa questa cartella");
+		dialog->SetTitle(L"re3beta - Select your GTA III folder");
+		dialog->SetOkButtonLabel(L"Use this folder");
 
 		IShellItem *initialFolder = nil;
 		std::wstring initialPath = GetInitialGameFolder(executableDirectory);
@@ -2275,24 +2299,24 @@ SelectGameDirectory(void)
 			CoTaskMemFree(path);
 			const wchar_t *missingFile = MissingGameFile(folder);
 			if (missingFile) {
-				std::wstring message = L"Nella cartella selezionata manca un file di GTA III classico o il file è vuoto.\n\n";
+				std::wstring message = L"The selected folder is missing a classic GTA III file, or the file is empty.\n\n";
 				message += missingFile;
-				message += L"\n\nScegli una cartella che contenga i dati estratti del gioco.";
-				MessageBoxW(nil, message.c_str(), L"re3beta - Dati di GTA III incompleti", MB_OK | MB_ICONERROR);
+				message += L"\n\nSelect a folder containing the extracted game data.";
+				MessageBoxW(nil, message.c_str(), L"re3beta - Incomplete GTA III data", MB_OK | MB_ICONERROR);
 				continue;
 			}
 
 			if (!UseGameDirectory(folder)) {
-				MessageBoxW(nil, L"re3beta non riesce a usare questo percorso. Scegli una cartella con un percorso più breve e compatibile con Windows.",
-				    L"re3beta - Percorso non disponibile", MB_OK | MB_ICONERROR);
+				MessageBoxW(nil, L"re3beta cannot use this path. Select a folder with a shorter Windows-compatible path.",
+				    L"re3beta - Path unavailable", MB_OK | MB_ICONERROR);
 				continue;
 			}
 
 			selected = WritePrivateProfileStringW(gameSection, dataPathKey, folder.c_str(), settingsPath.c_str());
 			if (!selected) {
-				std::wstring message = L"Impossibile salvare le impostazioni di re3beta in:\n\n";
+				std::wstring message = L"Cannot save re3beta settings to:\n\n";
 				message += settingsPath;
-				MessageBoxW(nil, message.c_str(), L"re3beta - Errore di salvataggio", MB_OK | MB_ICONERROR);
+				MessageBoxW(nil, message.c_str(), L"re3beta - Settings write error", MB_OK | MB_ICONERROR);
 			}
 			break;
 		}
@@ -2301,7 +2325,7 @@ SelectGameDirectory(void)
 	CoUninitialize();
 
 	if (!selected && FAILED(result) && result != HRESULT_FROM_WIN32(ERROR_CANCELLED))
-		MessageBoxW(nil, L"Impossibile aprire il selettore della cartella di GTA III.",
+		MessageBoxW(nil, L"Cannot open the GTA III folder picker.",
 		    L"re3beta", MB_OK | MB_ICONERROR);
 	return selected;
 }

@@ -44,54 +44,10 @@ Engine source and bundled asset notices: https://github.com/FulGerNet/III-beta
  commit=subprocess.check_output(['git','-c','safe.directory='+ROOT.as_posix(),'-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
  metadata={'version':VERSION,'title':TITLE,'description':'docs/RELEASE-DESCRIPTION-v0.2.0.md','source_commit':commit,'platform':'Windows x64','renderer':'Direct3D 9','audio':'OpenAL',
   'exe_sha256':sha(DEST/'re3.exe'),'asset_manifest_sha256':sha(DEST/'beta-assets/manifest.json'),
-  'installation':'Avvia Beta III.cmd; Windows PowerShell 5.1 and .NET Framework; no Python required',
+  'installation':'Launch Beta III.cmd; Windows PowerShell 5.1 and .NET Framework; no Python required',
   'verification':'Automated build, asset reconstruction and regression tests; maintainer-approved gameplay testing for the refreshed vehicle and stability update.'}
  (DEST/'release-info.json').write_text(json.dumps(metadata,indent=2)+'\n')
- (DEST/'LEGGIMI-PRIMA.txt').write_text('''BETA III v0.2.0 - WINDOWS x64
-
-1. Estrai TUTTO lo ZIP in una cartella scrivibile, separata da GTA III.
-   Non avviare il gioco direttamente dentro lo ZIP.
-2. Apri "Avvia Beta III.cmd". Al primo avvio seleziona la cartella principale
-   della tua copia originale di GTA III classico per PC (non Definitive Edition).
-3. Attendi la verifica e la preparazione degli asset. Occorrono alcuni minuti
-   e circa 6 GB liberi per estrazione, dati installati e file temporanei.
-   Non chiudere la finestra durante l'installazione.
-4. Il gioco si avvia. Per le missioni Darkel inizia una NUOVA PARTITA.
-   Gli avvii successivi usano lo stesso collegamento, senza reinstallare.
-
-Il pacchetto contiene Windows x64, Direct3D 9, OpenAL e mpg123.
-Serve Windows 10/11 con Windows PowerShell 5.1 e .NET Framework.
-Non servono Python, CLEO o un ASI loader. I dati originali non vengono modificati.
-Se la verifica segnala file incompatibili, usa una copia classica PC pulita
-con i file richiesti dalla versione supportata; non ignorare gli errori.
-
-F5 / Back+B: mod menu. F6 / Back+A: noclip. B / L3: gesto a piedi.
-Settings > Beta III Options: Beta On/Off, skin e grafica.
-LCS peds e traffico/pedoni enhanced sono opzionali, Off di default.
-Il massimo ricercato segue la progressione della storia.
-Salvataggi Beta e classici sono separati; non caricare salvataggi Darkel in Off.
-
-GTA 3D Map e Peds sono attivi di default, con interruttori indipendenti.
-Nuovi artwork di caricamento nell'opzione intro/schermate beta, logo HD
-e icona eseguibile. Selezione mappe sullo sfondo multiplayer24.
-Buskers solisti con animazioni Blender e quattro tracce libere per strumento.
-Claude Beta: testa aggiornata e sguardo indietro Caps Lock/R3 ripristinato.
-Gesto B/L3 solo manuale quando attivo; HUD arancione e munizioni rifinite.
-Torri senza ponti e pacchetti nascosti classici anche con GTA 3D Map.
-Salvataggi: selezione fra profili, indicatore C e gestione delle gru corretta.
-Aggiornamento veicoli e stabilita: test in gioco approvati dal maintainer.
-Cinque nuovi veicoli beta; fix ponte GTA 3D, strumenti buskers e ingresso Rhino.
-Sfondo main menu originale ripristinato.
-Crediti completi: CREDITS.md e cartella credits. Dettagli: README.md e docs.
-
-ENGLISH QUICK START
-Extract the entire ZIP into a writable folder outside classic GTA III.
-Run "Avvia Beta III.cmd", select your own classic PC game folder, and wait.
-The installer verifies and reconstructs mixed assets locally; no Python needed.
-Use the same launcher next time. Start a new game for Darkel missions.
-Windows 10/11 x64, Windows PowerShell 5.1 and .NET Framework are required.
-Experimental release v0.2.0; see CREDITS.md, README.md and docs for details.
-''',encoding='utf-8')
+ (DEST/'READ-ME-FIRST.txt').write_text('BETA III - WINDOWS x64\n\n1. Extract the entire ZIP into a writable folder outside classic GTA III.\n2. Run "Launch Beta III.cmd" and select your classic PC GTA III installation.\n3. Wait for asset verification and reconstruction. Do not close the installer.\n4. Start a new game for Darkel missions. Use the same launcher next time.\n\nWindows 10/11 x64, Windows PowerShell 5.1 and .NET Framework are required.\nAllow approximately 6 GB for extraction, installed data and temporary files.\nNo Python, CLEO or ASI loader is required. Original game files stay unchanged.\nUse a supported clean classic PC installation if data verification fails.\n\nF5 / Back+B: mod menu. F6 / Back+A: noclip. B / L3: gesture on foot.\nSettings > Beta III Options: Beta experience and Extra addons.\nBeta peds and Beta map are enabled by default. First person is an Extra addon,\ndisabled by default. Package changes require a process restart.\nThe game selects its initial language from the device; personal choices persist.\nDarkel and classic saves use separate directories.\n\nSee README.md, docs/beta-options.md and CREDITS.md for packages and attribution.\n',encoding='utf-8')
  sums=''.join(f'{sha(p)}  {p.relative_to(DEST).as_posix()}\n' for p in sorted(DEST.rglob('*')) if p.is_file())
  (DEST/'SHA256SUMS.txt').write_text(sums,encoding='utf-8')
  print('Staged clean release:',DEST)

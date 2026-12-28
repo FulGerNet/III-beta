@@ -56,7 +56,7 @@ def original(base, reference):
                 # Remove archive padding for stable comparison and reconstruction.
                 size = struct.unpack_from('<I', data, 4)[0] + 12
                 return data[:size]
-        raise ValueError(f'Modello originale mancante: {name!r}')
+        raise ValueError(f'Missing original model: {name!r}')
     return game_file(base, reference).read_bytes()
 
 
@@ -305,13 +305,13 @@ def install_bundle(bundle, base, output):
             if 'base' in entry:
                 source = original(base, entry['base'])
                 if digest(source) != entry['base_sha256']:
-                    raise ValueError(f"Dati originali diversi dalla versione attesa: {entry['base']}. Nessun file installato.")
+                    raise ValueError(f"Original data differs from the expected version: {entry['base']}. No files were installed.")
                 patch = json.loads(gzip.decompress(payload))
                 data = restore(source, patch['operations'])
             else:
                 data = payload
             if digest(data) != entry['sha256'] or len(data) != entry['size']:
-                raise ValueError(f"Risorsa corrotta: {entry['path']}")
+                raise ValueError(f"Corrupt resource: {entry['path']}")
             target = staging / entry['path']
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
@@ -331,7 +331,7 @@ def install_bundle(bundle, base, output):
                 target = output / path.relative_to(staging)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, target)
-    print(f"III Beta: {len(manifest['files'])} risorse verificate e installate in {output}")
+    print(f"III Beta: {len(manifest['files'])} resources verified and installed in {output}")
 
 
 def main():

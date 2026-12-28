@@ -32,11 +32,11 @@ int main(int argc, char **argv) {
  fs::current_path(scratch / "game");
  LoadBetaFeaturePreferences();
  for (int i=0;i<BETA_FEATURE_COUNT;++i) {
-  bool expected=true;
+  bool expected=i!=BETA_FirstPerson;
   check(Re3FeatureSelected((Re3BetaFeature)i)==expected && Re3FeatureEnabled((Re3BetaFeature)i)==expected, "beta packages and GTA 3D map and peds default On");
  }
  // Package changes must affect every owned component without unrelated effects.
- for (auto owner : { BETA_Faces, BETA_Sculpture, BETA_Intro, BETA_RoadCrimes, BETA_MultiplayerMaps }) {
+ for (auto owner : { BETA_Faces, BETA_Sculpture, BETA_Intro, BETA_RoadCrimes, BETA_MultiplayerMaps, BETA_PS2Hud, BETA_PS2Menu, BETA_ClassicLighting }) {
   check(Re3SaveFeaturePreference(owner,false), "save reorganized package Off");
   LoadBetaFeaturePreferences();
   for (int i=0;i<BETA_FEATURE_COUNT;++i)
@@ -46,6 +46,7 @@ int main(int argc, char **argv) {
   if (owner==BETA_RoadCrimes) check(Re3FeatureEnabled(BETA_Newport), "crime settings preserve landmarks");
   Re3SaveFeaturePreference(owner,true);LoadBetaFeaturePreferences();
  }
+ check(Re3FeaturePackage(BETA_Red3DArrow)==BETA_PS2Hud,"red mission arrows belong to HUD and markers package");
  check(Re3FeaturePackage(BETA_MariaLuigi)==BETA_Faces && Re3FeaturePackage(BETA_PoliceTexture)==BETA_Faces, "beta characters share a package");
  check(Re3FeaturePackage(BETA_Newport)==BETA_Sculpture, "landmarks share a package");
  check(Re3FeaturePackage(BETA_LoadingScreens)==BETA_Intro, "intro and loading screens share a package");
@@ -109,13 +110,14 @@ int main(int argc, char **argv) {
  // The actual composer selects each span independently, including zero-length insertions.
  // Loading artwork and HUD artwork must remain independently selectable.
  const char *menu="MODELS\\MENU.TXD";
+ write(scratch/"package/features/menu-11/models/menu.txd","complete intro presentation");
  for (int screens=0;screens<2;screens++) for (int hud=0;hud<2;hud++) {
   featureActive[BETA_Intro]=screens!=0;featureActive[BETA_PS2Hud]=hud!=0;
   char variant[64];snprintf(variant,sizeof(variant),"features/menu-%d%d/models/menu.txd",screens,hud);
   write(scratch/"package"/variant,"menu variant");
   const char *resolved=Re3ResourcePath(menu,buffer,sizeof(buffer));
-  if (!screens && !hud) check(resolved==menu,"both artwork packages Off restore original menu");
-  else { char expected[32];snprintf(expected,sizeof(expected),"menu-%d%d",screens,hud);
+  if (!screens) check(resolved==menu,"intro Off restores original menu regardless of HUD");
+  else { char expected[32];snprintf(expected,sizeof(expected),"menu-11");
    check(resolved==buffer && strstr(buffer,expected),"menu background follows loading package independently of HUD"); }
   check(FeatureFileEnabled("TXD\\MAINSC1.TXD")==bool(screens),"mainsc follows loading package");
   check(FeatureFileEnabled("TXD\\LOADSC0.TXD")==bool(screens),"loadsc0 follows loading package");
@@ -152,7 +154,7 @@ int main(int argc, char **argv) {
  // Distributed defaults apply per key; personal preferences always win.
  betaEnabled=true;
  auto shipped=scratch/"package/beta-defaults.ini";
- write(shipped,"[BetaPackages]\nDarkel=0\n[ExtraAddons]\nPassengers=1\n[Beta]\nTrafficEnhanced=0\nGraphicStyle=Classic\n[Player]\nSkin=Alpha\n");
+ write(shipped,"[BetaExperience]\nDarkel=0\nGraphicStyle=Classic\nSkin=Alpha\nE3Hud=1\n[ExtraAddons]\nPassengers=1\nTrafficEnhanced=0\n");
  DeleteFileW(settingsPath.c_str());LoadBetaFeaturePreferences();
  check(!Re3FeatureEnabled(BETA_Darkel) && Re3PassengersEnabled(), "shipped Beta defaults seed new settings");
  check(BetaPreferenceInt(L"Beta",L"TrafficEnhanced",1)==0,"shipped integer default");
@@ -162,5 +164,18 @@ int main(int argc, char **argv) {
  check(Re3FeatureEnabled(BETA_Darkel) && !Re3PassengersEnabled(), "personal package and addon choices override shipped defaults");
  Re3SaveGraphicStylePreference(2);BetaPreferenceString(L"Beta",L"GraphicStyle",L"Modern",style,32);
  check(wcscmp(style,L"Remaster")==0,"personal string overrides shipped default");
+ // Legacy personal settings override the new shipped preset until migrated.
+ DeleteFileW(settingsPath.c_str());
+ write(scratch/"preferences.ini", "[BetaPackages]\nPS2Hud=0\nDarkel=1\n[Beta]\nGraphicStyle=Remaster\n");
+ LoadBetaFeaturePreferences();
+ check(!Re3FeatureEnabled(BETA_PS2Hud) && Re3FeatureEnabled(BETA_Darkel), "legacy personal package preferences survive section migration");
+ Re3SaveFeaturePreference(BETA_PS2Hud,true);LoadBetaFeaturePreferences();
+ check(Re3FeatureEnabled(BETA_PS2Hud), "new E3Hud preference overrides obsolete PS2Hud key");
+ check(!Re3FeatureSelected(BETA_FirstPerson), "first person is Off by default");
+ Re3SaveFeaturePreference(BETA_GTA3DMap,false);Re3SaveFeaturePreference(BETA_GTA3DPeds,false);LoadBetaFeaturePreferences();
+ check(!Re3FeatureEnabled(BETA_GTA3DMap) && !Re3FeatureEnabled(BETA_GTA3DPeds), "renamed map and peds preferences survive reload");
+ check(GetPrivateProfileIntW(L"BetaExperience",L"BetaMap",1,settingsPath.c_str())==0 && GetPrivateProfileIntW(L"BetaExperience",L"BetaPeds",1,settingsPath.c_str())==0,"map and peds are stored under Beta experience");
+ Re3SaveFeaturePreference(BETA_FirstPerson,true);LoadBetaFeaturePreferences();
+ check(Re3FeatureEnabled(BETA_FirstPerson) && GetPrivateProfileIntW(L"ExtraAddons",L"FirstPerson",0,settingsPath.c_str())==1,"first person persists as an extra addon");
  puts("PASS: defaults, persistence, live addons, restart semantics, archives, resource routing, shared-data composition, complete packages, master addon gate and classic mode");
 }

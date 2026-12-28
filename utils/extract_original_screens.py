@@ -15,7 +15,7 @@ from retarget_lcs_peds import chunks
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT.parent / 'gta3pcdata'
 GAME = ROOT / 'artifacts/re3beta-win64-selettore'
-OUT = ROOT.parent / 'Schermate_originali_da_modificare'
+OUT = ROOT.parent / 'Original_screens_for_editing'
 
 
 def images(path):
@@ -65,7 +65,7 @@ def main():
                 continue
             same = name in actual_images and image.size == actual_images[name].size and image.tobytes() == actual_images[name].tobytes()
             if not same:
-                replaced.append(dict(source=relative, texture=name, reason='Gia sostituita nella mod; esclusa'))
+                replaced.append(dict(source=relative, texture=name, reason='Already replaced in the mod; excluded'))
                 continue
             target = OUT / category / (name + '.png')
             target.parent.mkdir(exist_ok=True)
@@ -82,7 +82,7 @@ def main():
             records.append(record)
             previews.append((target.relative_to(OUT).as_posix(), image.copy()))
         # Retain exact source TXDs for eventual reintegration.
-        original_target = OUT / 'TXD_originali' / relative
+        original_target = OUT / 'Original_TXDs' / relative
         original_target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, original_target)
 
@@ -91,47 +91,37 @@ def main():
     for path in files:
         name = path.stem.lower()
         if re.fullmatch(r'loadsc\d+', name):
-            export('txd/' + path.name, '01_caricamento_originali')
+            export('txd/' + path.name, '01_original_loading')
         elif re.fullmatch(r'splash[123]', name):
-            export('txd/' + path.name, '02_passaggio_isole')
+            export('txd/' + path.name, '02_island_transitions')
         elif name.startswith('mainsc'):
-            export('txd/' + path.name, '03_background_menu')
+            export('txd/' + path.name, '03_menu_backgrounds')
         elif name == 'news':
-            export('txd/' + path.name, '05_schermate_extra')
+            export('txd/' + path.name, '05_extra_screens')
     menu = {'connection24', 'findgame24', 'hostgame24', 'mainmenu24', 'playersetup24', 'singleplayer24', 'multiplayer24'}
-    descriptions = {'mainmenu24': 'Menu principale, pausa, statistiche',
-                    'singleplayer24': 'Nuova partita, caricamento, eliminazione salvataggi, uscita',
-                    'playersetup24': 'Opzioni e vecchia selezione skin',
-                    'findgame24': 'Controlli tastiera/mouse, selezione skin e ricerca multiplayer',
-                    'hostgame24': 'Creazione partita multiplayer',
-                    'connection24': 'Connessione multiplayer', 'multiplayer24': 'Menu multiplayer'}
-    export('models/menu.txd', '03_background_menu', menu, descriptions)
+    descriptions = {'mainmenu24': 'Main menu, pause, statistics',
+                    'singleplayer24': 'New game, load, delete saves, quit',
+                    'playersetup24': 'Options and legacy skin selection',
+                    'findgame24': 'Keyboard/mouse controls, skin selection and multiplayer search',
+                    'hostgame24': 'Host multiplayer game',
+                    'connection24': 'Multiplayer connection', 'multiplayer24': 'Multiplayer menu'}
+    export('models/menu.txd', '03_menu_backgrounds', menu, descriptions)
     panels = {'fe2_mainpanel_ul', 'fe2_mainpanel_ur', 'fe2_mainpanel_dl', 'fe2_mainpanel_dr', 'fe2_mainpanel_dr2'}
-    export('models/frontend.txd', '04_pannelli_menu', panels)
+    export('models/frontend.txd', '04_menu_panels', panels)
     manifest = dict(images=records, excluded_already_replaced=replaced,
-                    note='PNG alla risoluzione nativa, senza ingrandimenti o modifiche ai colori.')
+                    note='Native-resolution PNGs, without scaling or color changes.')
     (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
-    readme = '''IMMAGINI ORIGINALI DA MODIFICARE
+    readme = """ORIGINAL IMAGES FOR EDITING
 
-01_caricamento_originali: schermate loadsc ancora originali nella mod attuale.
-02_passaggio_isole: splash1 Portland, splash2 Staunton, splash3 Shoreside.
-03_background_menu: i sette sfondi dei menu, piu mainsc1/mainsc2 originali.
-04_pannelli_menu: parti grafiche del pannello frontend, con trasparenza.
-05_schermate_extra: immagine NEWS originale.
-TXD_originali: dizionari originali di riferimento per la futura reintegrazione.
-
-Modifica i PNG mantenendo nome e cartella. Mantieni preferibilmente dimensioni
-e trasparenza originali; eventuali aumenti di risoluzione si possono reintegrare.
-Le immagini sono estratte senza alterare colori, orientamento o proporzioni.
-Alcune texture quadrate sono stirate dal gioco a tutto schermo.
-Le scritte e il logo disegnati separatamente dal gioco non fanno parte degli sfondi.
-manifest.json associa ogni PNG al TXD e alla texture da sostituire.
-
-Escluse perche gia modificate: loadsc4, 11, 14, 17, 18, 21, 24.
-Le anteprime servono solo per orientarsi: modifica i PNG nelle cartelle numerate.
-Il gioco non e stato modificato da questa estrazione.
-'''
-    (OUT / 'LEGGIMI.txt').write_text(readme, encoding='utf-8')
+Edit PNGs in the numbered folders without changing filenames. Preserve original
+size and transparency where possible. Extracted pixels keep their original
+colors, orientation and proportions. Some square textures stretch to full screen.
+Text and logos drawn separately by the game are not part of the backgrounds.
+manifest.json maps each PNG to the source dictionary and texture.
+Already modified loadsc4, 11, 14, 17, 18, 21 and 24 are excluded.
+Previews are for navigation only. This export does not modify the game.
+"""
+    (OUT / 'README.txt').write_text(readme, encoding='utf-8')
     for category in sorted({p.split('/')[0] for p, _ in previews}):
         group = [(p, image) for p, image in previews if p.startswith(category + '/')]
         columns = 4 if len(group) > 5 else 3

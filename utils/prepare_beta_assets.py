@@ -145,7 +145,7 @@ def read_models(models):
                 archive.seek(sector * SECTOR_SIZE)
                 assets[name] = archive.read(count * SECTOR_SIZE)
     if missing := wanted - assets.keys():
-        raise ValueError(f"Modelli mancanti nel pacchetto Darkel: {sorted(missing)}")
+        raise ValueError(f"Missing models in the Darkel package: {sorted(missing)}")
     return assets
 
 
@@ -155,7 +155,7 @@ def write_models(output, stem, models):
         for name, data in sorted(models.items()):
             kind, size, _ = RW_HEADER.unpack_from(data)
             if kind != (16 if name.endswith(".dff") else 22) or size + RW_HEADER.size > len(data):
-                raise ValueError(f"Risorsa RenderWare non valida: {name}")
+                raise ValueError(f"Invalid RenderWare resource: {name}")
             padded = data + bytes(-len(data) % SECTOR_SIZE)
             directory.extend(DIR_ENTRY.pack(
                 archive.tell() // SECTOR_SIZE, len(padded) // SECTOR_SIZE, name.encode("ascii")
@@ -189,7 +189,7 @@ def patch_rows(path, replacements):
             lines[i] = replacements[parts[0]]
             changed.add(parts[0])
     if changed != replacements.keys():
-        raise ValueError(f"Righe mancanti in {path}: {replacements.keys() - changed}")
+        raise ValueError(f"Missing rows in {path}: {replacements.keys() - changed}")
     return ("\n".join(lines) + "\n").encode("latin-1")
 
 
@@ -200,7 +200,7 @@ def patch_peds(output, base, darkel):
     for number in range(1, 5):
         entry = re.search(rf"^#\d+, busker{number},[^\n]+", original, re.MULTILINE)
         if entry is None:
-            raise ValueError(f"Definizione busker{number} mancante nel default.ide originale")
+            raise ValueError(f"Missing busker{number} definition in original default.ide")
         buskers.append(f"{84 + number}," + entry.group().split(",", 1)[1])
     prefix, peds = ide.split("\npeds\n", 1)
     rows, suffix = peds.split("\nend", 1)
@@ -241,7 +241,7 @@ def read_gxt(path):
         while pool[end:end + 2] != b"\0\0":
             end += 2
             if end >= len(pool):
-                raise ValueError(f"Testo GXT troncato: {path}")
+                raise ValueError(f"Truncated GXT text: {path}")
         strings[key] = pool[offset:end + 2]
     return strings
 
@@ -255,7 +255,7 @@ def write_gxt(output, name, strings):
     data = (GXT_HEADER.pack(b"TKEY", keys.tell()) + keys.getvalue()
             + GXT_HEADER.pack(b"TDAT", pool.tell()) + pool.getvalue())
     if len(data) > 0x80000:
-        raise ValueError(f"GXT troppo grande per il loader: {name}")
+        raise ValueError(f"GXT exceeds loader capacity: {name}")
     write(output, f"TEXT/{name}", data)
 
 
@@ -297,7 +297,7 @@ def replace_txd_textures(data, images):
         parts.append(part)
         offset = end
     if missing := images.keys() - changed:
-        raise ValueError(f"Texture mancanti nel TXD: {sorted(missing)}")
+        raise ValueError(f"Missing textures in TXD: {sorted(missing)}")
     return chunk(22, b"".join(parts), version)
 
 

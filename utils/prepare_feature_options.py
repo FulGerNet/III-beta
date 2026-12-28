@@ -9,6 +9,18 @@ from prepare_beta_assets import read_gxt, write_gxt, BETA_VEHICLE_NAMES, CUT_AUD
 ROOT = Path(__file__).resolve().parents[1]
 FEATURES = re.findall(r'X\((\w+), "(RBX\d+)", "([^"]+)"\)', (ROOT/'src/skel/win/BetaFeatures.h').read_text().split('enum Re3BetaFeature')[0])
 IDS = {name:i for i,(name,_,_) in enumerate(FEATURES)}
+PS2_MENU_LABELS = {
+ 'RB_MPH':'Host game','RB_MPF':'Find game','RB_MPC':'Connection',
+ 'RB_MPP':'Player setup','RB_MPE':'Explore maps',
+ 'RB_MPN':'Preview only - networking is unavailable.',
+ 'RB_MPOF':'Unavailable','RB_MPD':'Deathmatch','RB_MPT':'Team deathmatch',
+ 'RB_MP02':'2','RB_MP04':'4','RB_MP08':'8','RB_MP16':'16',
+ 'RB_MPL':'LAN','RB_MPI':'Internet','RB_MPM':'Game type','RB_MPMA':'Map',
+ 'RB_MPMX':'Maximum players','RB_MPST':'Start game','RB_MPR':'Refresh list',
+ 'RB_MPJN':'Join game','RB_MPCT':'Connection type','RB_MPIP':'Direct connection',
+ 'RB_MPAP':'Appearance',
+}
+
 GROUPS = {
  'SchoolBus': 'school', 'PantoLuton': 'panto luton', 'BeamerHachura': 'beamer hachura',
  'PoliceEnforcer': 'police enforcer', 'Bobcat':'bobcat', 'Taxi':'taxi', 'Cheetah':'cheetah',
@@ -98,6 +110,7 @@ def prepare(base, output):
   assert render_template(data,lambda f:False)==before
   store('features/templates/'+path+'.bin',data,path)
  labels={key:label for _,key,label in FEATURES}
+ labels.update(PS2_MENU_LABELS)
  labels.update(RB_EXP='Beta experience',RB_EXT='Extra addons',RB_PASS='Passengers addon',RB_LCS='LCS Peds addon',RB_FP='First person settings',RB_RST='Restart Beta III to apply package changes.')
  # Preserve every language and all existing text when adding labels.
  for row in list(manifest['files']):

@@ -8,6 +8,6 @@ This refreshed build expands the beta vehicle lineup and fixes several issues re
 
 All earlier v0.2.0 additions remain: GTA 3D Map and Peds enabled by default, revised Claude Beta and Beta Maria/Luigi, four instrument-specific busker tracks, restored look-behind controls, manual gesture behavior, refined orange-yellow HUD, updated loading screens, HD logo, executable icon and multiplayer menu background.
 
-The update has passed maintainer gameplay testing and automated regression checks. The Windows x64 ZIP includes the installer: extract it completely, launch **Avvia Beta III.cmd** and select your own supported classic PC GTA III installation. No Python, CLEO or ASI loader is required.
+The update has passed maintainer gameplay testing and automated regression checks. The Windows x64 ZIP includes the installer: extract it completely, launch **Launch Beta III.cmd** and select your own supported classic PC GTA III installation. No Python, CLEO or ASI loader is required.
 
 **This archive replaces the previous v0.2.0 package.** See the included README and credits for details.

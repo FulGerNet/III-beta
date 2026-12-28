@@ -6,6 +6,8 @@
 #include <vector>
 #define nil nullptr
 constexpr int MI_PLAYER=0,rpCLUMP=16,rpATOMICRENDER=4;
+constexpr int BETA_MariaLuigi=39;
+inline bool Re3FeatureEnabled(int) { return true; }
 constexpr float PI=3.14159265f;
 inline void Check(bool value){if(!value)std::abort();}
 struct RwMatrix{float marker=0;};

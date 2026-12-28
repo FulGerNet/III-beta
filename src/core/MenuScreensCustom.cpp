@@ -1,4 +1,5 @@
 #include "common.h"
+#include "DMAudio.h"
 #include "BetaMultiplayer.h"
 #include "PCSave.h"
 #include "BetaPopulation.h"
@@ -60,6 +61,15 @@ static wchar *DrawBetaMap(bool *disabled, bool) {
  *disabled = !Re3FeatureEnabled(BETA_MultiplayerMaps);
  return *disabled ? TheText.Get("RB_NA") : nil;
 }
+// These fields are session-local presentation settings; no network calls exist.
+static int8 mpMode,mpMap,mpPlayers,mpConnection,mpAppearance;
+static const char *mpModes[]={"RB_MPD","RB_MPT"};
+static const char *mpMaps[]={"RB_MP1","RB_MP2","RB_MP3","RB_MP4","RB_MP5"};
+static const char *mpPlayerCounts[]={"RB_MP02","RB_MP04","RB_MP08","RB_MP16"};
+static const char *mpConnections[]={"RB_MPL","RB_MPI"};
+static const char *mpAppearances[]={"RB_BET","RB_ALP","RB_DEF"};
+static wchar *DrawMultiplayerUnavailable(bool *,bool){return TheText.Get("RB_MPOF");}
+static void MultiplayerPreviewAction(int8 action){ if(action==FEOPTION_ACTION_SELECT) DMAudio.PlayFrontEndSound(SOUND_FRONTEND_FAIL,0); }
 static bool skinSaveFailed;
 static wchar *DrawBetaEnabled(bool *, bool) { return TheText.Get(skinSaveFailed ? "RB_ERR" : Re3BetaSelected() ? "FEM_ON" : "FEM_OFF"); }
 static void ToggleBeta(int8 action) {
@@ -71,7 +81,8 @@ static bool featureSaveFailed[BETA_FEATURE_COUNT];
 #define BETA_CALLBACK(name, key, label) \
  static wchar *DrawFeature##name(bool *, bool) { return TheText.Get(featureSaveFailed[BETA_##name] ? "RB_ERR" : Re3FeatureSelected(BETA_##name) ? "FEM_ON" : "FEM_OFF"); } \
  static void ToggleFeature##name(int8 action) { if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT) featureSaveFailed[BETA_##name] = !Re3SaveFeaturePreference(BETA_##name, !Re3FeatureSelected(BETA_##name)); }
-RE3_BETA_FEATURES(BETA_CALLBACK)
+RE3_BETA_PACKAGES(BETA_CALLBACK)
+BETA_CALLBACK(FirstPerson, "RBX23", "First person camera")
 #undef BETA_CALLBACK
 static bool passengersSaveFailed;
 static wchar *DrawPassengers(bool *, bool) { return TheText.Get(passengersSaveFailed ? "RB_ERR" : Re3PassengersSelected() ? "FEM_ON" : "FEM_OFF"); }
@@ -626,9 +637,9 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 
 	// MENUPAGE_NEW_GAME = 2
 	{ "FET_SGA", MENUPAGE_NONE, MENUPAGE_NONE, nil, nil,
-		MENUACTION_CHANGEMENU, "FES_SNG", { nil, SAVESLOT_NONE, MENUPAGE_NEW_GAME_RELOAD },
 		MENUACTION_POPULATESLOTS_CHANGEMENU, "GMLOAD",  { nil, SAVESLOT_NONE, MENUPAGE_CHOOSE_LOAD_SLOT },
 		MENUACTION_POPULATESLOTS_CHANGEMENU, "FES_DGA", { nil, SAVESLOT_NONE, MENUPAGE_CHOOSE_DELETE_SLOT },
+		MENUACTION_CHANGEMENU, "FES_SNG", { nil, SAVESLOT_NONE, MENUPAGE_NEW_GAME_RELOAD },
 		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 	},
 
@@ -1204,7 +1215,7 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 320, 304, 24, FONT_HEADING, FESCREEN_CENTER, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
 		MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
 	},
-	{ "RB_FP", MENUPAGE_RE3BETA_EXPERIENCE, MENUPAGE_RE3BETA_EXPERIENCE,
+	{ "RB_FP", MENUPAGE_RE3BETA_EXTRAS, MENUPAGE_RE3BETA_EXTRAS,
 		new CCustomScreenLayout({MENUSPRITE_MAINMENU, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
 		MENUACTION_CFO_SLIDER, "RB_FOV", { new CCFOSlider(&BetaFirstPersonFOV, "FirstPerson", "FOV", 50.0f, 110.0f, nil) },
 		MENUACTION_CFO_SELECT, "RB_FPB", { new CCFOSelect(&BetaFirstPersonHeadBob, "FirstPerson", "HeadBob", off_on, 2, false) },
@@ -1216,8 +1227,8 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
         MENUACTION_CFO_DYNAMIC, "RB_PASS", { new CCFODynamic(nil, nil, nil, DrawPassengers, TogglePassengers) },
         MENUACTION_CFO_DYNAMIC, "RB_TRFE", { new CCFODynamic(nil, nil, nil, DrawTrafficEnhanced, ToggleTrafficEnhanced) },
         MENUACTION_CFO_DYNAMIC, "RB_PEDX", { new CCFODynamic(nil, nil, nil, DrawPedestriansEnhanced, TogglePedestriansEnhanced) },
-        MENUACTION_CFO_DYNAMIC, "RBX37", { new CCFODynamic(nil, nil, nil, DrawFeatureGTA3DPeds, ToggleFeatureGTA3DPeds) },
-        MENUACTION_CFO_DYNAMIC, "RBX36", { new CCFODynamic(nil, nil, nil, DrawFeatureGTA3DMap, ToggleFeatureGTA3DMap) },
+        MENUACTION_CFO_DYNAMIC, "RBX23", { new CCFODynamic(nil, nil, nil, DrawFeatureFirstPerson, ToggleFeatureFirstPerson) },
+        MENUACTION_CHANGEMENU, "RB_FP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_FIRSTPERSON },
         MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
     },
     { "RB_EXP", MENUPAGE_RE3BETA_OPTIONS, MENUPAGE_RE3BETA_OPTIONS,
@@ -1228,12 +1239,48 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
 #define BETA_ENTRY(name, key, label) MENUACTION_CFO_DYNAMIC, key, { new CCFODynamic(nil, nil, nil, DrawFeature##name, ToggleFeature##name) },
         RE3_BETA_PACKAGES(BETA_ENTRY)
 #undef BETA_ENTRY
-        MENUACTION_CHANGEMENU, "RB_FP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_FIRSTPERSON },
         MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
     },
     { "FEM_MP", MENUPAGE_START_MENU, MENUPAGE_PAUSE_MENU,
       new CCustomScreenLayout({MENUSPRITE_MULTIPLAYER, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
-      MENUACTION_LABEL, "RB_MPO", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+      MENUACTION_CHANGEMENU, "RB_MPH", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_MP_HOST },
+      MENUACTION_CHANGEMENU, "RB_MPF", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_MP_FIND },
+      MENUACTION_CHANGEMENU, "RB_MPC", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_MP_CONNECT },
+      MENUACTION_CHANGEMENU, "RB_MPP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_MP_PLAYER },
+      MENUACTION_CHANGEMENU, "RB_MPE", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_MP_MAPS },
+      MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+    },
+    { "RB_MPH", MENUPAGE_RE3BETA_MULTIPLAYER, MENUPAGE_RE3BETA_MULTIPLAYER,
+      new CCustomScreenLayout({MENUSPRITE_HOSTGAME, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+      MENUACTION_LABEL, "RB_MPN", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+      MENUACTION_CFO_SELECT, "RB_MPM", { new CCFOSelect(&mpMode, nil, nil, mpModes, 2, false) },
+      MENUACTION_CFO_SELECT, "RB_MPMA", { new CCFOSelect(&mpMap, nil, nil, mpMaps, 5, false) },
+      MENUACTION_CFO_SELECT, "RB_MPMX", { new CCFOSelect(&mpPlayers, nil, nil, mpPlayerCounts, 4, false) },
+      MENUACTION_CFO_DYNAMIC, "RB_MPST", { new CCFODynamic(nil, nil, nil, DrawMultiplayerUnavailable, MultiplayerPreviewAction) },
+      MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+    },
+    { "RB_MPF", MENUPAGE_RE3BETA_MULTIPLAYER, MENUPAGE_RE3BETA_MULTIPLAYER,
+      new CCustomScreenLayout({MENUSPRITE_FINDGAME, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+      MENUACTION_LABEL, "RB_MPN", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+      MENUACTION_CFO_DYNAMIC, "RB_MPR", { new CCFODynamic(nil, nil, nil, DrawMultiplayerUnavailable, MultiplayerPreviewAction) },
+      MENUACTION_CFO_DYNAMIC, "RB_MPJN", { new CCFODynamic(nil, nil, nil, DrawMultiplayerUnavailable, MultiplayerPreviewAction) },
+      MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+    },
+    { "RB_MPC", MENUPAGE_RE3BETA_MULTIPLAYER, MENUPAGE_RE3BETA_MULTIPLAYER,
+      new CCustomScreenLayout({MENUSPRITE_CONNECTION, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+      MENUACTION_LABEL, "RB_MPN", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+      MENUACTION_CFO_SELECT, "RB_MPCT", { new CCFOSelect(&mpConnection, nil, nil, mpConnections, 2, false) },
+      MENUACTION_CFO_DYNAMIC, "RB_MPIP", { new CCFODynamic(nil, nil, nil, DrawMultiplayerUnavailable, MultiplayerPreviewAction) },
+      MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+    },
+    { "RB_MPP", MENUPAGE_RE3BETA_MULTIPLAYER, MENUPAGE_RE3BETA_MULTIPLAYER,
+      new CCustomScreenLayout({MENUSPRITE_PLAYERSET, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
+      MENUACTION_LABEL, "RB_MPN", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+      MENUACTION_CFO_SELECT, "RB_MPAP", { new CCFOSelect(&mpAppearance, nil, nil, mpAppearances, 3, false) },
+      MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
+    },
+    { "RB_MPE", MENUPAGE_RE3BETA_MULTIPLAYER, MENUPAGE_RE3BETA_MULTIPLAYER,
+      new CCustomScreenLayout({MENUSPRITE_MULTIPLAYER, 70, 40, 28, FONT_BANK, FESCREEN_LEFT_ALIGN, false, MEDIUMTEXT_X_SCALE, MEDIUMTEXT_Y_SCALE}), nil,
       MENUACTION_CFO_DYNAMIC, "RB_MP1", { new CCFODynamic(nil, nil, nil, DrawBetaMap, [](int8 a) { StartBetaMap(0, a); }) },
       MENUACTION_CFO_DYNAMIC, "RB_MP2", { new CCFODynamic(nil, nil, nil, DrawBetaMap, [](int8 a) { StartBetaMap(1, a); }) },
       MENUACTION_CFO_DYNAMIC, "RB_MP3", { new CCFODynamic(nil, nil, nil, DrawBetaMap, [](int8 a) { StartBetaMap(2, a); }) },

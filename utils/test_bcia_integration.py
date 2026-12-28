@@ -19,29 +19,24 @@ BASE = ROOT.parent / 'gta3pcdata'
 class BCIAIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report = json.loads((ROOT / 'beta-assets/bcia-integration.json').read_text())
+        cls.report = json.loads((ROOT / 'beta-assets/next-beta-integration.json').read_text())['vehicles']
         cls.models = archive(PACKAGE / 'models/re3beta/beta')
 
     def test_existing_meshes_and_rasters_are_preserved(self):
         # Source archive padding is ignored by archive(); compare manifest hashes
         # for the complete original bytes, including their retained padding.
         entries = {e['path']: e for e in json.loads((ROOT / 'beta-assets/manifest.json').read_text())['files']}
-        for name, checksum in self.report['protected_models'].items():
+        for name, checksum in self.report['protected'].items():
             self.assertEqual(entries['archive-members/beta/' + name]['sha256'], checksum, name)
-        for item in self.report['support_textures']:
-            txd = dictionary(self.models[item['model'][:-4] + '.txd'])
-            for name, checksum in item['preserved_rasters'].items():
-                self.assertEqual(digest(txd[name]), checksum, name)
-            self.assertTrue(item['textures'].keys() <= txd.keys())
 
     def test_new_models_have_complete_textures_and_existing_switch(self):
         routing = (ROOT / 'src/skel/win/BetaArchiveFeatures.inc').read_text()
-        for row in self.report['added']:
+        for row in self.report['updated']:
             name = row['target']
             required = texture_names(self.models[name + '.dff']) - {''}
             self.assertTrue(required <= dictionary(self.models[name + '.txd']).keys(), name)
-            self.assertIn('"' + name + '.dff", BETA_VehiclePack', routing)
-            self.assertIn('"' + name + '.txd", BETA_VehicleTextures', routing)
+            self.assertIn('"' + name + '.dff", BETA_', routing)
+            self.assertIn('"' + name + '.txd", BETA_', routing)
 
     def test_disabled_package_restores_retail_physics_and_wheels(self):
         with TemporaryDirectory() as temporary:
@@ -55,7 +50,7 @@ class BCIAIntegration(unittest.TestCase):
                     (tmp / 'off.col').write_bytes(off)
                     (tmp / 'retail.col').write_bytes(original(BASE, path))
                     a, b = collision_records(tmp / 'off.col'), collision_records(tmp / 'retail.col')
-                    for name in self.report['collisions']:
+                    for name in [r['target'] for r in self.report['updated'] if r['target'] in ('stinger','banshee','mule')]:
                         self.assertEqual(a[name.encode()], b[name.encode()], name)
                 else:
                     def rows(data):

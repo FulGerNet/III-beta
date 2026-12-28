@@ -1,4 +1,4 @@
-"""Package v0.2.0 artwork under the existing intro/loading and HUD switches."""
+"""Package loading artwork under the existing intro/loading switch."""
 import base64
 import gzip
 import json
@@ -62,7 +62,7 @@ def main():
         target.write_bytes(payload)
         manifest['files'][:] = [r for r in manifest['files'] if r['path'].lower() != relative.lower()]
         manifest['files'].append(row)
-    image = Image.open(ROOT / 'res/beta-presentation/loadsc0eMainsc1e2.jpg').convert('RGBA')
+    image = Image.open(ROOT / 'res/beta-presentation/betaloadingsc1.png').convert('RGBA')
     for name in ('loadsc0', 'mainsc1', 'mainsc2'):
         store('txd/' + name + '.txd', screen_dictionary(name, image))
     retail = original(base, 'models/menu.txd')

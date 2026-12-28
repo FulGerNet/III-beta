@@ -1,4 +1,5 @@
 #include "common.h"
+#include <vector>
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 #include "Re3Paths.h"
 #endif
@@ -206,7 +207,7 @@ void
 CFileLoader::LoadCollisionFile(const char *filename)
 {
 	int fd;
-	char modelname[24];
+	char modelname[25];
 	CBaseModelInfo *mi;
 	ColHeader header;
 
@@ -214,19 +215,36 @@ CFileLoader::LoadCollisionFile(const char *filename)
 
 	debug("Loading collision file %s\n", filename);
 	fd = CFileMgr::OpenFile(filename, "rb");
+	if (fd <= 0) {
+		POP_MEMID();
+		return;
+	}
 
-	while(CFileMgr::Read(fd, (char*)&header, sizeof(header))){
-		assert(header.ident == 'LLOC');
-		CFileMgr::Read(fd, (char*)work_buff, header.size);
-		memcpy(modelname, work_buff, 24);
+	// Mod collision records can exceed the shared 55 KB scratch buffer.
+	// Never write them into work_buff: globals next to it include game state.
+	std::vector<uint8> collision;
+	for (;;) {
+		int32 bytes = CFileMgr::Read(fd, (char*)&header, sizeof(header));
+		if (bytes == 0) break;
+		if (bytes != sizeof(header) || header.ident != 'LLOC' || header.size < 68 || header.size > 16 * 1024 * 1024) {
+			debug("Invalid collision header in %s\n", filename);
+			break;
+		}
+		collision.resize(header.size);
+		if (CFileMgr::Read(fd, (char*)collision.data(), header.size) != header.size) {
+			debug("Truncated collision record in %s\n", filename);
+			break;
+		}
+		memcpy(modelname, collision.data(), 24);
+		modelname[24] = '\0';
 
 		mi = CModelInfo::GetModelInfo(modelname, nil);
 		if(mi){
 			if(mi->GetColModel()){
-				LoadCollisionModel(work_buff+24, *mi->GetColModel(), modelname);
+				LoadCollisionModel(collision.data()+24, *mi->GetColModel(), modelname);
 			}else{
 				CColModel *model = new CColModel;
-				LoadCollisionModel(work_buff+24, *model, modelname);
+				LoadCollisionModel(collision.data()+24, *model, modelname);
 				mi->SetColModel(model, true);
 			}
 		}else{

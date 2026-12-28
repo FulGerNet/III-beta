@@ -20,7 +20,7 @@ The existing loading-screen option owns the new `loadsc0`, `mainsc1` and `mainsc
 
 ## Installation
 
-Extract `Beta-III-v0.2.0-windows-x64.zip` completely into a writable directory outside GTA III. Run `Avvia Beta III.cmd` and select a supported classic PC GTA III installation. Windows PowerShell 5.1 and .NET Framework verify and reconstruct the assets; Python, CLEO and ASI loaders are not required. Original game files are unchanged. Start a new game when changing Darkel mission scripts.
+Extract `Beta-III-v0.2.0-windows-x64.zip` completely into a writable directory outside GTA III. Run `Launch Beta III.cmd` and select a supported classic PC GTA III installation. Windows PowerShell 5.1 and .NET Framework verify and reconstruct the assets; Python, CLEO and ASI loaders are not required. Original game files are unchanged. Start a new game when changing Darkel mission scripts.
 
 The ZIP excludes personal settings, saves, original GTA III archives, build intermediates, editable-source backups and downloaded donor packs. It contains only manifest-referenced integrated assets, the installer and notices. `release-info.json` records the source commit, title and hashes; `SHA256SUMS.txt` covers staged files, with a separate checksum for the ZIP.
 

@@ -214,6 +214,7 @@ class CMoneyMessages
 public:
 	static void Init();
 	static void Render();
+	static void RegisterBetaCollision(CVector position, const char *text);
 	static void	RegisterOne(CVector vecPos, const char *pText, uint8 bRed, uint8 bGreen, uint8 bBlue, float fSize, float fOpacity);
 };
 

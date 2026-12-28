@@ -3,6 +3,10 @@
 #include <rpworld.h>
 
 #include "Lights.h"
+#include "ClassicLighting.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 #include "Timer.h"
 #include "Timecycle.h"
 #include "Coronas.h"
@@ -87,6 +91,18 @@ SetLightsWithTimeOfDayColour(RpWorld *)
 		DirectionalLightColourForFrame.blue = Min(1.0f, AmbientLightColourForFrame.blue * f1);
 #endif
 	}
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ if(pAmbient && pDirect && Re3FeatureEnabled(BETA_ClassicLighting)) {
+  // Operate on this frame's geometry lights only. Sky, clouds, fog, water,
+  // weather tables, sun sprites and post-processing keep their current data.
+  BetaClassicLighting::Flatten(AmbientLightColourForFrame.red,AmbientLightColourForFrame_PedsCarsAndObjects.red,DirectionalLightColourForFrame.red);
+  BetaClassicLighting::Flatten(AmbientLightColourForFrame.green,AmbientLightColourForFrame_PedsCarsAndObjects.green,DirectionalLightColourForFrame.green);
+  BetaClassicLighting::Flatten(AmbientLightColourForFrame.blue,AmbientLightColourForFrame_PedsCarsAndObjects.blue,DirectionalLightColourForFrame.blue);
+  RpLightSetColor(pAmbient,&AmbientLightColourForFrame);
+  RpLightSetColor(pDirect,&DirectionalLightColourForFrame);
+ }
+#endif
+
 }
 
 RpWorld*

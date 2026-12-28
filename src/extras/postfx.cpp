@@ -33,7 +33,7 @@ void CPostFX::PresentClassic(void)
 	D3DSURFACE_DESC desc;
 	source->GetDesc(&desc);
 	if (!classicRaster)
-		classicRaster = RwRasterCreate(640, 480, 32, rwRASTERTYPECAMERATEXTURE);
+		classicRaster = RwRasterCreate(512, 448, 32, rwRASTERTYPECAMERATEXTURE);
 	if (classicRaster) {
 		IDirect3DTexture9 *texture = (IDirect3DTexture9*)GETD3DRASTEREXT(classicRaster)->texture;
 		if (texture && SUCCEEDED(texture->GetSurfaceLevel(0, &low))) {
@@ -43,7 +43,7 @@ void CPostFX::PresentClassic(void)
 				RECT target = { ((LONG)desc.Width-w)/2, ((LONG)desc.Height-h)/2, 0, 0 };
 				target.right = target.left + w; target.bottom = target.top + h;
 				// Keep the original frame if a driver rejects the presentation copy.
-				if (SUCCEEDED(device->StretchRect(low, nil, source, &target, D3DTEXF_POINT))) {
+				if (SUCCEEDED(device->StretchRect(low, nil, source, &target, D3DTEXF_LINEAR))) {
 					RECT borders[4] = {
 						{ 0, 0, target.left, (LONG)desc.Height },
 						{ target.right, 0, (LONG)desc.Width, (LONG)desc.Height },
@@ -481,8 +481,10 @@ CPostFX::Render(RwCamera *cam, uint32 red, uint32 green, uint32 blue, uint32 blu
  }
 	if (classic) {
 		EffectSwitch = POSTFX_NORMAL;
-		MotionBlur = MBLUR_FAINT;
-		Intensity = 0.65f;
+		// III's PS2 presentation couples the timecycle colour wash to trails.
+        // Use the original trail response rather than the faint PC preset.
+        MotionBlur = MBLUR_STRONG;
+        Intensity = 1.0f;
 	}
 #endif
 	switch(type)
@@ -519,6 +521,9 @@ CPostFX::Render(RwCamera *cam, uint32 red, uint32 green, uint32 blue, uint32 blu
 		break;
 	}
 	trailStrength = aBlurStrength[MotionBlur];
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+    if (classic) trailStrength = 1.0f;
+#endif
 
 	PUSH_RENDERGROUP("CPostFX::Render");
 	if(pFrontBuffer == nil)

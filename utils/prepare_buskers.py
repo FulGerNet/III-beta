@@ -139,7 +139,7 @@ def children(data):
         kind, size, version = unpack_from("<III", data, offset)
         end = offset + 12 + size
         if end > len(data):
-            raise ValueError("Risorsa buskers troncata")
+            raise ValueError("Truncated busker resource")
         yield kind, data[offset + 12:end]
         offset = end
 
@@ -182,7 +182,7 @@ def _read_npc(path):
         tris = [(b, a, c) for a, b, material, c in iter_unpack("<4H", raw[start:start + triangles * 8])]
         start += triangles * 8
         if morphs != 1 or unpack_from("<2I", raw, start + 16) != (1, 1):
-            raise ValueError("Formato NPC busker inatteso")
+            raise ValueError("Unexpected busker NPC format")
         verts = np.asarray(list(iter_unpack("<3f", raw[start + 24:start + 24 + vertices * 12])))
         geometries.append(dict(vertices=verts, uv=uv, triangles=tris))
     for kind, data in parts:
@@ -459,7 +459,7 @@ def prepare_buskers(packs, output):
         name = next(data for kind, data in children(texture) if kind == 2)
         name = name.split(b"\0")[0].decode("ascii").lower()
         if name not in {f"busker{i}" for i in range(1, 5)}:
-            raise ValueError(f"Materiale buskers inatteso: {name}")
+            raise ValueError(f"Unexpected busker material: {name}")
         owners.append(int(name[-1]))
 
     prepare_busker_poses(packs, output, vertices, uvs, triangles, owners)
@@ -480,7 +480,7 @@ def prepare_buskers(packs, output):
                 raise ValueError(f"TXD busker{number} non valido")
             entries = [data for kind, data in children(root[0][1]) if kind == 21]
             if len(entries) != 1:
-                raise ValueError(f"Numero texture busker{number} inatteso")
+                raise ValueError(f"Unexpected busker{number} texture count")
             # Retain the native texture's original RenderWare chunk version.
             native_textures.append(pack("<III", 21, len(entries[0]), 0x0C02FFFF) + entries[0])
         dictionary = chunk(22, chunk(1, pack("<HH", 4, 0)) + b"".join(native_textures) + chunk(3, b""))

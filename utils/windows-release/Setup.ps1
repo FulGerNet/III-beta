@@ -9,7 +9,7 @@ try {
         if (-not $GameData) {
             Add-Type -AssemblyName System.Windows.Forms
             $dialog = New-Object System.Windows.Forms.FolderBrowserDialog
-            $dialog.Description = 'Select your classic GTA III installation / Seleziona la cartella di GTA III classico'
+            $dialog.Description = 'Select your classic GTA III installation'
             $dialog.ShowNewFolderButton = $false
             if ($dialog.ShowDialog() -ne 'OK') { exit 2 }
             $GameData = $dialog.SelectedPath
@@ -25,6 +25,6 @@ try {
     }
     if (-not $PrepareOnly) { Start-Process -FilePath (Join-Path $root 're3.exe') -WorkingDirectory $root }
 } catch {
-    Write-Host ('Installation failed / Installazione fallita: ' + $_.Exception.Message) -ForegroundColor Red
+    Write-Host ('Installation failed: ' + $_.Exception.Message) -ForegroundColor Red
     exit 1
 }

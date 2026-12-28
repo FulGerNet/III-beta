@@ -20,7 +20,7 @@
  X(Timecycle, "RBX15", "Beta weather and lighting") \
  X(Intro, "RBX16", "Beta intro and loading screens") \
  X(LoadingScreens, "RBX17", "Promotion Loading Screens") \
- X(PS2Hud, "RBX18", "PS2 HUD and beta radar") \
+ X(PS2Hud, "RBX18", "E3 HUD and mission markers") \
  X(RedMoney, "RBX19", "Red money counter") \
  X(AudioRestoration, "RBX20", "Restored dialogue and sounds") \
  X(BetaRadios, "RBX21", "Beta radio stations") \
@@ -38,10 +38,12 @@
  X(Noclip, "RBX33", "Free flight (noclip)") \
  X(PoliceTexture, "RBX34", "Beta Police Officer Texture") \
  X(VehicleTextures, "RBX35", "Beta vehicle textures") \
- X(GTA3DMap, "RBX36", "GTA 3D Map") \
- X(GTA3DPeds, "RBX37", "GTA 3D Peds") \
+ X(GTA3DMap, "RBX36", "Beta map") \
+ X(GTA3DPeds, "RBX37", "Beta peds") \
  X(Red3DArrow, "RBX38", "Red mission arrows") \
- X(MariaLuigi, "RBX39", "Beta Maria and Luigi")
+ X(MariaLuigi, "RBX39", "Beta Maria and Luigi") \
+ X(PS2Menu, "RBX40", "PS2-style menus") \
+ X(ClassicLighting, "RBX41", "Classic PS2 lighting")
 
 enum Re3BetaFeature {
 #define BETA_ENUM(name, key, label) BETA_##name,
@@ -62,22 +64,24 @@ bool Re3BetaArchiveMemberEnabled(const char *archive, const char *member);
  X(Darkel, "RBX00", "Beta missions and vehicles") \
  X(RoadCrimes, "RBX26", "Traffic crimes and police reports") \
  X(VehiclePack, "RBX10", "Beta vehicles and names") \
+ X(GTA3DPeds, "RBX37", "Beta peds") \
+ X(GTA3DMap, "RBX36", "Beta map") \
  X(Faces, "RBX11", "Beta characters and police") \
  X(Claude, "RBX12", "Claude beta and alpha outfits") \
  X(PS2Animations, "RBX30", "PS2 character animations") \
- X(FirstPerson, "RBX23", "First person camera") \
  X(AudioRestoration, "RBX20", "Restored dialogue and sounds") \
  X(BetaRadios, "RBX21", "Beta radio stations") \
  X(Buskers, "RBX13", "Street musicians") \
  X(Timecycle, "RBX15", "Beta weather and lighting") \
- X(PS2Hud, "RBX18", "PS2 HUD and beta radar") \
+ X(ClassicLighting, "RBX41", "Classic PS2 lighting") \
+ X(PS2Hud, "RBX18", "E3 HUD and mission markers") \
+ X(PS2Menu, "RBX40", "PS2-style menus") \
  X(Sculpture, "RBX14", "Beta landmarks and sculpture") \
  X(Intro, "RBX16", "Beta intro and loading screens") \
  X(MultiplayerMaps, "RBX32", "Explore multiplayer maps") \
  X(Noclip, "RBX33", "Free flight (noclip)") \
  X(BirdsMenu, "RBX24", "Cheats and tools menu") \
  X(Airtrain, "RBX27", "Destructible aircraft") \
- X(Red3DArrow, "RBX38", "Red mission arrows") \
  X(Gesture, "RBX25", "Middle finger gesture")
 
 Re3BetaFeature Re3FeaturePackage(Re3BetaFeature feature);

@@ -96,8 +96,10 @@ CCutsceneHead::CreateRwObject(void)
 	if (CPlayerSkin::IsBetaActive() && head && player && player->GetRwObject() &&
 	    CGeneral::faststricmp(head->GetModelName(), "playerh") == 0)
         replacement = (RpClump*)player->GetRwObject();
+    // Luigi uses the beta mesh bound to the native animated facial rig.
+    // Cloning a rigid Shead here would bypass its mouth and jaw animation.
     if (Re3FeatureEnabled(BETA_MariaLuigi) && head &&
-        (CGeneral::faststricmp(head->GetModelName(), "luigih") == 0 || CGeneral::faststricmp(head->GetModelName(), "mariah") == 0)) {
+        CGeneral::faststricmp(head->GetModelName(), "mariah") == 0) {
 #ifdef PED_SKIN
         if (m_parentObject) replacement = m_parentObject->GetClump();
 #endif

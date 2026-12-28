@@ -1,3 +1,5 @@
+> For the next release, [beta-options.md](beta-options.md) and beta-assets/next-beta-integration.json supersede the historical five-car preservation policy below. The updated package replaces 29 existing non-Darkel vehicles and their texture dictionaries. Mission vehicle resources remain unchanged. Two broken source texture references are repaired: Carrier uses its matching body raster and the limousine recovers the original Stretch atlas under the expected material name.
+
 # Additional beta vehicle pack
 
 The supplied pack contains 33 DFF models. The integration adds 26 models to the separate beta archive and preserves seven existing replacements. Recovered community texture reconstructions now supply 49 previously unresolved texture names across 14 vehicle dictionaries. Model appearance has been tested by FulGerNet; the current material and texture corrections have been approved in gameplay testing by the maintainer.
@@ -68,7 +70,7 @@ See [CREDITS.md](../CREDITS.md) and the [supplied notice](../beta-assets/credits
 
 The checked-in bundle includes the model additions and material corrections. Installation does not require the original external DFF folder. `prepare_beta_assets.py` retains the bundled DFFs and dictionaries during regeneration, and `beta_bundle.py export` preserves the vehicle report and pack credit notice. The initial importer refuses to overwrite an existing report or archive members.
 
-## BetaCarsInActionWIP selective integration
+## Historical BetaCarsInActionWIP selective integration
 
 The new source archive contains 35 DFFs and 34 TXDs. The default bonus Stallion is also available separately. Integration keeps every previously bundled beta mesh byte-for-byte and adds these five replacements under the existing **Beta vehicles** package:
 

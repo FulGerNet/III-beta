@@ -1,4 +1,7 @@
 #include "common.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #include "SpecialFX.h"
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
@@ -1114,6 +1117,15 @@ CMoneyMessages::Render()
 		if (aMoneyMessages[i].m_nTimeRegistered != 0)
 			aMoneyMessages[i].Render();
 	}
+}
+
+void
+CMoneyMessages::RegisterBetaCollision(CVector position, const char *text)
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ if(Re3FeatureEnabled(BETA_PS2Hud))
+  RegisterOne(position + CVector(0.0f,0.0f,1.0f),text,192,96,255,0.65f,0.85f);
+#endif
 }
 
 void

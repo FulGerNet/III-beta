@@ -259,6 +259,11 @@ enum eMenuScreen
 	MENUPAGE_RE3BETA_EXTRAS,
 	MENUPAGE_RE3BETA_EXPERIENCE,
 	MENUPAGE_RE3BETA_MULTIPLAYER,
+	MENUPAGE_RE3BETA_MP_HOST,
+	MENUPAGE_RE3BETA_MP_FIND,
+	MENUPAGE_RE3BETA_MP_CONNECT,
+	MENUPAGE_RE3BETA_MP_PLAYER,
+	MENUPAGE_RE3BETA_MP_MAPS,
 #endif
 	MENUPAGE_ENHANCEMENTS,
 
@@ -799,6 +804,10 @@ public:
 	void DrawControllerSetupScreen();
 	void DrawFrontEnd();
 	void DrawFrontEndNormal();
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	void DrawPS2Menu();
+	bool ProcessPS2Tabs();
+#endif
 #ifdef PS2_SAVE_DIALOG
 	void DrawFrontEndSaveZone();
 #endif
