@@ -8001,6 +8001,9 @@ PS2 ALPHA TEST
 [FEM_HAC]
 СКРЫТЬ БОЛЬШОЕ КОЛИЧЕСТВО ПАТРОНОВ
 
+[FEM_XVG]
+БАГ ТРАНСПОРТА БЕЗ ДОПОЛНЕНИЙ
+
 [FET_ENH]
 УЛУЧШЕНИЯ
 
@@ -8154,6 +8157,39 @@ CAR DENSITY
 
 [FEM_SMA]
 ПЛАВНАЯ АНИМАЦИЯ
+
+[FEM_EHU]
+РАСШИРЕННЫЙ HUD
+
+[FEM_FNT]
+СЛАБОЕ
+
+[FEM_STR]
+СИЛЬНОЕ
+
+[FEM_30]
+30
+
+[FEM_60]
+60
+
+[FEM_75]
+75
+
+[FEM_90]
+90
+
+[FEM_120]
+120
+
+[FEM_144]
+144
+
+[FEM_165]
+165
+
+[FEM_240]
+240
 
 [DUMMY]
 THIS LABEL NEEDS TO BE HERE !!!

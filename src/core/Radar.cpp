@@ -60,7 +60,6 @@ CSprite2d CRadar::TonySprite;
 CSprite2d CRadar::WeaponSprite;
 #ifdef MENU_MAP
 CSprite2d CRadar::WaypointSprite;
-bool CRadar::bMapArrowTurns = false;
 #endif
 bool CRadar::bShowAllShops = false;
 
@@ -1726,15 +1725,7 @@ CRadar::DrawYouAreHereSprite(float x, float y)
 	if (!show)
 		return;
 
-	if (bMapArrowTurns)
-		DrawRotatingRadarSprite(&CentreSprite, x, y, MAP_ARROW_SIZE, PI + FindPlayerHeading(), 255);
-	else {
-		float left = x - SCREEN_SCALE_X(12.0f);
-		float top = y;
-		float right = SCREEN_SCALE_X(12.0) + x;
-		float bottom = y - SCREEN_SCALE_Y(24.0f);
-		CentreSprite.Draw(CRect(left, top, right, bottom), CRGBA(255, 255, 255, 255));
-	}
+	DrawRotatingRadarSprite(&CentreSprite, x, y, MAP_ARROW_SIZE, PI + FindPlayerHeading(), 255);
 }
 
 void

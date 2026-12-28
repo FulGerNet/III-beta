@@ -67,6 +67,8 @@ bool CCamera::m_bUseMouse3rdPerson = true;
 bool CCamera::m_bUseMouse3rdPerson = false;
 #endif
 bool bDidWeProcessAnyCinemaCam;
+static bool bPlayerTeleportRequested;
+static CVector PlayerTeleportTarget;
 
 #ifdef IMPROVED_CAMERA
 #define KEYJUSTDOWN(k) ControlsManager.GetIsKeyboardKeyJustDown((RsKeyCodes)k)
@@ -99,6 +101,7 @@ CCamera::Init(void)
 	float fMouseAccelVertical = m_fMouseAccelVertical;
 #endif
 
+	bPlayerTeleportRequested = false;
 	m_bCycleCamModeUp = false;
 	m_bCycleCamModeDown = false;
 	m_bToggleWorldViewer = false;
@@ -266,6 +269,29 @@ CCamera::UpdateAverageSpeed(void)
 		m_iNumFramesSoFar = 0;
 	}
 	m_PreviousCameraPosition = GetPosition();
+}
+
+// The camera runs after the moving entities are put where they are drawn between
+// logical frames, and that drawn place is thrown away before the next logical frame.
+// So the debug cameras only ask for the teleport, and it is done in the logical frame.
+void
+CCamera::RequestPlayerTeleport(const CVector &target)
+{
+	PlayerTeleportTarget = target;
+	bPlayerTeleportRequested = true;
+}
+
+void
+CCamera::ApplyPlayerTeleport(void)
+{
+	CEntity *player;
+
+	if(!bPlayerTeleportRequested)
+		return;
+	bPlayerTeleportRequested = false;
+	player = FindPlayerEntity();
+	if(player)
+		player->Teleport(PlayerTeleportTarget);
 }
 
 void
@@ -681,11 +707,16 @@ CCamera::Process(void)
 	// Process Shake
 	float shakeStrength = m_fCamShakeForce - 0.28f*(CTimer::GetTimeInMilliseconds()-m_uiCamShakeStart)/1000.0f;
 	shakeStrength = Clamp(shakeStrength, 0.0f, 2.0f);
-	int shakeRand = CGeneral::GetRandomNumber();
+	// one spot for each logical frame, and the camera glides from the last spot to it,
+	// so the shake moves the same way and the motion blur smears it the same at any frame rate
+	static CVector shakeFrom(0.0f, 0.0f, 0.0f), shakeTo(0.0f, 0.0f, 0.0f);
+	if(CTimer::GetLogicalFramesPassed() != 0){
+		int shakeRand = CGeneral::GetRandomNumber();
+		shakeFrom = shakeTo;
+		shakeTo = CVector((shakeRand & 0xF) - 7, ((shakeRand & 0xF0) >> 4) - 7, ((shakeRand & 0xF00) >> 8) - 7);
+	}
 	float shakeOffset = shakeStrength*0.1f;
-	GetMatrix().GetPosition().x += shakeOffset * ((shakeRand & 0xF) - 7);
-	GetMatrix().GetPosition().y += shakeOffset * (((shakeRand & 0xF0) >> 4) - 7);
-	GetMatrix().GetPosition().z += shakeOffset * (((shakeRand & 0xF00) >> 8) - 7);
+	GetMatrix().GetPosition() += (shakeFrom + (shakeTo - shakeFrom)*CTimer::GetLogicalFrameFraction()) * shakeOffset;
 
 	if(shakeOffset > 0.0f && m_BlurType != MOTION_BLUR_SNIPER)
 		SetMotionBlurAlpha(Min((int)(shakeStrength*255.0f) + 25, 150));

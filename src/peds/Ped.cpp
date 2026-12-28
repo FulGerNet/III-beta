@@ -38,6 +38,7 @@
 #include "Range2D.h"
 #include "Wanted.h"
 #include "SaveBuf.h"
+#include "startoptions.h"
 
 CPed *gapTempPedList[50];
 uint16 gnNumTempPedList;
@@ -1635,7 +1636,7 @@ CPed::ProcessBuoyancy(void)
 		bIsInWater = true;
 		ApplyMoveForce(buoyancyImpulse);
 		if (!DyingOrDead()) {
-			if (bTryingToReachDryLand) {
+			if (bTryingToReachDryLand || IsInGodMode()) {
 				if (buoyancyImpulse.z / m_fMass > GRAVITY * 0.4f * CTimer::GetTimeStep()) {
 					bTryingToReachDryLand = false;
 					CVector pos = GetPosition();
@@ -1662,6 +1663,11 @@ CPed::ProcessBuoyancy(void)
 			float speedMult = 0.0f;
 			if (buoyancyImpulse.z / m_fMass > GRAVITY * 0.75f * CTimer::GetTimeStep()
 				|| mod_Buoyancy.m_waterlevel > GetPosition().z) {
+				if (IsInGodMode()) {
+					// no land within reach to step onto, so far out the nearest path is the way back
+					CWorld::TeleportPedToClosestPedNode(this);
+					return;
+				}
 				speedMult = pow(0.9f, CTimer::GetTimeStep());
 				m_vecMoveSpeed.x *= speedMult;
 				m_vecMoveSpeed.y *= speedMult;
@@ -4137,6 +4143,13 @@ CPed::IsPedShootable(void)
 }
 
 bool
+CPed::IsInGodMode(void)
+{
+	// switched on while he dies, it would hold him between alive and dead for good
+	return IsPlayer() && CPlayerPed::bGodMode && !DyingOrDead();
+}
+
+bool
 CPed::UseGroundColModel(void)
 {
 	return m_nPedState == PED_FALL ||
@@ -4594,7 +4607,12 @@ CPed::PedSetInCarCB(CAnimBlendAssociation *animAssoc, void *arg)
 
 		if (!veh->bEngineOn) {
 			veh->bEngineOn = true;
+#ifdef FIX_BUGS
+			// only vehicles play this sound
+			DMAudio.PlayOneShot(veh->m_audioEntityId, SOUND_CAR_ENGINE_START, 1.0f);
+#else
 			DMAudio.PlayOneShot(ped->m_audioEntityId, SOUND_CAR_ENGINE_START, 1.0f);
+#endif
 		}
 		if (ped->m_objective == OBJECTIVE_ENTER_CAR_AS_DRIVER && ped->CharCreatedBy == RANDOM_CHAR
 			&& ped != FindPlayerPed() && ped->m_nPedType != PEDTYPE_EMERGENCY) {
@@ -4995,6 +5013,10 @@ CPed::Render(void)
 		RwFrameUpdateObjects(headFrame);
 	}
 	CEntity::Render();
+#ifdef DEBUG
+	if(IsPlayer())
+		StartOptions::PrintDrawnPlayer(this);
+#endif
 
 #ifdef PED_SKIN
 	if(IsClumpSkinned(GetClump())){
@@ -5322,11 +5344,12 @@ CPed::SetGetUp(void)
 
 		CVehicle *collidingVeh = (CVehicle*)m_pCollidingEntity;
 		CVehicle *veh = (CVehicle*)CPedPlacement::IsPositionClearOfCars(&GetPosition());
-		if (veh && veh->m_vehType != VEHICLE_TYPE_BIKE ||
+		// a car on top holds a ped down until it kills him, which in god mode it never does
+		if (!IsInGodMode() && (veh && veh->m_vehType != VEHICLE_TYPE_BIKE ||
 			collidingVeh && collidingVeh->IsVehicle() && collidingVeh->m_vehType != VEHICLE_TYPE_BIKE
 			&& ((uint8)(CTimer::GetFrameCounter() + m_randomSeed + 5) % 8 ||
 		         CCollision::ProcessColModels(GetMatrix(), *GetColModel(), collidingVeh->GetMatrix(), *collidingVeh->GetColModel(),
-					aTempPedColPts, nil, nil) > 0)) {
+					aTempPedColPts, nil, nil) > 0))) {
 
 			bGetUpAnimStarted = false;
 			if (IsPlayer())
@@ -6420,6 +6443,9 @@ CPed::SetDie(AnimationId animId, float delta, float speed)
 			return;
 	}
 
+	if (IsInGodMode())
+		return;
+
 	m_threatEntity = nil;
 	if (DyingOrDead())
 		return;
@@ -6476,6 +6502,9 @@ CPed::FinishDieAnimCB(CAnimBlendAssociation *animAssoc, void *arg)
 void
 CPed::SetDead(void)
 {
+	if (IsInGodMode())
+		return;
+
 	bUsesCollision = false;
 
 	m_fHealth = 0.0f;

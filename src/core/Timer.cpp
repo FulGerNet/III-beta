@@ -47,6 +47,7 @@ static double gameTimeFraction;
 // what SetTimeStepForRender() added to the game clock for the rendered frame
 static uint32 renderTimeOffset;
 static uint32 renderPauseTimeOffset;
+static bool wasPausedLastFrame;
 
 void CTimer::Initialise(void)
 {
@@ -66,6 +67,7 @@ void CTimer::Initialise(void)
 	suspendDepth = 0;
 	m_UserPause = false;
 	m_CodePause = false;
+	wasPausedLastFrame = false;
 	m_snTimeInMillisecondsNonClipped = 0;
 	m_snPreviousTimeInMilliseconds = 0;
 	m_snTimeInMilliseconds = 1;
@@ -179,7 +181,14 @@ void CTimer::UpdateLogicalFrame(void)
 	m_snTimeInMillisecondsPauseMode += uint32(pauseModeFraction);
 	pauseModeFraction -= uint32(pauseModeFraction);
 
-	if ( GetIsPaused() )
+	// The game took the time of a frame before its menu could end the pause, so the frame
+	// that follows a pause has no length and still runs the scripts and the world. A moving
+	// car covers no distance in it and counts as stopped in the next one, which is what makes
+	// a vigilante target leave his car after a pause
+	bool isFramePaused = GetIsPaused() || wasPausedLastFrame;
+	wasPausedLastFrame = GetIsPaused();
+
+	if ( isFramePaused )
 		ms_fTimeStep = 0.0f;
 	else
 	{
@@ -191,7 +200,7 @@ void CTimer::UpdateLogicalFrame(void)
 		ms_fTimeStep = frameTime / 1000.0f * 50.0f;
 	}
 
-	if ( ms_fTimeStep < 0.01f && !GetIsPaused() )
+	if ( ms_fTimeStep < 0.01f && !isFramePaused )
 		ms_fTimeStep = 0.01f;
 
 	ms_fTimeStepNonClipped = ms_fTimeStep;

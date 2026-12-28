@@ -62,6 +62,8 @@ bool CCamera::bFreeCam = false;
 int nPreviousMode = -1;
 #endif
 
+// below this the game does not count time, such as in a pause
+#define SMALLEST_TIME_STEP 0.01f
 #define m_fMultiHori -0.8f
 #define m_fMultiVert 0.8f
 
@@ -3862,7 +3864,7 @@ CCam::Process_Debug(const CVector&, float, float, float)
 		Source.z = -450.0f;
 
 	if(CPad::GetPad(1)->GetRightShoulder2JustDown() || KEYJUSTDOWN(rsENTER))
-		FindPlayerEntity()->Teleport(Source);
+		CCamera::RequestPlayerTeleport(Source);
 
 	// stay inside sectors
 	while(CWorld::GetSectorX(Source.x) > NUMSECTORS_X-5.0f)
@@ -3929,7 +3931,7 @@ CCam::Process_Debug(const CVector&, float, float, float)
 		Source.z = -450.0f;
 
 	if(CPad::GetPad(1)->GetRightShoulder2JustDown())
-		FindPlayerEntity()->Teleport(Source);
+		CCamera::RequestPlayerTeleport(Source);
 
 	// stay inside sectors
 	while(CWorld::GetSectorX(Source.x) > NUMSECTORS_X-5.0f)
@@ -4005,7 +4007,7 @@ CCam::Process_Editor(const CVector&, float, float, float)
 		Source.z = -450.0f;
 
 	if(CPad::GetPad(1)->GetRightShoulder2JustDown())
-		FindPlayerEntity()->Teleport(Source);
+		CCamera::RequestPlayerTeleport(Source);
 
 	// stay inside sectors
 	while(CWorld::GetSectorX(Source.x) > NUMSECTORS_X-5.0f)
@@ -5154,7 +5156,8 @@ CCam::Process_FollowCar_SA(const CVector& CameraTarget, float TargetOrientation,
 
 	float newAngleSpeedMaxBlendAmount = CARCAM_SET[camSetArrPos][9];
 	float angleChangeStep = Pow(CARCAM_SET[camSetArrPos][8], CTimer::GetTimeStep());
-	float targetBetaWithStickBlendAmount = betaSpeedFromStickX + (targetBeta - Beta) / Max(CTimer::GetTimeStep(), 1.0f);
+	// targetBeta is one time step of turning away, so the step is divided out again at every frame rate
+	float targetBetaWithStickBlendAmount = betaSpeedFromStickX + (targetBeta - Beta) / Max(CTimer::GetTimeStep(), SMALLEST_TIME_STEP);
 
 	if (targetBetaWithStickBlendAmount < -newAngleSpeedMaxBlendAmount)
 		targetBetaWithStickBlendAmount = -newAngleSpeedMaxBlendAmount;

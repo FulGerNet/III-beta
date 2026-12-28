@@ -47,6 +47,7 @@
 #include "Automobile.h"
 #include "Wanted.h"
 #include "SaveBuf.h"
+#include "startoptions.h"
 
 bool bAllCarCheat;	// unused
 
@@ -1221,6 +1222,19 @@ CAutomobile::ProcessControl(void)
 			m_vecTurnSpeed.z = 0.0f;
 		}
 	}
+
+	// a swinging door moves one step per logical frame, PreRender draws it in between
+	if(GetModelIndex() == MI_DODO){
+		ProcessSwingingDoor(CAR_DOOR_LF, DOOR_FRONT_LEFT);
+		ProcessSwingingDoor(CAR_DOOR_RF, DOOR_FRONT_RIGHT);
+	}else if(GetModelIndex() != MI_RHINO){
+		ProcessSwingingDoor(CAR_DOOR_LF, DOOR_FRONT_LEFT);
+		ProcessSwingingDoor(CAR_DOOR_RF, DOOR_FRONT_RIGHT);
+		ProcessSwingingDoor(CAR_DOOR_LR, DOOR_REAR_LEFT);
+		ProcessSwingingDoor(CAR_DOOR_RR, DOOR_REAR_RIGHT);
+		ProcessSwingingDoor(CAR_BONNET, DOOR_BONNET);
+		ProcessSwingingDoor(CAR_BOOT, DOOR_BOOT);
+	}
 }
 
 #pragma optimize("", on)
@@ -1477,6 +1491,12 @@ CAutomobile::AddPreRenderParticles(void)
 	}
 }
 
+static const struct { int32 component; eDoors door; } doorNodes[] = {
+	{ CAR_DOOR_LF, DOOR_FRONT_LEFT }, { CAR_DOOR_RF, DOOR_FRONT_RIGHT },
+	{ CAR_DOOR_LR, DOOR_REAR_LEFT }, { CAR_DOOR_RR, DOOR_REAR_RIGHT },
+	{ CAR_BONNET, DOOR_BONNET }, { CAR_BOOT, DOOR_BOOT }
+};
+
 void
 CAutomobile::PreRender(void)
 {
@@ -1484,20 +1504,12 @@ CAutomobile::PreRender(void)
 	CVehicleModelInfo *mi = (CVehicleModelInfo*)CModelInfo::GetModelInfo(GetModelIndex());
 
 	// the doors move once per logical frame, draw them between where they were and where
-	// they are. the next logical frame puts them right again before anything reads them
-	static const struct { int32 component; eDoors door; } doorNodes[] = {
-		{ CAR_DOOR_LF, DOOR_FRONT_LEFT }, { CAR_DOOR_RF, DOOR_FRONT_RIGHT },
-		{ CAR_DOOR_LR, DOOR_REAR_LEFT }, { CAR_DOOR_RR, DOOR_REAR_RIGHT },
-		{ CAR_BONNET, DOOR_BONNET }, { CAR_BOOT, DOOR_BOOT }
-	};
+	// they are. StoreDoorAngles puts them right again before anything reads them
 	for(i = 0; i < ARRAY_SIZE(doorNodes); i++){
 		CDoor &d = Doors[doorNodes[i].door];
-		if(m_aCarNodes[doorNodes[i].component])
-			if (d.m_fAngle != d.m_fPrevAngle) {
-				SetDoorRotation(doorNodes[i].component, doorNodes[i].door, d.m_fPrevAngle + (d.m_fAngle - d.m_fPrevAngle)*CTimer::GetLogicalFrameFraction());
-			} else {
-				SetDoorRotation(doorNodes[i].component, doorNodes[i].door, d.m_fAngle);
-			}
+		if(m_aCarNodes[doorNodes[i].component] && d.m_fAngle != d.m_fPrevAngle)
+			SetDoorRotation(doorNodes[i].component, doorNodes[i].door,
+				d.m_fPrevAngle + (d.m_fAngle - d.m_fPrevAngle)*CTimer::GetLogicalFrameFraction());
 	}
 
 	if(GetModelIndex() == MI_RCBANDIT){
@@ -2119,9 +2131,6 @@ CAutomobile::Render(void)
 			mat.Translate(pos);
 			mat.UpdateRW();
 		}
-
-		ProcessSwingingDoor(CAR_DOOR_LF, DOOR_FRONT_LEFT);
-		ProcessSwingingDoor(CAR_DOOR_RF, DOOR_FRONT_RIGHT);
 	}else if(GetModelIndex() == MI_RHINO){
 		// Front right wheel
 		mat.Attach(RwFrameGetMatrix(m_aCarNodes[CAR_WHEEL_RF]));
@@ -2179,18 +2188,14 @@ CAutomobile::Render(void)
 		if(CVehicle::bWheelsOnlyCheat)
 			RpAtomicRender((RpAtomic*)GetFirstObject(m_aCarNodes[CAR_WHEEL_LF]));
 
-		ProcessSwingingDoor(CAR_DOOR_LF, DOOR_FRONT_LEFT);
-		ProcessSwingingDoor(CAR_DOOR_RF, DOOR_FRONT_RIGHT);
-		ProcessSwingingDoor(CAR_DOOR_LR, DOOR_REAR_LEFT);
-		ProcessSwingingDoor(CAR_DOOR_RR, DOOR_REAR_RIGHT);
-		ProcessSwingingDoor(CAR_BONNET, DOOR_BONNET);
-		ProcessSwingingDoor(CAR_BOOT, DOOR_BOOT);
-
 		mi->SetVehicleColour(m_currentColour1, m_currentColour2);
 	}
 
 	if(!CVehicle::bWheelsOnlyCheat)
 		CEntity::Render();
+#ifdef DEBUG
+	StartOptions::StoreDrawnDoors(this);
+#endif
 }
 
 int32
@@ -4414,8 +4419,16 @@ CAutomobile::ProcessSwingingDoor(int32 component, eDoors door)
 void
 CAutomobile::StoreDoorAngles(void)
 {
-	for(int i = 0; i < ARRAY_SIZE(Doors); i++)
-		Doors[i].m_fPrevAngle = Doors[i].m_fAngle;
+	for(int i = 0; i < ARRAY_SIZE(doorNodes); i++){
+		CDoor &d = Doors[doorNodes[i].door];
+		if(d.m_fAngle == d.m_fPrevAngle)
+			continue;
+		// PreRender left a door that moved somewhere on its way, and a door that
+		// stops now is not written again
+		if(m_aCarNodes[doorNodes[i].component])
+			SetDoorRotation(doorNodes[i].component, doorNodes[i].door, d.m_fAngle);
+		d.m_fPrevAngle = d.m_fAngle;
+	}
 }
 
 void

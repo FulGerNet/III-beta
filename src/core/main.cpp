@@ -287,6 +287,7 @@ DoFade(void)
 #else
 	if(StillToFadeOut){
 		if(CTimer::GetTimeInMilliseconds() - TimeStartedCountingForFade > TimeToStayFadedBeforeFadeOut){
+			debug("Fading in %u ms after the load\n", CTimer::GetTimeInMilliseconds() - TimeStartedCountingForFade);
 			StillToFadeOut = false;
 #endif
 			TheCamera.Fade(3.0f, FADE_IN);
@@ -1815,6 +1816,7 @@ Idle(void *arg)
 		RestoreMovingEntities();
 		for(uint32 i = 0; i < logicalFrames; i++){
 			CTimer::UpdateLogicalFrame();
+			CCamera::ApplyPlayerTeleport();
 			SnapshotMovingEntities();
 			CPointLights::InitPerLogicalFrame();
 			CGame::Process();

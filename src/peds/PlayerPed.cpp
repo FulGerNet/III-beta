@@ -29,6 +29,7 @@
 #ifdef VC_PED_PORTS
 bool CPlayerPed::bDontAllowWeaponChange;
 #endif
+bool CPlayerPed::bGodMode;
 
 const uint32 CPlayerPed::nSaveStructSize =
 #ifdef COMPATIBLE_SAVES
