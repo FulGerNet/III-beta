@@ -16,9 +16,14 @@ class Bundle:
  def __init__(self):
   self.manifest=json.loads((BUNDLE/'manifest.json').read_text());self.rows={r['path']:r for r in self.manifest['files']}
  def load(self,path):
+  path=next((key for key in self.rows if key.casefold()==path.casefold()),path)
   r=self.rows[path];data=b''.join((BUNDLE/a).read_bytes() for a in r.get('assets',[r.get('asset')]))
   return restore(original(BASE,r['base']),json.loads(gzip.decompress(data))['operations']) if 'base'in r else data
  def store(self,path,data,reference=None):
+  matches=[key for key in self.rows if key.casefold()==path.casefold()]
+  if matches:
+   path=matches[0]
+   for key in matches:del self.rows[key]
   row=dict(path=path,size=len(data),sha256=digest(data));asset=('patches/'+path+'.json.gz') if reference else 'files/'+path
   if reference:
    before=original(BASE,reference);row.update(base=reference,base_sha256=digest(before));payload=gzip.compress(json.dumps(dict(operations=delta(before,data))).encode(),mtime=0)

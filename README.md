@@ -8,9 +8,15 @@
 
 Beta III, previously known as **re3beta / re3 Beta Edition**, is an experimental fan project that brings missions, vehicles, characters and visual details inspired by the development of Grand Theft Auto III to re3. It combines work by several modders and adapts it to the engine, with dedicated options and a separate classic mode.
 
-The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re3 fork](https://github.com/Hezkore/hez-gta-re3), starting from integration base `54e32e6b` and updated through upstream `21737abc` (2026-12-03). This is not a recovered official beta: it includes community restorations, reconstructions and original adaptations. The original game and assets belong to their respective owners.
+The project is maintained by **FulGerNet** and is based on [Hezkore's hez-gta-re3 fork](https://github.com/Hezkore/hez-gta-re3), starting from integration base `54e32e6b` and updated through upstream `5f84f8d3` (2026-12-28). This is not a recovered official beta: it includes community restorations, reconstructions and original adaptations. The original game and assets belong to their respective owners.
 
 [Repository](https://github.com/FulGerNet/III-beta) · [Releases](https://github.com/FulGerNet/III-beta/releases) · [Issues](https://github.com/FulGerNet/III-beta/issues) · [Full credits](CREDITS.md)
+
+## Preparing v0.3.0
+
+Latest Hezkore engine changes, corrected PS2 menu proportions and text columns, a main-menu-only Beta III logo, slow automatic two-column credits, and the SP:RP beta model/texture collection under the existing package options. Special thanks to SP:RP Team, tecvalkyrie, AlexMoreau888 and rebeldavid2010.
+
+The misplaced stadium tree is removed. Campus roads gain definitions, path nodes and collisions; model dictionaries retain shared textures. Existing musician animation rigs/instruments and Luigi facial weights are preserved. See [SP:RP integration](docs/sprp-integration.md) for all variant choices, material repairs and collection runtime limitations. [Maintainer gameplay checks remain pending](docs/RELEASE-v0.3.0.md); this preparation does not publish a release.
 
 ## What's new in v0.2.0
 

@@ -221,50 +221,50 @@
     },
     {
       "path": "archive-members/beta/busker1.dff",
-      "size": 103372,
-      "sha256": "47af12f98ece6c83f9a54f8703208ddef7fe4c7f8e5a7abc27d3c4ddc3163354",
+      "size": 51424,
+      "sha256": "717118894580f5683e00729bba22de015fec2151fd6ec0adb00952fdcb8dcc2b",
       "asset": "files/archive-members/beta/busker1.dff"
     },
     {
       "path": "archive-members/beta/busker1.txd",
-      "size": 18432,
-      "sha256": "4ebeb225dd224ff5c96120f1c614bdfc95248b27fda46a2c6bfadb8a22c442aa",
+      "size": 35196,
+      "sha256": "d515a78f02a697305c389d18eea5a16d56f46bb449f7647d09a093e3164deaaf",
       "asset": "files/archive-members/beta/busker1.txd"
     },
     {
       "path": "archive-members/beta/busker2.dff",
-      "size": 106620,
-      "sha256": "5de8a8bc9881042c662fd4fa04c5872a738ba52a82eafe037dcfe6cb5fb3ccd2",
+      "size": 57228,
+      "sha256": "bcababcdbca4146d9acd951c45339616dfe0ff97e3ef126e847028213b5d6ca4",
       "asset": "files/archive-members/beta/busker2.dff"
     },
     {
       "path": "archive-members/beta/busker2.txd",
-      "size": 18432,
-      "sha256": "682bb51c3925f7da018c235b7db08e546645ea868d22aafc87116cc4a0f572a0",
+      "size": 35196,
+      "sha256": "4adbc72d6f91b6a918b1e6592f17e4d87a3b86aa75ec78bb25da4b9c7201e8b3",
       "asset": "files/archive-members/beta/busker2.txd"
     },
     {
       "path": "archive-members/beta/busker3.dff",
-      "size": 99196,
-      "sha256": "7937d8170ba3bc229b41d9f2af196c67c9058c20f4abf6977f6e7a2ec0d4435a",
+      "size": 50692,
+      "sha256": "63ffd629899a57e1b8bc78fddc7c7d624eda31e3b1096c4dd69dd2c10a4949bb",
       "asset": "files/archive-members/beta/busker3.dff"
     },
     {
       "path": "archive-members/beta/busker3.txd",
-      "size": 18432,
-      "sha256": "666aacc31a7a97c348b522c2aebd3de287cd52a417337acb19406de02f4b7dcd",
+      "size": 35196,
+      "sha256": "a203e8e0e4a8cdcac3efd6413e82dcf801c4809740f49bd72d3b210bf8914d1c",
       "asset": "files/archive-members/beta/busker3.txd"
     },
     {
       "path": "archive-members/beta/busker4.dff",
-      "size": 107084,
-      "sha256": "f2b07972567e32891c7050f0b3bfea9ee33a1c4d3b3e8ecc4555d3a176dc49d3",
+      "size": 53344,
+      "sha256": "8eaaaecc33fa7bf2595f9d2a2ddd6d64c3fefea492bb5f39259478ecad9368c0",
       "asset": "files/archive-members/beta/busker4.dff"
     },
     {
       "path": "archive-members/beta/busker4.txd",
-      "size": 18432,
-      "sha256": "29ef324e5ad5a2099cb179b70aa57616bbd16eec9dbdaa1fa36aef4188c4aea7",
+      "size": 35196,
+      "sha256": "343e6eb1f6cc0fd76e3b708430fc01f58c7e655503562df4a7ad1fe3197e96f3",
       "asset": "files/archive-members/beta/busker4.txd"
     },
     {
@@ -280,6 +280,30 @@
       "base": "img:cabbie.txd",
       "base_sha256": "b1f39144ac46bc94dc114d9981de67df44e7e30fac540c680a5f4649e56439d8",
       "asset": "patches/archive-members/beta/cabbie.txd.json.gz"
+    },
+    {
+      "path": "archive-members/beta/cat.dff",
+      "size": 108568,
+      "sha256": "cde38cfb9fa71158c51af6c084769ea9aa1ddd2aac3d7a17562c11d1bbf2a86a",
+      "asset": "files/archive-members/beta/cat.dff"
+    },
+    {
+      "path": "archive-members/beta/cat.txd",
+      "size": 5693252,
+      "sha256": "582686b302c9966d9245a4e7a8911631cdec39f4f86b9c4827223dae27de1b8f",
+      "asset": "files/archive-members/beta/cat.txd"
+    },
+    {
+      "path": "archive-members/beta/cath.dff",
+      "size": 86518,
+      "sha256": "20459c2de10d6949a2693ca35ae730caf22c50a381b825e14434564c5d36ddf6",
+      "asset": "files/archive-members/beta/cath.dff"
+    },
+    {
+      "path": "archive-members/beta/cath.txd",
+      "size": 65704,
+      "sha256": "36ebcbe3c0f485d5bbea680684543fa11d58ef3c8f0590823e8576dc9f898090",
+      "asset": "files/archive-members/beta/cath.txd"
     },
     {
       "path": "archive-members/beta/cheetah.dff",
@@ -322,6 +346,18 @@
       "asset": "patches/archive-members/beta/coach.txd.json.gz"
     },
     {
+      "path": "archive-members/beta/colrob.dff",
+      "size": 57028,
+      "sha256": "609d29f4eb5906002354f664370a6c04c2593abda2bee3d9939af80f8c3b873e",
+      "asset": "files/archive-members/beta/colrob.dff"
+    },
+    {
+      "path": "archive-members/beta/colrob.txd",
+      "size": 79656,
+      "sha256": "6c0109b9c7aec1e851b112a71730464d1e1c296a9e2acb822161c4cdf17a6ae6",
+      "asset": "files/archive-members/beta/colrob.txd"
+    },
+    {
       "path": "archive-members/beta/cop.txd",
       "size": 88064,
       "sha256": "c120e8fc4a59a25de0f576daa85c28c43574551e162dd1fb190ebbf2f40aa1bd",
@@ -357,24 +393,24 @@
     },
     {
       "path": "archive-members/beta/eight.txd",
-      "size": 106496,
-      "sha256": "1cc9da8eb5a5000b43acf447845bee0dd335e2befcb019b4306f2a191bfe2d36",
+      "size": 105112,
+      "sha256": "9d56ad44793c7567b22d147ec0c41d876aa6de46798312e210935d3b809cb398",
       "base": "img:eight.txd",
       "base_sha256": "83be625c7e4f10c0c8fd8c59b7184339c6cff4b4b13fe8f2b27d86e5e1cb0557",
       "asset": "patches/archive-members/beta/eight.txd.json.gz"
     },
     {
       "path": "archive-members/beta/eight2.txd",
-      "size": 106496,
-      "sha256": "a128d712772182cdd23a1206e22213c186c86dac61c8c40379233763f21de24d",
+      "size": 105112,
+      "sha256": "354fe6c2716a05aa0d3fedef40cf678446573e588f8ae9b25848dd11090ba9fb",
       "base": "img:eight2.txd",
       "base_sha256": "f0d583a777ae203376360738b9fd86f99919d83b66ee2138bb45a429aac17b1a",
       "asset": "patches/archive-members/beta/eight2.txd.json.gz"
     },
     {
       "path": "archive-members/beta/eighth.txd",
-      "size": 88064,
-      "sha256": "9ef0f22753f7077a0b87f81a7e6af6f01e14d596a16c52d4a89126bbb197162b",
+      "size": 87576,
+      "sha256": "24b84fff4d9f5ac9fa5c6c85849acb413487c4edc6ddeea2c8a1b9c98b7f558b",
       "base": "img:eighth.txd",
       "base_sha256": "f075035d1908124f7faf7d30ca2f2b73437abf00bada4766c314cd3cc390d9e0",
       "asset": "patches/archive-members/beta/eighth.txd.json.gz"
@@ -854,8 +890,20 @@
     {
       "path": "archive-members/betaml/maria.txd",
       "size": 41256,
-      "sha256": "686851375ebbf59bfc42e5e61c24593d2c29eef6b802e6f0fe4eaa43b67f45bd",
+      "sha256": "c3bcbe15ffe3de026a044c9354ac7632ddc19a5d5e50be59279eb72c502b313a",
       "asset": "files/archive-members/betaml/maria.txd"
+    },
+    {
+      "path": "archive-members/betaml/mariah.dff",
+      "size": 86186,
+      "sha256": "09733c14051dd7ec8dcad17a6c3cd60ebe3f9343c0f1bf25212463adf3840bec",
+      "asset": "files/archive-members/betaml/mariah.dff"
+    },
+    {
+      "path": "archive-members/betaml/mariah.txd",
+      "size": 8360,
+      "sha256": "f626e59dde8d1a83b3be729e3af134fce93820f9aaaa363f18059d88893edcab",
+      "asset": "files/archive-members/betaml/mariah.txd"
     },
     {
       "path": "archive-members/gta3dmap/3d8ball.dff",
@@ -1224,6 +1272,12 @@
       "asset": "files/archive-members/gta3dmap/benches.txd"
     },
     {
+      "path": "archive-members/gta3dmap/betacampus.txd",
+      "size": 5726120,
+      "sha256": "8e5bb18c0d101fbd8ca4b5de1a21dccd6280e2639dcf5ce300d58eb43d1db11e",
+      "asset": "files/archive-members/gta3dmap/betacampus.txd"
+    },
+    {
       "path": "archive-members/gta3dmap/big_rock.dff",
       "size": 4871,
       "sha256": "0cdd81c73390389802fc25fc0c8dadba09af6d7f32d9ecc21828a012da41ed53",
@@ -1288,6 +1342,24 @@
       "size": 129786,
       "sha256": "3f89e6cbf485bba2968d3f35d387e17449b9c60889037a12be33554c525abd31",
       "asset": "files/archive-members/gta3dmap/block_maindrag.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/blok3_flats02.dff",
+      "size": 115415,
+      "sha256": "8e468d75b3b715597ed10ee21ee3ed82037f8bcfd75d1f6d492090f0cbf1bbd3",
+      "asset": "files/archive-members/gta3dmap/blok3_flats02.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/blok3_flats03.dff",
+      "size": 44869,
+      "sha256": "07e8308d38d5091258d861b2b0b4743f3908d8ee2bab77833d975df9e60f5970",
+      "asset": "files/archive-members/gta3dmap/blok3_flats03.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/blok3_flats04.dff",
+      "size": 61671,
+      "sha256": "6596364f5f8344830ae464bc333abe607ff35bcd376a2bd418cf00b7a9b28732",
+      "asset": "files/archive-members/gta3dmap/blok3_flats04.dff"
     },
     {
       "path": "archive-members/gta3dmap/boatcranelg.dff",
@@ -1548,6 +1620,24 @@
       "asset": "files/archive-members/gta3dmap/buildingalarm.dff"
     },
     {
+      "path": "archive-members/gta3dmap/buildingground1.dff",
+      "size": 44117,
+      "sha256": "279c03e6fbfec31cce1b6eefc6161494fa55a3f50cd12310e0f3f56d9cafa4dc",
+      "asset": "files/archive-members/gta3dmap/buildingground1.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/buildingground5.dff",
+      "size": 41183,
+      "sha256": "3ba99e875c5a96162c61c9b868d7fbd318cfaf3c5c9f04c8efec7a3387557ee8",
+      "asset": "files/archive-members/gta3dmap/buildingground5.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/buildingground6.dff",
+      "size": 18252,
+      "sha256": "002e019edd6e1890fa28da11ce2439f675f61502290f4b4c5950d2c3832edc71",
+      "asset": "files/archive-members/gta3dmap/buildingground6.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/buildingsite.txd",
       "size": 59560,
       "sha256": "a3e8ae18968b40151e975d06774cdeb46ad86fa1a76cf97b9397181caa76e75a",
@@ -1567,8 +1657,8 @@
     },
     {
       "path": "archive-members/gta3dmap/buildsite.txd",
-      "size": 718248,
-      "sha256": "7a08630837c7e7a022304b0ca865c37f89c7953aac8300cbf86ac8dff41a2482",
+      "size": 3250984,
+      "sha256": "da4343221a0956debd8c9434ff88349f542bbcef74fdbe6f5b2cec38627fe970",
       "asset": "files/archive-members/gta3dmap/buildsite.txd"
     },
     {
@@ -1764,15 +1854,27 @@
       "asset": "files/archive-members/gta3dmap/carwalls.dff"
     },
     {
+      "path": "archive-members/gta3dmap/casino.dff",
+      "size": 123633,
+      "sha256": "ecde8652a0687db7c9fd6ffe2bde3d34e8a7331cff9926fa172ce6525f3b3498",
+      "asset": "files/archive-members/gta3dmap/casino.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/casino.txd",
       "size": 393384,
-      "sha256": "82ad33fa0f65d21307126a73b80879254e06bc4186d7a29a5371f7f903d0e6c0",
+      "sha256": "78150932b56dc82304b5e5d22c020e6d4acfcb2a0491f4c0a55a9bf063116e05",
       "asset": "files/archive-members/gta3dmap/casino.txd"
+    },
+    {
+      "path": "archive-members/gta3dmap/casino_garden.dff",
+      "size": 69313,
+      "sha256": "74414ee89309c11fc5e75810e3f4df204ac4125136f6e47e41156be56db5ef73",
+      "asset": "files/archive-members/gta3dmap/casino_garden.dff"
     },
     {
       "path": "archive-members/gta3dmap/casinogarden.txd",
       "size": 261160,
-      "sha256": "9b8df006389c7df3a4aa2af9159cd7f1ae398c7079b738e1e164a883eab5e4d9",
+      "sha256": "59a27dde096163698878631f4d3958f66a43ed0744db68613df4421d622d461c",
       "asset": "files/archive-members/gta3dmap/casinogarden.txd"
     },
     {
@@ -2031,8 +2133,8 @@
     },
     {
       "path": "archive-members/gta3dmap/clnm_stadium.dff",
-      "size": 217341,
-      "sha256": "9bd4f0d060df2f712fb4c545ddaad9a841ff6e82cc2f697d428719949e1935f7",
+      "size": 217349,
+      "sha256": "6bdd367a9c34f0fcf08395e557e64b986738311e924df6e3602a1a462e3f367d",
       "asset": "files/archive-members/gta3dmap/clnm_stadium.dff"
     },
     {
@@ -2061,8 +2163,8 @@
     },
     {
       "path": "archive-members/gta3dmap/colcomp_new.txd",
-      "size": 378664,
-      "sha256": "a6bf52d12fbdfa6c057c499c2d61f0aa9683bf2d1f31890c570c7fb5b008cc58",
+      "size": 462888,
+      "sha256": "815319c5b09cbdf04348e9cea81cd8df44f497debf254178f7b3412c5fbd33ec",
       "asset": "files/archive-members/gta3dmap/colcomp_new.txd"
     },
     {
@@ -2114,15 +2216,45 @@
       "asset": "files/archive-members/gta3dmap/com_centrebit.txd"
     },
     {
+      "path": "archive-members/gta3dmap/com_cust_roads19.dff",
+      "size": 6824,
+      "sha256": "7d85bfa7733a07a9ebfaddff2183285fb2c0a8c5f210f8d1b068b0c62ed02124",
+      "asset": "files/archive-members/gta3dmap/com_cust_roads19.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/com_cust_roads20.dff",
+      "size": 18328,
+      "sha256": "6d1020f00065ca87d89d7b99dda89b15fbbdfe76e80e37440b2baea75ddaeea2",
+      "asset": "files/archive-members/gta3dmap/com_cust_roads20.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/com_cust_roads23.dff",
+      "size": 8240,
+      "sha256": "2a7067607b4d4ce4994d8b0b47fac571f0cca34ebc5a6ba2e84659705e86fd96",
+      "asset": "files/archive-members/gta3dmap/com_cust_roads23.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/com_cust_roads29.dff",
+      "size": 10616,
+      "sha256": "6115e2dc7fda28906bb8146dbc66675e5ec266859ec26e9d5cca33a9d5d196d9",
+      "asset": "files/archive-members/gta3dmap/com_cust_roads29.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/com_cust_roads310.dff",
+      "size": 13000,
+      "sha256": "16deed5230984f1ba69e72678fcdc277cd548b7b2eded0984de52c06e30e2d5a",
+      "asset": "files/archive-members/gta3dmap/com_cust_roads310.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/com_hospital.dff",
-      "size": 299414,
-      "sha256": "b69fdadf7643aa1759d6f893d2a019bddd274d6717d9bf391c960372e4dd8f28",
+      "size": 177806,
+      "sha256": "e46498bae78283653fa8720e9751ad2a22446e155267a9f2803319491d43c650",
       "asset": "files/archive-members/gta3dmap/com_hospital.dff"
     },
     {
       "path": "archive-members/gta3dmap/com_land_128.dff",
-      "size": 80563,
-      "sha256": "a179e654b9a52d4928c915f703432ae046ab37da8a513871c6a896089a26bd4a",
+      "size": 59935,
+      "sha256": "1362baf997815ecfd25228b2cf2cb5c369cc9d4aa819a4c34850b115b486aa8c",
       "asset": "files/archive-members/gta3dmap/com_land_128.dff"
     },
     {
@@ -2136,6 +2268,30 @@
       "size": 668456,
       "sha256": "50ecca9d506989161cd21714fdb8a919e5519588c32eacedbeec3ffcefb07c93",
       "asset": "files/archive-members/gta3dmap/com_police.txd"
+    },
+    {
+      "path": "archive-members/gta3dmap/com_roadkb03.dff",
+      "size": 10660,
+      "sha256": "9efa3aa78cea0ec02678a036bc93488f66006e166d7439c9fc13b9d4333decc4",
+      "asset": "files/archive-members/gta3dmap/com_roadkb03.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/com_roadkb06.dff",
+      "size": 4776,
+      "sha256": "e56526a60945fbf113db1bada27f918c07f91abfc96fffe1757cd71ca0dd082d",
+      "asset": "files/archive-members/gta3dmap/com_roadkb06.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/com_roadkb07.dff",
+      "size": 6496,
+      "sha256": "031c9e4c686973f0e2e9c98d60bb93dd977f525cc8d33f78ffc186d9e58f84b5",
+      "asset": "files/archive-members/gta3dmap/com_roadkb07.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/com_roadkb11.dff",
+      "size": 6956,
+      "sha256": "0ff011b6fa8c65ca8fed8799c8cb337088e433bed0dd58fe82d22d5756520d8d",
+      "asset": "files/archive-members/gta3dmap/com_roadkb11.dff"
     },
     {
       "path": "archive-members/gta3dmap/com_roadkb22.dff",
@@ -2175,8 +2331,8 @@
     },
     {
       "path": "archive-members/gta3dmap/combroadwyrd.txd",
-      "size": 643368,
-      "sha256": "3bb00e15723adcfa49c4d7060f33d57c7e43ce185e8492c4b48dc1146095df6a",
+      "size": 691496,
+      "sha256": "e403028a558f507e295cf8e98c25794fb64202a0387b320da8eb3649dd0df0e7",
       "asset": "files/archive-members/gta3dmap/combroadwyrd.txd"
     },
     {
@@ -2223,8 +2379,8 @@
     },
     {
       "path": "archive-members/gta3dmap/comhospital.txd",
-      "size": 690088,
-      "sha256": "80b29854bb5345c7d7428be44e746116079b0d2c12405521a63c24cd521a161b",
+      "size": 701352,
+      "sha256": "0be0f97c91106f58ad8a8ac69abeabbf0e89a0d2134c5916185808401bc106ee",
       "asset": "files/archive-members/gta3dmap/comhospital.txd"
     },
     {
@@ -2236,19 +2392,37 @@
     {
       "path": "archive-members/gta3dmap/comlights.txd",
       "size": 10536,
-      "sha256": "61a310d3495a2e64a5069cd0d7540d4edb911237d501776f1096ffd402660b53",
+      "sha256": "8611e31dca2d0c20f258db975203ebc54bd2e4abf7ba5f204a20c01acf21c6ee",
       "asset": "files/archive-members/gta3dmap/comlights.txd"
     },
     {
+      "path": "archive-members/gta3dmap/comlights_top02.dff",
+      "size": 11451,
+      "sha256": "ee9a7dc0471b311be14b038120e6822f8d1275f391e60335bbad015884722d8c",
+      "asset": "files/archive-members/gta3dmap/comlights_top02.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/comlights_top03.dff",
+      "size": 6387,
+      "sha256": "578950d2b732f3f9bcb2053529393f4ca97b91a1fa5ad3dc5b3ccdf5a1a6f902",
+      "asset": "files/archive-members/gta3dmap/comlights_top03.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/comlights_top04.dff",
+      "size": 4179,
+      "sha256": "6f70567331fe07d62fa5704e5b6a8122b4bedb15e415fa0965f08c209459fa7c",
+      "asset": "files/archive-members/gta3dmap/comlights_top04.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/comlod1.txd",
-      "size": 782376,
-      "sha256": "6c5b8b1e2d2b2b3c49036b9abf7cd3941a33407d681c9ff1a36c0ca25ca695ab",
+      "size": 1075368,
+      "sha256": "a02b5120e51eb3c224bce23dfbdae98f6d003be9ba82884fdfdb9da4c83057c9",
       "asset": "files/archive-members/gta3dmap/comlod1.txd"
     },
     {
       "path": "archive-members/gta3dmap/comlod2.txd",
       "size": 753960,
-      "sha256": "b0096f5c9be77db05375b4fec477ac719cdb1ad051e99ee6ff1098f841f933d0",
+      "sha256": "a3142149738ad6e27cbf30d844836a317a08f9848b106b473f4967913269efd5",
       "asset": "files/archive-members/gta3dmap/comlod2.txd"
     },
     {
@@ -2325,8 +2499,8 @@
     },
     {
       "path": "archive-members/gta3dmap/comstadium.txd",
-      "size": 389928,
-      "sha256": "889d2de933928650447b2b07f4e33f49ee65e4b38d7866d9fae1f38bbb1b8d51",
+      "size": 388904,
+      "sha256": "e4d896773b9291797a3300bde42f94a6c3ccf0f44984e0af403aa0f589928236",
       "asset": "files/archive-members/gta3dmap/comstadium.txd"
     },
     {
@@ -2372,6 +2546,12 @@
       "asset": "files/archive-members/gta3dmap/comtop_jety.dff"
     },
     {
+      "path": "archive-members/gta3dmap/comtopuni1.dff",
+      "size": 312151,
+      "sha256": "bea6e65218bb1ecb0309440d8cbc0073efbe817594e4a5868829bd50bda90d59",
+      "asset": "files/archive-members/gta3dmap/comtopuni1.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/comtownhall.txd",
       "size": 171688,
       "sha256": "cca29bf4fee44560ab908f215cc7d024ada323496bf37ef71d4a58755f1684e2",
@@ -2397,8 +2577,8 @@
     },
     {
       "path": "archive-members/gta3dmap/comuni2.txd",
-      "size": 594472,
-      "sha256": "14abffa8e5c2b8422da3804dbb295c4c806438cbb8a85232514c53beca325a8f",
+      "size": 1067816,
+      "sha256": "8a9b647d2da74acc76fe85a702cbdc150d8c0064b4dc97c4a27d1056f92538a8",
       "asset": "files/archive-members/gta3dmap/comuni2.txd"
     },
     {
@@ -2412,6 +2592,12 @@
       "size": 2997,
       "sha256": "64c173945d2b15dc7ce85970e8c27920fa84a2ba45be4475a8265e7e60d08db0",
       "asset": "files/archive-members/gta3dmap/condotree01.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/cons_buid02.dff",
+      "size": 68787,
+      "sha256": "2eb611def46e8f8fc196ddd769d96ea12bf7bb7771c0594c834f95730c3993b5",
+      "asset": "files/archive-members/gta3dmap/cons_buid02.dff"
     },
     {
       "path": "archive-members/gta3dmap/convstore01.dff",
@@ -2520,6 +2706,24 @@
       "size": 8037,
       "sha256": "a20523259465f91699eeffd881e2046a982d51d645fc57023b193b6ee43818f2",
       "asset": "files/archive-members/gta3dmap/crushertop.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/cs12junct.dff",
+      "size": 8556,
+      "sha256": "396a426ebf049a4237f98207c0e3b97058b54a146682b9ef2c58fe08e0f0275a",
+      "asset": "files/archive-members/gta3dmap/cs12junct.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/cs12road10.dff",
+      "size": 4164,
+      "sha256": "d4f56c86c41b1a79739ebcbef7f05d0aabb2569012f6b34fe12a1e2dd65c1bbf",
+      "asset": "files/archive-members/gta3dmap/cs12road10.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/cs12road20.dff",
+      "size": 5028,
+      "sha256": "f98e9e12736ec48903849ebdc2e7be2622dcdd7cc34559456765744f4ab93679",
+      "asset": "files/archive-members/gta3dmap/cs12road20.dff"
     },
     {
       "path": "archive-members/gta3dmap/cs8_door.dff",
@@ -3398,9 +3602,15 @@
       "asset": "files/archive-members/gta3dmap/flatiron1b.txd"
     },
     {
+      "path": "archive-members/gta3dmap/flatiron1c.dff",
+      "size": 111639,
+      "sha256": "99c55052197cb4803d5e884e8a894af485f7c4e5b36f844cdd5719327e1ba0d3",
+      "asset": "files/archive-members/gta3dmap/flatiron1c.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/flatironew.txd",
       "size": 177832,
-      "sha256": "fd53a00c0b155f6e55a991bb9700c9eee47708114a6251cc1ae44d3dca1ba1c8",
+      "sha256": "32c93a721f8dc14dcdbf8d5b31cef96cb2ae214d723e233860011c65c1210ba2",
       "asset": "files/archive-members/gta3dmap/flatironew.txd"
     },
     {
@@ -3606,6 +3816,24 @@
       "size": 7043,
       "sha256": "c8c326e629bf5a470a2d98224a38ca9e6ad6a58f57ab3155ccb7c7a974026df9",
       "asset": "files/archive-members/gta3dmap/gdyn_barrier17.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/generic.txd",
+      "size": 159528,
+      "sha256": "009b41c27b40c3e6a0b0622c7cb34b7278b9b8822c6b9f6ed44b7cd528899b2d",
+      "asset": "files/archive-members/gta3dmap/generic.txd"
+    },
+    {
+      "path": "archive-members/gta3dmap/girders01.dff",
+      "size": 35312,
+      "sha256": "52079412ac5ab168aae608c01cbdb6fed9c4942771e38226e766373aec3d9a1e",
+      "asset": "files/archive-members/gta3dmap/girders01.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/girders02.dff",
+      "size": 86215,
+      "sha256": "8e3e2769ded9c5c5ae63becc353bdfe84b77e0f73bf460cd418638764ebb265a",
+      "asset": "files/archive-members/gta3dmap/girders02.dff"
     },
     {
       "path": "archive-members/gta3dmap/glassfx1.dff",
@@ -5199,8 +5427,8 @@
     },
     {
       "path": "archive-members/gta3dmap/ind_mainten1.dff",
-      "size": 56206,
-      "sha256": "97e2e280a61f4cfb37cb18bf84531ab84f735bdb16b35f0643282055b9c7fd04",
+      "size": 105902,
+      "sha256": "d0defc17b9456f1c981f65601a4433f8fe82f39d835c67b1404af947108e2d8f",
       "asset": "files/archive-members/gta3dmap/ind_mainten1.dff"
     },
     {
@@ -5253,14 +5481,14 @@
     },
     {
       "path": "archive-members/gta3dmap/ind_newbuilds06.dff",
-      "size": 14971,
-      "sha256": "76e3cfa31600e7c9aa302786fc316f6b357f765b265fe29182e470bc742d9410",
+      "size": 140675,
+      "sha256": "c3e6c6f7f86f4d612024e6c2b62c1dd27b5deafe60c92fce63264c96b6826872",
       "asset": "files/archive-members/gta3dmap/ind_newbuilds06.dff"
     },
     {
       "path": "archive-members/gta3dmap/ind_newbuilds07.dff",
-      "size": 34853,
-      "sha256": "6933dc5862d9996af17f54a7958fd9cfbe5fbf55e6af802e89976e2a3edd6874",
+      "size": 65949,
+      "sha256": "a7c3b23721d4955ade55b2b9dce9405753dc88d122074d890c770bf7c24b82d2",
       "asset": "files/archive-members/gta3dmap/ind_newbuilds07.dff"
     },
     {
@@ -5361,8 +5589,8 @@
     },
     {
       "path": "archive-members/gta3dmap/ind_tendragblk2.dff",
-      "size": 91955,
-      "sha256": "44b76d2dd59877d1cb773b46efb7bf33577f2557d413c1af31187f7abcd404d5",
+      "size": 216675,
+      "sha256": "83fdf17b92e3bad89f6b77436977bc93331da6d3b3be1a67139af2cf56f8ed20",
       "asset": "files/archive-members/gta3dmap/ind_tendragblk2.dff"
     },
     {
@@ -5511,8 +5739,8 @@
     },
     {
       "path": "archive-members/gta3dmap/indhibuild10.dff",
-      "size": 8298,
-      "sha256": "dcc9efde93fc1e08fc307abd9781e1c0f10b9915c113fba9cd7648d6f9b2f6b1",
+      "size": 36094,
+      "sha256": "e215835300d0310a10676243eb8dbc0d5c5cbd43ad6bd377415291d43bbf9cf2",
       "asset": "files/archive-members/gta3dmap/indhibuild10.dff"
     },
     {
@@ -5559,14 +5787,14 @@
     },
     {
       "path": "archive-members/gta3dmap/indhibuild9.dff",
-      "size": 9879,
-      "sha256": "5ac98267101aad4692282291b50029915c59ccccdf415a39bad6e6c512a79734",
+      "size": 32499,
+      "sha256": "d2cf5ffc07ac45404fe92e906c7d912830691db3ad0bb4f23c0ee3e191e8d3fc",
       "asset": "files/archive-members/gta3dmap/indhibuild9.dff"
     },
     {
       "path": "archive-members/gta3dmap/indhibuildns.txd",
-      "size": 375464,
-      "sha256": "03101e482e4f898dd89eabb1ad4bce71c0365e5317286c529385625dc38dcfdd",
+      "size": 703784,
+      "sha256": "46617f854aea360d02c49c2a4eaead3b1cf77d273f99aa21e19e27b83a09f313",
       "asset": "files/archive-members/gta3dmap/indhibuildns.txd"
     },
     {
@@ -5577,14 +5805,14 @@
     },
     {
       "path": "archive-members/gta3dmap/inditaly.txd",
-      "size": 96424,
-      "sha256": "f76f7cc346263ac9880c5de970a1534316ab98ad5a3b06c61111211fa4e84a1c",
+      "size": 306856,
+      "sha256": "5fb51a825a4636359010fe0d96c1add300341a3b26bd01d4260b4e49524a6533",
       "asset": "files/archive-members/gta3dmap/inditaly.txd"
     },
     {
       "path": "archive-members/gta3dmap/inditaly1.txd",
-      "size": 1022888,
-      "sha256": "cc2417c4f57e1f6a6e256003c11a200549a904d40199fc777ad879547595d534",
+      "size": 1254312,
+      "sha256": "89955b76954d9b260d64a92561bb9dc42222d37c90a04b554efe8488e6c84818",
       "asset": "files/archive-members/gta3dmap/inditaly1.txd"
     },
     {
@@ -5721,8 +5949,8 @@
     },
     {
       "path": "archive-members/gta3dmap/indredlitblk1b.txd",
-      "size": 1489960,
-      "sha256": "05dab57692a40bcfa8a827d35baddbc49db2960bf567dd4906ca3e1d9a318e31",
+      "size": 2605096,
+      "sha256": "2b2c3b381ebc4fb501620d61ec34938b242087b8a4bef7678d1bfb97854359b4",
       "asset": "files/archive-members/gta3dmap/indredlitblk1b.txd"
     },
     {
@@ -5751,8 +5979,8 @@
     },
     {
       "path": "archive-members/gta3dmap/indredlitgrey.txd",
-      "size": 685736,
-      "sha256": "c45dbc97db82ee47358b6a61a5eb75b7e316a03933c673087ec366a00ee42d2d",
+      "size": 1191336,
+      "sha256": "8e67867f9595784e9df224087fc1a3362afe950bd6d47676ebf5df37424c9d5d",
       "asset": "files/archive-members/gta3dmap/indredlitgrey.txd"
     },
     {
@@ -6494,6 +6722,18 @@
       "asset": "files/archive-members/gta3dmap/lod_firetower.dff"
     },
     {
+      "path": "archive-members/gta3dmap/lod_grndkb.dff",
+      "size": 1169,
+      "sha256": "1f6a8604ad8d5f7850689ecb6d4cd67027fb01f27812a4a92849ec97dc8b5929",
+      "asset": "files/archive-members/gta3dmap/lod_grndkb.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lod_hospital.dff",
+      "size": 15143,
+      "sha256": "83009287033da4e376bdb230b743425cbc8e82abf0639b1731b9de08edc5367b",
+      "asset": "files/archive-members/gta3dmap/lod_hospital.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/lod_indserdbit.dff",
       "size": 750,
       "sha256": "da26b1322f25b32f994b84b9bfce727d2fd8f10cf08157944dcab9a551a25f68",
@@ -7022,6 +7262,12 @@
       "asset": "files/archive-members/gta3dmap/lod_land161.dff"
     },
     {
+      "path": "archive-members/gta3dmap/lod_land_128.dff",
+      "size": 1283,
+      "sha256": "908c7310aa7bd0ad09e853deeb0874e580435611247bbbb8fe2cce1db7d3d1b3",
+      "asset": "files/archive-members/gta3dmap/lod_land_128.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/lod_maindrag1.dff",
       "size": 3760,
       "sha256": "bbd0b39d8f404371905d4e6db39e560e35a19e09c9df16e366b7e139f10ab3e2",
@@ -7346,6 +7592,36 @@
       "asset": "files/archive-members/gta3dmap/lodck_maindrag.dff"
     },
     {
+      "path": "archive-members/gta3dmap/lodcom057.dff",
+      "size": 976,
+      "sha256": "2a9dd6e6b454aa4982fd408696f459ff97db6eac932cec62d83d3d715189912e",
+      "asset": "files/archive-members/gta3dmap/lodcom057.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodcom058.dff",
+      "size": 704,
+      "sha256": "4a29210ad7c9704866053f57a20f0fceae4b4a51dbb87ae7228e77fa24253337",
+      "asset": "files/archive-members/gta3dmap/lodcom058.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodcom059.dff",
+      "size": 704,
+      "sha256": "82303039f5e725c9a355f2c3d3482f3256d5cf3d99df3ce8578e8afcacccee43",
+      "asset": "files/archive-members/gta3dmap/lodcom059.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodcom061.dff",
+      "size": 704,
+      "sha256": "811852270522aed67d326f90c56904d99e7aeee983107174759e299042f9055b",
+      "asset": "files/archive-members/gta3dmap/lodcom061.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodcom070.dff",
+      "size": 1440,
+      "sha256": "e2d2d99454f0cc03b3b8718bc98a2057ec6231a802402a5e0ca5f2148ee27fa4",
+      "asset": "files/archive-members/gta3dmap/lodcom070.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/lodcrdlrbuild01.dff",
       "size": 2190,
       "sha256": "c7ac3b88805d90454e4a4583c994c38467e458ba6dd833cc3b8858cd4eb89cc9",
@@ -7368,6 +7644,18 @@
       "size": 4144,
       "sha256": "6c0c93e725ad0c7e41c663bad0d3777e760452ec555115e7c5c5aea57b6a4852",
       "asset": "files/archive-members/gta3dmap/loddepottar.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodders01.dff",
+      "size": 4336,
+      "sha256": "201e9e59a503ef0f4882dc9a6532a35ddd2c1b4667b3b8d255044babb6ccd9b1",
+      "asset": "files/archive-members/gta3dmap/lodders01.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodders02.dff",
+      "size": 12820,
+      "sha256": "2f44b5763a8c3f1a4a6ee216b3fdb89b3b4cc9ce8f6c0070bae372a828f899d9",
+      "asset": "files/archive-members/gta3dmap/lodders02.dff"
     },
     {
       "path": "archive-members/gta3dmap/loddge_liftsec.dff",
@@ -7580,10 +7868,34 @@
       "asset": "files/archive-members/gta3dmap/lodindseroad2.dff"
     },
     {
+      "path": "archive-members/gta3dmap/lodino.dff",
+      "size": 23353,
+      "sha256": "d9ddbc3002d21d6472f7be0fdb4329b881cbed14e75388e9f2b7fe2858909593",
+      "asset": "files/archive-members/gta3dmap/lodino.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/lodistancoast01.dff",
       "size": 4942,
       "sha256": "54cf70c087e398b320fa57e30f5476debca0635577dcb63c6988e8d0bd3aa083",
       "asset": "files/archive-members/gta3dmap/lodistancoast01.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodk3_flats02.dff",
+      "size": 15248,
+      "sha256": "8d63babb00c171bf0e4818ade94b54fa13927f08da0e5118d083d567008c6003",
+      "asset": "files/archive-members/gta3dmap/lodk3_flats02.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodk3_flats03.dff",
+      "size": 11176,
+      "sha256": "05de96edc48d4f73a94a6475895e5eea78c681291f0e5f0a4468195e925a5244",
+      "asset": "files/archive-members/gta3dmap/lodk3_flats03.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodk3_flats04.dff",
+      "size": 8316,
+      "sha256": "d400ffb76df443661060d4fafccf502544d2bcb724d361626d13ec05c9e439ba",
+      "asset": "files/archive-members/gta3dmap/lodk3_flats04.dff"
     },
     {
       "path": "archive-members/gta3dmap/lodkcranescale.dff",
@@ -7620,6 +7932,24 @@
       "size": 1410,
       "sha256": "9b097fb562a99792eb9e7c796f3bed1d2d7e54b7eee463e652aadf9991cca545",
       "asset": "files/archive-members/gta3dmap/lodlding_fucked.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodldingground1.dff",
+      "size": 5374,
+      "sha256": "601172c830d1954446cd98636bd1b02d673b829902df07049e11a020514d5172",
+      "asset": "files/archive-members/gta3dmap/lodldingground1.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodldingground5.dff",
+      "size": 3030,
+      "sha256": "83d27bbc711bef4e0e6f5383a045e2af359f193aa84fede0b74ecaa90c07477c",
+      "asset": "files/archive-members/gta3dmap/lodldingground5.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodldingground6.dff",
+      "size": 1750,
+      "sha256": "0bd3b9048d660d3aeec147ac245b10672d415a6f4759ec1d670840d1176dda91",
+      "asset": "files/archive-members/gta3dmap/lodldingground6.dff"
     },
     {
       "path": "archive-members/gta3dmap/lodlightbuild03.dff",
@@ -7704,6 +8034,12 @@
       "size": 1930,
       "sha256": "0a3666a2f265c7d04e4afd73492179118cd7d9e1e482b686ff2b9891dc071583",
       "asset": "files/archive-members/gta3dmap/lodlsawmill.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodm_stadium.dff",
+      "size": 24047,
+      "sha256": "ded4fe8eca17ffa1277d1ef9374a1bbd2c35b43c00fda2c24be175b0e2752ccd",
+      "asset": "files/archive-members/gta3dmap/lodm_stadium.dff"
     },
     {
       "path": "archive-members/gta3dmap/lodmill.dff",
@@ -8018,6 +8354,18 @@
       "asset": "files/archive-members/gta3dmap/lodrpassind.dff"
     },
     {
+      "path": "archive-members/gta3dmap/lods_buid02.dff",
+      "size": 6558,
+      "sha256": "3f52f284e31896cdbcdd3b7356f8f5297ae3dc495ab123350b33012b686ead5a",
+      "asset": "files/archive-members/gta3dmap/lods_buid02.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodscrpunbuilt2.dff",
+      "size": 13778,
+      "sha256": "daf701fc4a0effffa783d982e944cb8d88bf98410a81de26bd4076ea0885de06",
+      "asset": "files/archive-members/gta3dmap/lodscrpunbuilt2.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/lodticalift_bridg2.dff",
       "size": 1333,
       "sha256": "767196fe0db805f18880649608d23c80a4dda8c32531e13912d2e79390168ee9",
@@ -8028,6 +8376,18 @@
       "size": 28617,
       "sha256": "79e99feeb12fa18730d93eb95c6ef04c488ed89a1d252c1323725edab7f80f06",
       "asset": "files/archive-members/gta3dmap/lodticalift_bridge.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodtiron1c.dff",
+      "size": 13665,
+      "sha256": "6454705125e786fd244cd74618133d6d5d64f4b023ee71eec6722a07e4ec5b6a",
+      "asset": "files/archive-members/gta3dmap/lodtiron1c.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodtopuni1.dff",
+      "size": 312151,
+      "sha256": "bea6e65218bb1ecb0309440d8cbc0073efbe817594e4a5868829bd50bda90d59",
+      "asset": "files/archive-members/gta3dmap/lodtopuni1.dff"
     },
     {
       "path": "archive-members/gta3dmap/lodtorye_roof1.dff",
@@ -8070,6 +8430,12 @@
       "size": 28845,
       "sha256": "040224d7d2dcd83356ca0fadee9763c3fc19aed345e485cabe04f6129b040763",
       "asset": "files/archive-members/gta3dmap/lodtship_structure.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/loduni_gz.dff",
+      "size": 100612,
+      "sha256": "c8a71968167259dbf9ead906749fb335c689ea3cfe60116927ed1a851fb24fbf",
+      "asset": "files/archive-members/gta3dmap/loduni_gz.dff"
     },
     {
       "path": "archive-members/gta3dmap/lodustpatch05.dff",
@@ -8462,6 +8828,12 @@
       "asset": "files/archive-members/gta3dmap/newtrackaaa.dff"
     },
     {
+      "path": "archive-members/gta3dmap/newuni_gz.dff",
+      "size": 37452,
+      "sha256": "e234301b66b2cd43cdfa87c70aefb193f2730a74ccc342e94f4b7db676702d39",
+      "asset": "files/archive-members/gta3dmap/newuni_gz.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/nipple.txd",
       "size": 51240,
       "sha256": "a9395c89e6fdaac49133915a6f9ed664b52c845f2e4e22166407f166ebf24d3f",
@@ -8541,8 +8913,8 @@
     },
     {
       "path": "archive-members/gta3dmap/othersubside.txd",
-      "size": 499368,
-      "sha256": "9f8a5885456472d61b05bdb3d5533b758f3adc4f65b33bb0eef9d6fd32a3f984",
+      "size": 547496,
+      "sha256": "231c2f44b194c4f8791442248bbe93cb83443a99bc3519258d593c2fd45f7e08",
       "asset": "files/archive-members/gta3dmap/othersubside.txd"
     },
     {
@@ -9921,8 +10293,8 @@
     },
     {
       "path": "archive-members/gta3dmap/redlightbuild08a.dff",
-      "size": 186431,
-      "sha256": "7d94ce9668da6aaa9578b42cddd271ce4f63dc2405898ccd3f7da721b372369f",
+      "size": 293091,
+      "sha256": "390c9f86970b5b83d64c3711f502e7d7de54d9368a288b14462918a93d507f02",
       "asset": "files/archive-members/gta3dmap/redlightbuild08a.dff"
     },
     {
@@ -9945,8 +10317,8 @@
     },
     {
       "path": "archive-members/gta3dmap/redlightbuild12.dff",
-      "size": 50036,
-      "sha256": "9090ac7ccdccab6b5089039b8c8a22b00f4943c3ff462652c9d1b2dc37af3569",
+      "size": 611200,
+      "sha256": "df5617e4ab34f00ef8fa3dd4f66dbaa1723305605700344452024922ad099514",
       "asset": "files/archive-members/gta3dmap/redlightbuild12.dff"
     },
     {
@@ -10370,6 +10742,12 @@
       "asset": "files/archive-members/gta3dmap/singlelight2.dff"
     },
     {
+      "path": "archive-members/gta3dmap/skyscrpunbuilt2.dff",
+      "size": 124927,
+      "sha256": "4d67ad75ddefa9e3fce31ee8bd9a3fc507823c473afc98d5f7db86b959ca22cf",
+      "asset": "files/archive-members/gta3dmap/skyscrpunbuilt2.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/slab_block.dff",
       "size": 3340,
       "sha256": "d685066c7e5faa428675d00526cf033af2744cee36f8f8b999f4dd11af31dc8d",
@@ -10688,6 +11066,18 @@
       "asset": "files/archive-members/gta3dmap/submonument.txd"
     },
     {
+      "path": "archive-members/gta3dmap/subntrnce_n.dff",
+      "size": 81445,
+      "sha256": "b5908562e6b781ad558287e20708c3fc442bea4d3c8ea2886d385331c143a392",
+      "asset": "files/archive-members/gta3dmap/subntrnce_n.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/subntrnce_n2.dff",
+      "size": 41227,
+      "sha256": "50ba5d75ed561c6264b62c74a035e797249b4d89b2514a10797ce5c249de8efd",
+      "asset": "files/archive-members/gta3dmap/subntrnce_n2.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/subonramp.txd",
       "size": 22824,
       "sha256": "7c57a816d0aa61078c031fc53aa6a77cb27abcd057edff21adc644c1b4506f1d",
@@ -10821,8 +11211,8 @@
     },
     {
       "path": "archive-members/gta3dmap/subway_comtop.txd",
-      "size": 364584,
-      "sha256": "071e7e09bcffbafb56f0821629db9e39e5bf04d40ac3ecca85527ad7fb46038d",
+      "size": 362536,
+      "sha256": "f359673def216e1e0dc1ff1c4695f7d832618184d8e007de85c02671b70bce32",
       "asset": "files/archive-members/gta3dmap/subway_comtop.txd"
     },
     {
@@ -10839,8 +11229,8 @@
     },
     {
       "path": "archive-members/gta3dmap/subwayindt.txd",
-      "size": 265128,
-      "sha256": "7c2ba00ba194ad9df731679a02264e9bc20d24e97b30229a59cd5c01c77011f8",
+      "size": 276392,
+      "sha256": "4ffd4567a970d306dfdf3fa30fe07760a69e7f40c473846c7032f6955993c620",
       "asset": "files/archive-members/gta3dmap/subwayindt.txd"
     },
     {
@@ -11478,6 +11868,12 @@
       "size": 208168,
       "sha256": "c1331408668fc3a9f36d21a82cfec9d36561f6528e8199c61a323c0cfb9a18aa",
       "asset": "files/archive-members/gta3dmap/unclebj.txd"
+    },
+    {
+      "path": "archive-members/gta3dmap/uni_grndkb.dff",
+      "size": 41932,
+      "sha256": "c6645cdf395c8165874a8fa15c00a04ef03ad4ef6b0033c2c732f8c833f4e0ef",
+      "asset": "files/archive-members/gta3dmap/uni_grndkb.dff"
     },
     {
       "path": "archive-members/gta3dmap/usdcrdlrbuild01.dff",
@@ -21124,6 +21520,42 @@
       "asset": "patches/archive-members/newportbeta/block4_scraperl0.dff.json.gz"
     },
     {
+      "path": "archive-members/sprpdk/aw_magnum.dff",
+      "size": 21121,
+      "sha256": "b3fd7bcc12fd020d55af479553c5d14c7d5ecd16d746e6379ab760744b84bf45",
+      "asset": "files/archive-members/sprpdk/aw_magnum.dff"
+    },
+    {
+      "path": "archive-members/sprpdk/aw_magnum.txd",
+      "size": 2216,
+      "sha256": "a9ebc5e264e3f117283fd942115a779fd8fdb8a0f175c6cda04291c2efd39e5f",
+      "asset": "files/archive-members/sprpdk/aw_magnum.txd"
+    },
+    {
+      "path": "archive-members/sprpdk/aw_minigun.dff",
+      "size": 50227,
+      "sha256": "a639539f7b9fd06f611381acc46357bbf306ac7c50eaf642d26af6ef7dc8c4e2",
+      "asset": "files/archive-members/sprpdk/aw_minigun.dff"
+    },
+    {
+      "path": "archive-members/sprpdk/aw_minigun.txd",
+      "size": 2856,
+      "sha256": "ff8c761eb1d0fb095cef1f4d05d858f30c9c89fb6d36caae40396d541a90707e",
+      "asset": "files/archive-members/sprpdk/aw_minigun.txd"
+    },
+    {
+      "path": "archive-members/sprpdk/gun_cane.dff",
+      "size": 4532,
+      "sha256": "e76babb1b76da4efb00bc62fb521d7f4464be2bc161b3c08b34eb9db854b1240",
+      "asset": "files/archive-members/sprpdk/gun_cane.dff"
+    },
+    {
+      "path": "archive-members/sprpdk/gun_cane.txd",
+      "size": 4904,
+      "sha256": "9235d8fa76ec5f85f6f855cbc3eed43e2ba4b91db867537beed65828d491db99",
+      "asset": "files/archive-members/sprpdk/gun_cane.txd"
+    },
+    {
       "path": "audio/a3_ss.wav",
       "sha256": "2e82775d998b96a5db30506374880b54f4b3a4725746671b544057779f74899f",
       "size": 5280105,
@@ -21318,6 +21750,12 @@
       "asset": "files/credits/Next beta packages/README.txt"
     },
     {
+      "path": "credits/SPRP/README.txt",
+      "size": 370,
+      "sha256": "a3b39abbe32b77c2fe9b4f634b7ffd259b5d9f12e7d2a2ca90045abddfdedb61",
+      "asset": "files/credits/SPRP/README.txt"
+    },
+    {
       "path": "data/RE3BETA-DARKEL",
       "sha256": "d9721f4cfff1fdd82bcc73727b4d1b081369f45b8971398b394f0d3f68490c91",
       "size": 20,
@@ -21325,9 +21763,9 @@
     },
     {
       "path": "data/TIMECYC.DAT",
-      "sha256": "a7b078c279b21b2ede4056c4676383782e77cbbaa6752a66d2b110177ff01588",
-      "size": 22194,
-      "base": "data/TIMECYC.DAT",
+      "size": 15892,
+      "sha256": "b3caadbdb1522e06ac7ceb0967de7b888b2b18450100f41e3b1a514e1626c8d4",
+      "base": "data/timecyc.dat",
       "base_sha256": "1dfcf54f387ff31347ba996f4b91a912f83f2377c0bb969a55a4d7857637891e",
       "asset": "patches/data/TIMECYC.DAT.json.gz"
     },
@@ -21349,17 +21787,15 @@
     },
     {
       "path": "data/gta3dmap.dat",
-      "size": 2378,
-      "sha256": "3c01d69a6e3a01754b70d4a1c625d45cbd828370403b11f9e09e0773a2cd5789",
+      "size": 2406,
+      "sha256": "512bedc62feb88ddc72b33037358a4c7e85bafe4d9951a831bd6de081763f790",
       "asset": "files/data/gta3dmap.dat"
     },
     {
       "path": "data/gta3dmap/alex-staunton.col",
-      "size": 310296,
-      "sha256": "656e5acd0edc36ff44087bc3353dd8eb704f463acc95b2749fd04fb9bd56ffe6",
-      "base": "data/maps/comntop/comntop.col",
-      "base_sha256": "643c0b6b9b71ee0394c0d547fecab1c06d88ba3f5dc4f50f5eef53c54364f9dd",
-      "asset": "patches/data/gta3dmap/alex-staunton.col.json.gz"
+      "size": 456680,
+      "sha256": "2c93df489f854d55d3bb7d23b813235556441da7203d316da31f40f216e15f4b",
+      "asset": "files/data/gta3dmap/alex-staunton.col"
     },
     {
       "path": "data/gta3dmap/gta3.zon",
@@ -21381,38 +21817,38 @@
     },
     {
       "path": "data/gta3dmap/maps/generic/barriers.ide",
-      "sha256": "1e74a45a7bf76914cbba23db078588ae1f7088460d4dc15d834bb1563ed156f7",
-      "size": 1970,
+      "size": 1929,
+      "sha256": "7e86137575a77b55dc1ecea96d0613a884ca2f3db0f23c63150a6a82a945429c",
       "asset": "files/data/gta3dmap/maps/generic/barriers.ide"
     },
     {
       "path": "data/gta3dmap/maps/generic/dynamic.ide",
-      "sha256": "699f6fd4cb35d1635da0d3e0aabe87f7b793407d4b4e847e1f3b42311643b91b",
-      "size": 6545,
+      "size": 6407,
+      "sha256": "476e9a18a6763619038f211253d28b3e1199f7969388ea7576c837bbdc8ab3ec",
       "asset": "files/data/gta3dmap/maps/generic/dynamic.ide"
     },
     {
       "path": "data/gta3dmap/maps/generic/roadpart.ide",
-      "sha256": "5c18550fd75a3d4ca8e75408ed71566dc22c6cafc11673e36b0a4d77fc4f4065",
-      "size": 68056,
+      "size": 66465,
+      "sha256": "cedb01d2cde1c285eaf5cbf915a53b07eec4ce1ad44a900a5521b372f0d4f0c8",
       "asset": "files/data/gta3dmap/maps/generic/roadpart.ide"
     },
     {
       "path": "data/gta3dmap/maps/generic/service.ide",
-      "sha256": "08ad77b941d21c00d6eaa34f53e5b55ad62896f3c7149bffae2b46be185d69a3",
-      "size": 4869,
+      "size": 4784,
+      "sha256": "1eab728657721200193c9d921544c4dd859c2db207380b465ff86368a7f54753",
       "asset": "files/data/gta3dmap/maps/generic/service.ide"
     },
     {
       "path": "data/gta3dmap/maps/generic/shops.ide",
-      "sha256": "36666cf33af8439c82e2b0005ae83ee76e81f5285a68c539b2043f7a5c474192",
-      "size": 238,
+      "size": 225,
+      "sha256": "9d40c8ddd54873bbe8f4a622b09c98bbb8bb5a035824e9f12582301b08848594",
       "asset": "files/data/gta3dmap/maps/generic/shops.ide"
     },
     {
       "path": "data/gta3dmap/maps/generic/vegepart.ide",
-      "sha256": "7d59c290d8562dee75984afc11020c36da1c85e06bd9f7119a2e569682576061",
-      "size": 1089,
+      "size": 1056,
+      "sha256": "e6622ccfca31023bb4400d7de55000d04b5187061a9a9d0bff56826f79922380",
       "asset": "files/data/gta3dmap/maps/generic/vegepart.ide"
     },
     {
@@ -21423,38 +21859,38 @@
     },
     {
       "path": "data/gta3dmap/maps/indroads/indroads.ide",
-      "sha256": "7c2735d330b4cc9fe0baf1f54ee11872e1fcc4352795e954fef6fed46b1ef17a",
-      "size": 86179,
+      "size": 83481,
+      "sha256": "19e652c6ebf944bd070f9ca918766b2b266cc0d22f6e7e611360a9b06fa8eeda",
       "asset": "files/data/gta3dmap/maps/indroads/indroads.ide"
     },
     {
       "path": "data/gta3dmap/maps/industne/industne.col",
-      "sha256": "dbd1f793d6d763dabedd593c9713a446da30e57532db8c27aaffd39aec05208e",
-      "size": 276432,
+      "size": 277000,
+      "sha256": "d0e7454748e0604eca001dfe7a4d165fd8c5dd353a11ef70f44b621f83a1deb3",
       "asset": "files/data/gta3dmap/maps/industne/industne.col"
     },
     {
       "path": "data/gta3dmap/maps/industne/industne.ide",
-      "sha256": "88962f26e9e206e3cffeed5f5bb368e48b922df76b0f5569bdd3b2e6e813e4e1",
-      "size": 8690,
+      "size": 8465,
+      "sha256": "67fb0e5978f66d8515e90fc3ff12083b11a08d87ecc737f2323af65899b9cd81",
       "asset": "files/data/gta3dmap/maps/industne/industne.ide"
     },
     {
       "path": "data/gta3dmap/maps/industne/industne.ipl",
-      "sha256": "c5ca9cb22314f6882fae52b801ad86767fb92128505f52a18859e586bac58530",
-      "size": 39193,
+      "size": 38526,
+      "sha256": "30a6dd0260dff1963017ffc6e68cb58a21b8fb882654ca784586cd9ecc320956",
       "asset": "files/data/gta3dmap/maps/industne/industne.ipl"
     },
     {
       "path": "data/gta3dmap/maps/industnw/industnw.col",
-      "sha256": "89a1533cce097e00503f7ba06bc7e3b334406eb46f7796e59fdaf174ab5d21cf",
-      "size": 183844,
+      "size": 186316,
+      "sha256": "608201636725fa05599be174c00862829e20e2adf129eeb700a709c2dccf474c",
       "asset": "files/data/gta3dmap/maps/industnw/industnw.col"
     },
     {
       "path": "data/gta3dmap/maps/industnw/industnw.ide",
-      "sha256": "3a1b17080b994ed7eaea3865e7ec70fb731d9719459c66c9a22be8179c748216",
-      "size": 15353,
+      "size": 15002,
+      "sha256": "6a63cdff08a04acd4dd4a540f78f65b36087173102962b3d19bcd3a8eabea69a",
       "asset": "files/data/gta3dmap/maps/industnw/industnw.ide"
     },
     {
@@ -21465,14 +21901,14 @@
     },
     {
       "path": "data/gta3dmap/maps/industse/industse.col",
-      "sha256": "922397a93fc719c1f90fb36319cbeb55954b8b768cff30fde3fd78f5a40bd299",
-      "size": 282616,
+      "size": 353652,
+      "sha256": "d80e281fe3bd590b4ae9e883ee04a07fdd1077fa2fe1068a21c5cab310bb2d07",
       "asset": "files/data/gta3dmap/maps/industse/industse.col"
     },
     {
       "path": "data/gta3dmap/maps/industse/industse.ide",
-      "sha256": "1c7eef766a67b67bd2a8a1b73139b4485d1934f10c6cce0401653a109764518d",
-      "size": 31104,
+      "size": 30343,
+      "sha256": "8695fe0edfe32dce1be983a3640515ab838a11aac7f9dea5dc90d75b42631d76",
       "asset": "files/data/gta3dmap/maps/industse/industse.ide"
     },
     {
@@ -21489,8 +21925,8 @@
     },
     {
       "path": "data/gta3dmap/maps/industsw/industsw.ide",
-      "sha256": "2e000129478b48bdb634bcf28f0415518994da70e94b69bfaf5a4ddf5bd86e94",
-      "size": 22939,
+      "size": 22418,
+      "sha256": "d58dfe56dca280f3278ca02beef7df16e626885c8ae1591463065a71c234c069",
       "asset": "files/data/gta3dmap/maps/industsw/industsw.ide"
     },
     {
@@ -21507,8 +21943,8 @@
     },
     {
       "path": "data/gta3dmap/maps/making/making.ide",
-      "sha256": "67507a1801f47a608a016ae27eb949be3f2f7c1e3d9abad63f33ab701cb16fac",
-      "size": 2796,
+      "size": 2736,
+      "sha256": "f5bfc2d7fc28471f639b53a7c36f03b65142d4a6e5ad95479835023d94a960f8",
       "asset": "files/data/gta3dmap/maps/making/making.ide"
     },
     {
@@ -21525,8 +21961,8 @@
     },
     {
       "path": "data/gta3dmap/maps/new_objects/new_objects.ide",
-      "sha256": "0a896d2c75c7bed891255379be298a1d07b4df4e7a52ef9cafc2d9e04cc02ab7",
-      "size": 2044,
+      "size": 1994,
+      "sha256": "251a4e5cd74eebde6dfd38ce4947124c05b61859269cb581a17f782bd54ce7f8",
       "asset": "files/data/gta3dmap/maps/new_objects/new_objects.ide"
     },
     {
@@ -21555,8 +21991,8 @@
     },
     {
       "path": "data/gta3dmap/maps/temppart/temppart.ide",
-      "sha256": "0874af6682d50ff3a4e1cf5c380f7625ffcdb470e174702b5354b4d776922316",
-      "size": 5319,
+      "size": 5186,
+      "sha256": "529539c7a8ef16fc2f0546ef4035cd90a7f0857cb09647159e2ea5a6d62f9c61",
       "asset": "files/data/gta3dmap/maps/temppart/temppart.ide"
     },
     {
@@ -21570,6 +22006,92 @@
       "sha256": "541f6f469710a786c737ce00100fff06ceb33950393a9ce20bb9ec7cbe1a9689",
       "size": 370700,
       "asset": "files/data/gta3dmap/models/coll/generic.col"
+    },
+    {
+      "path": "data/gta3dmap/sprp/comnbtm.col",
+      "size": 318036,
+      "sha256": "17096e2fca10d9c32bbffba4e182a484eee4ff94805da72c202f5f4fb75a5faf",
+      "base": "data/maps/comnbtm/comnbtm.col",
+      "base_sha256": "ce482de7ce305380e61bc1df234e9d73ae7eeb838685c935aa3fbf8635443541",
+      "asset": "patches/data/gta3dmap/sprp/comnbtm.col.json.gz"
+    },
+    {
+      "path": "data/gta3dmap/sprp/comnbtm.ide",
+      "size": 35413,
+      "sha256": "dd4f206940845dbeb4b3ac02decf40a3e4e74308f2295ee3a7f410e8b885ac16",
+      "asset": "files/data/gta3dmap/sprp/comnbtm.ide"
+    },
+    {
+      "path": "data/gta3dmap/sprp/comntop.ide",
+      "size": 40386,
+      "sha256": "0d8c5b4a1900cd6c7b1fec621137a49e5cedae3a7cbea997c93f06e1e17f51b6",
+      "asset": "files/data/gta3dmap/sprp/comntop.ide"
+    },
+    {
+      "path": "data/gta3dmap/sprp/comntop.ipl",
+      "size": 81800,
+      "sha256": "8360b6f1020a854f47449df88aeee17ecc3ba6852c03454ca3ded03666da3a70",
+      "base": "data/maps/comntop/comntop.ipl",
+      "base_sha256": "dc4f41787d84508068f91c60edf0585b2d3333401c84d4b2bf2aea9c1e03d2c7",
+      "asset": "patches/data/gta3dmap/sprp/comntop.ipl.json.gz"
+    },
+    {
+      "path": "data/gta3dmap/sprp/comroad.col",
+      "size": 168404,
+      "sha256": "22c5c9b06d0d720523bf4db97f8f87c1e8da37a6a16119771bb3a2ad9743064c",
+      "base": "data/maps/comroad/comroad.col",
+      "base_sha256": "ddc37c5d78e144ab180d50c733adc8f474f3f3e9837fe77216e3671be4464c97",
+      "asset": "patches/data/gta3dmap/sprp/comroad.col.json.gz"
+    },
+    {
+      "path": "data/gta3dmap/sprp/comroad.ide",
+      "size": 83831,
+      "sha256": "ec276efed0238d39b791d4dfe630e96c7d3ff6e024f04dcf87d3ddc8c737fc4d",
+      "asset": "files/data/gta3dmap/sprp/comroad.ide"
+    },
+    {
+      "path": "data/gta3dmap/sprp/comse.col",
+      "size": 195496,
+      "sha256": "d1d3592bc98660b29eb6f2390be64028f78e7e84f358aaf27abbe4e5f1fd0a6a",
+      "base": "data/maps/comse/comse.col",
+      "base_sha256": "c5862a9feb1ef80dae4195006b77eb2e77b9f84b03803f91f219ba6f30459752",
+      "asset": "patches/data/gta3dmap/sprp/comse.col.json.gz"
+    },
+    {
+      "path": "data/gta3dmap/sprp/comse.ide",
+      "size": 28588,
+      "sha256": "066973737a5a25f5499508e7d4cd9da80ccc830fe90e235f69f58bb57749c300",
+      "asset": "files/data/gta3dmap/sprp/comse.ide"
+    },
+    {
+      "path": "data/gta3dmap/sprp/comsw.ide",
+      "size": 30256,
+      "sha256": "e572ff8ce73449d5ce6a51a0e51d9922adeba35fcb4d63fe0f4db25a2a7fff9b",
+      "asset": "files/data/gta3dmap/sprp/comsw.ide"
+    },
+    {
+      "path": "data/gta3dmap/sprp/generic.ide",
+      "size": 80944,
+      "sha256": "990010bb58edbc5d0eea63ba1be710774c9f11b0999c3f8612dd82b176c89ea9",
+      "asset": "files/data/gta3dmap/sprp/generic.ide"
+    },
+    {
+      "path": "data/gta3dmap/sprp/landne.ide",
+      "size": 24011,
+      "sha256": "7894b36cf29c862f1f3130b085e8b5c28516649640466c6ef8dd08be98258e7e",
+      "asset": "files/data/gta3dmap/sprp/landne.ide"
+    },
+    {
+      "path": "data/gta3dmap/sprp/landsw.ide",
+      "size": 54568,
+      "sha256": "ec261cbefce73991fdb769a07979b225f6e40b14437b2750a1d181c09e3dae8c",
+      "asset": "files/data/gta3dmap/sprp/landsw.ide"
+    },
+    {
+      "path": "data/gta3dmap/sprp/subroads.ide",
+      "size": 68836,
+      "sha256": "3a81e9bcb5c2360345ed456e85d3e7fbe17124241d36fa5980a13f1a0ffb8a6d",
+      "asset": "files/data/gta3dmap/sprp/subroads.ide"
     },
     {
       "path": "data/handling.cfg",
@@ -21770,6 +22292,24 @@
       "base": "data/pedgrp.dat",
       "base_sha256": "45177ec3889dcacfed3460cc494a6cb8cee8ea3b5e723ed423db2908d8630a6e",
       "asset": "patches/data/pedgrp.dat.json.gz"
+    },
+    {
+      "path": "data/re3beta-sprp.col",
+      "size": 2852,
+      "sha256": "73f1f7218c0f638b2d6b8568b1deb8321e4caafc119faf24087b3f3bbd646cf7",
+      "asset": "files/data/re3beta-sprp.col"
+    },
+    {
+      "path": "data/re3beta-sprp.dat",
+      "size": 97,
+      "sha256": "a9f8ad64adf5d53a2c327bb19edb9d1db89519f8ead833c5271446e2194385a5",
+      "asset": "files/data/re3beta-sprp.dat"
+    },
+    {
+      "path": "data/re3beta-sprp.ide",
+      "size": 123,
+      "sha256": "c813b1bce2019126148234da41d9355e944c93a8f8c44f24a4ccdc20f20e2a8a",
+      "asset": "files/data/re3beta-sprp.ide"
     },
     {
       "path": "data/re3buskers.ide",
@@ -22072,6 +22612,12 @@
       "asset": "patches/models/Coll/vehicles.col.json.gz"
     },
     {
+      "path": "models/generic/wheels.dff",
+      "size": 84187,
+      "sha256": "badfd0fab87285fc51d238f7dcc46c63d1b50cb28a2411596280acfdfd6e119f",
+      "asset": "files/models/generic/wheels.dff"
+    },
+    {
       "path": "models/menu.txd",
       "size": 9542056,
       "sha256": "0c70460547dac1fb573831b22495d37683265cb36877019bd54458d74db1b192",
@@ -22080,10 +22626,18 @@
       "asset": "patches/models/menu.txd.json.gz"
     },
     {
+      "path": "models/misc.txd",
+      "size": 52520,
+      "sha256": "a811c29fd3f079e496023a04edcd59cad99316c9146530a21d53fc1de9dbd883",
+      "base": "models/misc.txd",
+      "base_sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6",
+      "asset": "patches/models/misc.txd.json.gz"
+    },
+    {
       "path": "models/re3beta/HUD.TXD",
-      "asset": "files/models/re3beta/HUD.TXD",
-      "size": 539044,
-      "sha256": "20ca2355fac5ecfd4dae45adb037cf7e91d5fbaf794451aec58a5cbbfe9fa4d3"
+      "size": 507684,
+      "sha256": "28b62c40a16ad0441bc3d44a60aa162260bcdbd38057be2416fcf93b712c37eb",
+      "asset": "files/models/re3beta/HUD.TXD"
     },
     {
       "path": "models/re3beta/alpha.dir",
@@ -22141,11 +22695,23 @@
     },
     {
       "path": "models/re3beta/ps2menu.txd",
-      "size": 6030376,
-      "sha256": "b2f11772de08c79093aeeae543ba699a66335e7ca0302806447a2405740a9090",
+      "size": 9987528,
+      "sha256": "81668eef6674c2d74143ab54b0c70dd24c7f2669344ff972af770371bfd8e01e",
       "base": "txd/splash3.txd",
       "base_sha256": "6d5da31f828b0cd61f83d5faeac6af594fc402f007f121caa53e2b530c2221bc",
       "asset": "patches/models/re3beta/ps2menu.txd.json.gz"
+    },
+    {
+      "path": "models/re3beta/sprp/art.txd",
+      "size": 32936,
+      "sha256": "6d7667288bdfa84244c31792cf7de0baceeb29d0f9be65b7df1336e4e9fb7dfb",
+      "asset": "files/models/re3beta/sprp/art.txd"
+    },
+    {
+      "path": "models/re3beta/sprp/e3-mission-portraits.txd",
+      "size": 19880,
+      "sha256": "bb1bb489f1ed2870bf75b70e3bd0d389e4f9322378adf6b81859d9c826e2be2a",
+      "asset": "files/models/re3beta/sprp/e3-mission-portraits.txd"
     },
     {
       "path": "movies/GTAtitles.mpg",
@@ -22173,43 +22739,33 @@
     },
     {
       "path": "txd/LOADSC11.TXD",
-      "sha256": "9ceb6f479025ad16cd858117f851f044ed3f867a57ae4857491ff03973248496",
-      "size": 8294568,
-      "base": "txd/LOADSC11.TXD",
-      "base_sha256": "ae44089800bf8809ad93c1ff15a379887e6369f0d85e013280ceafba1d329b15",
-      "asset": "patches/txd/LOADSC11.TXD.json.gz"
+      "size": 1048744,
+      "sha256": "f9b2807f1977bd9fc162739fc7c620b5c68156d21fb30c6ff8c242e72eaa4bfa",
+      "asset": "files/txd/LOADSC11.TXD"
     },
     {
       "path": "txd/LOADSC14.TXD",
-      "sha256": "0d8a655e8f777341b967713d7692fe8ef98da7c5a10249107f2b945837facc8e",
-      "size": 8294568,
-      "base": "txd/LOADSC14.TXD",
-      "base_sha256": "d8fb31e7dcbe01d815018d71ac59d2f3eea611d05a6f9b9fe15b0d17a3699027",
-      "asset": "patches/txd/LOADSC14.TXD.json.gz"
+      "size": 1048744,
+      "sha256": "eb38ce859a10b29cf80d5ea01f7e36b6cf03c43e2110679839f941b337e81611",
+      "asset": "files/txd/LOADSC14.TXD"
     },
     {
       "path": "txd/LOADSC17.TXD",
-      "sha256": "26f3246a42145f24d23e8899ba8fc56ca3a73df26e8d1744e81f218019557afa",
-      "size": 8294568,
-      "base": "txd/LOADSC17.TXD",
-      "base_sha256": "bf444e04d4a4ffe5200e391aab7a1f26a8670dbdead64f31b8396ebb25932563",
-      "asset": "patches/txd/LOADSC17.TXD.json.gz"
+      "size": 1048744,
+      "sha256": "ebb8095bda4b5f71391652907a1772979e1fba80da411eca7f291d41e6aaea54",
+      "asset": "files/txd/LOADSC17.TXD"
     },
     {
       "path": "txd/LOADSC18.TXD",
-      "sha256": "73127bdf775c18afdca39cf253f84a7771e0cdff911481e827b3de21b0d18161",
-      "size": 8294568,
-      "base": "txd/LOADSC18.TXD",
-      "base_sha256": "e05793dfd5b31db47fb2c5d4c2f001a7cdd5038572832b89454ec966dead536e",
-      "asset": "patches/txd/LOADSC18.TXD.json.gz"
+      "size": 1048744,
+      "sha256": "9080d5ff72992f897a220c5250231be48ba430e8598e5f45bcf308f6fc81de42",
+      "asset": "files/txd/LOADSC18.TXD"
     },
     {
       "path": "txd/LOADSC21.TXD",
-      "sha256": "8e1d2da9ce1191f224bc0abf89ffd051249d9acd0baf6364e1d6a6778fcccfa6",
-      "size": 8294568,
-      "base": "txd/LOADSC21.TXD",
-      "base_sha256": "5690b036c2cd6c3b1737c972213f0d6ea0492a0a5384d3fc139b1a6d5f66bf62",
-      "asset": "patches/txd/LOADSC21.TXD.json.gz"
+      "size": 1048744,
+      "sha256": "926fc5b73eabc036d0a7b90c6e8b07865f846b13a20a5af0bee72f4317fa8c38",
+      "asset": "files/txd/LOADSC21.TXD"
     },
     {
       "path": "txd/LOADSC24.TXD",
@@ -22221,17 +22777,123 @@
     },
     {
       "path": "txd/LOADSC4.TXD",
-      "sha256": "88e364fc2b0c18cc1e983955b4009484fef43fdbd2a8cd369f444fa684943474",
-      "size": 8294568,
-      "base": "txd/LOADSC4.TXD",
-      "base_sha256": "59a2607b78b8cad08f129f7e2aca89bb558f4c9db0c77cece6d03f7a8ddc0bbb",
-      "asset": "patches/txd/LOADSC4.TXD.json.gz"
+      "size": 1048744,
+      "sha256": "afb45d4c3329e16b1f9c44ff84d25b9d7fe0cd0ceb84de5bb5fda4891d08cefc",
+      "asset": "files/txd/LOADSC4.TXD"
     },
     {
       "path": "txd/loadsc0.txd",
       "size": 1048744,
       "sha256": "33188719f99cf6732b3951e06e8cd0b456ebd6d6a17ff28d822ffbeb5f81627a",
       "asset": "files/txd/loadsc0.txd"
+    },
+    {
+      "path": "txd/loadsc1.txd",
+      "size": 1048744,
+      "sha256": "57fd6f1b323e8d64344ea123721ac0a8e3ed8ae39201f53ea763a077225e764f",
+      "asset": "files/txd/loadsc1.txd"
+    },
+    {
+      "path": "txd/loadsc10.txd",
+      "size": 1048744,
+      "sha256": "d61f21db9b1d18a4abade82ef232399500c0f96695805eb593e2f802c907c734",
+      "asset": "files/txd/loadsc10.txd"
+    },
+    {
+      "path": "txd/loadsc12.txd",
+      "size": 1048744,
+      "sha256": "b14e9cb7601964d3e084a0d633ee5155784b0589374c3eb579c89c35e1000021",
+      "asset": "files/txd/loadsc12.txd"
+    },
+    {
+      "path": "txd/loadsc13.txd",
+      "size": 1048744,
+      "sha256": "5dc7da1c0bdf62d1c523c5fb00f13bccb30f0cb718f090bca06474901621afe7",
+      "asset": "files/txd/loadsc13.txd"
+    },
+    {
+      "path": "txd/loadsc15.txd",
+      "size": 1048744,
+      "sha256": "48793f5dba1a691b68c7828eb776babb8b381f33952f11b444f9250edf3b7ba0",
+      "asset": "files/txd/loadsc15.txd"
+    },
+    {
+      "path": "txd/loadsc16.txd",
+      "size": 1048744,
+      "sha256": "53afd09b0198e38289ae7f17e3139fc34002b7ba38dc81dc1382a587108b560b",
+      "asset": "files/txd/loadsc16.txd"
+    },
+    {
+      "path": "txd/loadsc19.txd",
+      "size": 1048744,
+      "sha256": "5e0fa6d2e599ea9f6fa762f9f46956fbd21ae6c690dc1c5ff22a85f6a985f426",
+      "asset": "files/txd/loadsc19.txd"
+    },
+    {
+      "path": "txd/loadsc2.txd",
+      "size": 1048744,
+      "sha256": "0dcf4f7a7ef58a0f9228929f6bf4f6591dda0dbb00edd74712e898537c8f956c",
+      "asset": "files/txd/loadsc2.txd"
+    },
+    {
+      "path": "txd/loadsc20.txd",
+      "size": 1048744,
+      "sha256": "7f9293418c3dff50e29b131c2b5c32981e0ebcb99f04443eac1615ba2b9760bb",
+      "asset": "files/txd/loadsc20.txd"
+    },
+    {
+      "path": "txd/loadsc22.txd",
+      "size": 1048744,
+      "sha256": "909695a9ec8c7f2e91835d9b5505a368dac0e3b8db706d4ad7ff4d5a5338de4c",
+      "asset": "files/txd/loadsc22.txd"
+    },
+    {
+      "path": "txd/loadsc23.txd",
+      "size": 1048744,
+      "sha256": "b8fd030dbd5ca8fcb3ee56176ceb3382c7bfbdcc625c622290b5aeb5eb69e22f",
+      "asset": "files/txd/loadsc23.txd"
+    },
+    {
+      "path": "txd/loadsc25.txd",
+      "size": 1048744,
+      "sha256": "e0328ef603ae1d99c2de59530c3f4583f729b300bda7a14d1c5335a96a7da6be",
+      "asset": "files/txd/loadsc25.txd"
+    },
+    {
+      "path": "txd/loadsc3.txd",
+      "size": 1048744,
+      "sha256": "3df90e119f49f8ab359228ea185d31f8ae05c1b16299809e5dc5ec1dc393b1bb",
+      "asset": "files/txd/loadsc3.txd"
+    },
+    {
+      "path": "txd/loadsc5.txd",
+      "size": 1048744,
+      "sha256": "c9b50eecc5f46dae2ef17f057c66fc6238dbd464d8b7784812ad335056442322",
+      "asset": "files/txd/loadsc5.txd"
+    },
+    {
+      "path": "txd/loadsc6.txd",
+      "size": 1048744,
+      "sha256": "73e989af88213488303ceee8cab4b57968d0c6619008aaea3dcb94a62471257e",
+      "asset": "files/txd/loadsc6.txd"
+    },
+    {
+      "path": "txd/loadsc7.txd",
+      "size": 1048744,
+      "sha256": "16e1d51e167a79d17b57b6adc7475929a32cf6fbb542d1b22fd461c300516b70",
+      "asset": "files/txd/loadsc7.txd"
+    },
+    {
+      "path": "txd/loadsc8.txd",
+      "size": 1048744,
+      "sha256": "c988b46745c5b42ce9fb478ed1f3e8e6b3f01093de79306bbd3e52ffe8bacf00",
+      "asset": "files/txd/loadsc8.txd"
+    },
+    {
+      "path": "txd/loadsc9.txd",
+      "size": 1048744,
+      "sha256": "a058ce7780d96ddadea76015a0781ad7fd8b06d3be14aa2e72f4d4882d0ee259",
+      "asset": "files/txd/loadsc9.txd"
     },
     {
       "path": "txd/mainsc1.txd",
@@ -27827,476 +28489,631 @@
       ]
     },
     {
-      "path": "models/re3beta/betaml",
+      "path": "models/re3beta/gta3dpeds",
       "members": [
         {
-          "name": "luigi.dff",
-          "path": "archive-members/betaml/luigi.dff"
+          "name": "army.dff",
+          "path": "archive-members/gta3dpeds/army.dff"
         },
         {
-          "name": "luigi.txd",
-          "path": "archive-members/betaml/luigi.txd"
+          "name": "army.txd",
+          "path": "archive-members/gta3dpeds/army.txd"
         },
         {
-          "name": "luigih.dff",
-          "path": "archive-members/betaml/luigih.dff"
+          "name": "b_man1.dff",
+          "path": "archive-members/gta3dpeds/b_man1.dff"
         },
         {
-          "name": "luigih.txd",
-          "path": "archive-members/betaml/luigih.txd"
+          "name": "b_man1.txd",
+          "path": "archive-members/gta3dpeds/b_man1.txd"
         },
         {
-          "name": "maria.dff",
-          "path": "archive-members/betaml/maria.dff"
+          "name": "b_man2.dff",
+          "path": "archive-members/gta3dpeds/b_man2.dff"
         },
         {
-          "name": "maria.txd",
-          "path": "archive-members/betaml/maria.txd"
-        }
-      ]
-    },
-    {
-      "path": "models/re3beta/beta",
-      "members": [
-        {
-          "name": "ambulan.dff",
-          "path": "archive-members/beta/ambulan.dff"
+          "name": "b_man2.txd",
+          "path": "archive-members/gta3dpeds/b_man2.txd"
         },
         {
-          "name": "ambulan.txd",
-          "path": "archive-members/beta/ambulan.txd"
+          "name": "b_man3.dff",
+          "path": "archive-members/gta3dpeds/b_man3.dff"
         },
         {
-          "name": "avery.txd",
-          "path": "archive-members/beta/avery.txd"
+          "name": "b_man3.txd",
+          "path": "archive-members/gta3dpeds/b_man3.txd"
         },
         {
-          "name": "banshee.dff",
-          "path": "archive-members/beta/banshee.dff"
+          "name": "b_wom1.dff",
+          "path": "archive-members/gta3dpeds/b_wom1.dff"
         },
         {
-          "name": "banshee.txd",
-          "path": "archive-members/beta/banshee.txd"
+          "name": "b_wom1.txd",
+          "path": "archive-members/gta3dpeds/b_wom1.txd"
         },
         {
-          "name": "barracks.dff",
-          "path": "archive-members/beta/barracks.dff"
+          "name": "b_wom2.dff",
+          "path": "archive-members/gta3dpeds/b_wom2.dff"
         },
         {
-          "name": "barracks.txd",
-          "path": "archive-members/beta/barracks.txd"
+          "name": "b_wom2.txd",
+          "path": "archive-members/gta3dpeds/b_wom2.txd"
         },
         {
-          "name": "beamer.dff",
-          "path": "archive-members/beta/beamer.dff"
+          "name": "b_wom3.dff",
+          "path": "archive-members/gta3dpeds/b_wom3.dff"
         },
         {
-          "name": "beamer.txd",
-          "path": "archive-members/beta/beamer.txd"
+          "name": "b_wom3.txd",
+          "path": "archive-members/gta3dpeds/b_wom3.txd"
         },
         {
-          "name": "bfinject.dff",
-          "path": "archive-members/beta/bfinject.dff"
+          "name": "cas_man.dff",
+          "path": "archive-members/gta3dpeds/cas_man.dff"
         },
         {
-          "name": "bfinject.txd",
-          "path": "archive-members/beta/bfinject.txd"
+          "name": "cas_man.txd",
+          "path": "archive-members/gta3dpeds/cas_man.txd"
         },
         {
-          "name": "blista.dff",
-          "path": "archive-members/beta/blista.dff"
+          "name": "cas_wom.dff",
+          "path": "archive-members/gta3dpeds/cas_wom.dff"
         },
         {
-          "name": "blista.txd",
-          "path": "archive-members/beta/blista.txd"
+          "name": "cas_wom.txd",
+          "path": "archive-members/gta3dpeds/cas_wom.txd"
         },
         {
-          "name": "bobcat.dff",
-          "path": "archive-members/beta/bobcat.dff"
+          "name": "const1.dff",
+          "path": "archive-members/gta3dpeds/const1.dff"
         },
         {
-          "name": "bobcat.txd",
-          "path": "archive-members/beta/bobcat.txd"
+          "name": "const1.txd",
+          "path": "archive-members/gta3dpeds/const1.txd"
         },
         {
-          "name": "bug.dff",
-          "path": "archive-members/beta/bug.dff"
+          "name": "const2.dff",
+          "path": "archive-members/gta3dpeds/const2.dff"
         },
         {
-          "name": "bug.txd",
-          "path": "archive-members/beta/bug.txd"
+          "name": "const2.txd",
+          "path": "archive-members/gta3dpeds/const2.txd"
         },
         {
-          "name": "buggys.dff",
-          "path": "archive-members/beta/buggys.dff"
-        },
-        {
-          "name": "buggys.txd",
-          "path": "archive-members/beta/buggys.txd"
-        },
-        {
-          "name": "bus.dff",
-          "path": "archive-members/beta/bus.dff"
-        },
-        {
-          "name": "bus.txd",
-          "path": "archive-members/beta/bus.txd"
-        },
-        {
-          "name": "busker1.dff",
-          "path": "archive-members/beta/busker1.dff"
-        },
-        {
-          "name": "busker1.txd",
-          "path": "archive-members/beta/busker1.txd"
-        },
-        {
-          "name": "busker2.dff",
-          "path": "archive-members/beta/busker2.dff"
-        },
-        {
-          "name": "busker2.txd",
-          "path": "archive-members/beta/busker2.txd"
-        },
-        {
-          "name": "busker3.dff",
-          "path": "archive-members/beta/busker3.dff"
-        },
-        {
-          "name": "busker3.txd",
-          "path": "archive-members/beta/busker3.txd"
-        },
-        {
-          "name": "busker4.dff",
-          "path": "archive-members/beta/busker4.dff"
-        },
-        {
-          "name": "busker4.txd",
-          "path": "archive-members/beta/busker4.txd"
-        },
-        {
-          "name": "cabbie.dff",
-          "path": "archive-members/beta/cabbie.dff"
-        },
-        {
-          "name": "cabbie.txd",
-          "path": "archive-members/beta/cabbie.txd"
-        },
-        {
-          "name": "cheetah.dff",
-          "path": "archive-members/beta/cheetah.dff"
-        },
-        {
-          "name": "cheetah.txd",
-          "path": "archive-members/beta/cheetah.txd"
-        },
-        {
-          "name": "chopper.dff",
-          "path": "archive-members/beta/chopper.dff"
-        },
-        {
-          "name": "chopper.txd",
-          "path": "archive-members/beta/chopper.txd"
-        },
-        {
-          "name": "coach.dff",
-          "path": "archive-members/beta/coach.dff"
-        },
-        {
-          "name": "coach.txd",
-          "path": "archive-members/beta/coach.txd"
+          "name": "cop.dff",
+          "path": "archive-members/gta3dpeds/cop.dff"
         },
         {
           "name": "cop.txd",
-          "path": "archive-members/beta/cop.txd"
+          "path": "archive-members/gta3dpeds/cop.txd"
         },
         {
-          "name": "dodo.dff",
-          "path": "archive-members/beta/dodo.dff"
+          "name": "criminal01.dff",
+          "path": "archive-members/gta3dpeds/criminal01.dff"
         },
         {
-          "name": "dodo.txd",
-          "path": "archive-members/beta/dodo.txd"
+          "name": "criminal01.txd",
+          "path": "archive-members/gta3dpeds/criminal01.txd"
         },
         {
-          "name": "dyablo.dff",
-          "path": "archive-members/beta/dyablo.dff"
+          "name": "criminal02.dff",
+          "path": "archive-members/gta3dpeds/criminal02.dff"
         },
         {
-          "name": "dyablo.txd",
-          "path": "archive-members/beta/dyablo.txd"
+          "name": "criminal02.txd",
+          "path": "archive-members/gta3dpeds/criminal02.txd"
         },
         {
-          "name": "eight.txd",
-          "path": "archive-members/beta/eight.txd"
+          "name": "ct_man1.dff",
+          "path": "archive-members/gta3dpeds/ct_man1.dff"
         },
         {
-          "name": "eight2.txd",
-          "path": "archive-members/beta/eight2.txd"
+          "name": "ct_man1.txd",
+          "path": "archive-members/gta3dpeds/ct_man1.txd"
         },
         {
-          "name": "eighth.txd",
-          "path": "archive-members/beta/eighth.txd"
+          "name": "ct_man2.dff",
+          "path": "archive-members/gta3dpeds/ct_man2.dff"
         },
         {
-          "name": "enforcer.dff",
-          "path": "archive-members/beta/enforcer.dff"
+          "name": "ct_man2.txd",
+          "path": "archive-members/gta3dpeds/ct_man2.txd"
         },
         {
-          "name": "enforcer.txd",
-          "path": "archive-members/beta/enforcer.txd"
+          "name": "ct_wom1.dff",
+          "path": "archive-members/gta3dpeds/ct_wom1.dff"
         },
         {
-          "name": "esperant.dff",
-          "path": "archive-members/beta/esperant.dff"
+          "name": "ct_wom1.txd",
+          "path": "archive-members/gta3dpeds/ct_wom1.txd"
         },
         {
-          "name": "esperant.txd",
-          "path": "archive-members/beta/esperant.txd"
+          "name": "ct_wom2.dff",
+          "path": "archive-members/gta3dpeds/ct_wom2.dff"
         },
         {
-          "name": "firetruk.dff",
-          "path": "archive-members/beta/firetruk.dff"
+          "name": "ct_wom2.txd",
+          "path": "archive-members/gta3dpeds/ct_wom2.txd"
         },
         {
-          "name": "firetruk.txd",
-          "path": "archive-members/beta/firetruk.txd"
+          "name": "docker1.dff",
+          "path": "archive-members/gta3dpeds/docker1.dff"
         },
         {
-          "name": "hachura.dff",
-          "path": "archive-members/beta/hachura.dff"
+          "name": "docker1.txd",
+          "path": "archive-members/gta3dpeds/docker1.txd"
         },
         {
-          "name": "hachura.txd",
-          "path": "archive-members/beta/hachura.txd"
+          "name": "docker2.dff",
+          "path": "archive-members/gta3dpeds/docker2.dff"
         },
         {
-          "name": "idaho.dff",
-          "path": "archive-members/beta/idaho.dff"
+          "name": "docker2.txd",
+          "path": "archive-members/gta3dpeds/docker2.txd"
         },
         {
-          "name": "idaho.txd",
-          "path": "archive-members/beta/idaho.txd"
+          "name": "fan_man1.dff",
+          "path": "archive-members/gta3dpeds/fan_man1.dff"
         },
         {
-          "name": "infernus.dff",
-          "path": "archive-members/beta/infernus.dff"
+          "name": "fan_man1.txd",
+          "path": "archive-members/gta3dpeds/fan_man1.txd"
         },
         {
-          "name": "infernus.txd",
-          "path": "archive-members/beta/infernus.txd"
+          "name": "fan_man2.dff",
+          "path": "archive-members/gta3dpeds/fan_man2.dff"
         },
         {
-          "name": "kb_scrap_6.dff",
-          "path": "archive-members/beta/kb_scrap_6.dff"
+          "name": "fan_man2.txd",
+          "path": "archive-members/gta3dpeds/fan_man2.txd"
         },
         {
-          "name": "kuruma.dff",
-          "path": "archive-members/beta/kuruma.dff"
+          "name": "fan_wom.dff",
+          "path": "archive-members/gta3dpeds/fan_wom.dff"
         },
         {
-          "name": "kuruma.txd",
-          "path": "archive-members/beta/kuruma.txd"
+          "name": "fan_wom.txd",
+          "path": "archive-members/gta3dpeds/fan_wom.txd"
         },
         {
-          "name": "linerun.dff",
-          "path": "archive-members/beta/linerun.dff"
+          "name": "fatfemale01.dff",
+          "path": "archive-members/gta3dpeds/fatfemale01.dff"
         },
         {
-          "name": "linerun.txd",
-          "path": "archive-members/beta/linerun.txd"
+          "name": "fatfemale01.txd",
+          "path": "archive-members/gta3dpeds/fatfemale01.txd"
         },
         {
-          "name": "luton.dff",
-          "path": "archive-members/beta/luton.dff"
+          "name": "fatfemale02.dff",
+          "path": "archive-members/gta3dpeds/fatfemale02.dff"
         },
         {
-          "name": "luton.txd",
-          "path": "archive-members/beta/luton.txd"
+          "name": "fatfemale02.txd",
+          "path": "archive-members/gta3dpeds/fatfemale02.txd"
         },
         {
-          "name": "manana.dff",
-          "path": "archive-members/beta/manana.dff"
+          "name": "fatmale01.dff",
+          "path": "archive-members/gta3dpeds/fatmale01.dff"
         },
         {
-          "name": "manana.txd",
-          "path": "archive-members/beta/manana.txd"
+          "name": "fatmale01.txd",
+          "path": "archive-members/gta3dpeds/fatmale01.txd"
         },
         {
-          "name": "moonbeam.dff",
-          "path": "archive-members/beta/moonbeam.dff"
+          "name": "fatmale02.dff",
+          "path": "archive-members/gta3dpeds/fatmale02.dff"
         },
         {
-          "name": "moonbeam.txd",
-          "path": "archive-members/beta/moonbeam.txd"
+          "name": "fatmale02.txd",
+          "path": "archive-members/gta3dpeds/fatmale02.txd"
         },
         {
-          "name": "mrwhoop.dff",
-          "path": "archive-members/beta/mrwhoop.dff"
+          "name": "fbi.dff",
+          "path": "archive-members/gta3dpeds/fbi.dff"
         },
         {
-          "name": "mrwhoop.txd",
-          "path": "archive-members/beta/mrwhoop.txd"
+          "name": "fbi.txd",
+          "path": "archive-members/gta3dpeds/fbi.txd"
         },
         {
-          "name": "mule.dff",
-          "path": "archive-members/beta/mule.dff"
+          "name": "female01.dff",
+          "path": "archive-members/gta3dpeds/female01.dff"
         },
         {
-          "name": "mule.txd",
-          "path": "archive-members/beta/mule.txd"
+          "name": "female01.txd",
+          "path": "archive-members/gta3dpeds/female01.txd"
         },
         {
-          "name": "novy.dff",
-          "path": "archive-members/beta/novy.dff"
+          "name": "female02.dff",
+          "path": "archive-members/gta3dpeds/female02.dff"
         },
         {
-          "name": "novy.txd",
-          "path": "archive-members/beta/novy.txd"
+          "name": "female02.txd",
+          "path": "archive-members/gta3dpeds/female02.txd"
         },
         {
-          "name": "panto.dff",
-          "path": "archive-members/beta/panto.dff"
+          "name": "female03.dff",
+          "path": "archive-members/gta3dpeds/female03.dff"
         },
         {
-          "name": "panto.txd",
-          "path": "archive-members/beta/panto.txd"
+          "name": "female03.txd",
+          "path": "archive-members/gta3dpeds/female03.txd"
         },
         {
-          "name": "patriot.dff",
-          "path": "archive-members/beta/patriot.dff"
+          "name": "fireman.dff",
+          "path": "archive-members/gta3dpeds/fireman.dff"
         },
         {
-          "name": "patriot.txd",
-          "path": "archive-members/beta/patriot.txd"
+          "name": "fireman.txd",
+          "path": "archive-members/gta3dpeds/fireman.txd"
         },
         {
-          "name": "peren.dff",
-          "path": "archive-members/beta/peren.dff"
+          "name": "gang01.dff",
+          "path": "archive-members/gta3dpeds/gang01.dff"
         },
         {
-          "name": "peren.txd",
-          "path": "archive-members/beta/peren.txd"
+          "name": "gang01.txd",
+          "path": "archive-members/gta3dpeds/gang01.txd"
         },
         {
-          "name": "police.dff",
-          "path": "archive-members/beta/police.dff"
+          "name": "gang02.dff",
+          "path": "archive-members/gta3dpeds/gang02.dff"
         },
         {
-          "name": "police.txd",
-          "path": "archive-members/beta/police.txd"
+          "name": "gang02.txd",
+          "path": "archive-members/gta3dpeds/gang02.txd"
         },
         {
-          "name": "predator.dff",
-          "path": "archive-members/beta/predator.dff"
+          "name": "gang03.dff",
+          "path": "archive-members/gta3dpeds/gang03.dff"
         },
         {
-          "name": "predator.txd",
-          "path": "archive-members/beta/predator.txd"
+          "name": "gang03.txd",
+          "path": "archive-members/gta3dpeds/gang03.txd"
         },
         {
-          "name": "rhino.dff",
-          "path": "archive-members/beta/rhino.dff"
+          "name": "gang04.dff",
+          "path": "archive-members/gta3dpeds/gang04.dff"
         },
         {
-          "name": "rhino.txd",
-          "path": "archive-members/beta/rhino.txd"
+          "name": "gang04.txd",
+          "path": "archive-members/gta3dpeds/gang04.txd"
         },
         {
-          "name": "rumpo.dff",
-          "path": "archive-members/beta/rumpo.dff"
+          "name": "gang05.dff",
+          "path": "archive-members/gta3dpeds/gang05.dff"
         },
         {
-          "name": "rumpo.txd",
-          "path": "archive-members/beta/rumpo.txd"
+          "name": "gang05.txd",
+          "path": "archive-members/gta3dpeds/gang05.txd"
         },
         {
-          "name": "school.dff",
-          "path": "archive-members/beta/school.dff"
+          "name": "gang06.dff",
+          "path": "archive-members/gta3dpeds/gang06.dff"
         },
         {
-          "name": "school.txd",
-          "path": "archive-members/beta/school.txd"
+          "name": "gang06.txd",
+          "path": "archive-members/gta3dpeds/gang06.txd"
         },
         {
-          "name": "securica.dff",
-          "path": "archive-members/beta/securica.dff"
+          "name": "gang07.dff",
+          "path": "archive-members/gta3dpeds/gang07.dff"
         },
         {
-          "name": "securica.txd",
-          "path": "archive-members/beta/securica.txd"
+          "name": "gang07.txd",
+          "path": "archive-members/gta3dpeds/gang07.txd"
         },
         {
-          "name": "sentinel.dff",
-          "path": "archive-members/beta/sentinel.dff"
+          "name": "gang08.dff",
+          "path": "archive-members/gta3dpeds/gang08.dff"
         },
         {
-          "name": "sentinel.txd",
-          "path": "archive-members/beta/sentinel.txd"
+          "name": "gang08.txd",
+          "path": "archive-members/gta3dpeds/gang08.txd"
         },
         {
-          "name": "stallion.dff",
-          "path": "archive-members/beta/stallion.dff"
+          "name": "gang09.dff",
+          "path": "archive-members/gta3dpeds/gang09.dff"
         },
         {
-          "name": "stallion.txd",
-          "path": "archive-members/beta/stallion.txd"
+          "name": "gang09.txd",
+          "path": "archive-members/gta3dpeds/gang09.txd"
         },
         {
-          "name": "stinger.dff",
-          "path": "archive-members/beta/stinger.dff"
+          "name": "gang10.dff",
+          "path": "archive-members/gta3dpeds/gang10.dff"
         },
         {
-          "name": "stinger.txd",
-          "path": "archive-members/beta/stinger.txd"
+          "name": "gang10.txd",
+          "path": "archive-members/gta3dpeds/gang10.txd"
         },
         {
-          "name": "stretch.dff",
-          "path": "archive-members/beta/stretch.dff"
+          "name": "gang11.dff",
+          "path": "archive-members/gta3dpeds/gang11.dff"
         },
         {
-          "name": "stretch.txd",
-          "path": "archive-members/beta/stretch.txd"
+          "name": "gang11.txd",
+          "path": "archive-members/gta3dpeds/gang11.txd"
         },
         {
-          "name": "taxi.dff",
-          "path": "archive-members/beta/taxi.dff"
+          "name": "gang12.dff",
+          "path": "archive-members/gta3dpeds/gang12.dff"
         },
         {
-          "name": "taxi.txd",
-          "path": "archive-members/beta/taxi.txd"
+          "name": "gang12.txd",
+          "path": "archive-members/gta3dpeds/gang12.txd"
         },
         {
-          "name": "tony.txd",
-          "path": "archive-members/beta/tony.txd"
+          "name": "gang13.dff",
+          "path": "archive-members/gta3dpeds/gang13.dff"
         },
         {
-          "name": "tonyh.txd",
-          "path": "archive-members/beta/tonyh.txd"
+          "name": "gang13.txd",
+          "path": "archive-members/gta3dpeds/gang13.txd"
         },
         {
-          "name": "train.dff",
-          "path": "archive-members/beta/train.dff"
+          "name": "gang14.dff",
+          "path": "archive-members/gta3dpeds/gang14.dff"
         },
         {
-          "name": "train.txd",
-          "path": "archive-members/beta/train.txd"
+          "name": "gang14.txd",
+          "path": "archive-members/gta3dpeds/gang14.txd"
         },
         {
-          "name": "trash.dff",
-          "path": "archive-members/beta/trash.dff"
+          "name": "hos_man.dff",
+          "path": "archive-members/gta3dpeds/hos_man.dff"
         },
         {
-          "name": "trash.txd",
-          "path": "archive-members/beta/trash.txd"
+          "name": "hos_man.txd",
+          "path": "archive-members/gta3dpeds/hos_man.txd"
         },
         {
-          "name": "xmags.dff",
-          "path": "archive-members/beta/xmags.dff"
+          "name": "hos_wom.dff",
+          "path": "archive-members/gta3dpeds/hos_wom.dff"
         },
         {
-          "name": "xmags.txd",
-          "path": "archive-members/beta/xmags.txd"
+          "name": "hos_wom.txd",
+          "path": "archive-members/gta3dpeds/hos_wom.txd"
+        },
+        {
+          "name": "li_man1.dff",
+          "path": "archive-members/gta3dpeds/li_man1.dff"
+        },
+        {
+          "name": "li_man1.txd",
+          "path": "archive-members/gta3dpeds/li_man1.txd"
+        },
+        {
+          "name": "li_man2.dff",
+          "path": "archive-members/gta3dpeds/li_man2.dff"
+        },
+        {
+          "name": "li_man2.txd",
+          "path": "archive-members/gta3dpeds/li_man2.txd"
+        },
+        {
+          "name": "li_wom1.dff",
+          "path": "archive-members/gta3dpeds/li_wom1.dff"
+        },
+        {
+          "name": "li_wom1.txd",
+          "path": "archive-members/gta3dpeds/li_wom1.txd"
+        },
+        {
+          "name": "li_wom2.dff",
+          "path": "archive-members/gta3dpeds/li_wom2.dff"
+        },
+        {
+          "name": "li_wom2.txd",
+          "path": "archive-members/gta3dpeds/li_wom2.txd"
+        },
+        {
+          "name": "male01.dff",
+          "path": "archive-members/gta3dpeds/male01.dff"
+        },
+        {
+          "name": "male01.txd",
+          "path": "archive-members/gta3dpeds/male01.txd"
+        },
+        {
+          "name": "male02.dff",
+          "path": "archive-members/gta3dpeds/male02.dff"
+        },
+        {
+          "name": "male02.txd",
+          "path": "archive-members/gta3dpeds/male02.txd"
+        },
+        {
+          "name": "male03.dff",
+          "path": "archive-members/gta3dpeds/male03.dff"
+        },
+        {
+          "name": "male03.txd",
+          "path": "archive-members/gta3dpeds/male03.txd"
+        },
+        {
+          "name": "medic.dff",
+          "path": "archive-members/gta3dpeds/medic.dff"
+        },
+        {
+          "name": "medic.txd",
+          "path": "archive-members/gta3dpeds/medic.txd"
+        },
+        {
+          "name": "mod_man.dff",
+          "path": "archive-members/gta3dpeds/mod_man.dff"
+        },
+        {
+          "name": "mod_man.txd",
+          "path": "archive-members/gta3dpeds/mod_man.txd"
+        },
+        {
+          "name": "mod_wom.dff",
+          "path": "archive-members/gta3dpeds/mod_wom.dff"
+        },
+        {
+          "name": "mod_wom.txd",
+          "path": "archive-members/gta3dpeds/mod_wom.txd"
+        },
+        {
+          "name": "p_man1.dff",
+          "path": "archive-members/gta3dpeds/p_man1.dff"
+        },
+        {
+          "name": "p_man1.txd",
+          "path": "archive-members/gta3dpeds/p_man1.txd"
+        },
+        {
+          "name": "p_man2.dff",
+          "path": "archive-members/gta3dpeds/p_man2.dff"
+        },
+        {
+          "name": "p_man2.txd",
+          "path": "archive-members/gta3dpeds/p_man2.txd"
+        },
+        {
+          "name": "p_wom1.dff",
+          "path": "archive-members/gta3dpeds/p_wom1.dff"
+        },
+        {
+          "name": "p_wom1.txd",
+          "path": "archive-members/gta3dpeds/p_wom1.txd"
+        },
+        {
+          "name": "p_wom2.dff",
+          "path": "archive-members/gta3dpeds/p_wom2.dff"
+        },
+        {
+          "name": "p_wom2.txd",
+          "path": "archive-members/gta3dpeds/p_wom2.txd"
+        },
+        {
+          "name": "pimp.dff",
+          "path": "archive-members/gta3dpeds/pimp.dff"
+        },
+        {
+          "name": "pimp.txd",
+          "path": "archive-members/gta3dpeds/pimp.txd"
+        },
+        {
+          "name": "prostitute.dff",
+          "path": "archive-members/gta3dpeds/prostitute.dff"
+        },
+        {
+          "name": "prostitute.txd",
+          "path": "archive-members/gta3dpeds/prostitute.txd"
+        },
+        {
+          "name": "prostitute2.dff",
+          "path": "archive-members/gta3dpeds/prostitute2.dff"
+        },
+        {
+          "name": "prostitute2.txd",
+          "path": "archive-members/gta3dpeds/prostitute2.txd"
+        },
+        {
+          "name": "scum_man.dff",
+          "path": "archive-members/gta3dpeds/scum_man.dff"
+        },
+        {
+          "name": "scum_man.txd",
+          "path": "archive-members/gta3dpeds/scum_man.txd"
+        },
+        {
+          "name": "scum_wom.dff",
+          "path": "archive-members/gta3dpeds/scum_wom.dff"
+        },
+        {
+          "name": "scum_wom.txd",
+          "path": "archive-members/gta3dpeds/scum_wom.txd"
+        },
+        {
+          "name": "shopper1.dff",
+          "path": "archive-members/gta3dpeds/shopper1.dff"
+        },
+        {
+          "name": "shopper1.txd",
+          "path": "archive-members/gta3dpeds/shopper1.txd"
+        },
+        {
+          "name": "shopper2.dff",
+          "path": "archive-members/gta3dpeds/shopper2.dff"
+        },
+        {
+          "name": "shopper2.txd",
+          "path": "archive-members/gta3dpeds/shopper2.txd"
+        },
+        {
+          "name": "shopper3.dff",
+          "path": "archive-members/gta3dpeds/shopper3.dff"
+        },
+        {
+          "name": "shopper3.txd",
+          "path": "archive-members/gta3dpeds/shopper3.txd"
+        },
+        {
+          "name": "st_man.dff",
+          "path": "archive-members/gta3dpeds/st_man.dff"
+        },
+        {
+          "name": "st_man.txd",
+          "path": "archive-members/gta3dpeds/st_man.txd"
+        },
+        {
+          "name": "st_wom.dff",
+          "path": "archive-members/gta3dpeds/st_wom.dff"
+        },
+        {
+          "name": "st_wom.txd",
+          "path": "archive-members/gta3dpeds/st_wom.txd"
+        },
+        {
+          "name": "stud_man.dff",
+          "path": "archive-members/gta3dpeds/stud_man.dff"
+        },
+        {
+          "name": "stud_man.txd",
+          "path": "archive-members/gta3dpeds/stud_man.txd"
+        },
+        {
+          "name": "stud_wom.dff",
+          "path": "archive-members/gta3dpeds/stud_wom.dff"
+        },
+        {
+          "name": "stud_wom.txd",
+          "path": "archive-members/gta3dpeds/stud_wom.txd"
+        },
+        {
+          "name": "swat.dff",
+          "path": "archive-members/gta3dpeds/swat.dff"
+        },
+        {
+          "name": "swat.txd",
+          "path": "archive-members/gta3dpeds/swat.txd"
+        },
+        {
+          "name": "taxi_d.dff",
+          "path": "archive-members/gta3dpeds/taxi_d.dff"
+        },
+        {
+          "name": "taxi_d.txd",
+          "path": "archive-members/gta3dpeds/taxi_d.txd"
+        },
+        {
+          "name": "worker1.dff",
+          "path": "archive-members/gta3dpeds/worker1.dff"
+        },
+        {
+          "name": "worker1.txd",
+          "path": "archive-members/gta3dpeds/worker1.txd"
+        },
+        {
+          "name": "worker2.dff",
+          "path": "archive-members/gta3dpeds/worker2.dff"
+        },
+        {
+          "name": "worker2.txd",
+          "path": "archive-members/gta3dpeds/worker2.txd"
         }
       ]
     },
@@ -28548,6 +29365,10 @@
           "path": "archive-members/gta3dmap/benches.txd"
         },
         {
+          "name": "betacampus.txd",
+          "path": "archive-members/gta3dmap/betacampus.txd"
+        },
+        {
           "name": "big_rock.dff",
           "path": "archive-members/gta3dmap/big_rock.dff"
         },
@@ -28590,6 +29411,18 @@
         {
           "name": "block_maindrag.dff",
           "path": "archive-members/gta3dmap/block_maindrag.dff"
+        },
+        {
+          "name": "blok3_flats02.dff",
+          "path": "archive-members/gta3dmap/blok3_flats02.dff"
+        },
+        {
+          "name": "blok3_flats03.dff",
+          "path": "archive-members/gta3dmap/blok3_flats03.dff"
+        },
+        {
+          "name": "blok3_flats04.dff",
+          "path": "archive-members/gta3dmap/blok3_flats04.dff"
         },
         {
           "name": "boatcranelg.dff",
@@ -28764,6 +29597,18 @@
           "path": "archive-members/gta3dmap/buildingalarm.dff"
         },
         {
+          "name": "buildingground1.dff",
+          "path": "archive-members/gta3dmap/buildingground1.dff"
+        },
+        {
+          "name": "buildingground5.dff",
+          "path": "archive-members/gta3dmap/buildingground5.dff"
+        },
+        {
+          "name": "buildingground6.dff",
+          "path": "archive-members/gta3dmap/buildingground6.dff"
+        },
+        {
           "name": "buildingsite.txd",
           "path": "archive-members/gta3dmap/buildingsite.txd"
         },
@@ -28908,8 +29753,16 @@
           "path": "archive-members/gta3dmap/carwalls.dff"
         },
         {
+          "name": "casino.dff",
+          "path": "archive-members/gta3dmap/casino.dff"
+        },
+        {
           "name": "casino.txd",
           "path": "archive-members/gta3dmap/casino.txd"
+        },
+        {
+          "name": "casino_garden.dff",
+          "path": "archive-members/gta3dmap/casino_garden.dff"
         },
         {
           "name": "casinogarden.txd",
@@ -29140,6 +29993,26 @@
           "path": "archive-members/gta3dmap/com_centrebit.txd"
         },
         {
+          "name": "com_cust_roads19.dff",
+          "path": "archive-members/gta3dmap/com_cust_roads19.dff"
+        },
+        {
+          "name": "com_cust_roads20.dff",
+          "path": "archive-members/gta3dmap/com_cust_roads20.dff"
+        },
+        {
+          "name": "com_cust_roads23.dff",
+          "path": "archive-members/gta3dmap/com_cust_roads23.dff"
+        },
+        {
+          "name": "com_cust_roads29.dff",
+          "path": "archive-members/gta3dmap/com_cust_roads29.dff"
+        },
+        {
+          "name": "com_cust_roads310.dff",
+          "path": "archive-members/gta3dmap/com_cust_roads310.dff"
+        },
+        {
           "name": "com_hospital.dff",
           "path": "archive-members/gta3dmap/com_hospital.dff"
         },
@@ -29154,6 +30027,22 @@
         {
           "name": "com_police.txd",
           "path": "archive-members/gta3dmap/com_police.txd"
+        },
+        {
+          "name": "com_roadkb03.dff",
+          "path": "archive-members/gta3dmap/com_roadkb03.dff"
+        },
+        {
+          "name": "com_roadkb06.dff",
+          "path": "archive-members/gta3dmap/com_roadkb06.dff"
+        },
+        {
+          "name": "com_roadkb07.dff",
+          "path": "archive-members/gta3dmap/com_roadkb07.dff"
+        },
+        {
+          "name": "com_roadkb11.dff",
+          "path": "archive-members/gta3dmap/com_roadkb11.dff"
         },
         {
           "name": "comartgaly.txd",
@@ -29214,6 +30103,18 @@
         {
           "name": "comlights.txd",
           "path": "archive-members/gta3dmap/comlights.txd"
+        },
+        {
+          "name": "comlights_top02.dff",
+          "path": "archive-members/gta3dmap/comlights_top02.dff"
+        },
+        {
+          "name": "comlights_top03.dff",
+          "path": "archive-members/gta3dmap/comlights_top03.dff"
+        },
+        {
+          "name": "comlights_top04.dff",
+          "path": "archive-members/gta3dmap/comlights_top04.dff"
         },
         {
           "name": "comlod1.txd",
@@ -29304,6 +30205,10 @@
           "path": "archive-members/gta3dmap/comtop_jety.dff"
         },
         {
+          "name": "comtopuni1.dff",
+          "path": "archive-members/gta3dmap/comtopuni1.dff"
+        },
+        {
           "name": "comtownhall.txd",
           "path": "archive-members/gta3dmap/comtownhall.txd"
         },
@@ -29330,6 +30235,10 @@
         {
           "name": "condotree01.dff",
           "path": "archive-members/gta3dmap/condotree01.dff"
+        },
+        {
+          "name": "cons_buid02.dff",
+          "path": "archive-members/gta3dmap/cons_buid02.dff"
         },
         {
           "name": "convstore01.dff",
@@ -29402,6 +30311,18 @@
         {
           "name": "crushertop.dff",
           "path": "archive-members/gta3dmap/crushertop.dff"
+        },
+        {
+          "name": "cs12junct.dff",
+          "path": "archive-members/gta3dmap/cs12junct.dff"
+        },
+        {
+          "name": "cs12road10.dff",
+          "path": "archive-members/gta3dmap/cs12road10.dff"
+        },
+        {
+          "name": "cs12road20.dff",
+          "path": "archive-members/gta3dmap/cs12road20.dff"
         },
         {
           "name": "cs8_door.dff",
@@ -29988,6 +30909,10 @@
           "path": "archive-members/gta3dmap/flatiron1b.txd"
         },
         {
+          "name": "flatiron1c.dff",
+          "path": "archive-members/gta3dmap/flatiron1c.dff"
+        },
+        {
           "name": "flatironew.txd",
           "path": "archive-members/gta3dmap/flatironew.txd"
         },
@@ -30118,6 +31043,18 @@
         {
           "name": "gdyn_barrier17.dff",
           "path": "archive-members/gta3dmap/gdyn_barrier17.dff"
+        },
+        {
+          "name": "generic.txd",
+          "path": "archive-members/gta3dmap/generic.txd"
+        },
+        {
+          "name": "girders01.dff",
+          "path": "archive-members/gta3dmap/girders01.dff"
+        },
+        {
+          "name": "girders02.dff",
+          "path": "archive-members/gta3dmap/girders02.dff"
         },
         {
           "name": "glassfx1.dff",
@@ -32036,6 +32973,14 @@
           "path": "archive-members/gta3dmap/lod_firetower.dff"
         },
         {
+          "name": "lod_grndkb.dff",
+          "path": "archive-members/gta3dmap/lod_grndkb.dff"
+        },
+        {
+          "name": "lod_hospital.dff",
+          "path": "archive-members/gta3dmap/lod_hospital.dff"
+        },
+        {
           "name": "lod_indserdbit.dff",
           "path": "archive-members/gta3dmap/lod_indserdbit.dff"
         },
@@ -32388,6 +33333,10 @@
           "path": "archive-members/gta3dmap/lod_land161.dff"
         },
         {
+          "name": "lod_land_128.dff",
+          "path": "archive-members/gta3dmap/lod_land_128.dff"
+        },
+        {
           "name": "lod_maindrag1.dff",
           "path": "archive-members/gta3dmap/lod_maindrag1.dff"
         },
@@ -32600,6 +33549,26 @@
           "path": "archive-members/gta3dmap/lodck_maindrag.dff"
         },
         {
+          "name": "lodcom057.dff",
+          "path": "archive-members/gta3dmap/lodcom057.dff"
+        },
+        {
+          "name": "lodcom058.dff",
+          "path": "archive-members/gta3dmap/lodcom058.dff"
+        },
+        {
+          "name": "lodcom059.dff",
+          "path": "archive-members/gta3dmap/lodcom059.dff"
+        },
+        {
+          "name": "lodcom061.dff",
+          "path": "archive-members/gta3dmap/lodcom061.dff"
+        },
+        {
+          "name": "lodcom070.dff",
+          "path": "archive-members/gta3dmap/lodcom070.dff"
+        },
+        {
           "name": "lodcrdlrbuild01.dff",
           "path": "archive-members/gta3dmap/lodcrdlrbuild01.dff"
         },
@@ -32614,6 +33583,14 @@
         {
           "name": "loddepottar.dff",
           "path": "archive-members/gta3dmap/loddepottar.dff"
+        },
+        {
+          "name": "lodders01.dff",
+          "path": "archive-members/gta3dmap/lodders01.dff"
+        },
+        {
+          "name": "lodders02.dff",
+          "path": "archive-members/gta3dmap/lodders02.dff"
         },
         {
           "name": "loddge_liftsec.dff",
@@ -32756,8 +33733,24 @@
           "path": "archive-members/gta3dmap/lodindseroad2.dff"
         },
         {
+          "name": "lodino.dff",
+          "path": "archive-members/gta3dmap/lodino.dff"
+        },
+        {
           "name": "lodistancoast01.dff",
           "path": "archive-members/gta3dmap/lodistancoast01.dff"
+        },
+        {
+          "name": "lodk3_flats02.dff",
+          "path": "archive-members/gta3dmap/lodk3_flats02.dff"
+        },
+        {
+          "name": "lodk3_flats03.dff",
+          "path": "archive-members/gta3dmap/lodk3_flats03.dff"
+        },
+        {
+          "name": "lodk3_flats04.dff",
+          "path": "archive-members/gta3dmap/lodk3_flats04.dff"
         },
         {
           "name": "lodkcranescale.dff",
@@ -32782,6 +33775,18 @@
         {
           "name": "lodlding_fucked.dff",
           "path": "archive-members/gta3dmap/lodlding_fucked.dff"
+        },
+        {
+          "name": "lodldingground1.dff",
+          "path": "archive-members/gta3dmap/lodldingground1.dff"
+        },
+        {
+          "name": "lodldingground5.dff",
+          "path": "archive-members/gta3dmap/lodldingground5.dff"
+        },
+        {
+          "name": "lodldingground6.dff",
+          "path": "archive-members/gta3dmap/lodldingground6.dff"
         },
         {
           "name": "lodlightbuild03.dff",
@@ -32838,6 +33843,10 @@
         {
           "name": "lodlsawmill.dff",
           "path": "archive-members/gta3dmap/lodlsawmill.dff"
+        },
+        {
+          "name": "lodm_stadium.dff",
+          "path": "archive-members/gta3dmap/lodm_stadium.dff"
         },
         {
           "name": "lodmill.dff",
@@ -33048,12 +34057,28 @@
           "path": "archive-members/gta3dmap/lodrpassind.dff"
         },
         {
+          "name": "lods_buid02.dff",
+          "path": "archive-members/gta3dmap/lods_buid02.dff"
+        },
+        {
+          "name": "lodscrpunbuilt2.dff",
+          "path": "archive-members/gta3dmap/lodscrpunbuilt2.dff"
+        },
+        {
           "name": "lodticalift_bridg2.dff",
           "path": "archive-members/gta3dmap/lodticalift_bridg2.dff"
         },
         {
           "name": "lodticalift_bridge.dff",
           "path": "archive-members/gta3dmap/lodticalift_bridge.dff"
+        },
+        {
+          "name": "lodtiron1c.dff",
+          "path": "archive-members/gta3dmap/lodtiron1c.dff"
+        },
+        {
+          "name": "lodtopuni1.dff",
+          "path": "archive-members/gta3dmap/lodtopuni1.dff"
         },
         {
           "name": "lodtorye_roof1.dff",
@@ -33082,6 +34107,10 @@
         {
           "name": "lodtship_structure.dff",
           "path": "archive-members/gta3dmap/lodtship_structure.dff"
+        },
+        {
+          "name": "loduni_gz.dff",
+          "path": "archive-members/gta3dmap/loduni_gz.dff"
         },
         {
           "name": "lodustpatch05.dff",
@@ -33342,6 +34371,10 @@
         {
           "name": "newtrackaaa.dff",
           "path": "archive-members/gta3dmap/newtrackaaa.dff"
+        },
+        {
+          "name": "newuni_gz.dff",
+          "path": "archive-members/gta3dmap/newuni_gz.dff"
         },
         {
           "name": "nipple.txd",
@@ -34360,6 +35393,10 @@
           "path": "archive-members/gta3dmap/singlelight2.dff"
         },
         {
+          "name": "skyscrpunbuilt2.dff",
+          "path": "archive-members/gta3dmap/skyscrpunbuilt2.dff"
+        },
+        {
           "name": "slab_block.dff",
           "path": "archive-members/gta3dmap/slab_block.dff"
         },
@@ -34570,6 +35607,14 @@
         {
           "name": "submonument.txd",
           "path": "archive-members/gta3dmap/submonument.txd"
+        },
+        {
+          "name": "subntrnce_n.dff",
+          "path": "archive-members/gta3dmap/subntrnce_n.dff"
+        },
+        {
+          "name": "subntrnce_n2.dff",
+          "path": "archive-members/gta3dmap/subntrnce_n2.dff"
         },
         {
           "name": "subonramp.txd",
@@ -35100,6 +36145,10 @@
           "path": "archive-members/gta3dmap/unclebj.txd"
         },
         {
+          "name": "uni_grndkb.dff",
+          "path": "archive-members/gta3dmap/uni_grndkb.dff"
+        },
+        {
           "name": "usdcrdlrbuild01.dff",
           "path": "archive-members/gta3dmap/usdcrdlrbuild01.dff"
         },
@@ -35342,631 +36391,537 @@
       ]
     },
     {
-      "path": "models/re3beta/gta3dpeds",
+      "path": "models/re3beta/beta",
       "members": [
         {
-          "name": "army.dff",
-          "path": "archive-members/gta3dpeds/army.dff"
+          "name": "ambulan.dff",
+          "path": "archive-members/beta/ambulan.dff"
         },
         {
-          "name": "army.txd",
-          "path": "archive-members/gta3dpeds/army.txd"
+          "name": "ambulan.txd",
+          "path": "archive-members/beta/ambulan.txd"
         },
         {
-          "name": "b_man1.dff",
-          "path": "archive-members/gta3dpeds/b_man1.dff"
+          "name": "avery.txd",
+          "path": "archive-members/beta/avery.txd"
         },
         {
-          "name": "b_man1.txd",
-          "path": "archive-members/gta3dpeds/b_man1.txd"
+          "name": "banshee.dff",
+          "path": "archive-members/beta/banshee.dff"
         },
         {
-          "name": "b_man2.dff",
-          "path": "archive-members/gta3dpeds/b_man2.dff"
+          "name": "banshee.txd",
+          "path": "archive-members/beta/banshee.txd"
         },
         {
-          "name": "b_man2.txd",
-          "path": "archive-members/gta3dpeds/b_man2.txd"
+          "name": "barracks.dff",
+          "path": "archive-members/beta/barracks.dff"
         },
         {
-          "name": "b_man3.dff",
-          "path": "archive-members/gta3dpeds/b_man3.dff"
+          "name": "barracks.txd",
+          "path": "archive-members/beta/barracks.txd"
         },
         {
-          "name": "b_man3.txd",
-          "path": "archive-members/gta3dpeds/b_man3.txd"
+          "name": "beamer.dff",
+          "path": "archive-members/beta/beamer.dff"
         },
         {
-          "name": "b_wom1.dff",
-          "path": "archive-members/gta3dpeds/b_wom1.dff"
+          "name": "beamer.txd",
+          "path": "archive-members/beta/beamer.txd"
         },
         {
-          "name": "b_wom1.txd",
-          "path": "archive-members/gta3dpeds/b_wom1.txd"
+          "name": "bfinject.dff",
+          "path": "archive-members/beta/bfinject.dff"
         },
         {
-          "name": "b_wom2.dff",
-          "path": "archive-members/gta3dpeds/b_wom2.dff"
+          "name": "bfinject.txd",
+          "path": "archive-members/beta/bfinject.txd"
         },
         {
-          "name": "b_wom2.txd",
-          "path": "archive-members/gta3dpeds/b_wom2.txd"
+          "name": "blista.dff",
+          "path": "archive-members/beta/blista.dff"
         },
         {
-          "name": "b_wom3.dff",
-          "path": "archive-members/gta3dpeds/b_wom3.dff"
+          "name": "blista.txd",
+          "path": "archive-members/beta/blista.txd"
         },
         {
-          "name": "b_wom3.txd",
-          "path": "archive-members/gta3dpeds/b_wom3.txd"
+          "name": "bobcat.dff",
+          "path": "archive-members/beta/bobcat.dff"
         },
         {
-          "name": "cas_man.dff",
-          "path": "archive-members/gta3dpeds/cas_man.dff"
+          "name": "bobcat.txd",
+          "path": "archive-members/beta/bobcat.txd"
         },
         {
-          "name": "cas_man.txd",
-          "path": "archive-members/gta3dpeds/cas_man.txd"
+          "name": "bug.dff",
+          "path": "archive-members/beta/bug.dff"
         },
         {
-          "name": "cas_wom.dff",
-          "path": "archive-members/gta3dpeds/cas_wom.dff"
+          "name": "bug.txd",
+          "path": "archive-members/beta/bug.txd"
         },
         {
-          "name": "cas_wom.txd",
-          "path": "archive-members/gta3dpeds/cas_wom.txd"
+          "name": "buggys.dff",
+          "path": "archive-members/beta/buggys.dff"
         },
         {
-          "name": "const1.dff",
-          "path": "archive-members/gta3dpeds/const1.dff"
+          "name": "buggys.txd",
+          "path": "archive-members/beta/buggys.txd"
         },
         {
-          "name": "const1.txd",
-          "path": "archive-members/gta3dpeds/const1.txd"
+          "name": "bus.dff",
+          "path": "archive-members/beta/bus.dff"
         },
         {
-          "name": "const2.dff",
-          "path": "archive-members/gta3dpeds/const2.dff"
+          "name": "bus.txd",
+          "path": "archive-members/beta/bus.txd"
         },
         {
-          "name": "const2.txd",
-          "path": "archive-members/gta3dpeds/const2.txd"
+          "name": "busker1.dff",
+          "path": "archive-members/beta/busker1.dff"
         },
         {
-          "name": "cop.dff",
-          "path": "archive-members/gta3dpeds/cop.dff"
+          "name": "busker1.txd",
+          "path": "archive-members/beta/busker1.txd"
+        },
+        {
+          "name": "busker2.dff",
+          "path": "archive-members/beta/busker2.dff"
+        },
+        {
+          "name": "busker2.txd",
+          "path": "archive-members/beta/busker2.txd"
+        },
+        {
+          "name": "busker3.dff",
+          "path": "archive-members/beta/busker3.dff"
+        },
+        {
+          "name": "busker3.txd",
+          "path": "archive-members/beta/busker3.txd"
+        },
+        {
+          "name": "busker4.dff",
+          "path": "archive-members/beta/busker4.dff"
+        },
+        {
+          "name": "busker4.txd",
+          "path": "archive-members/beta/busker4.txd"
+        },
+        {
+          "name": "cabbie.dff",
+          "path": "archive-members/beta/cabbie.dff"
+        },
+        {
+          "name": "cabbie.txd",
+          "path": "archive-members/beta/cabbie.txd"
+        },
+        {
+          "name": "cat.dff",
+          "path": "archive-members/beta/cat.dff"
+        },
+        {
+          "name": "cat.txd",
+          "path": "archive-members/beta/cat.txd"
+        },
+        {
+          "name": "cath.dff",
+          "path": "archive-members/beta/cath.dff"
+        },
+        {
+          "name": "cath.txd",
+          "path": "archive-members/beta/cath.txd"
+        },
+        {
+          "name": "cheetah.dff",
+          "path": "archive-members/beta/cheetah.dff"
+        },
+        {
+          "name": "cheetah.txd",
+          "path": "archive-members/beta/cheetah.txd"
+        },
+        {
+          "name": "chopper.dff",
+          "path": "archive-members/beta/chopper.dff"
+        },
+        {
+          "name": "chopper.txd",
+          "path": "archive-members/beta/chopper.txd"
+        },
+        {
+          "name": "coach.dff",
+          "path": "archive-members/beta/coach.dff"
+        },
+        {
+          "name": "coach.txd",
+          "path": "archive-members/beta/coach.txd"
+        },
+        {
+          "name": "colrob.dff",
+          "path": "archive-members/beta/colrob.dff"
+        },
+        {
+          "name": "colrob.txd",
+          "path": "archive-members/beta/colrob.txd"
         },
         {
           "name": "cop.txd",
-          "path": "archive-members/gta3dpeds/cop.txd"
+          "path": "archive-members/beta/cop.txd"
         },
         {
-          "name": "criminal01.dff",
-          "path": "archive-members/gta3dpeds/criminal01.dff"
+          "name": "dodo.dff",
+          "path": "archive-members/beta/dodo.dff"
         },
         {
-          "name": "criminal01.txd",
-          "path": "archive-members/gta3dpeds/criminal01.txd"
+          "name": "dodo.txd",
+          "path": "archive-members/beta/dodo.txd"
         },
         {
-          "name": "criminal02.dff",
-          "path": "archive-members/gta3dpeds/criminal02.dff"
+          "name": "dyablo.dff",
+          "path": "archive-members/beta/dyablo.dff"
         },
         {
-          "name": "criminal02.txd",
-          "path": "archive-members/gta3dpeds/criminal02.txd"
+          "name": "dyablo.txd",
+          "path": "archive-members/beta/dyablo.txd"
         },
         {
-          "name": "ct_man1.dff",
-          "path": "archive-members/gta3dpeds/ct_man1.dff"
+          "name": "eight.txd",
+          "path": "archive-members/beta/eight.txd"
         },
         {
-          "name": "ct_man1.txd",
-          "path": "archive-members/gta3dpeds/ct_man1.txd"
+          "name": "eight2.txd",
+          "path": "archive-members/beta/eight2.txd"
         },
         {
-          "name": "ct_man2.dff",
-          "path": "archive-members/gta3dpeds/ct_man2.dff"
+          "name": "eighth.txd",
+          "path": "archive-members/beta/eighth.txd"
         },
         {
-          "name": "ct_man2.txd",
-          "path": "archive-members/gta3dpeds/ct_man2.txd"
+          "name": "enforcer.dff",
+          "path": "archive-members/beta/enforcer.dff"
         },
         {
-          "name": "ct_wom1.dff",
-          "path": "archive-members/gta3dpeds/ct_wom1.dff"
+          "name": "enforcer.txd",
+          "path": "archive-members/beta/enforcer.txd"
         },
         {
-          "name": "ct_wom1.txd",
-          "path": "archive-members/gta3dpeds/ct_wom1.txd"
+          "name": "esperant.dff",
+          "path": "archive-members/beta/esperant.dff"
         },
         {
-          "name": "ct_wom2.dff",
-          "path": "archive-members/gta3dpeds/ct_wom2.dff"
+          "name": "esperant.txd",
+          "path": "archive-members/beta/esperant.txd"
         },
         {
-          "name": "ct_wom2.txd",
-          "path": "archive-members/gta3dpeds/ct_wom2.txd"
+          "name": "firetruk.dff",
+          "path": "archive-members/beta/firetruk.dff"
         },
         {
-          "name": "docker1.dff",
-          "path": "archive-members/gta3dpeds/docker1.dff"
+          "name": "firetruk.txd",
+          "path": "archive-members/beta/firetruk.txd"
         },
         {
-          "name": "docker1.txd",
-          "path": "archive-members/gta3dpeds/docker1.txd"
+          "name": "hachura.dff",
+          "path": "archive-members/beta/hachura.dff"
         },
         {
-          "name": "docker2.dff",
-          "path": "archive-members/gta3dpeds/docker2.dff"
+          "name": "hachura.txd",
+          "path": "archive-members/beta/hachura.txd"
         },
         {
-          "name": "docker2.txd",
-          "path": "archive-members/gta3dpeds/docker2.txd"
+          "name": "idaho.dff",
+          "path": "archive-members/beta/idaho.dff"
         },
         {
-          "name": "fan_man1.dff",
-          "path": "archive-members/gta3dpeds/fan_man1.dff"
+          "name": "idaho.txd",
+          "path": "archive-members/beta/idaho.txd"
         },
         {
-          "name": "fan_man1.txd",
-          "path": "archive-members/gta3dpeds/fan_man1.txd"
+          "name": "infernus.dff",
+          "path": "archive-members/beta/infernus.dff"
         },
         {
-          "name": "fan_man2.dff",
-          "path": "archive-members/gta3dpeds/fan_man2.dff"
+          "name": "infernus.txd",
+          "path": "archive-members/beta/infernus.txd"
         },
         {
-          "name": "fan_man2.txd",
-          "path": "archive-members/gta3dpeds/fan_man2.txd"
+          "name": "kb_scrap_6.dff",
+          "path": "archive-members/beta/kb_scrap_6.dff"
         },
         {
-          "name": "fan_wom.dff",
-          "path": "archive-members/gta3dpeds/fan_wom.dff"
+          "name": "kuruma.dff",
+          "path": "archive-members/beta/kuruma.dff"
         },
         {
-          "name": "fan_wom.txd",
-          "path": "archive-members/gta3dpeds/fan_wom.txd"
+          "name": "kuruma.txd",
+          "path": "archive-members/beta/kuruma.txd"
         },
         {
-          "name": "fatfemale01.dff",
-          "path": "archive-members/gta3dpeds/fatfemale01.dff"
+          "name": "linerun.dff",
+          "path": "archive-members/beta/linerun.dff"
         },
         {
-          "name": "fatfemale01.txd",
-          "path": "archive-members/gta3dpeds/fatfemale01.txd"
+          "name": "linerun.txd",
+          "path": "archive-members/beta/linerun.txd"
         },
         {
-          "name": "fatfemale02.dff",
-          "path": "archive-members/gta3dpeds/fatfemale02.dff"
+          "name": "luton.dff",
+          "path": "archive-members/beta/luton.dff"
         },
         {
-          "name": "fatfemale02.txd",
-          "path": "archive-members/gta3dpeds/fatfemale02.txd"
+          "name": "luton.txd",
+          "path": "archive-members/beta/luton.txd"
         },
         {
-          "name": "fatmale01.dff",
-          "path": "archive-members/gta3dpeds/fatmale01.dff"
+          "name": "manana.dff",
+          "path": "archive-members/beta/manana.dff"
         },
         {
-          "name": "fatmale01.txd",
-          "path": "archive-members/gta3dpeds/fatmale01.txd"
+          "name": "manana.txd",
+          "path": "archive-members/beta/manana.txd"
         },
         {
-          "name": "fatmale02.dff",
-          "path": "archive-members/gta3dpeds/fatmale02.dff"
+          "name": "moonbeam.dff",
+          "path": "archive-members/beta/moonbeam.dff"
         },
         {
-          "name": "fatmale02.txd",
-          "path": "archive-members/gta3dpeds/fatmale02.txd"
+          "name": "moonbeam.txd",
+          "path": "archive-members/beta/moonbeam.txd"
         },
         {
-          "name": "fbi.dff",
-          "path": "archive-members/gta3dpeds/fbi.dff"
+          "name": "mrwhoop.dff",
+          "path": "archive-members/beta/mrwhoop.dff"
         },
         {
-          "name": "fbi.txd",
-          "path": "archive-members/gta3dpeds/fbi.txd"
+          "name": "mrwhoop.txd",
+          "path": "archive-members/beta/mrwhoop.txd"
         },
         {
-          "name": "female01.dff",
-          "path": "archive-members/gta3dpeds/female01.dff"
+          "name": "mule.dff",
+          "path": "archive-members/beta/mule.dff"
         },
         {
-          "name": "female01.txd",
-          "path": "archive-members/gta3dpeds/female01.txd"
+          "name": "mule.txd",
+          "path": "archive-members/beta/mule.txd"
         },
         {
-          "name": "female02.dff",
-          "path": "archive-members/gta3dpeds/female02.dff"
+          "name": "novy.dff",
+          "path": "archive-members/beta/novy.dff"
         },
         {
-          "name": "female02.txd",
-          "path": "archive-members/gta3dpeds/female02.txd"
+          "name": "novy.txd",
+          "path": "archive-members/beta/novy.txd"
         },
         {
-          "name": "female03.dff",
-          "path": "archive-members/gta3dpeds/female03.dff"
+          "name": "panto.dff",
+          "path": "archive-members/beta/panto.dff"
         },
         {
-          "name": "female03.txd",
-          "path": "archive-members/gta3dpeds/female03.txd"
+          "name": "panto.txd",
+          "path": "archive-members/beta/panto.txd"
         },
         {
-          "name": "fireman.dff",
-          "path": "archive-members/gta3dpeds/fireman.dff"
+          "name": "patriot.dff",
+          "path": "archive-members/beta/patriot.dff"
         },
         {
-          "name": "fireman.txd",
-          "path": "archive-members/gta3dpeds/fireman.txd"
+          "name": "patriot.txd",
+          "path": "archive-members/beta/patriot.txd"
         },
         {
-          "name": "gang01.dff",
-          "path": "archive-members/gta3dpeds/gang01.dff"
+          "name": "peren.dff",
+          "path": "archive-members/beta/peren.dff"
         },
         {
-          "name": "gang01.txd",
-          "path": "archive-members/gta3dpeds/gang01.txd"
+          "name": "peren.txd",
+          "path": "archive-members/beta/peren.txd"
         },
         {
-          "name": "gang02.dff",
-          "path": "archive-members/gta3dpeds/gang02.dff"
+          "name": "police.dff",
+          "path": "archive-members/beta/police.dff"
         },
         {
-          "name": "gang02.txd",
-          "path": "archive-members/gta3dpeds/gang02.txd"
+          "name": "police.txd",
+          "path": "archive-members/beta/police.txd"
         },
         {
-          "name": "gang03.dff",
-          "path": "archive-members/gta3dpeds/gang03.dff"
+          "name": "predator.dff",
+          "path": "archive-members/beta/predator.dff"
         },
         {
-          "name": "gang03.txd",
-          "path": "archive-members/gta3dpeds/gang03.txd"
+          "name": "predator.txd",
+          "path": "archive-members/beta/predator.txd"
         },
         {
-          "name": "gang04.dff",
-          "path": "archive-members/gta3dpeds/gang04.dff"
+          "name": "rhino.dff",
+          "path": "archive-members/beta/rhino.dff"
         },
         {
-          "name": "gang04.txd",
-          "path": "archive-members/gta3dpeds/gang04.txd"
+          "name": "rhino.txd",
+          "path": "archive-members/beta/rhino.txd"
         },
         {
-          "name": "gang05.dff",
-          "path": "archive-members/gta3dpeds/gang05.dff"
+          "name": "rumpo.dff",
+          "path": "archive-members/beta/rumpo.dff"
         },
         {
-          "name": "gang05.txd",
-          "path": "archive-members/gta3dpeds/gang05.txd"
+          "name": "rumpo.txd",
+          "path": "archive-members/beta/rumpo.txd"
         },
         {
-          "name": "gang06.dff",
-          "path": "archive-members/gta3dpeds/gang06.dff"
+          "name": "school.dff",
+          "path": "archive-members/beta/school.dff"
         },
         {
-          "name": "gang06.txd",
-          "path": "archive-members/gta3dpeds/gang06.txd"
+          "name": "school.txd",
+          "path": "archive-members/beta/school.txd"
         },
         {
-          "name": "gang07.dff",
-          "path": "archive-members/gta3dpeds/gang07.dff"
+          "name": "securica.dff",
+          "path": "archive-members/beta/securica.dff"
         },
         {
-          "name": "gang07.txd",
-          "path": "archive-members/gta3dpeds/gang07.txd"
+          "name": "securica.txd",
+          "path": "archive-members/beta/securica.txd"
         },
         {
-          "name": "gang08.dff",
-          "path": "archive-members/gta3dpeds/gang08.dff"
+          "name": "sentinel.dff",
+          "path": "archive-members/beta/sentinel.dff"
         },
         {
-          "name": "gang08.txd",
-          "path": "archive-members/gta3dpeds/gang08.txd"
+          "name": "sentinel.txd",
+          "path": "archive-members/beta/sentinel.txd"
         },
         {
-          "name": "gang09.dff",
-          "path": "archive-members/gta3dpeds/gang09.dff"
+          "name": "stallion.dff",
+          "path": "archive-members/beta/stallion.dff"
         },
         {
-          "name": "gang09.txd",
-          "path": "archive-members/gta3dpeds/gang09.txd"
+          "name": "stallion.txd",
+          "path": "archive-members/beta/stallion.txd"
         },
         {
-          "name": "gang10.dff",
-          "path": "archive-members/gta3dpeds/gang10.dff"
+          "name": "stinger.dff",
+          "path": "archive-members/beta/stinger.dff"
         },
         {
-          "name": "gang10.txd",
-          "path": "archive-members/gta3dpeds/gang10.txd"
+          "name": "stinger.txd",
+          "path": "archive-members/beta/stinger.txd"
         },
         {
-          "name": "gang11.dff",
-          "path": "archive-members/gta3dpeds/gang11.dff"
+          "name": "stretch.dff",
+          "path": "archive-members/beta/stretch.dff"
         },
         {
-          "name": "gang11.txd",
-          "path": "archive-members/gta3dpeds/gang11.txd"
+          "name": "stretch.txd",
+          "path": "archive-members/beta/stretch.txd"
         },
         {
-          "name": "gang12.dff",
-          "path": "archive-members/gta3dpeds/gang12.dff"
+          "name": "taxi.dff",
+          "path": "archive-members/beta/taxi.dff"
         },
         {
-          "name": "gang12.txd",
-          "path": "archive-members/gta3dpeds/gang12.txd"
+          "name": "taxi.txd",
+          "path": "archive-members/beta/taxi.txd"
         },
         {
-          "name": "gang13.dff",
-          "path": "archive-members/gta3dpeds/gang13.dff"
+          "name": "tony.txd",
+          "path": "archive-members/beta/tony.txd"
         },
         {
-          "name": "gang13.txd",
-          "path": "archive-members/gta3dpeds/gang13.txd"
+          "name": "tonyh.txd",
+          "path": "archive-members/beta/tonyh.txd"
         },
         {
-          "name": "gang14.dff",
-          "path": "archive-members/gta3dpeds/gang14.dff"
+          "name": "train.dff",
+          "path": "archive-members/beta/train.dff"
         },
         {
-          "name": "gang14.txd",
-          "path": "archive-members/gta3dpeds/gang14.txd"
+          "name": "train.txd",
+          "path": "archive-members/beta/train.txd"
         },
         {
-          "name": "hos_man.dff",
-          "path": "archive-members/gta3dpeds/hos_man.dff"
+          "name": "trash.dff",
+          "path": "archive-members/beta/trash.dff"
         },
         {
-          "name": "hos_man.txd",
-          "path": "archive-members/gta3dpeds/hos_man.txd"
+          "name": "trash.txd",
+          "path": "archive-members/beta/trash.txd"
         },
         {
-          "name": "hos_wom.dff",
-          "path": "archive-members/gta3dpeds/hos_wom.dff"
+          "name": "xmags.dff",
+          "path": "archive-members/beta/xmags.dff"
         },
         {
-          "name": "hos_wom.txd",
-          "path": "archive-members/gta3dpeds/hos_wom.txd"
-        },
-        {
-          "name": "li_man1.dff",
-          "path": "archive-members/gta3dpeds/li_man1.dff"
-        },
-        {
-          "name": "li_man1.txd",
-          "path": "archive-members/gta3dpeds/li_man1.txd"
-        },
-        {
-          "name": "li_man2.dff",
-          "path": "archive-members/gta3dpeds/li_man2.dff"
-        },
-        {
-          "name": "li_man2.txd",
-          "path": "archive-members/gta3dpeds/li_man2.txd"
-        },
-        {
-          "name": "li_wom1.dff",
-          "path": "archive-members/gta3dpeds/li_wom1.dff"
-        },
-        {
-          "name": "li_wom1.txd",
-          "path": "archive-members/gta3dpeds/li_wom1.txd"
-        },
-        {
-          "name": "li_wom2.dff",
-          "path": "archive-members/gta3dpeds/li_wom2.dff"
-        },
-        {
-          "name": "li_wom2.txd",
-          "path": "archive-members/gta3dpeds/li_wom2.txd"
-        },
-        {
-          "name": "male01.dff",
-          "path": "archive-members/gta3dpeds/male01.dff"
-        },
-        {
-          "name": "male01.txd",
-          "path": "archive-members/gta3dpeds/male01.txd"
-        },
-        {
-          "name": "male02.dff",
-          "path": "archive-members/gta3dpeds/male02.dff"
-        },
-        {
-          "name": "male02.txd",
-          "path": "archive-members/gta3dpeds/male02.txd"
-        },
-        {
-          "name": "male03.dff",
-          "path": "archive-members/gta3dpeds/male03.dff"
-        },
-        {
-          "name": "male03.txd",
-          "path": "archive-members/gta3dpeds/male03.txd"
-        },
-        {
-          "name": "medic.dff",
-          "path": "archive-members/gta3dpeds/medic.dff"
-        },
-        {
-          "name": "medic.txd",
-          "path": "archive-members/gta3dpeds/medic.txd"
-        },
-        {
-          "name": "mod_man.dff",
-          "path": "archive-members/gta3dpeds/mod_man.dff"
-        },
-        {
-          "name": "mod_man.txd",
-          "path": "archive-members/gta3dpeds/mod_man.txd"
-        },
-        {
-          "name": "mod_wom.dff",
-          "path": "archive-members/gta3dpeds/mod_wom.dff"
-        },
-        {
-          "name": "mod_wom.txd",
-          "path": "archive-members/gta3dpeds/mod_wom.txd"
-        },
-        {
-          "name": "p_man1.dff",
-          "path": "archive-members/gta3dpeds/p_man1.dff"
-        },
-        {
-          "name": "p_man1.txd",
-          "path": "archive-members/gta3dpeds/p_man1.txd"
-        },
-        {
-          "name": "p_man2.dff",
-          "path": "archive-members/gta3dpeds/p_man2.dff"
-        },
+          "name": "xmags.txd",
+          "path": "archive-members/beta/xmags.txd"
+        }
+      ]
+    },
+    {
+      "path": "models/re3beta/betaml",
+      "members": [
         {
-          "name": "p_man2.txd",
-          "path": "archive-members/gta3dpeds/p_man2.txd"
+          "name": "luigi.dff",
+          "path": "archive-members/betaml/luigi.dff"
         },
         {
-          "name": "p_wom1.dff",
-          "path": "archive-members/gta3dpeds/p_wom1.dff"
+          "name": "luigi.txd",
+          "path": "archive-members/betaml/luigi.txd"
         },
         {
-          "name": "p_wom1.txd",
-          "path": "archive-members/gta3dpeds/p_wom1.txd"
+          "name": "luigih.dff",
+          "path": "archive-members/betaml/luigih.dff"
         },
         {
-          "name": "p_wom2.dff",
-          "path": "archive-members/gta3dpeds/p_wom2.dff"
+          "name": "luigih.txd",
+          "path": "archive-members/betaml/luigih.txd"
         },
         {
-          "name": "p_wom2.txd",
-          "path": "archive-members/gta3dpeds/p_wom2.txd"
+          "name": "maria.dff",
+          "path": "archive-members/betaml/maria.dff"
         },
         {
-          "name": "pimp.dff",
-          "path": "archive-members/gta3dpeds/pimp.dff"
+          "name": "maria.txd",
+          "path": "archive-members/betaml/maria.txd"
         },
         {
-          "name": "pimp.txd",
-          "path": "archive-members/gta3dpeds/pimp.txd"
+          "name": "mariah.dff",
+          "path": "archive-members/betaml/mariah.dff"
         },
         {
-          "name": "prostitute.dff",
-          "path": "archive-members/gta3dpeds/prostitute.dff"
-        },
-        {
-          "name": "prostitute.txd",
-          "path": "archive-members/gta3dpeds/prostitute.txd"
-        },
-        {
-          "name": "prostitute2.dff",
-          "path": "archive-members/gta3dpeds/prostitute2.dff"
-        },
-        {
-          "name": "prostitute2.txd",
-          "path": "archive-members/gta3dpeds/prostitute2.txd"
-        },
-        {
-          "name": "scum_man.dff",
-          "path": "archive-members/gta3dpeds/scum_man.dff"
-        },
-        {
-          "name": "scum_man.txd",
-          "path": "archive-members/gta3dpeds/scum_man.txd"
-        },
-        {
-          "name": "scum_wom.dff",
-          "path": "archive-members/gta3dpeds/scum_wom.dff"
-        },
-        {
-          "name": "scum_wom.txd",
-          "path": "archive-members/gta3dpeds/scum_wom.txd"
-        },
-        {
-          "name": "shopper1.dff",
-          "path": "archive-members/gta3dpeds/shopper1.dff"
-        },
-        {
-          "name": "shopper1.txd",
-          "path": "archive-members/gta3dpeds/shopper1.txd"
-        },
-        {
-          "name": "shopper2.dff",
-          "path": "archive-members/gta3dpeds/shopper2.dff"
-        },
-        {
-          "name": "shopper2.txd",
-          "path": "archive-members/gta3dpeds/shopper2.txd"
-        },
-        {
-          "name": "shopper3.dff",
-          "path": "archive-members/gta3dpeds/shopper3.dff"
-        },
-        {
-          "name": "shopper3.txd",
-          "path": "archive-members/gta3dpeds/shopper3.txd"
-        },
-        {
-          "name": "st_man.dff",
-          "path": "archive-members/gta3dpeds/st_man.dff"
-        },
-        {
-          "name": "st_man.txd",
-          "path": "archive-members/gta3dpeds/st_man.txd"
-        },
-        {
-          "name": "st_wom.dff",
-          "path": "archive-members/gta3dpeds/st_wom.dff"
-        },
-        {
-          "name": "st_wom.txd",
-          "path": "archive-members/gta3dpeds/st_wom.txd"
-        },
-        {
-          "name": "stud_man.dff",
-          "path": "archive-members/gta3dpeds/stud_man.dff"
-        },
-        {
-          "name": "stud_man.txd",
-          "path": "archive-members/gta3dpeds/stud_man.txd"
-        },
-        {
-          "name": "stud_wom.dff",
-          "path": "archive-members/gta3dpeds/stud_wom.dff"
-        },
-        {
-          "name": "stud_wom.txd",
-          "path": "archive-members/gta3dpeds/stud_wom.txd"
-        },
-        {
-          "name": "swat.dff",
-          "path": "archive-members/gta3dpeds/swat.dff"
-        },
-        {
-          "name": "swat.txd",
-          "path": "archive-members/gta3dpeds/swat.txd"
-        },
+          "name": "mariah.txd",
+          "path": "archive-members/betaml/mariah.txd"
+        }
+      ]
+    },
+    {
+      "path": "models/re3beta/sprpdk",
+      "members": [
         {
-          "name": "taxi_d.dff",
-          "path": "archive-members/gta3dpeds/taxi_d.dff"
+          "name": "aw_magnum.dff",
+          "path": "archive-members/sprpdk/aw_magnum.dff"
         },
         {
-          "name": "taxi_d.txd",
-          "path": "archive-members/gta3dpeds/taxi_d.txd"
+          "name": "aw_magnum.txd",
+          "path": "archive-members/sprpdk/aw_magnum.txd"
         },
         {
-          "name": "worker1.dff",
-          "path": "archive-members/gta3dpeds/worker1.dff"
+          "name": "aw_minigun.dff",
+          "path": "archive-members/sprpdk/aw_minigun.dff"
         },
         {
-          "name": "worker1.txd",
-          "path": "archive-members/gta3dpeds/worker1.txd"
+          "name": "aw_minigun.txd",
+          "path": "archive-members/sprpdk/aw_minigun.txd"
         },
         {
-          "name": "worker2.dff",
-          "path": "archive-members/gta3dpeds/worker2.dff"
+          "name": "gun_cane.dff",
+          "path": "archive-members/sprpdk/gun_cane.dff"
         },
         {
-          "name": "worker2.txd",
-          "path": "archive-members/gta3dpeds/worker2.txd"
+          "name": "gun_cane.txd",
+          "path": "archive-members/sprpdk/gun_cane.txd"
         }
       ]
     }

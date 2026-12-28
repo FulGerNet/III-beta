@@ -2,7 +2,7 @@
 import hashlib,json,shutil,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='0.2.0'
+VERSION='0.3.0'
 TITLE='Beta III v0.2.0 — Vehicle Expansion & Stability Update'
 NAME=f'Beta-III-v{VERSION}-windows-x64'
 DEST=ROOT/'artifacts/releases'/NAME
@@ -27,6 +27,7 @@ def main():
  manifest=json.loads((ROOT/'beta-assets/manifest.json').read_text())
  copy(ROOT/'beta-assets/manifest.json',DEST/'beta-assets/manifest.json')
  copy(ROOT/'beta-assets/bcia-integration.json',DEST/'docs/bcia-integration.json')
+ copy(ROOT/'beta-assets/sprp-integration.json',DEST/'docs/sprp-integration.json')
  for row in manifest['files']:
   for asset in row.get('assets',[row.get('asset')]):copy(ROOT/'beta-assets'/asset,DEST/'beta-assets'/asset)
  for path in (ROOT/'utils/windows-release').iterdir():
@@ -42,10 +43,10 @@ librw, libogg, libopus and opusfile retain their included license notices.
 Engine source and bundled asset notices: https://github.com/FulGerNet/III-beta
 ''',encoding='utf-8')
  commit=subprocess.check_output(['git','-c','safe.directory='+ROOT.as_posix(),'-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
- metadata={'version':VERSION,'title':TITLE,'description':'docs/RELEASE-DESCRIPTION-v0.2.0.md','source_commit':commit,'platform':'Windows x64','renderer':'Direct3D 9','audio':'OpenAL',
+ metadata={'version':VERSION,'title':TITLE,'description':'docs/RELEASE-DESCRIPTION-v0.3.0.md','source_commit':commit,'platform':'Windows x64','renderer':'Direct3D 9','audio':'OpenAL',
   'exe_sha256':sha(DEST/'re3.exe'),'asset_manifest_sha256':sha(DEST/'beta-assets/manifest.json'),
   'installation':'Launch Beta III.cmd; Windows PowerShell 5.1 and .NET Framework; no Python required',
-  'verification':'Automated build, asset reconstruction and regression tests; maintainer-approved gameplay testing for the refreshed vehicle and stability update.'}
+  'verification':'Automated build, native asset parsing, reconstruction and regression tests; maintainer gameplay testing remains pending.'}
  (DEST/'release-info.json').write_text(json.dumps(metadata,indent=2)+'\n')
  (DEST/'READ-ME-FIRST.txt').write_text('BETA III - WINDOWS x64\n\n1. Extract the entire ZIP into a writable folder outside classic GTA III.\n2. Run "Launch Beta III.cmd" and select your classic PC GTA III installation.\n3. Wait for asset verification and reconstruction. Do not close the installer.\n4. Start a new game for Darkel missions. Use the same launcher next time.\n\nWindows 10/11 x64, Windows PowerShell 5.1 and .NET Framework are required.\nAllow approximately 6 GB for extraction, installed data and temporary files.\nNo Python, CLEO or ASI loader is required. Original game files stay unchanged.\nUse a supported clean classic PC installation if data verification fails.\n\nF5 / Back+B: mod menu. F6 / Back+A: noclip. B / L3: gesture on foot.\nSettings > Beta III Options: Beta experience and Extra addons.\nBeta peds and Beta map are enabled by default. First person is an Extra addon,\ndisabled by default. Package changes require a process restart.\nThe game selects its initial language from the device; personal choices persist.\nDarkel and classic saves use separate directories.\n\nSee README.md, docs/beta-options.md and CREDITS.md for packages and attribution.\n',encoding='utf-8')
  sums=''.join(f'{sha(p)}  {p.relative_to(DEST).as_posix()}\n' for p in sorted(DEST.rglob('*')) if p.is_file())

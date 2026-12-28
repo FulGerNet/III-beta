@@ -579,6 +579,12 @@ bool CGame::Initialise(const char* datFile)
 	CdStreamAddImage("MODELS\\GTA3.IMG");
 
 	CFileLoader::LoadLevel("DATA\\DEFAULT.DAT");
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if (Re3FeatureEnabled(BETA_Darkel) && !BetaMultiplayer::IsActive() && CdStreamGetNumImages() < MAX_CDIMAGES - 1) {
+		int sprp = CFileMgr::OpenFile("DATA\\RE3BETA-SPRP.DAT", "r");
+		if (sprp > 0) { CFileMgr::CloseFile(sprp); CFileLoader::LoadLevel("DATA\\RE3BETA-SPRP.DAT"); }
+	}
+#endif
 	CFileLoader::LoadLevel(datFile);
 #ifdef GTA_PC
 	if (!CModelInfo::GetModelInfo("school", nil))

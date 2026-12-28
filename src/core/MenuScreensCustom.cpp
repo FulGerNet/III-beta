@@ -210,7 +210,7 @@ bool Re3BetaSkinSaveFailed() { return skinSaveFailed; }
 	// 0.2f - 3.4f makes it possible to have 1.0f somewhere inbetween
 	#define DENSITY_SLIDERS \
 		MENUACTION_CFO_SLIDER, "FEM_PED", { new CCFOSlider(&CIniFile::PedNumberMultiplier, "Enhancements", "PedDensity", 0.2f, 3.4f, PedDensityChange) }, \
-		MENUACTION_CFO_SLIDER, "FEM_CAR", { new CCFOSlider(&CIniFile::CarNumberMultiplier, "Enhancements", "CarDensity", 0.2f, 3.4f, CarDensityChange) }, 
+		MENUACTION_CFO_SLIDER, "RB_TRA", { new CCFOSlider(&CIniFile::CarNumberMultiplier, "Enhancements", "CarDensity", 0.2f, 3.4f, CarDensityChange) },
 #else
 	#define DENSITY_SLIDERS 
 #endif

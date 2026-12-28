@@ -35,6 +35,29 @@ int main(int argc, char **argv) {
   bool expected=i!=BETA_FirstPerson;
   check(Re3FeatureSelected((Re3BetaFeature)i)==expected && Re3FeatureEnabled((Re3BetaFeature)i)==expected, "beta packages and GTA 3D map and peds default On");
  }
+ // SP:RP additions must follow the same package gates as their parent assets.
+ struct AddedResource { const char *path; Re3BetaFeature owner; };
+ const AddedResource added[] = {
+  {"DATA\\RE3BETA-SPRP.DAT",BETA_Darkel}, {"DATA\\RE3BETA-SPRP.IDE",BETA_Darkel},
+  {"DATA\\RE3BETA-SPRP.COL",BETA_Darkel}, {"MODELS\\RE3BETA\\SPRPDK.IMG",BETA_Darkel},
+  {"MODELS\\GENERIC\\WHEELS.DFF",BETA_VehiclePack}, {"MODELS\\MISC.TXD",BETA_VehiclePack},
+  {"MODELS\\RE3BETA\\SPRP\\ART.TXD",BETA_PS2Hud}, {"MODELS\\RE3BETA\\HUD.TXD",BETA_PS2Hud},
+  {"MODELS\\RE3BETA\\PS2MENU.TXD",BETA_PS2Menu}, {"DATA\\GTA3DMAP\\SPRP\\COMNTOP.IDE",BETA_GTA3DMap},
+  {"DATA\\GTA3DMAP\\SPRP\\COMNTOP.IPL",BETA_GTA3DMap}, {"DATA\\GTA3DMAP\\SPRP\\COMROAD.COL",BETA_GTA3DMap},
+  {"TXD\\LOADSC25.TXD",BETA_Intro}, {"DATA\\TIMECYC.DAT",BETA_Timecycle}
+ };
+ for(const auto &item:added) {
+  check(FeatureFileEnabled(item.path),"new resource follows package On");
+  featureActive[item.owner]=false;
+  check(!FeatureFileEnabled(item.path),"new resource is excluded when its package is Off");
+  featureActive[item.owner]=true;
+ }
+ for(const char *name:{"cat.dff","cath.dff","colrob.dff","colrob.txd"}) {
+  featureActive[BETA_Faces]=false;
+  check(!Re3BetaArchiveMemberEnabled("MODELS\\RE3BETA\\BETA.DIR",name),"SP:RP story actors follow Faces Off");
+  check(Re3BetaArchiveMemberEnabled("MODELS\\GTA3.DIR",name),"retail story actors remain available");
+  featureActive[BETA_Faces]=true;
+ }
  // Package changes must affect every owned component without unrelated effects.
  for (auto owner : { BETA_Faces, BETA_Sculpture, BETA_Intro, BETA_RoadCrimes, BETA_MultiplayerMaps, BETA_PS2Hud, BETA_PS2Menu, BETA_ClassicLighting }) {
   check(Re3SaveFeaturePreference(owner,false), "save reorganized package Off");

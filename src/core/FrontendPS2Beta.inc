@@ -2,7 +2,7 @@
 // Included after Frontend.cpp's layout and ChangeScreen helpers.
 #include "PS2MenuLayout.h"
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-static CSprite2d ps2MenuSprites[9]; // seven illustrations, splash3 and seamless panel
+static CSprite2d ps2MenuSprites[10]; // seven illustrations, splash3, seamless panel, beta logo
 static int ps2MenuTxd = -1;
 static bool ps2TabMouseDown;
 static bool UsePS2Menu() { return Re3FeatureEnabled(BETA_PS2Menu); }
@@ -22,7 +22,9 @@ static const PS2MenuTab ps2Tabs[] = {
  {"FEB_AUD",MENUPAGE_SOUND_SETTINGS,false}, {"FEB_DIS",MENUPAGE_DISPLAY_SETTINGS,false},
  {"FEB_LAN",MENUPAGE_LANGUAGE_SETTINGS,false}
 };
-static int PS2VisibleCount(bool unloaded) { return unloaded ? 5 : 7; }
+static int PS2VisibleCount(bool unloaded) {
+ return unloaded ? 5 : 7;
+}
 static int PS2VisibleTab(int index, bool unloaded) {
  static const int mainTabs[]={1,3,4,5,6};
  return unloaded ? mainTabs[index] : index;
@@ -42,8 +44,8 @@ static void LoadPS2MenuTextures() {
  int slot=CTxdStore::AddTxdSlot("beta_ps2menu");
  if (CTxdStore::LoadTxd(slot,"MODELS/RE3BETA/PS2MENU.TXD")) {
   CTxdStore::AddRef(slot);CTxdStore::SetCurrentTxd(slot);ps2MenuTxd=slot;
-  for (int i=0;i<9;i++) {
-   char name[32];if(i<7) sprintf(name,"ps2art%d",i);else strcpy(name,i==7?"ps2bg":"ps2panel");
+  for (int i=0;i<10;i++) {
+   char name[32];if(i<7) sprintf(name,"ps2art%d",i);else strcpy(name,i==7?"ps2bg":i==8?"ps2panel":"ps2logo");
    ps2MenuSprites[i].SetTexture(name);ps2MenuSprites[i].SetAddressing(rwTEXTUREADDRESSCLAMP);
   }
  } else CTxdStore::RemoveTxdSlot(slot);
@@ -128,6 +130,9 @@ void CMenuManager::DrawPS2Menu() {
   break;
  }
  if(ps2MenuTxd!=-1)ps2MenuSprites[art].Draw(rect(BetaPS2Layout::Left+4,BetaPS2Layout::Top+4,BetaPS2Layout::Right-4,BetaPS2Layout::FooterTop),CRGBA(255,255,255,150));
+ // The supplied Beta III logo belongs to the unloaded main menu only.
+ if(m_bGameNotLoaded && m_nCurrScreen==MENUPAGE_START_MENU && ps2MenuTxd!=-1)
+  ps2MenuSprites[9].Draw(rect(438,66,578,66+140.0f*877.0f/1128.0f),CRGBA(255,255,255,255));
  // Clip content and deferred font batches to the panel interior.
  IDirect3DDevice9 *menuDevice=rw::d3d::d3ddevice;
  DWORD oldScissorEnabled;RECT oldScissor;
@@ -143,21 +148,24 @@ void CMenuManager::DrawPS2Menu() {
  CFont::DrawFonts(); // Flush while clipping remains active.
  menuDevice->SetScissorRect(&oldScissor);menuDevice->SetRenderState(D3DRS_SCISSORTESTENABLE,oldScissorEnabled);
  CSprite2d::DrawRect(rect(BetaPS2Layout::FooterLeft,BetaPS2Layout::FooterTop,BetaPS2Layout::FooterRight,BetaPS2Layout::TabTop),CRGBA(255,190,20,255));
- CFont::SetBackgroundOff();CFont::SetPropOn();CFont::SetCentreOff();CFont::SetRightJustifyOff();
+ CFont::SetBackgroundOff();CFont::SetPropOn();CFont::SetJustifyOff();CFont::SetCentreOff();CFont::SetRightJustifyOff();
  CFont::SetFontStyle(FONT_LOCALE(FONT_BANK));CFont::SetScale(MENU_X(0.28f),MENU_Y(0.48f));
- CFont::SetDropShadowPosition(0);CFont::SetWrapx(MENU_X_LEFT_ALIGNED(610));CFont::SetColor(CRGBA(0,0,0,255));
+ CFont::SetDropShadowPosition(0);CFont::SetWrapx(MENU_X_LEFT_ALIGNED(582));CFont::SetColor(CRGBA(0,0,0,255));
  wchar text[160];AsciiToUnicode("~X~ / Enter: SELECT",text);
  CFont::PrintString(MENU_X_LEFT_ALIGNED(72),MENU_Y(369),text);
  AsciiToUnicode(m_bGameNotLoaded?"~T~ / Esc: BACK":"~T~ / Esc: BACK    Start: RESUME",text);
  CFont::PrintString(MENU_X_LEFT_ALIGNED(72),MENU_Y(383),text);
- AsciiToUnicode("L1 / R1 / Tab: MENU   Left / Right: VALUE",text);
- CFont::PrintString(MENU_X_LEFT_ALIGNED(72),MENU_Y(398),text);
+ AsciiToUnicode("L1 / R1 / Tab: MENU     Left / Right: VALUE",text);
+ CFont::PrintString(MENU_X_LEFT_ALIGNED(72),MENU_Y(400),text);
  int active=PS2TabForPage(m_nCurrScreen,m_bGameNotLoaded);
  static const char *titles[]={"FEP_STA","FEP_SAV","FEP_BRI","FEP_CON","FEP_AUD","FEP_DIS","FEP_LAN"};
  CFont::SetFontStyle(FONT_LOCALE(FONT_HEADING));
- CFont::SetRightJustifyOn();CFont::SetScale(MENU_X(0.62f),MENU_Y(0.95f));
+ CFont::SetRightJustifyOn();CFont::SetScale(MENU_X(0.42f),MENU_Y(0.64f));
  CFont::SetRightJustifyWrap(MENU_X_LEFT_ALIGNED(300));
- CFont::PrintString(MENU_X_LEFT_ALIGNED(568),MENU_Y(385),TheText.Get(active>=0?titles[active]:aScreens[m_nCurrScreen].m_ScreenName));
+ wchar *title=TheText.Get(active>=0?titles[active]:aScreens[m_nCurrScreen].m_ScreenName);
+ float titleWidth=CFont::GetStringWidth(title,true);
+ if(titleWidth>MENU_X(200))CFont::SetScale(MENU_X(0.42f)*MENU_X(200)/titleWidth,MENU_Y(0.64f)*MENU_X(200)/titleWidth);
+ CFont::PrintString(MENU_X_LEFT_ALIGNED(568),MENU_Y(367),title);
  CFont::SetRightJustifyOff();CFont::SetCentreOn();CFont::SetCentreSize(MENU_X(100));
  CFont::SetFontStyle(FONT_LOCALE(FONT_BANK));
  CFont::SetScale(MENU_X(0.27f),MENU_Y(0.5f));
@@ -169,6 +177,10 @@ void CMenuManager::DrawPS2Menu() {
   bool hovered=m_bShowMouse&&CheckHover(MENU_X_LEFT_ALIGNED(x),MENU_X_LEFT_ALIGNED(x+width),MENU_Y(BetaPS2Layout::TabTop),MENU_Y(BetaPS2Layout::TabBottom));
   CSprite2d::DrawRect(rect(x,BetaPS2Layout::TabTop,x+width-1,BetaPS2Layout::TabBottom),i==active?CRGBA(255,190,20,255):hovered?CRGBA(158,150,129,255):CRGBA(93,92,111,255));
   CFont::SetColor(ps2Tabs[i].needsGame&&m_bGameNotLoaded?CRGBA(50,50,62,255):CRGBA(0,0,0,255));
+  CFont::SetScale(MENU_X(0.27f),MENU_Y(0.5f));
+  float tabTextWidth=CFont::GetStringWidth(TheText.Get(ps2Tabs[i].label),true);
+  if(tabTextWidth>MENU_X(width-8))CFont::SetScale(MENU_X(0.27f)*MENU_X(width-8)/tabTextWidth,MENU_Y(0.5f)*MENU_X(width-8)/tabTextWidth);
+  CFont::SetCentreSize(MENU_X(width-4));
   CFont::PrintString(MENU_X_LEFT_ALIGNED(x+width/2),MENU_Y(BetaPS2Layout::TabTop+2),TheText.Get(ps2Tabs[i].label));
  }
  CFont::SetCentreOff();SetPS2OverlayState();CFont::DrawFonts();

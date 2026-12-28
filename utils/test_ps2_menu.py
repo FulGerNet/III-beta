@@ -10,12 +10,13 @@ ROOT=Path(__file__).resolve().parents[1];GAME=ROOT/'artifacts/re3beta-win64-sele
 class PS2Menu(unittest.TestCase):
  @classmethod
  def setUpClass(cls):cls.menu=images(GAME/'models/re3beta/ps2menu.txd')
- def test_background_preserves_pixels_and_main_menu_has_no_logo(self):
+ def test_background_preserves_pixels_and_logo_is_main_menu_only(self):
   bg=images(ROOT.parent/'gta3pcdata/txd/splash3.txd')['splash3']
   actual=self.menu['ps2bg'];self.assertEqual(actual.size,bg.size);self.assertEqual(actual.tobytes(),bg.tobytes())
-  self.assertNotIn('ps2logo',self.menu)
+  logo=Image.open(ROOT/'gta3betalogo_real.png').convert('RGBA');logo=logo.crop(logo.getbbox())
+  self.assertEqual(self.menu['ps2logo'].tobytes(),logo.tobytes())
   source=(ROOT/'src/core/FrontendPS2Beta.inc').read_text()
-  self.assertNotIn('ps2logo',source)
+  self.assertIn('m_bGameNotLoaded && m_nCurrScreen==MENUPAGE_START_MENU',source)
   opaque=source.index('CSprite2d::DrawRect(CRect(0,0,SCREEN_WIDTH,SCREEN_HEIGHT)')
   panel=source.index('ps2MenuSprites[8].Draw')
   self.assertIn('SetPS2OverlayState();',source[opaque:panel])
@@ -23,7 +24,7 @@ class PS2Menu(unittest.TestCase):
   for i in range(7):
    image=self.menu['ps2art'+str(i)];alpha=image.getchannel('A')
    self.assertEqual(alpha.getextrema(),(0,180));self.assertGreater(sum(a>0 for a in alpha.get_flattened_data()),100)
-  self.assertEqual(set(self.menu),{'ps2bg','ps2panel'}|{'ps2art'+str(i) for i in range(7)})
+  self.assertEqual(set(self.menu),{'ps2bg','ps2panel','ps2logo'}|{'ps2art'+str(i) for i in range(7)})
  def test_panel_is_one_seamless_composition_of_original_corners(self):
   original=images(ROOT.parent/'gta3pcdata/models/frontend.txd')
   expected=Image.new('RGBA',(512,512))
@@ -38,7 +39,9 @@ class PS2Menu(unittest.TestCase):
   for name in ('loadsc0','mainsc1','mainsc2'):
    actual=images(GAME/('txd/'+name+'.txd'))[name];self.assertEqual(actual.size,expected.size);self.assertEqual(actual.tobytes(),expected.tobytes())
   peds=archive(GAME/'models/re3beta/gta3dpeds')
-  self.assertEqual(peds['fatfemale01.txd'],trim((SOURCE/'fatfemale01.txd').read_bytes()))
+  source=SOURCE/'fatfemale01.txd'
+  if not source.exists():source=ROOT/'beta-assets/files/archive-members/gta3dpeds/fatfemale01.txd'
+  self.assertEqual(peds['fatfemale01.txd'],trim(source.read_bytes()))
   self.assertTrue(texture_names(peds['fatfemale01.dff'])<=textures(peds['fatfemale01.txd']).keys())
  def test_all_menu_languages_include_multiplayer_preview_labels(self):
   for path in GAME.rglob('*.gxt'):

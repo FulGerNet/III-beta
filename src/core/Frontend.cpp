@@ -66,7 +66,7 @@ const CRGBA TEXT_COLOR = CRGBA(150, 110, 30, 255); // PS2 option color
 
 #define TIDY_UP_PBP // ProcessButtonPresses
 static bool UsePS2Menu();
-#define MAX_VISIBLE_LIST_ROW (UsePS2Menu() ? 20 : 30)
+#define MAX_VISIBLE_LIST_ROW (UsePS2Menu() ? 17 : 30)
 #define SCROLLBAR_MAX_HEIGHT 263.0f // not in end result
 #define SCROLLABLE_PAGES
 #define RED_DELETE_BACKGROUND
@@ -1142,19 +1142,74 @@ CMenuManager::Draw()
 					"RB_MLC", "RB_BCIA", "RB_3DC0", "RB_3DC1", "RB_3DC2", "RB_3DC3", "RB_3DC4", "RB_3DC5",
 					"RB_THX", "RB_T01", "RB_T02",
 				};
-                static float scroll = 0.0f;
-                CPad *pad = CPad::GetPad(0);
-                if (pad->GetDown()) scroll += 2.0f;
-                if (pad->GetUp()) scroll -= 2.0f;
-                if (pad->GetMouseWheelDownJustDown()) scroll += 35.0f;
-                if (pad->GetMouseWheelUpJustDown()) scroll -= 35.0f;
-                scroll = Clamp(scroll, 0.0f, (float)ARRAY_SIZE(credits) * 24.0f - 264.0f);
-                float y = 98.0f - scroll;
-                for (const char *key : credits) {
-                    if (y >= 88.0f && y <= 352.0f)
-                        CFont::PrintString(centre, MENU_Y(y), TheText.Get(key));
-                    y += 24.0f;
+                // Pause-mode wall clock keeps the crawl independent of FPS and gameplay pause.
+                static float scroll=0.0f;
+                static uint32 previous=0;
+                uint32 now=CTimer::GetTimeInMillisecondsPauseMode();
+                float dt=previous && now-previous<250?float(now-previous)*0.001f:0.0f;
+                if(!previous || now-previous>=250)scroll=0.0f;
+                previous=now;
+                CPad *pad=CPad::GetPad(0);
+                scroll+=dt*10.0f;
+                if(pad->GetDown())scroll+=dt*90.0f;
+                if(pad->GetUp())scroll-=dt*90.0f;
+                if(pad->GetMouseWheelDownJustDown())scroll+=44;
+                if(pad->GetMouseWheelUpJustDown())scroll-=44;
+                scroll=Max(0.0f,scroll);
+                CFont::SetCentreOff();CFont::SetRightJustifyOff();CFont::SetJustifyOff();
+                CFont::SetFontStyle(FONT_LOCALE(FONT_BANK));
+                float y=100-scroll;int creditRows=0;
+                auto line=[&](const wchar *left,const wchar *right) {
+                 if(y>=92 && y<=296) {
+                  CSprite2d::DrawRect(CRect(MENU_X_LEFT_ALIGNED(66),MENU_Y(y-2),MENU_X_LEFT_ALIGNED(574),MENU_Y(y+32)),CRGBA(0,0,0,155));
+                  CFont::SetCentreOff();CFont::SetRightJustifyOff();
+                  auto column=[&](const wchar *text,float x,float width,CRGBA color) {
+                   CFont::SetScale(MENU_X(0.4f),MENU_Y(0.61f));
+                   CFont::SetWrapx(MENU_X_LEFT_ALIGNED(x+width+1));CFont::SetColor(color);
+                   // Two lines at a readable scale; shrink only unusually long lists.
+                   float scale=0.4f;
+                   while(CFont::GetNumberLines(MENU_X_LEFT_ALIGNED(x),MENU_Y(y+5),(wchar*)text)>2 && scale>0.24f) {
+                    scale-=0.02f;CFont::SetScale(MENU_X(scale),MENU_Y(0.61f*scale/0.4f));
+                   }
+                   CFont::PrintString(MENU_X_LEFT_ALIGNED(x),MENU_Y(y+5),(wchar*)text);
+                  };
+                  column(left,74,right[0]?210:488,CRGBA(255,211,95,255));
+                  if(right[0])column(right,300,264,CRGBA(173,220,255,255));
+                  CFont::DrawFonts();
+                 }
+                 y+=36;
+                 creditRows++;
+                };
+                wchar left[1024],right[1024];
+                AsciiToUnicode("SP:RP Team",left);AsciiToUnicode("Special thanks",right);line(left,right);
+                static const char *specialThanks[]={"tecvalkyrie","AlexMoreau888","rebeldavid2010"};
+                for(const char *name:specialThanks) {
+                 AsciiToUnicode(name,left);AsciiToUnicode("SP:RP beta assets",right);line(left,right);
                 }
+                for(const char *key:credits) {
+                 const wchar *text=TheText.Get(key);
+                 bool modFirst=!strncmp(key,"RB_C",4) || !strcmp(key,"RB_FPC0") || !strcmp(key,"RB_3DC0") || !strcmp(key,"RB_V00");
+                 int begin=0;
+                 do {
+                  while(text[begin]==' ')begin++;
+                  int end=begin,split=-1;
+                  while(text[end] && end<1000 && (modFirst || text[end]!=';')) {
+                   if(text[end]==' ' && text[end+1]=='-' && text[end+2]==' ' && (modFirst || split<0))split=end;
+                   end++;
+                  }
+                  if(split<0) {int i=0;for(int j=begin;j<end;j++)left[i++]=text[j];left[i]=0;right[0]=0;}
+                  else {
+                   int i=0;wchar *before=modFirst?right:left,*after=modFirst?left:right;
+                   for(int j=begin;j<split;j++)before[i++]=text[j];before[i]=0;
+                   i=0;for(int j=split+3;j<end;j++)after[i++]=text[j];after[i]=0;
+                  }
+                  line(left,right);
+                  begin=text[end]==';'?end+1:end;
+                 } while(text[begin] && begin<1000);
+                }
+                if(scroll>creditRows*36.0f+240)scroll=0;
+                CFont::SetWrapx(MENU_X_RIGHT_ALIGNED(MENU_X_MARGIN));
+
 			} else {
 				extern bool Re3BetaSkinSaveFailed();
 				CFont::PrintString(centre, MENU_Y(245.0f),
@@ -1217,7 +1272,11 @@ CMenuManager::Draw()
 
 #ifdef FIX_BUGS
 		// Label is wrapped from right by StretchX(40)px, but wrapped from left by 40px. And this is only place R* didn't use StretchX in here.
-		CFont::PrintString(MENU_X_LEFT_ALIGNED(MENU_X_MARGIN), MENU_Y(MENUACTION_POS_Y), str);
+		if(UsePS2Menu()) {
+   CFont::SetFontStyle(FONT_LOCALE(FONT_BANK));CFont::SetScale(MENU_X(0.34f),MENU_Y(0.5f));
+   CFont::SetWrapx(MENU_X_LEFT_ALIGNED(568));CFont::SetCentreOff();CFont::SetRightJustifyOff();
+   CFont::PrintString(MENU_X_LEFT_ALIGNED(72),MENU_Y(66),str);
+  } else CFont::PrintString(MENU_X_LEFT_ALIGNED(MENU_X_MARGIN), MENU_Y(MENUACTION_POS_Y), str);
 #else
 		CFont::PrintString(MENU_X_MARGIN, MENUACTION_POS_Y, str);
 #endif
@@ -1356,12 +1415,18 @@ CMenuManager::Draw()
 	}
 
  if(UsePS2Menu()) {
-  columnWidth=85;headerHeight=0;lineHeight=21;nextYToUse=88;
+  columnWidth=72;headerHeight=0;lineHeight=20;nextYToUse=94;
   if(m_nCurrScreen==MENUPAGE_NEW_GAME)nextYToUse=138;
   if(m_nCurrScreen==MENUPAGE_START_MENU || m_nCurrScreen==MENUPAGE_PAUSE_MENU)nextYToUse=118;
+  if(m_nCurrScreen==MENUPAGE_STATS || m_nCurrScreen==MENUPAGE_BRIEFS)nextYToUse=338;
+#if defined(CUSTOM_FRONTEND_OPTIONS) && defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+  if(m_nCurrScreen==MENUPAGE_RE3BETA_CREDITS)nextYToUse=338;
+#endif
   CFont::SetCentreOff();CFont::SetRightJustifyOff();
   CFont::SetFontStyle(FONT_LOCALE(FONT_BANK));
-  CFont::SetScale(MENU_X(MENU_TEXT_SIZE_X=0.46f),MENU_Y(MENU_TEXT_SIZE_Y=0.73f));
+  CFont::SetScale(MENU_X(MENU_TEXT_SIZE_X=0.43f),MENU_Y(MENU_TEXT_SIZE_Y=0.66f));
+  CFont::SetWrapx(MENU_X_LEFT_ALIGNED(568));
+  CFont::SetRightJustifyWrap(MENU_X_LEFT_ALIGNED(350));
  }
 
 #ifdef PS2_LIKE_MENU
@@ -1717,7 +1782,13 @@ CMenuManager::Draw()
 #endif
 			}
 
-			float nextItemY = headerHeight + nextYToUse;
+			if(UsePS2Menu()) {
+    CFont::SetScale(MENU_X(MENU_TEXT_SIZE_X),MENU_Y(MENU_TEXT_SIZE_Y));
+    float available=MENU_X(rightText?265.0f:496.0f);
+    float width=CFont::GetStringWidth(leftText,true);
+    if(width>available)CFont::SetScale(MENU_X(MENU_TEXT_SIZE_X)*available/width,MENU_Y(MENU_TEXT_SIZE_Y)*available/width);
+   }
+   float nextItemY = headerHeight + nextYToUse;
 			float bitAboveNextItemY = nextItemY - 2.0f;
 			int nextYToCheck = bitAboveNextItemY;
 			
@@ -1803,6 +1874,11 @@ CMenuManager::Draw()
 
 			// Button and it's shadow
 			for(int textLayer = 0; textLayer < 2; textLayer++) {
+				if(UsePS2Menu()) {
+					CFont::SetScale(MENU_X(MENU_TEXT_SIZE_X),MENU_Y(MENU_TEXT_SIZE_Y));
+					float width=CFont::GetStringWidth(leftText,true),available=MENU_X(rightText?265.0f:496.0f);
+					if(width>available)CFont::SetScale(MENU_X(MENU_TEXT_SIZE_X)*available/width,MENU_Y(MENU_TEXT_SIZE_Y)*available/width);
+				}
 				if (!CFont::Details.centre)
 					CFont::SetRightJustifyOff();
 
@@ -1810,7 +1886,12 @@ CMenuManager::Draw()
 				float itemX = MENU_X_LEFT_ALIGNED(textLayer + columnWidth);
 				CFont::PrintString(itemX, itemY, leftText);
 				if (rightText) {
-					if (!CFont::Details.centre)
+     if(UsePS2Menu()) {
+      CFont::SetScale(MENU_X(MENU_TEXT_SIZE_X),MENU_Y(MENU_TEXT_SIZE_Y));
+      float width=CFont::GetStringWidth(rightText,true),available=MENU_X(218.0f);
+      if(width>available)CFont::SetScale(MENU_X(MENU_TEXT_SIZE_X)*available/width,MENU_Y(MENU_TEXT_SIZE_Y)*available/width);
+     }
+     if (!CFont::Details.centre)
 						CFont::SetRightJustifyOn();
 					
 					if(textLayer == 1)
@@ -1917,7 +1998,7 @@ CFont::PrintString(MENU_X_RIGHT_ALIGNED(columnWidth - textLayer + (classicSaveMa
 #endif
 
 			// 60.0 is silly
-			nextYToUse += lineHeight * CFont::GetNumberLines(MENU_X_LEFT_ALIGNED(60.0f), MENU_Y(nextYToUse), leftText);
+			nextYToUse += UsePS2Menu()?lineHeight:lineHeight * CFont::GetNumberLines(MENU_X_LEFT_ALIGNED(60.0f), MENU_Y(nextYToUse), leftText);
 
 			// Radio icons
 			if (aScreens[m_nCurrScreen].m_aEntries[i].m_Action == MENUACTION_RADIO) {
@@ -4075,7 +4156,8 @@ CMenuManager::PrintBriefs()
 	CFont::SetRightJustifyOff();
 	CFont::SetScale(MENU_X(MENU_TEXT_SIZE_X * 0.7), MENU_Y(MENU_TEXT_SIZE_Y * 0.9)); // second mulipliers are double, idk why
 
-	float nextY = BRIEFS_TOP_MARGIN;
+	float nextY = UsePS2Menu()?MENU_Y(94):BRIEFS_TOP_MARGIN;
+ if(UsePS2Menu()) {CFont::SetScale(MENU_X(0.36f),MENU_Y(0.55f));CFont::SetWrapx(MENU_X_LEFT_ALIGNED(568));CFont::SetJustifyOff();}
 	CRGBA newColor;
 	for (int i = 4; i >= 0; i--) {
 		tPreviousBrief &brief = CMessages::PreviousBriefs[i];
@@ -4103,8 +4185,8 @@ CMenuManager::PrintBriefs()
 			newColor.a = FadeIn(255);
 			CFont::SetColor(newColor);
 #endif
-			CFont::PrintString(MENU_X_LEFT_ALIGNED(BRIEFS_LINE_X), nextY, gUString);
-			nextY += MENU_Y(BRIEFS_LINE_HEIGHT);
+			CFont::PrintString(MENU_X_LEFT_ALIGNED(UsePS2Menu()?72:BRIEFS_LINE_X), nextY, gUString);
+			nextY += MENU_Y(UsePS2Menu()?48:BRIEFS_LINE_HEIGHT);
 		}
 	}
 
@@ -4141,6 +4223,34 @@ void
 CMenuManager::PrintStats()
 {
 	int rowNum = ConstructStatLine(99999);
+	if(UsePS2Menu()) {
+		static float offset=0;static uint32 last=0;
+		uint32 now=CTimer::GetTimeInMillisecondsPauseMode();
+		float dt=last && now-last<250?float(now-last)*0.001f:0;
+		if(!last || now-last>=250)offset=0;
+		last=now;CPad *pad=CPad::GetPad(0);
+		offset+=dt*(pad->GetUp()?-90.0f:pad->GetDown()?90.0f:15.0f);
+		float height=Max(1,rowNum)*20.0f;
+		while(offset<0)offset+=height;while(offset>=height)offset-=height;
+		CFont::SetFontStyle(FONT_LOCALE(FONT_BANK));CFont::SetCentreOff();CFont::SetJustifyOff();
+		CFont::SetColor(CRGBA(255,225,167,255));
+		for(int row=0;row<rowNum;row++) {
+			float y=94+row*20-offset;if(y<74)y+=height;
+			if(y<94 || y>330)continue;
+			ConstructStatLine(row);CFont::SetRightJustifyOff();CFont::SetScale(MENU_X(0.38f),MENU_Y(0.58f));
+			CFont::SetWrapx(MENU_X_LEFT_ALIGNED(434));
+			float width=CFont::GetStringWidth(gUString,true);
+			if(width>MENU_X(360))CFont::SetScale(MENU_X(0.38f)*MENU_X(360)/width,MENU_Y(0.58f)*MENU_X(360)/width);
+			CFont::PrintString(MENU_X_LEFT_ALIGNED(72),MENU_Y(y),gUString);
+			CFont::SetRightJustifyOn();CFont::SetRightJustifyWrap(MENU_X_LEFT_ALIGNED(440));
+			CFont::SetScale(MENU_X(0.38f),MENU_Y(0.58f));
+			width=CFont::GetStringWidth(gUString2,true);
+			if(width>MENU_X(128))CFont::SetScale(MENU_X(0.38f)*MENU_X(128)/width,MENU_Y(0.58f)*MENU_X(128)/width);
+			CFont::PrintString(MENU_X_LEFT_ALIGNED(568),MENU_Y(y),gUString2);
+		}
+		CFont::SetRightJustifyOff();CFont::SetWrapx(MENU_X_LEFT_ALIGNED(568));
+		return;
+	}
 #if GTA_VERSION >= GTA3_PC_11
 	CFont::SetFontStyle(FONT_LOCALE(FONT_BANK));
 #endif

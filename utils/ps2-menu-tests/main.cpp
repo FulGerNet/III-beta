@@ -11,7 +11,7 @@ using uint32=unsigned int;
 #define ARRAY_SIZE(x) (sizeof(x)/sizeof((x)[0]))
 #define MENU_X_LEFT_ALIGNED(x) ((x)*1.5f+30)
 #define MENU_Y(y) ((y)*1.5f)
-enum {MENUPAGE_NONE,MENUPAGE_STATS,MENUPAGE_NEW_GAME,MENUPAGE_BRIEFS,MENUPAGE_CONTROLLER_PC,MENUPAGE_SOUND_SETTINGS,MENUPAGE_DISPLAY_SETTINGS,MENUPAGE_LANGUAGE_SETTINGS,MENUPAGES=20,MENUPAGE_DISABLED=-1};
+enum {MENUPAGE_NONE,MENUPAGE_STATS,MENUPAGE_NEW_GAME,MENUPAGE_BRIEFS,MENUPAGE_CONTROLLER_PC,MENUPAGE_SOUND_SETTINGS,MENUPAGE_DISPLAY_SETTINGS,MENUPAGE_LANGUAGE_SETTINGS,MENUPAGE_START_MENU,MENUPAGES=20,MENUPAGE_DISABLED=-1};
 enum {MENUACTION_CFO_DYNAMIC=-1,MENUACTION_CHANGEMENU=2,MENUACTION_CHECKSAVE=3,MENUACTION_POPULATESLOTS_CHANGEMENU=4,FEOPTION_ACTION_FOCUSLOSS=6,SOUND_FRONTEND_MENU_NAVIGATION=1};
 struct PS2MenuTab {const char *label;int page;bool needsGame;};
 static const PS2MenuTab ps2Tabs[]={{"Stats",1,true},{"Load",2,false},{"Briefs",3,true},{"Controls",4,false},{"Audio",5,false},{"Display",6,false},{"Language",7,false}};
@@ -53,7 +53,7 @@ int main(){
  check(focusLoss==1&&menu.leaves==1,"tab changes honor pending option cleanup");
  pad.click=false;pad.release=true;check(menu.ProcessPS2Tabs(),"release of a tab click cannot activate a row on the new page");pad.release=false;pad.click=true;
  menu.m_nCurrScreen=MENUPAGE_NEW_GAME;menu.m_bGameNotLoaded=true;
- menu.m_nMousePosX=MENU_X_LEFT_ALIGNED(40);check(menu.ProcessPS2Tabs()&&menu.m_nCurrScreen==MENUPAGE_NEW_GAME,"disabled Stats consumes its click without opening before a game exists");
+ menu.m_nMousePosX=MENU_X_LEFT_ALIGNED(60);check(menu.ProcessPS2Tabs()&&menu.m_nCurrScreen==MENUPAGE_NEW_GAME,"main-menu Load tab consumes its click without activating the underlying row");
  pad.click=false;pad.left=true;check(menu.ProcessPS2Tabs()&&menu.m_nCurrScreen==MENUPAGE_LANGUAGE_SETTINGS,"previous tab skips unavailable Stats and wraps safely");
  pad.left=false;pad.right=true;check(menu.ProcessPS2Tabs()&&menu.m_nCurrScreen==MENUPAGE_NEW_GAME,"next tab skips Stats before game load");
  menu.m_bGameNotLoaded=false;check(menu.ProcessPS2Tabs()&&menu.m_nCurrScreen==MENUPAGE_BRIEFS,"Briefs becomes available during a game");

@@ -1,0 +1,3661 @@
+{
+  "source": "SP:RP Team / tecvalkyrie / AlexMoreau888 / rebeldavid2010",
+  "files": [
+    {
+      "path": "art.txd",
+      "size": 32936,
+      "sha256": "6d7667288bdfa84244c31792cf7de0baceeb29d0f9be65b7df1336e4e9fb7dfb"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Beta Credits/Dollars.wav",
+      "size": 28796,
+      "sha256": "367319b4de1e9b15b50eed69c104c28a5dd1e2e4d3d0edc5fb93556c701ab243"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Beta Credits/Maria.wav",
+      "size": 998486,
+      "sha256": "29f36c11766fd2cbdc131a88f270f9c5f2b27ded4ba697269e978844c8b9699c"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Beta Credits/mod.xml",
+      "size": 151,
+      "sha256": "1c9d51d1d2b0d310a30bbeead9de2dd23df2c926c4e40bba362d635572fadb5d"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Beta Joey/files/collection-live/beta-joey/Read Me.txt",
+      "size": 76,
+      "sha256": "2b0dd36911ba14a637b3c6c1013ec3380947ee1a4b94ef037ccfc8f16c013452"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Beta Joey/mod.xml",
+      "size": 117,
+      "sha256": "b2a6c58ce6865e7535b91ca92424685e59fb25411aba8968ff735208d0c87e34"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Beta Paramedic/files/collection-live/beta-paramedic/dispatch.gxt",
+      "size": 1712,
+      "sha256": "0b6f6696e28f56a7415f8eeb9b21fb599da1aa3afccb34421f732d2f6f63d5ce"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Beta Paramedic/files/collection-live/beta-paramedic/story.xml",
+      "size": 17404,
+      "sha256": "63a838d9ab7abee5cc4534359d848b2a69867b9200ddb69c939415f359aea235"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Beta Paramedic/mod.xml",
+      "size": 125,
+      "sha256": "5b5341dda7ec38d12676238ad22828cad469ea3aca0b98b08a9dc641e343e9b4"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Beta Story Cars/files/data/main.scm",
+      "size": 606553,
+      "sha256": "febcf23d1f008274b102710d78441030ee7b8f096cd80060364169376c57bba9"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Beta Story Cars/mod.xml",
+      "size": 128,
+      "sha256": "865864eb5fd112a00be0d996066ddad6e3ccb7b5c2289821f8e8dc5cb233e63b"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc1.txd",
+      "size": 1048744,
+      "sha256": "57fd6f1b323e8d64344ea123721ac0a8e3ed8ae39201f53ea763a077225e764f"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc10.txd",
+      "size": 1048744,
+      "sha256": "d61f21db9b1d18a4abade82ef232399500c0f96695805eb593e2f802c907c734"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc11.txd",
+      "size": 1048744,
+      "sha256": "f9b2807f1977bd9fc162739fc7c620b5c68156d21fb30c6ff8c242e72eaa4bfa"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc12.txd",
+      "size": 1048744,
+      "sha256": "b14e9cb7601964d3e084a0d633ee5155784b0589374c3eb579c89c35e1000021"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc13.txd",
+      "size": 1048744,
+      "sha256": "5dc7da1c0bdf62d1c523c5fb00f13bccb30f0cb718f090bca06474901621afe7"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc14.txd",
+      "size": 1048744,
+      "sha256": "eb38ce859a10b29cf80d5ea01f7e36b6cf03c43e2110679839f941b337e81611"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc15.txd",
+      "size": 1048744,
+      "sha256": "48793f5dba1a691b68c7828eb776babb8b381f33952f11b444f9250edf3b7ba0"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc16.txd",
+      "size": 1048744,
+      "sha256": "53afd09b0198e38289ae7f17e3139fc34002b7ba38dc81dc1382a587108b560b"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc17.txd",
+      "size": 1048744,
+      "sha256": "ebb8095bda4b5f71391652907a1772979e1fba80da411eca7f291d41e6aaea54"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc18.txd",
+      "size": 1048744,
+      "sha256": "9080d5ff72992f897a220c5250231be48ba430e8598e5f45bcf308f6fc81de42"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc19.txd",
+      "size": 1048744,
+      "sha256": "5e0fa6d2e599ea9f6fa762f9f46956fbd21ae6c690dc1c5ff22a85f6a985f426"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc2.txd",
+      "size": 1048744,
+      "sha256": "0dcf4f7a7ef58a0f9228929f6bf4f6591dda0dbb00edd74712e898537c8f956c"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc20.txd",
+      "size": 1048744,
+      "sha256": "7f9293418c3dff50e29b131c2b5c32981e0ebcb99f04443eac1615ba2b9760bb"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc21.txd",
+      "size": 1048744,
+      "sha256": "926fc5b73eabc036d0a7b90c6e8b07865f846b13a20a5af0bee72f4317fa8c38"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc22.txd",
+      "size": 1048744,
+      "sha256": "909695a9ec8c7f2e91835d9b5505a368dac0e3b8db706d4ad7ff4d5a5338de4c"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc23.txd",
+      "size": 1048744,
+      "sha256": "b8fd030dbd5ca8fcb3ee56176ceb3382c7bfbdcc625c622290b5aeb5eb69e22f"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc25.txd",
+      "size": 1048744,
+      "sha256": "e0328ef603ae1d99c2de59530c3f4583f729b300bda7a14d1c5335a96a7da6be"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc3.txd",
+      "size": 1048744,
+      "sha256": "3df90e119f49f8ab359228ea185d31f8ae05c1b16299809e5dc5ec1dc393b1bb"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc4.txd",
+      "size": 1048744,
+      "sha256": "afb45d4c3329e16b1f9c44ff84d25b9d7fe0cd0ceb84de5bb5fda4891d08cefc"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc5.txd",
+      "size": 1048744,
+      "sha256": "c9b50eecc5f46dae2ef17f057c66fc6238dbd464d8b7784812ad335056442322"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc6.txd",
+      "size": 1048744,
+      "sha256": "73e989af88213488303ceee8cab4b57968d0c6619008aaea3dcb94a62471257e"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc7.txd",
+      "size": 1048744,
+      "sha256": "16e1d51e167a79d17b57b6adc7475929a32cf6fbb542d1b22fd461c300516b70"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc8.txd",
+      "size": 1048744,
+      "sha256": "c988b46745c5b42ce9fb478ed1f3e8e6b3f01093de79306bbd3e52ffe8bacf00"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc9.txd",
+      "size": 1048744,
+      "sha256": "a058ce7780d96ddadea76015a0781ad7fd8b06d3be14aa2e72f4d4882d0ee259"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/mod.xml",
+      "size": 138,
+      "sha256": "fb851344a6089e7e7877a783d95567facd2cb9ec4a28181f34518f2b3b4ab2d5"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Campus Story Heights/files/data/main.scm",
+      "size": 606553,
+      "sha256": "7996728a650bf7c15ff7082774e79b385853f13516aa6ca64a115385dd24147f"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Campus Story Heights/mod.xml",
+      "size": 263,
+      "sha256": "64680f0ddafd11ec8680bf605026c6e648e3b3da71a33718bc76ec732194ed64"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/assets/betadk/aw_magnum.dff",
+      "size": 22528,
+      "sha256": "6eed09a8bd4ad95499bfb8be16ec5179398d7efd5db848bf99ac17d7cd1d1498"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/assets/betadk/aw_magnum.txd",
+      "size": 4096,
+      "sha256": "859378d4fe7553b46dda4f5c268853122c8a839156eaf7be9a49ccb35b5ee7f1"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/assets/betadk/aw_minigun.dff",
+      "size": 51200,
+      "sha256": "25ac641060bc4a82858736504c1e4fec9e14c21a7821614ce04e1f6100930ea9"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/assets/betadk/aw_minigun.txd",
+      "size": 4096,
+      "sha256": "5b4a5690471acd23411315000f0648886d01ca2eca2d8991afb28800580c5343"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk01.dat",
+      "size": 4276,
+      "sha256": "5a4c90e27e5043668608fc8e63ca89d0a4a45ffe15755b89c0f63dc5b115c1b0"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk01.ifp",
+      "size": 521328,
+      "sha256": "d857871ad70c023a1fbc0cb6a80aa982344ed61776627f0ab930e12d939c9c6c"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk01.lines",
+      "size": 411,
+      "sha256": "0d8bab90e969badfef04daa2c8cd2ae09f5d33c6fa01e014cf65fbfaf2c9a839"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk01.wav",
+      "size": 1488044,
+      "sha256": "a4eb0fb5cafbf8325abac3615727339b814bd77688c2ae015939ad66d9f56abc"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk03.dat",
+      "size": 4251,
+      "sha256": "9f82de7c1f2de58c4239986f0ef775b43865ef57ad9912ab9c2d3435010cf9a1"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk03.ifp",
+      "size": 591048,
+      "sha256": "5ed802dd711b7803351b1707e2a8b43190fb7446d768586b73987360dd3cf3bf"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk03.lines",
+      "size": 372,
+      "sha256": "71726f1e40f121a1bb1de75c4b1b86045430c49082eb6a2529875ccf553a48ba"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk03.wav",
+      "size": 1488044,
+      "sha256": "b54d6d69751514989c1ed7ea99e937150a7468d85321f309e61aedfbf11e14d4"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/gun_cane.dff",
+      "size": 4532,
+      "sha256": "e76babb1b76da4efb00bc62fb521d7f4464be2bc161b3c08b34eb9db854b1240"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/gun_cane.txd",
+      "size": 4904,
+      "sha256": "9235d8fa76ec5f85f6f855cbc3eed43e2ba4b91db867537beed65828d491db99"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/models/betadk.col",
+      "size": 184,
+      "sha256": "12cb73c4203a96dc6021952856aa24563333f8e77273aff3c6539f306349be31"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/models/betadk.dat",
+      "size": 81,
+      "sha256": "97032724dd25546d12f6169375a6c8b4a9b407e8602cea6f909666f8aefe99f6"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/models/betadk.ide",
+      "size": 87,
+      "sha256": "7c7584e734626d424b83fa1307ba739028c313a7880f89708670c1c70e196857"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/models/betadk.tbl",
+      "size": 232,
+      "sha256": "85041533cded2e8f14eb47b8459984983f2c369fe57cf070a18e1c6f6952379b"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/mod.xml",
+      "size": 124,
+      "sha256": "0bb81a68bd5cbcf5b3c909757a30a362c31f01e70855ceceec0572c1969811e0"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Darkel Missions/trainer-locations.txt",
+      "size": 52,
+      "sha256": "7b3262c85caa6b32c37444da825b93775d47c8816e9d57b096e2320498c3f0a0"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Donald Love's Butler/mod.xml",
+      "size": 164,
+      "sha256": "950af2f9fa5caf3f8a0cf35ff0f63df53df09a23f159cfdb7425963fcfa19a3b"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Luigi's Girls/mod.xml",
+      "size": 158,
+      "sha256": "015dfddb09a9c20e092ab59b3d4029023e99d43e5fd91a540dfc26417947a754"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Marty Chonks Payphone/files/collection-live/beta-marty/art.txd",
+      "size": 1192,
+      "sha256": "da54beedeea1bd6a3ca239f1099a7e09db7da2d5d785c75f45fc0f6f08eae226"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Marty Chonks Payphone/files/collection-live/beta-marty/story.xml",
+      "size": 1096,
+      "sha256": "bc3c7c35b22b6270e0cdf797e6cc185a6dc333f50faeb69363e3b2c237a29ef9"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Marty Chonks Payphone/mod.xml",
+      "size": 128,
+      "sha256": "c583bc4a031f7790ac960295f67635589254e0cd8b70a1cae29e19dc43f6f08f"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/PS2 Cutscene Dialogue/files/audio/a3_ss.wav",
+      "size": 5280105,
+      "sha256": "2e82775d998b96a5db30506374880b54f4b3a4725746671b544057779f74899f"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/PS2 Cutscene Dialogue/files/audio/c1_tex.mp3",
+      "size": 2556908,
+      "sha256": "56ebd731837adb8d745e1f2d1dde57358f214646496ae5afa1d389973aa60670"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/PS2 Cutscene Dialogue/files/TEXT/american.gxt",
+      "size": 222870,
+      "sha256": "2c52bf267b0229f3c2dd70f5ee623163708b4ffca3f9e3e4f03d2066e01eccde"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/PS2 Cutscene Dialogue/files/TEXT/english.gxt",
+      "size": 205922,
+      "sha256": "835697dfc6c8295fdfab312a68516da5c9fb87cea3e94d234edcc82aeea13449"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/PS2 Cutscene Dialogue/mod.xml",
+      "size": 103,
+      "sha256": "81b1f0d28e73b99e3c9f4da49e3187dc2e52f0cbf097ec8293ca1e710806b239"
+    },
+    {
+      "path": "Beta files/Beta/GTA III Beta Story/Scene Skip/mod.xml",
+      "size": 152,
+      "sha256": "a75d8483da65d79f204d44f6935cba8a8cf03f7bb95fb6e7505bccdb2bbbc08f"
+    },
+    {
+      "path": "Beta files/Beta/Oicho-Kabu Casino/casino.dff",
+      "size": 123633,
+      "sha256": "ecde8652a0687db7c9fd6ffe2bde3d34e8a7331cff9926fa172ce6525f3b3498"
+    },
+    {
+      "path": "Beta files/Beta/Oicho-Kabu Casino/casino_garden.dff",
+      "size": 69313,
+      "sha256": "74414ee89309c11fc5e75810e3f4df204ac4125136f6e47e41156be56db5ef73"
+    },
+    {
+      "path": "Beta files/Beta/Oicho-Kabu Casino/collision-overlays/data/maps/comse/comSE.col",
+      "size": 14788,
+      "sha256": "2f438dc18051cd24cc911cc0a5c711d3ef965f8cfc2ecfea53d349faf3cf4303"
+    },
+    {
+      "path": "Beta files/Beta/Oicho-Kabu Casino/data/maps/comse/comse.ide",
+      "size": 27519,
+      "sha256": "3723da7563f871230061bd89310de3c3879b424d6839eb00bc2aa0ab5b131b52"
+    },
+    {
+      "path": "Beta files/Beta/Oicho-Kabu Casino/lodino.dff",
+      "size": 23353,
+      "sha256": "d9ddbc3002d21d6472f7be0fdb4329b881cbed14e75388e9f2b7fe2858909593"
+    },
+    {
+      "path": "Beta files/Beta/Oicho-Kabu Casino/texture-overlays/gta3.img/casinogarden.txd",
+      "size": 5288,
+      "sha256": "4060bbb442f8a316f1644d7bf2293a2df6d6ed73b533f22556755629ed268f66"
+    },
+    {
+      "path": "Beta files/Beta/Petrol Advertising/texture-overlays/gta3.img/combroadwyrd.txd",
+      "size": 65704,
+      "sha256": "f82612e37a9574b3b4981359a00107e1f6b23af657ca59ea40a924de21ddd3d6"
+    },
+    {
+      "path": "Beta files/Beta/Petrol Advertising/texture-overlays/gta3.img/othersubside.txd",
+      "size": 65704,
+      "sha256": "f82612e37a9574b3b4981359a00107e1f6b23af657ca59ea40a924de21ddd3d6"
+    },
+    {
+      "path": "Beta files/Beta/Petrol Advertising/texture-overlays/gta3.img/subwayindt.txd",
+      "size": 16552,
+      "sha256": "979068269b17b7aeeafdaeb7c43d26d960b3e9d07ff9aa4dfbb1ce957b965be3"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/cat.dff",
+      "size": 238640,
+      "sha256": "29efdc428152ad4805dbb7f8874160395033a89ed9b842f6c64527a5ddc298e1"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/colrob.dff",
+      "size": 57028,
+      "sha256": "609d29f4eb5906002354f664370a6c04c2593abda2bee3d9939af80f8c3b873e"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/colrob.txd",
+      "size": 56872,
+      "sha256": "d81e6f71789f382f1fa1dd5a0732930ab296efafed4e5bc0198e6f45e52c6f57"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/eight.txd",
+      "size": 106496,
+      "sha256": "1cc9da8eb5a5000b43acf447845bee0dd335e2befcb019b4306f2a191bfe2d36"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/eight2.txd",
+      "size": 106496,
+      "sha256": "a128d712772182cdd23a1206e22213c186c86dac61c8c40379233763f21de24d"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/eighth.txd",
+      "size": 88064,
+      "sha256": "9ef0f22753f7077a0b87f81a7e6af6f01e14d596a16c52d4a89126bbb197162b"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/luigi.dff",
+      "size": 106858,
+      "sha256": "928287e381bb9809a403f55a86b24499e9211b886c0f76456052812f458a8eb3"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/luigi.txd",
+      "size": 34216,
+      "sha256": "ade282e10fba1d049843f525384f61a28284c1d78806298e6b48ed34d02eb71a"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/luigih.txd",
+      "size": 8360,
+      "sha256": "b5ecda9d18cbc311cae65cf6cdb4a34898e8030f0b283c9795ba4e993ac34e69"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/maria.dff",
+      "size": 139574,
+      "sha256": "26fc79c5f722b4988ecd1784d18c2d237da609004b9ed44d8fc60538ad882c48"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/maria.txd",
+      "size": 41256,
+      "sha256": "686851375ebbf59bfc42e5e61c24593d2c29eef6b802e6f0fe4eaa43b67f45bd"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/mariah.dff",
+      "size": 86186,
+      "sha256": "09733c14051dd7ec8dcad17a6c3cd60ebe3f9343c0f1bf25212463adf3840bec"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/files/mariah.txd",
+      "size": 8360,
+      "sha256": "746c1f7bbc635474e15a50cd172954de89c73288a14c297bbf2eda6aa2a13c57"
+    },
+    {
+      "path": "Beta files/Beta/shared/Beta Characters/mod.xml",
+      "size": 154,
+      "sha256": "f503ae260b6131b0b192b94705173003040ccb8c2a1b8eaa80ca2d62807cf04a"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/betacampus.txd",
+      "size": 3499320,
+      "sha256": "130f2ccf28d889db0d62707ea7ece0cbb2226d9144b5a518904f6cad9a3a5b39"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/blok3_flats02.dff",
+      "size": 119659,
+      "sha256": "d90516a8fa6c09ece85234197ec41c08f3735b54e6c8807ab4eb997d91ef15af"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/collision-overlays/data/maps/comntop/comntop.col",
+      "size": 161976,
+      "sha256": "cb3fd249986a24d3c00e392107f4501aae676828684d856a7022198707e04f18"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/comlights_top04.dff",
+      "size": 4179,
+      "sha256": "6f70567331fe07d62fa5704e5b6a8122b4bedb15e415fa0965f08c209459fa7c"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/comtopuni1.dff",
+      "size": 795295,
+      "sha256": "05575425a3e94d8316526ad0dd62932f61ca242740f4f38e6cbb6fc9bc8d50cb"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/lodk3_flats02.dff",
+      "size": 19332,
+      "sha256": "92c98ffa9efc1b7e474444424bc27db901fb89c6f7319030089d1e956c77cba9"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/lodscrpunbuilt2.dff",
+      "size": 40674,
+      "sha256": "5dfaa6db45821aacbd0c03e8bb9b7d4ce3b57b4d3d0333b534e4b58c11da27de"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/lodtopuni1.dff",
+      "size": 795295,
+      "sha256": "05575425a3e94d8316526ad0dd62932f61ca242740f4f38e6cbb6fc9bc8d50cb"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/skyscrpunbuilt2.dff",
+      "size": 155467,
+      "sha256": "53ad4472f98b1a178480ed9b0f3d0e8b234ed0060a94393b34ecb3c3dde1c6ed"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/subntrnce_n.dff",
+      "size": 81445,
+      "sha256": "b5908562e6b781ad558287e20708c3fc442bea4d3c8ea2886d385331c143a392"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/subntrnce_n2.dff",
+      "size": 41227,
+      "sha256": "50ba5d75ed561c6264b62c74a035e797249b4d89b2514a10797ce5c249de8efd"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/files/texture-overlays/gta3.img/subway_comtop.txd",
+      "size": 33064,
+      "sha256": "33efcdee74460fb8421a3f31fbb40fb04fb6678f07238961f2eac94394b267c1"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Courtyard/mod.xml",
+      "size": 187,
+      "sha256": "b85b4bb48b6129051623fd2c5e66576a3f40888ea395187dbca8bc28a4144e4f"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/com_cust_roads19.dff",
+      "size": 6824,
+      "sha256": "24f7b87805c50a2f6fd76a2fe32d570e71e8e27bfd597033204cffa951a6fc66"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/com_cust_roads20.dff",
+      "size": 18328,
+      "sha256": "5fd974f1aa0d401578d12ac9d7a84015e98d2bc4e2b4564955a7269746d71f48"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/com_cust_roads23.dff",
+      "size": 8240,
+      "sha256": "78d3fe7ca9158465512902b4a63912c4678c7e8a861b02817edd8f5b9b2db852"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/com_cust_roads29.dff",
+      "size": 10616,
+      "sha256": "0db3c428688f4b5e666c1990010edf056b712d1c3e565a778880f43519b4966c"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/com_cust_roads310.dff",
+      "size": 13000,
+      "sha256": "6e26e32f8a2e2fd66262abc7d0960c542e86265cae595346b84d405bdd1ae7bd"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/com_land_128.dff",
+      "size": 59935,
+      "sha256": "06ae9423da33d649da3c5639dd4aafb45694e5d02b53d5c06a5f31cc3551cb40"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/com_roadkb03.dff",
+      "size": 10660,
+      "sha256": "ff9fff909e980391d15f2605ab878de6085bfc1586079765fcc98c78b32b7e6d"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/com_roadkb06.dff",
+      "size": 4776,
+      "sha256": "5f8870fe93af77c999136ccfad8cc3024b38e4642ed12a0eee61911a383806a6"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/com_roadkb07.dff",
+      "size": 6496,
+      "sha256": "4a1bc08d2022562481c6205a7f417da4503e6d13ac5ed12b90532cbd5562a51c"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/com_roadkb11.dff",
+      "size": 6956,
+      "sha256": "c601c2e51a72e42ca8b825e8a153f275609981d4d2dc6d8cb3310a881dbdf8c5"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/comtopuni1.dff",
+      "size": 312151,
+      "sha256": "578e7cb24e2d5e10ee735e054dc665df220f6d6fa144e1f9bc2c9c1bb81fc0bf"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/cs12junct.dff",
+      "size": 8556,
+      "sha256": "b1f01a063786a72383690212b35ef86ff948cd6322f1d93987b2802be2120def"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/cs12road10.dff",
+      "size": 4164,
+      "sha256": "e2759236945e14ceac4835f8dcbd1fc1cb108871ae2a631ed61d1fd0a51516da"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/cs12road20.dff",
+      "size": 5028,
+      "sha256": "25a18cf48eee54a72b5fc494ad3774251e15b35a77206f8b380c473b6ad2541b"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/lod_grndkb.dff",
+      "size": 1169,
+      "sha256": "1ef6e75a840e901ad13be8f724ec65b6d41cc5c593b78bf68b8f22be0165c745"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/lod_land_128.dff",
+      "size": 1283,
+      "sha256": "2715dc87740adeaf7dc4fb831295c5a185cdcaa9f6e3fdaa552e896eeacdba4e"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/lodcom057.dff",
+      "size": 976,
+      "sha256": "c47643571f4c5767f03160cbce4550fab70d8a0544548694877ff7622a6bdc5f"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/lodtopuni1.dff",
+      "size": 312151,
+      "sha256": "578e7cb24e2d5e10ee735e054dc665df220f6d6fa144e1f9bc2c9c1bb81fc0bf"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/files/uni_grndkb.dff",
+      "size": 41932,
+      "sha256": "0d478cb5f27defb9294f82d427b8138026fc7105effd88d5e41808733f7ea090"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Ground/mod.xml",
+      "size": 169,
+      "sha256": "3abc518e6afc1cb869eeea18418865832b9c556f085cae23d3616e7acbf12923"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Materials/files/comtopuni1.dff",
+      "size": 312463,
+      "sha256": "72480006be2a455d7d05d6f9e6bcfed7a0ba2daa3953292b59ca5caa7c0e8f1b"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Materials/files/lodtopuni1.dff",
+      "size": 312463,
+      "sha256": "72480006be2a455d7d05d6f9e6bcfed7a0ba2daa3953292b59ca5caa7c0e8f1b"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Materials/files/texture-overlays/gta3.img/betacampus.txd",
+      "size": 2515640,
+      "sha256": "8d60a88344be1311f6ee09a4c7f9f97e09591f5817443d39343d60bd474de283"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Materials/mod.xml",
+      "size": 183,
+      "sha256": "2ef07ec6998dbf8b5edb5105534c210ac390c1b055dfc0a6531f877f79221dd0"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Roofs/files/collision-overlays/data/maps/comntop/comntop.col",
+      "size": 135264,
+      "sha256": "3c5d9a724d5ea7ba1aa6c026eae0f080a7123ed87658aa11d783af8f89b1cdfb"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Roofs/files/comlights_top03.dff",
+      "size": 6387,
+      "sha256": "a4648969dda24e7b3a62b66991e038c7fdf13ba0cef4ea4ed4d1d05b67917e3c"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Roofs/files/comtopuni1.dff",
+      "size": 312151,
+      "sha256": "a6f5703901993172c243c8ab536df6b20b0e906ab88661b38255503911f39884"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Roofs/files/data/maps/comntop/comntop.ide",
+      "size": 28019,
+      "sha256": "33bce8be98a6a720b628c74126d7d4f14c6994825a70ed4d3c95ae8a4e0db1e5"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Roofs/files/lodtopuni1.dff",
+      "size": 312151,
+      "sha256": "a6f5703901993172c243c8ab536df6b20b0e906ab88661b38255503911f39884"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Roofs/files/texture-overlays/gta3.img/betacampus.txd",
+      "size": 5288,
+      "sha256": "3fba177bf1ea9d9b48b7924c74cb94f93e35f4978493c75b85c349378ee55a05"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Roofs/mod.xml",
+      "size": 176,
+      "sha256": "aad91cd610039c6089d2bfe2e4cca52175d1d3f3c9ee15d8b54e0ca5bcd723ff"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/blok3_flats02.dff",
+      "size": 115415,
+      "sha256": "d4fc0ecd3c5cac34dde0a1472f92ca6634e656a7c33b671ee7419a81815fcbf2"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/blok3_flats03.dff",
+      "size": 44869,
+      "sha256": "3d1dabf99c2fd414fd4daa8036e30a86004fb911cb896600c353afef85a44112"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/blok3_flats04.dff",
+      "size": 61671,
+      "sha256": "b27e8b007f64a33323ddb4bac118e0b505fb43cef33ca94922dd286db910d253"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/colcomp_new.txd",
+      "size": 462888,
+      "sha256": "0e3878972370948e843228222e0f60e85c0e2dcc76cbc2302eea185183b4c864"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/collision-overlays/data/maps/comntop/comntop.col",
+      "size": 27080,
+      "sha256": "bd91cf685f3d5ea82d79be7e2448928fda47bebdeb93c1805aa765dcf3b5160c"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/collision-overlays/data/maps/comroad/comroad.col",
+      "size": 3032,
+      "sha256": "c80786dfbd5859390621456c7092cd19ed8924346f1bb31fd2fa40290814f2d3"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/comlights_top02.dff",
+      "size": 11451,
+      "sha256": "ee9a7dc0471b311be14b038120e6822f8d1275f391e60335bbad015884722d8c"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/comlights_top03.dff",
+      "size": 6387,
+      "sha256": "578950d2b732f3f9bcb2053529393f4ca97b91a1fa5ad3dc5b3ccdf5a1a6f902"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/comuni2.txd",
+      "size": 1050280,
+      "sha256": "c64849fc765a8555a6e54249c258f82f7d1379abf262a96a8ce3750b7abc8dce"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/data/maps/comntop/comntop.ipl",
+      "size": 81817,
+      "sha256": "7139845cf41baf462fc1c1db813d47a1222966f6c10a589798695786ad72d7e4"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/lodk3_flats02.dff",
+      "size": 15248,
+      "sha256": "662df18266caa6c2ae360632785a414dc3815c2ed19c085738d4ae94f976d24d"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/lodk3_flats03.dff",
+      "size": 11176,
+      "sha256": "9d4b5ad67589cf76be9cfc2012407893a475cc58e5255f02f371eb0fa261b80d"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/lodk3_flats04.dff",
+      "size": 8316,
+      "sha256": "1c978d36fe08c1a53a3691ed7caedf9b04498f33eeea6c614af33f189ee28dc5"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/lodscrpunbuilt2.dff",
+      "size": 13778,
+      "sha256": "1d875cc584f34a22222d2102f62e524e825b4b5dbeb6b50190e75c46f1248050"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/loduni_gz.dff",
+      "size": 100612,
+      "sha256": "6822cca6bb989faf1905ef67d6e63344312ab18a60db5dfe889310006fc3d496"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/newuni_gz.dff",
+      "size": 37452,
+      "sha256": "26dc25f41da02a1083d93b9eb4b76ec54bc944d20d279dbb51e87e7c0692e8f8"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/skyscrpunbuilt2.dff",
+      "size": 124927,
+      "sha256": "6d0e7278ed1f54b73fb71a7eb059252444e97fd0e56f42bc83f4af41bac53781"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/texture-overlays/gta3.img/buildsite.txd",
+      "size": 262312,
+      "sha256": "9f9d03742a7b00c8f49efa6224fa640f30ff7b4c065727486deec4a216d391c4"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/texture-overlays/gta3.img/comlod1.txd",
+      "size": 290344,
+      "sha256": "8e14731034136ba2246fee41ca14a291fe971f178e0fbe45771cdb3fd70dfddf"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/files/uni_grndkb.dff",
+      "size": 41932,
+      "sha256": "5047e330fce2ab46baeea6c6344d53530bb21271a859c61dc1cf5e9fa030323e"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus South/mod.xml",
+      "size": 192,
+      "sha256": "aa8c1d873386f8dcacb1e06a4b073e336de76d5b5070340e0be9f71983eedd3e"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Tower Roof/files/collision-overlays/data/maps/comnbtm/comnbtm.col",
+      "size": 2620,
+      "sha256": "143dd813f01091579457a8b9cd2d446d8eb512a028a991441037f8b9d9fb39ff"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Tower Roof/files/flatiron1c.dff",
+      "size": 111639,
+      "sha256": "be75a59e6da4e549df1d9bfcfca1902e622450e93acaa998b79bdaf5414e38b9"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Tower Roof/files/lodtiron1c.dff",
+      "size": 13665,
+      "sha256": "8245cada21e3451e3073212fc70abab80c9b216bfa1d284fb77d2f4da2a73fa9"
+    },
+    {
+      "path": "Beta files/Beta/shared/Campus Tower Roof/mod.xml",
+      "size": 145,
+      "sha256": "910f7b040dd8c005817cd5917c8e2ea081537d45e4c6fef3c891437761aaa9e8"
+    },
+    {
+      "path": "Beta files/Beta/shared/Catalina Black Outfit/files/cat.dff",
+      "size": 108568,
+      "sha256": "cde38cfb9fa71158c51af6c084769ea9aa1ddd2aac3d7a17562c11d1bbf2a86a"
+    },
+    {
+      "path": "Beta files/Beta/shared/Catalina Black Outfit/files/cat.txd",
+      "size": 5675716,
+      "sha256": "997e35b1f2a66acb25a5950125b043640bb5b194a6e1df601be353ea5622bd8d"
+    },
+    {
+      "path": "Beta files/Beta/shared/Catalina Black Outfit/files/cath.dff",
+      "size": 86518,
+      "sha256": "20459c2de10d6949a2693ca35ae730caf22c50a381b825e14434564c5d36ddf6"
+    },
+    {
+      "path": "Beta files/Beta/shared/Catalina Black Outfit/files/cath.txd",
+      "size": 65704,
+      "sha256": "7c5e9a8f6192cd7a9871394ac6bca48ad22802d17c75e84507b5e382bd71950f"
+    },
+    {
+      "path": "Beta files/Beta/shared/Catalina Black Outfit/mod.xml",
+      "size": 164,
+      "sha256": "d20cd46f4972dc26afab675079fc7435b557993ed6b184e5070cdbf9c400bb92"
+    },
+    {
+      "path": "Beta files/Beta/shared/Classic Wheels/collection-pack.xml",
+      "size": 127,
+      "sha256": "e56a0466f3e3be3c225532f236c1e297462e22527c3adf5aab7de164f2c240bf"
+    },
+    {
+      "path": "Beta files/Beta/shared/Classic Wheels/Dark Wheels/files/texture-overlays/models/misc.txd",
+      "size": 52520,
+      "sha256": "1dd695105fdf9ac90bc8f06fadbb846478142ee657509c9bf10569ed752bb45c"
+    },
+    {
+      "path": "Beta files/Beta/shared/Classic Wheels/Dark Wheels/variants/GTA III Beta/texture-overlays/models/misc.txd",
+      "size": 53288,
+      "sha256": "e19e31c25596259a04d3aaa0ac35a2a2bace6150c8e1b010e4f929da8f8fd354"
+    },
+    {
+      "path": "Beta files/Beta/shared/Classic Wheels/Sport Rims/files/models/generic/wheels.dff",
+      "size": 84187,
+      "sha256": "badfd0fab87285fc51d238f7dcc46c63d1b50cb28a2411596280acfdfd6e119f"
+    },
+    {
+      "path": "Beta files/Beta/shared/Classic Wheels/Sport Rims/variants/GTA III Beta/models/generic/wheels.dff",
+      "size": 85410,
+      "sha256": "87e43759efcaa404607870e3487354f6bde462bd3e7710756a89a7668da5dce2"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/blok3_flats02.dff",
+      "size": 115415,
+      "sha256": "8e468d75b3b715597ed10ee21ee3ed82037f8bcfd75d1f6d492090f0cbf1bbd3"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/blok3_flats03.dff",
+      "size": 44869,
+      "sha256": "07e8308d38d5091258d861b2b0b4743f3908d8ee2bab77833d975df9e60f5970"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/blok3_flats04.dff",
+      "size": 61671,
+      "sha256": "6596364f5f8344830ae464bc333abe607ff35bcd376a2bd418cf00b7a9b28732"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/buildingground1.dff",
+      "size": 44117,
+      "sha256": "279c03e6fbfec31cce1b6eefc6161494fa55a3f50cd12310e0f3f56d9cafa4dc"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/buildingground5.dff",
+      "size": 41183,
+      "sha256": "3ba99e875c5a96162c61c9b868d7fbd318cfaf3c5c9f04c8efec7a3387557ee8"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/buildingground6.dff",
+      "size": 18252,
+      "sha256": "002e019edd6e1890fa28da11ce2439f675f61502290f4b4c5950d2c3832edc71"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/buildsite.txd",
+      "size": 3250984,
+      "sha256": "f490aee8a816bf6b59563ada0ab8e330420f0eb5002ec6e673a7b63331c431dd"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/clnm_stadium.dff",
+      "size": 217341,
+      "sha256": "52cfdcae54ff6163fd9d7e68165b915d40efa516fbd3ea0c69ea38a7fd1e741b"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/com_cust_roads19.dff",
+      "size": 6824,
+      "sha256": "7d85bfa7733a07a9ebfaddff2183285fb2c0a8c5f210f8d1b068b0c62ed02124"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/com_cust_roads20.dff",
+      "size": 18328,
+      "sha256": "6d1020f00065ca87d89d7b99dda89b15fbbdfe76e80e37440b2baea75ddaeea2"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/com_cust_roads23.dff",
+      "size": 8240,
+      "sha256": "2a7067607b4d4ce4994d8b0b47fac571f0cca34ebc5a6ba2e84659705e86fd96"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/com_cust_roads29.dff",
+      "size": 10616,
+      "sha256": "6115e2dc7fda28906bb8146dbc66675e5ec266859ec26e9d5cca33a9d5d196d9"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/com_cust_roads310.dff",
+      "size": 13000,
+      "sha256": "16deed5230984f1ba69e72678fcdc277cd548b7b2eded0984de52c06e30e2d5a"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/com_hospital.dff",
+      "size": 177806,
+      "sha256": "e46498bae78283653fa8720e9751ad2a22446e155267a9f2803319491d43c650"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/com_land_128.dff",
+      "size": 59935,
+      "sha256": "1362baf997815ecfd25228b2cf2cb5c369cc9d4aa819a4c34850b115b486aa8c"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/com_roadkb03.dff",
+      "size": 10660,
+      "sha256": "9efa3aa78cea0ec02678a036bc93488f66006e166d7439c9fc13b9d4333decc4"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/com_roadkb06.dff",
+      "size": 4776,
+      "sha256": "e56526a60945fbf113db1bada27f918c07f91abfc96fffe1757cd71ca0dd082d"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/com_roadkb07.dff",
+      "size": 6496,
+      "sha256": "031c9e4c686973f0e2e9c98d60bb93dd977f525cc8d33f78ffc186d9e58f84b5"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/com_roadkb11.dff",
+      "size": 6956,
+      "sha256": "0ff011b6fa8c65ca8fed8799c8cb337088e433bed0dd58fe82d22d5756520d8d"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/comtopuni1.dff",
+      "size": 312151,
+      "sha256": "bea6e65218bb1ecb0309440d8cbc0073efbe817594e4a5868829bd50bda90d59"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/cons_buid02.dff",
+      "size": 68787,
+      "sha256": "2eb611def46e8f8fc196ddd769d96ea12bf7bb7771c0594c834f95730c3993b5"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/cs12junct.dff",
+      "size": 8556,
+      "sha256": "396a426ebf049a4237f98207c0e3b97058b54a146682b9ef2c58fe08e0f0275a"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/cs12road10.dff",
+      "size": 4164,
+      "sha256": "d4f56c86c41b1a79739ebcbef7f05d0aabb2569012f6b34fe12a1e2dd65c1bbf"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/cs12road20.dff",
+      "size": 5028,
+      "sha256": "f98e9e12736ec48903849ebdc2e7be2622dcdd7cc34559456765744f4ab93679"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col",
+      "size": 454336,
+      "sha256": "6f944dc07b7c0256e85e33b56b0d1babcab0864b81f9a032ef5c3705353eeac4"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.ide",
+      "size": 28019,
+      "sha256": "434a5a5ab22124c449624cc911b27e94a998adf5f48426a111fb756bd4e22302"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.ipl",
+      "size": 81800,
+      "sha256": "8360b6f1020a854f47449df88aeee17ecc3ba6852c03454ca3ded03666da3a70"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/flatiron1c.dff",
+      "size": 111639,
+      "sha256": "99c55052197cb4803d5e884e8a894af485f7c4e5b36f844cdd5719327e1ba0d3"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/girders01.dff",
+      "size": 35312,
+      "sha256": "52079412ac5ab168aae608c01cbdb6fed9c4942771e38226e766373aec3d9a1e"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/girders02.dff",
+      "size": 86215,
+      "sha256": "8e3e2769ded9c5c5ae63becc353bdfe84b77e0f73bf460cd418638764ebb265a"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lod_grndkb.dff",
+      "size": 1169,
+      "sha256": "1f6a8604ad8d5f7850689ecb6d4cd67027fb01f27812a4a92849ec97dc8b5929"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lod_hospital.dff",
+      "size": 15143,
+      "sha256": "83009287033da4e376bdb230b743425cbc8e82abf0639b1731b9de08edc5367b"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lod_land_128.dff",
+      "size": 1283,
+      "sha256": "908c7310aa7bd0ad09e853deeb0874e580435611247bbbb8fe2cce1db7d3d1b3"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodcom057.dff",
+      "size": 976,
+      "sha256": "2a9dd6e6b454aa4982fd408696f459ff97db6eac932cec62d83d3d715189912e"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodcom058.dff",
+      "size": 704,
+      "sha256": "4a29210ad7c9704866053f57a20f0fceae4b4a51dbb87ae7228e77fa24253337"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodcom059.dff",
+      "size": 704,
+      "sha256": "82303039f5e725c9a355f2c3d3482f3256d5cf3d99df3ce8578e8afcacccee43"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodcom061.dff",
+      "size": 704,
+      "sha256": "811852270522aed67d326f90c56904d99e7aeee983107174759e299042f9055b"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodcom070.dff",
+      "size": 1440,
+      "sha256": "e2d2d99454f0cc03b3b8718bc98a2057ec6231a802402a5e0ca5f2148ee27fa4"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodders01.dff",
+      "size": 4336,
+      "sha256": "201e9e59a503ef0f4882dc9a6532a35ddd2c1b4667b3b8d255044babb6ccd9b1"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodders02.dff",
+      "size": 12820,
+      "sha256": "2f44b5763a8c3f1a4a6ee216b3fdb89b3b4cc9ce8f6c0070bae372a828f899d9"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodk3_flats02.dff",
+      "size": 15248,
+      "sha256": "8d63babb00c171bf0e4818ade94b54fa13927f08da0e5118d083d567008c6003"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodk3_flats03.dff",
+      "size": 11176,
+      "sha256": "05de96edc48d4f73a94a6475895e5eea78c681291f0e5f0a4468195e925a5244"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodk3_flats04.dff",
+      "size": 8316,
+      "sha256": "d400ffb76df443661060d4fafccf502544d2bcb724d361626d13ec05c9e439ba"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodldingground1.dff",
+      "size": 5374,
+      "sha256": "601172c830d1954446cd98636bd1b02d673b829902df07049e11a020514d5172"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodldingground5.dff",
+      "size": 3030,
+      "sha256": "83d27bbc711bef4e0e6f5383a045e2af359f193aa84fede0b74ecaa90c07477c"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodldingground6.dff",
+      "size": 1750,
+      "sha256": "0bd3b9048d660d3aeec147ac245b10672d415a6f4759ec1d670840d1176dda91"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodm_stadium.dff",
+      "size": 24047,
+      "sha256": "ded4fe8eca17ffa1277d1ef9374a1bbd2c35b43c00fda2c24be175b0e2752ccd"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lods_buid02.dff",
+      "size": 6558,
+      "sha256": "3f52f284e31896cdbcdd3b7356f8f5297ae3dc495ab123350b33012b686ead5a"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodscrpunbuilt2.dff",
+      "size": 13778,
+      "sha256": "daf701fc4a0effffa783d982e944cb8d88bf98410a81de26bd4076ea0885de06"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodtiron1c.dff",
+      "size": 13665,
+      "sha256": "6454705125e786fd244cd74618133d6d5d64f4b023ee71eec6722a07e4ec5b6a"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/lodtopuni1.dff",
+      "size": 312151,
+      "sha256": "bea6e65218bb1ecb0309440d8cbc0073efbe817594e4a5868829bd50bda90d59"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/loduni_gz.dff",
+      "size": 100612,
+      "sha256": "c8a71968167259dbf9ead906749fb335c689ea3cfe60116927ed1a851fb24fbf"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/newuni_gz.dff",
+      "size": 37452,
+      "sha256": "e234301b66b2cd43cdfa87c70aefb193f2730a74ccc342e94f4b7db676702d39"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/skyscrpunbuilt2.dff",
+      "size": 124927,
+      "sha256": "4d67ad75ddefa9e3fce31ee8bd9a3fc507823c473afc98d5f7db86b959ca22cf"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/betacampus.txd",
+      "size": 650632,
+      "sha256": "97cd4d4ab767ba238d35b7932a0249e9ea73d0e26327e141483374d08f1aca8c"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/buildsite.txd",
+      "size": 16552,
+      "sha256": "c72a8f3e5c31630a1bc38d051382f97c57b4f7e77ffbaf43a1216e6fdb341a4e"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/colcomp_new.txd",
+      "size": 17576,
+      "sha256": "584baa683f2f562f525a6178a752ce87a6b42d78829c018a1ea3ddd296de6fb1"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/comhospital.txd",
+      "size": 16552,
+      "sha256": "102b4704de1c74875d873cdce505bcb5fc1a35d72b1d1c4c06de40e3c433b9fc"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/comlod1.txd",
+      "size": 12712,
+      "sha256": "9cd07473eabb50f3485b1a636363e63a8a6977db9bfc1a8cc1cbc2b49b5794aa"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/comstadium.txd",
+      "size": 17576,
+      "sha256": "0d3618382f26d49eb4c5a5f7da7a570d2d9d7a7ae21ea3f95024974554c4b613"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/comuni2.txd",
+      "size": 63144,
+      "sha256": "cdc79e7633ec9aac55a4042ce71c7e4d4e8553a5e4064bfae15c8204b5d6313c"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/flatironew.txd",
+      "size": 17576,
+      "sha256": "74089ebbfad5e3c7bccc4a66b301f46435c2af654562fc4cc128f07dde3423c1"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/files/uni_grndkb.dff",
+      "size": 41932,
+      "sha256": "c6645cdf395c8165874a8fa15c00a04ef03ad4ef6b0033c2c732f8c833f4e0ef"
+    },
+    {
+      "path": "Beta files/Beta/shared/District/mod.xml",
+      "size": 218,
+      "sha256": "e2542352f67152b5a96f854a5e7aa3ed9d4cf3b97cbe5d841b9ab992ee24d3ce"
+    },
+    {
+      "path": "Beta files/Beta/shared/Early Weather/files/data/timecyc.dat",
+      "size": 15892,
+      "sha256": "b3caadbdb1522e06ac7ceb0967de7b888b2b18450100f41e3b1a514e1626c8d4"
+    },
+    {
+      "path": "Beta files/Beta/shared/FusionFix for re3/mod.xml",
+      "size": 166,
+      "sha256": "02d34805a4bc3781450b120a67fba70235c9141db25eee6c471fe335e0582f76"
+    },
+    {
+      "path": "Beta files/Beta/shared/Long RC Antennas/files/data/rcwhip.dat",
+      "size": 16,
+      "sha256": "daef9d3f09de32eb7d2b504986478449cb1bdfcdd4947deee096c9d7ebe2d2a6"
+    },
+    {
+      "path": "Beta files/Beta/shared/Street Musicians/audio/busker-song.mp3",
+      "size": 13899315,
+      "sha256": "380d43be43a762a4b78516b6049a358a3556b79c79c14e5fb959cd65128daa59"
+    },
+    {
+      "path": "Beta files/Beta/shared/Street Musicians/audio/busker-thanks.wav",
+      "size": 17684,
+      "sha256": "05bf0430ec361692b41fc6b60c6fbf2ee44bf82424228596f821844dbf8321a3"
+    },
+    {
+      "path": "Beta files/Beta/shared/Street Musicians/gta2k-busker1.rwmodel",
+      "size": 51200,
+      "sha256": "0a82c04b05c443d485f694739f08d2056368bca8f037cccafaedf77ba9fdc640"
+    },
+    {
+      "path": "Beta files/Beta/shared/Street Musicians/gta2k-busker1.rwtexture",
+      "size": 18432,
+      "sha256": "a3bc525ff63a677dba179ce140dfbc984ff3d2a15df8cfc9ba07329417191b8f"
+    },
+    {
+      "path": "Beta files/Beta/shared/Street Musicians/gta2k-busker2.rwmodel",
+      "size": 53248,
+      "sha256": "aa748f666865734ba03ab92c5ec0b2dc02ccd73833557e2506311def6bdf4002"
+    },
+    {
+      "path": "Beta files/Beta/shared/Street Musicians/gta2k-busker2.rwtexture",
+      "size": 18432,
+      "sha256": "eab5faf6c7923439ce59d087bff80bd062b2a42f2ab41130397bf89d94ccff21"
+    },
+    {
+      "path": "Beta files/Beta/shared/Street Musicians/gta2k-busker3.rwmodel",
+      "size": 45056,
+      "sha256": "30439bbb0cbd18363f60eecfa4bb6c8373d0001bbfdad3e4cb9b04dc1dc4ced2"
+    },
+    {
+      "path": "Beta files/Beta/shared/Street Musicians/gta2k-busker3.rwtexture",
+      "size": 18432,
+      "sha256": "18f63e002c5110c7ca3884c5834436a88047942a6cb50083e52cc7d199ba4a29"
+    },
+    {
+      "path": "Beta files/Beta/shared/Street Musicians/gta2k-busker4.rwmodel",
+      "size": 47104,
+      "sha256": "af92fc4d35343957aab6378f301cc5051d04a273de85c0a94ebab8a1dda6e896"
+    },
+    {
+      "path": "Beta files/Beta/shared/Street Musicians/gta2k-busker4.rwtexture",
+      "size": 18432,
+      "sha256": "387ab6c96a6f5231d715611d480ea99a8511e002ab822104ccc03e268e64771e"
+    },
+    {
+      "path": "Beta files/Beta/shared/Trainer/trainer-re3.dll",
+      "size": 651776,
+      "sha256": "e03525f8c1d3b6b289884099953f153ea16c0e463cd62aca55c6232b46c2e9e2"
+    },
+    {
+      "path": "Beta files/Beta/shared/Trainer/trainer.ini",
+      "size": 26,
+      "sha256": "65b3ddbdfcdb2e02d9e3d58281b3d63e43fa2d903cd49f438d519a0c969c85ef"
+    },
+    {
+      "path": "Clnm_stadium_GTA3/Clnm_stadium.col",
+      "size": 63040,
+      "sha256": "2d7b878e4cccbcd2443a3fbcabbf5fc0ca505e809a03528a209281483872ee64"
+    },
+    {
+      "path": "Clnm_stadium_GTA3/Clnm_stadium.dff",
+      "size": 219136,
+      "sha256": "1b9344cd7b9c1904e679eed64080e0c0a7a89b02ff88804e352d2ea4fc5dd0df"
+    },
+    {
+      "path": "Clnm_stadium_GTA3/comstadium.txd",
+      "size": 389120,
+      "sha256": "d2c9e2b328644d22124080fcb606077c7397e5e96c9bb3b142455491977ad94a"
+    },
+    {
+      "path": "e3-mission-portraits.txd",
+      "size": 19880,
+      "sha256": "bb1bb489f1ed2870bf75b70e3bd0d389e4f9322378adf6b81859d9c826e2be2a"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/ind_tendragblk2.dff",
+      "size": 217088,
+      "sha256": "fee907112eaf2f1b141d5e03683500cf662fae3095e68e17e9deeb0b121a603a"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/inditaly.txd",
+      "size": 307200,
+      "sha256": "7e1fad7dc72138e47a21f5c3c72aff8aeadc6fe12f289e0f9b61b8365e3a35bf"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/README_RU.txt",
+      "size": 2017,
+      "sha256": "7adf1d11cc0d4fd9f371be5d9ae6bdb6671f45c65c65a83c5ac3f2314cfcb0c6"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/atlas_prompt.txt",
+      "size": 4056,
+      "sha256": "a54945a1107c07c827524d3cab9b41b44f4b3fd5e13d985baffec2738f1afe24"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_bills.png",
+      "size": 25166,
+      "sha256": "097552735f5dcd85da14cf76053a453b9ac56bd329f1511177235c5110115900"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_blue.png",
+      "size": 24816,
+      "sha256": "6377b7a9ba842a819119f4c5324d039a78ab1fa139c6a8715d43905cbd823a08"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_brick.png",
+      "size": 30512,
+      "sha256": "914ddc6d7fc698dc57229e4013fac8bb37071b2cd3ab825faef13d0ce3e7ecff"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_brown.png",
+      "size": 24399,
+      "sha256": "8258f2f00855898983fe7211acccbfb750e9af04d326f18a687e85f1c13fc4d1"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_browncap.png",
+      "size": 26891,
+      "sha256": "11f87a836d554fec8a95d7090c438140eff5536c11babd3eda48a0a0ab717ae4"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_crown.png",
+      "size": 24433,
+      "sha256": "074522c50cb2a84f3555113808dc823c2dfb1a94cefe01aa900ff39ec0171308"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_ivory.png",
+      "size": 27296,
+      "sha256": "ff25395943503fbccf8e9ba8e69fe835d6a688650b493b7827a4762cd176198b"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_ivorywall.png",
+      "size": 27199,
+      "sha256": "30ae28d7f0124db1853e29c3d42031b001911ffdb258229db08530100c8b6994"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_longsash.png",
+      "size": 27382,
+      "sha256": "e047350d8f57c3c43ba6043390a74d09d6577d9b7d2e91cbb9e81e6073e7a5d1"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_render.png",
+      "size": 22011,
+      "sha256": "29b02a6ba123d5266f923f228174ff38c3adc660dfe8bd978b40d426b44fa5f5"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_terra.png",
+      "size": 26943,
+      "sha256": "7a0fd04b03628b63c499160d34abed5e223c266489bda01e4c547a5e24635a93"
+    },
+    {
+      "path": "ind_tendragblk2_GTA3 (1)/Textures/td2_terrahang.png",
+      "size": 30622,
+      "sha256": "f0ee1045a7c6478dc5ed362086f5f448f9931d1b8d1e96ff3d03a68789c22bd7"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/indhibuild10.dff",
+      "size": 36094,
+      "sha256": "e215835300d0310a10676243eb8dbc0d5c5cbd43ad6bd377415291d43bbf9cf2"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/indhibuild9.dff",
+      "size": 32499,
+      "sha256": "d2cf5ffc07ac45404fe92e906c7d912830691db3ad0bb4f23c0ee3e191e8d3fc"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/indhibuildns.txd",
+      "size": 686248,
+      "sha256": "18ad10af54805589c53548bd1da19d971cb600b23963324cb843f83ced16d6e7"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/README_RU.txt",
+      "size": 5676,
+      "sha256": "f200aab55611c8be9bbad2a8d025355d064be0cc7ae044b51fca59329d9106cc"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/Sources/indhibuild10.col",
+      "size": 424,
+      "sha256": "a3446a44314a4b1744606200a67f09308a796254854223b8edb86ad9f435157b"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/Sources/indhibuild10_prompt.txt",
+      "size": 2862,
+      "sha256": "100b9213b1b0b92b71679d2ff981d59586ce63d5f98b6499768d325d22ff2f33"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/Sources/indhibuild10_windows.png",
+      "size": 2954701,
+      "sha256": "d89cb196d7134d04cd0345b9a675d33924f49e4c587e5a04148d8599ae554458"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/Sources/indhibuild9.col",
+      "size": 176,
+      "sha256": "78252282481ef197b7056fafff567e8d736dbc2b13e64c9b845351b9aec339fa"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/Textures/ih09_brick128.png",
+      "size": 30034,
+      "sha256": "fb3809bb5e9725f7d9d4679b36fdb8f02949e6695ee77be643d4da4be0d7dd31"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/Textures/ih09_window128.png",
+      "size": 31364,
+      "sha256": "9112e342c63db5591b45ff71464edf88234ef6a9d34c70f7cb822240dcaea5a0"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/Textures/ih10_arch128.png",
+      "size": 25358,
+      "sha256": "f9eaa04c986b53b74ecffc4aa6a28eee1db81d9471b3b1b4f0ec08b38f2ff2f1"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/Textures/ih10_dbrick128.png",
+      "size": 31731,
+      "sha256": "4042fc634d880de780e03d183aa663094f789cc3c31705e105891bee66d89d46"
+    },
+    {
+      "path": "indhibuild9_10_GTA3 (2)/Textures/ih10_loft128.png",
+      "size": 24759,
+      "sha256": "ce828f71046ad66533b566e00fac12f50b91376d67f7d2e146f98546c54d75dc"
+    },
+    {
+      "path": "inditaly1_GTA3/COL/ind_mainten1.col",
+      "size": 6224,
+      "sha256": "854e023d994cd85d00ad0fbe0ef784c71e5109ba6aea24bc6155e19351272a8b"
+    },
+    {
+      "path": "inditaly1_GTA3/COL/ind_newbuilds06.col",
+      "size": 232,
+      "sha256": "57bb584375457554bbd0a33ff84160c3649a08b034577968f74f5a756089931a"
+    },
+    {
+      "path": "inditaly1_GTA3/COL/ind_newbuilds07.col",
+      "size": 2584,
+      "sha256": "d13c03eae1aad5913545834d8041bee689fa0e76cd3a391734c34eb4f80ef9dc"
+    },
+    {
+      "path": "inditaly1_GTA3/DFF/ind_mainten1.dff",
+      "size": 105902,
+      "sha256": "d0defc17b9456f1c981f65601a4433f8fe82f39d835c67b1404af947108e2d8f"
+    },
+    {
+      "path": "inditaly1_GTA3/DFF/ind_newbuilds06.dff",
+      "size": 140675,
+      "sha256": "c3e6c6f7f86f4d612024e6c2b62c1dd27b5deafe60c92fce63264c96b6826872"
+    },
+    {
+      "path": "inditaly1_GTA3/DFF/ind_newbuilds07.dff",
+      "size": 65949,
+      "sha256": "a7c3b23721d4955ade55b2b9dce9405753dc88d122074d890c770bf7c24b82d2"
+    },
+    {
+      "path": "inditaly1_GTA3/TXD/inditaly1.txd",
+      "size": 1254312,
+      "sha256": "487cca2b73948092e25b2f08bccbf2db83a870f85a511720ca30f94b971d57e1"
+    },
+    {
+      "path": "redlightbuild08a_Bawdy_GTA3 (1)/indredlitblk1b.txd",
+      "size": 2468520,
+      "sha256": "4d4322faa5044614482f473d2d7f7bed5b110ab5d78b4536b17d837e99db8495"
+    },
+    {
+      "path": "redlightbuild08a_Bawdy_GTA3 (1)/redlightbuild08a.col",
+      "size": 3184,
+      "sha256": "61855eaa9501866e699f273f091d28a8eea5aaad453eb8bf33e285b5f9219d9b"
+    },
+    {
+      "path": "redlightbuild08a_Bawdy_GTA3 (1)/redlightbuild08a.dff",
+      "size": 293091,
+      "sha256": "390c9f86970b5b83d64c3711f502e7d7de54d9368a288b14462918a93d507f02"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Blender/redlightbuild12.glb",
+      "size": 1208060,
+      "sha256": "2d93a594dab6429ca4ec0fea0b795ea334804236da382a71c04d7aacc7f291af"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/GTA3/indredlitgrey.txd",
+      "size": 1191336,
+      "sha256": "c7f6a9b42a1b05a907868729ca05490604e2e1df5078bc67498a02a9e703f026"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/GTA3/redlightbuild12.col",
+      "size": 2368,
+      "sha256": "85e398db6bd1b3744419ad6689c57342744f1b648e14f46b891dae9b6dd9c5d8"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/GTA3/redlightbuild12.dff",
+      "size": 609312,
+      "sha256": "29dbfe7a22041c788d4614929a1a918f5439749979cd9885d02ec72ab10439e7"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/01_Pawn.png",
+      "size": 1990853,
+      "sha256": "44f2813098d8faf3d4688cd47ab3996bf7e7b3f2127e2a5276ac23fe3c14bc1a"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/02_Shops.png",
+      "size": 1922088,
+      "sha256": "0a06b4a6a1b583f07adaa93100fd868e97f2ec1535b98593ae44e50544a038a7"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/03_Overview.png",
+      "size": 1251403,
+      "sha256": "40c9a0d5dc1812f9243a8ecbf5d781917f2636e2614cb9b2c73dfb3db32b19cc"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/05_Uphill.png",
+      "size": 1586603,
+      "sha256": "c43986faacac66edeb0e091faefc3510b51611ad9853e8bb62c40628a11b071a"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/06_Garages.png",
+      "size": 2375094,
+      "sha256": "8255a3e60ecad81dcdd95a1a78c023d795bd944eac41880ab63718d5e0a43fd4"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/07_Rear.png",
+      "size": 1524463,
+      "sha256": "be88d74683db53e9dd5b855ff5b804efde5bf5348ca4a312bc984230e6d6f967"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/08_Rear_Windows.png",
+      "size": 1835789,
+      "sha256": "c69c3fb1295f63bca667704b0867c349f5c8ce235851173b74fdae2627dbe098"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/09_Red_House.png",
+      "size": 2006378,
+      "sha256": "1309f34db20bf0439e418510764d6cb9386f92375f2a9ba66c4d12a540fbea96"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/10_Corner.png",
+      "size": 1724656,
+      "sha256": "be2200311c2c070ed60867b7066f140a3b9d6c8a1c1cc3b621e970ac3d3d85d9"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/11_Corner_Compare.png",
+      "size": 947969,
+      "sha256": "d53f56a4549ac491bcc2e2a8069acd34ad4ad004e7e0ba032a9ebc05ea56bc8b"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/12_Entrance.png",
+      "size": 1845660,
+      "sha256": "0a70b258329067848c940ed20a34e97a2e83c3f67b0fe4498f1a4973c58052e2"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (1)/Preview/redlightbuild12_3D.html",
+      "size": 2520327,
+      "sha256": "e7bbd207f1b0caa072aa113c1298722b9396e32d07b76bd19c988590a934c581"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (2)/Blender/redlightbuild12.glb",
+      "size": 1210304,
+      "sha256": "9eb535a25e6a66541cf56b8d9295948bd46b51ae9b3de60c6dbe9dd3de946409"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (2)/GTA3/indredlitgrey.txd",
+      "size": 1191336,
+      "sha256": "c7f6a9b42a1b05a907868729ca05490604e2e1df5078bc67498a02a9e703f026"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (2)/GTA3/redlightbuild12.col",
+      "size": 2368,
+      "sha256": "85e398db6bd1b3744419ad6689c57342744f1b648e14f46b891dae9b6dd9c5d8"
+    },
+    {
+      "path": "redlightbuild12_GTA3 (2)/GTA3/redlightbuild12.dff",
+      "size": 611200,
+      "sha256": "df5617e4ab34f00ef8fa3dd4f66dbaa1723305605700344452024922ad099514"
+    }
+  ],
+  "models": {
+    "com_cust_roads19": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/com_cust_roads19.dff",
+      "id": 1784,
+      "txd": "generic.txd",
+      "materials": [
+        "curb_64h",
+        "pave02_128",
+        "pave04_128",
+        "road_1line256hv",
+        "road_yellowline256hv"
+      ],
+      "filled": []
+    },
+    "com_cust_roads20": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/com_cust_roads20.dff",
+      "id": 1828,
+      "txd": "generic.txd",
+      "materials": [
+        "cover7_64",
+        "curb_64h",
+        "pave03_128",
+        "road_1line256hv",
+        "road_yellowline256hv"
+      ],
+      "filled": []
+    },
+    "com_cust_roads23": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/com_cust_roads23.dff",
+      "id": 1787,
+      "txd": "generic.txd",
+      "materials": [
+        "cover7_64",
+        "curb_64h",
+        "pave03_128",
+        "road_1line256hv",
+        "road_yellowline256hv"
+      ],
+      "filled": []
+    },
+    "com_cust_roads29": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/com_cust_roads29.dff",
+      "id": 1792,
+      "txd": "generic.txd",
+      "materials": [
+        "cover7_64",
+        "curb_64h",
+        "pave04_128",
+        "road_2line256hv"
+      ],
+      "filled": []
+    },
+    "com_cust_roads310": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/com_cust_roads310.dff",
+      "id": 1945,
+      "txd": "comhospital.txd",
+      "materials": [
+        "curb_64h",
+        "pave02_128",
+        "road_1line256hv128"
+      ],
+      "filled": []
+    },
+    "com_land_128": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/com_land_128.dff",
+      "id": 1885,
+      "txd": "comhospital.txd",
+      "materials": [
+        "brick",
+        "carspace_texture",
+        "darkwall64",
+        "dirt64b",
+        "er",
+        "grass_64hv",
+        "grass_dirt_64hv",
+        "gridwire64hv",
+        "monobloc_256128",
+        "road_blank256hv",
+        "steel64"
+      ],
+      "filled": []
+    },
+    "com_roadkb03": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/com_roadkb03.dff",
+      "id": 1834,
+      "txd": "generic.txd",
+      "materials": [
+        "curb_64h",
+        "dirtywhite",
+        "pave04_128",
+        "road_1line256hv",
+        "road_blank256hv",
+        "road_yellowline256hv"
+      ],
+      "filled": []
+    },
+    "com_roadkb06": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/com_roadkb06.dff",
+      "id": 1835,
+      "txd": "generic.txd",
+      "materials": [
+        "curb_64h",
+        "pave03_128",
+        "road_1line256hv",
+        "road_yellowline256hv"
+      ],
+      "filled": []
+    },
+    "com_roadkb07": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/com_roadkb07.dff",
+      "id": 1823,
+      "txd": "generic.txd",
+      "materials": [
+        "curb_64h",
+        "pave03_128",
+        "road_1line256hv",
+        "road_yellowline256hv"
+      ],
+      "filled": []
+    },
+    "com_roadkb11": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/com_roadkb11.dff",
+      "id": 1824,
+      "txd": "generic.txd",
+      "materials": [
+        "cover7_64",
+        "curb_64h",
+        "pave03_128",
+        "road_1line256hv",
+        "road_yellowline256hv"
+      ],
+      "filled": []
+    },
+    "comtopuni1": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/comtopuni1.dff",
+      "id": 1949,
+      "txd": "betacampus.txd",
+      "materials": [
+        "camp_band",
+        "camp_border",
+        "camp_brick",
+        "camp_brief",
+        "camp_curb",
+        "camp_dorm",
+        "camp_elevation",
+        "camp_entry",
+        "camp_front",
+        "camp_gable",
+        "camp_glass",
+        "camp_lamp",
+        "camp_lawn",
+        "camp_lecture",
+        "camp_notice",
+        "camp_office",
+        "camp_pave",
+        "camp_plaster",
+        "camp_return",
+        "camp_shade",
+        "camp_side",
+        "camp_slates",
+        "camp_steps",
+        "camp_stone",
+        "camp_tile",
+        "camp_verge",
+        "camp_wainscot",
+        "camp_walk",
+        "camp_wing",
+        "camp_worn",
+        "camp_zinc"
+      ],
+      "filled": []
+    },
+    "cs12junct": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/cs12junct.dff",
+      "id": 2074,
+      "txd": "generic.txd",
+      "materials": [
+        "curb_64h",
+        "dirtywhite",
+        "pave01_128",
+        "pave02_128",
+        "road_1line256hv",
+        "road_blank256hv",
+        "road_yellowline256hv"
+      ],
+      "filled": []
+    },
+    "cs12road10": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/cs12road10.dff",
+      "id": 2073,
+      "txd": "generic.txd",
+      "materials": [
+        "cover5_64",
+        "curb_64h",
+        "pave02_128",
+        "road_1line256hv",
+        "road_yellowline256hv"
+      ],
+      "filled": []
+    },
+    "cs12road20": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/cs12road20.dff",
+      "id": 2072,
+      "txd": "generic.txd",
+      "materials": [
+        "cover5_64",
+        "curb_64h",
+        "pave02_128",
+        "road_1line256hv",
+        "road_yellowline256hv"
+      ],
+      "filled": []
+    },
+    "lod_grndkb": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lod_grndkb.dff",
+      "id": 1915,
+      "txd": "comlod1.txd",
+      "materials": [
+        "unigrass2_l0_top"
+      ],
+      "filled": []
+    },
+    "lod_land_128": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lod_land_128.dff",
+      "id": 1918,
+      "txd": "comlod1.txd",
+      "materials": [
+        "com_land_128_l0_top"
+      ],
+      "filled": []
+    },
+    "lodcom057": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodcom057.dff",
+      "id": 1902,
+      "txd": "comlod1.txd",
+      "materials": [
+        "lo1road_128"
+      ],
+      "filled": []
+    },
+    "lodtopuni1": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodtopuni1.dff",
+      "id": 2038,
+      "txd": "betacampus.txd",
+      "materials": [
+        "camp_band",
+        "camp_border",
+        "camp_brick",
+        "camp_brief",
+        "camp_curb",
+        "camp_dorm",
+        "camp_elevation",
+        "camp_entry",
+        "camp_front",
+        "camp_gable",
+        "camp_glass",
+        "camp_lamp",
+        "camp_lawn",
+        "camp_lecture",
+        "camp_notice",
+        "camp_office",
+        "camp_pave",
+        "camp_plaster",
+        "camp_return",
+        "camp_shade",
+        "camp_side",
+        "camp_slates",
+        "camp_steps",
+        "camp_stone",
+        "camp_tile",
+        "camp_verge",
+        "camp_wainscot",
+        "camp_walk",
+        "camp_wing",
+        "camp_worn",
+        "camp_zinc"
+      ],
+      "filled": []
+    },
+    "uni_grndkb": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/uni_grndkb.dff",
+      "id": 1950,
+      "txd": "comuni2.txd",
+      "materials": [
+        "cobbles_kb_256_128",
+        "concretebuild64",
+        "grass_64hv",
+        "newall9b_16c128",
+        "pave03_128",
+        "road_blank256hv128",
+        "road_nolinescob128",
+        "stonhotel_1_128",
+        "uni01_64",
+        "uni02_64"
+      ],
+      "filled": []
+    },
+    "blok3_flats02": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/blok3_flats02.dff",
+      "id": 2001,
+      "txd": "comuni2.txd",
+      "materials": [
+        "cs_bluewin256",
+        "cs_build15top",
+        "cs_buildbot2_256",
+        "cs_buildbot3_256128",
+        "cs_buildbot_256",
+        "cs_buildside_256128",
+        "cs_buildtop2_256",
+        "cs_clothingf128",
+        "cs_combly256",
+        "cs_comdoor1_128",
+        "cs_comgrey128",
+        "cs_comgreybrick64",
+        "cs_doornvent256128",
+        "cs_dragwall4_128hv",
+        "cs_greyrooftop128",
+        "cs_inddoor6",
+        "cs_low_win2",
+        "cs_low_win3",
+        "cs_low_win4",
+        "cs_midgrey64",
+        "cs_newall5-2_16c",
+        "cs_newall9-2128",
+        "cs_shopboutique256128",
+        "cs_srnd_colour_1",
+        "cs_srnd_colour_2",
+        "cs_srnd_panel_1",
+        "cs_srnd_panel_2",
+        "cs_srnd_side_1",
+        "cs_srnd_side_2",
+        "cs_srnd_topbit1",
+        "cs_srnd_topbit2",
+        "cs_windows_com_5128",
+        "newall9b_16c128",
+        "skyrxx256",
+        "stonhotel_1_128"
+      ],
+      "filled": []
+    },
+    "comlights_top04": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/Campus Courtyard/files/comlights_top04.dff",
+      "id": 2053,
+      "txd": "comlights.txd",
+      "materials": [
+        "lod_lights_texture"
+      ],
+      "filled": []
+    },
+    "lodk3_flats02": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodk3_flats02.dff",
+      "id": 2003,
+      "txd": "comlod1.txd",
+      "materials": [
+        "blok3_flats03_l0_side1",
+        "blok3leftrewrk",
+        "blok3rightrewrk",
+        "greyrooftopb64",
+        "newalllod_16c",
+        "sandstone_128",
+        "uni_bit32",
+        "window61_64hv"
+      ],
+      "filled": []
+    },
+    "lodscrpunbuilt2": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodscrpunbuilt2.dff",
+      "id": 1962,
+      "txd": "comlod1.txd",
+      "materials": [
+        "cons_buildscaf_l0_side1",
+        "csite_net_lod",
+        "csite_scaf_lod",
+        "staunton_towers_building_lod",
+        "townhallbig_l0_frnt"
+      ],
+      "filled": []
+    },
+    "skyscrpunbuilt2": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/skyscrpunbuilt2.dff",
+      "id": 1957,
+      "txd": "buildsite.txd",
+      "materials": [
+        "buildsite_lift_bits",
+        "cardbrdirty64",
+        "cs12slab",
+        "csite_board_128",
+        "frate64_red",
+        "girder2_red_64hv",
+        "liftgirder_2",
+        "liftgirder_64hv",
+        "net_64hv",
+        "new_scaffold",
+        "staunton_towers_building"
+      ],
+      "filled": []
+    },
+    "subntrnce_n": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/Campus Courtyard/files/subntrnce_n.dff",
+      "id": 1980,
+      "txd": "subway_comtop.txd",
+      "materials": [
+        "alumox64",
+        "alumox64b",
+        "cut_64",
+        "doorwood_64hv",
+        "fancy_slab128",
+        "filmposter1_64",
+        "filmposter2_64",
+        "filmposter3_64",
+        "keepout_64",
+        "ledge_classic_0364h",
+        "libertysoulfm128",
+        "ok_64",
+        "petrol2_64",
+        "poster1_128",
+        "poster2_128",
+        "poster4_128",
+        "poster5_128",
+        "poster5_64",
+        "poster6_128",
+        "poster7",
+        "poster8",
+        "subplat",
+        "subplatfloor",
+        "subplatyell",
+        "subway1_64",
+        "subway2_64",
+        "upt_sub_alupan",
+        "upt_sublightglas",
+        "upt_sublightsides",
+        "wall_ledge_256",
+        "zip_128"
+      ],
+      "filled": []
+    },
+    "subntrnce_n2": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/Campus Courtyard/files/subntrnce_n2.dff",
+      "id": 1981,
+      "txd": "subway_comtop.txd",
+      "materials": [
+        "alumox64",
+        "ledge_classic_0364h",
+        "poster7",
+        "poster9_64",
+        "subplat",
+        "subplatyell",
+        "subway1_64",
+        "subway2_64",
+        "wall_ledge_256"
+      ],
+      "filled": []
+    },
+    "comlights_top03": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/Campus South/files/comlights_top03.dff",
+      "id": 2051,
+      "txd": "comlights.txd",
+      "materials": [
+        "lod_lights_texture"
+      ],
+      "filled": []
+    },
+    "blok3_flats03": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/blok3_flats03.dff",
+      "id": 1958,
+      "txd": "colcomp_new.txd",
+      "materials": [
+        "build27",
+        "buildbot3_256128",
+        "cs_greyrooftop128",
+        "cs_newall5-2_16c",
+        "ledge2_64h",
+        "newall1-3seamless",
+        "newall9",
+        "tallbuild256",
+        "window6_com_256128"
+      ],
+      "filled": []
+    },
+    "blok3_flats04": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/blok3_flats04.dff",
+      "id": 1959,
+      "txd": "colcomp_new.txd",
+      "materials": [
+        "buildbot3_256128",
+        "buildbot_256128",
+        "cs_greyrooftop128",
+        "cs_newall5-2_16c",
+        "inddoor6",
+        "ledge2_64h",
+        "newall1-3seamless",
+        "newall9",
+        "redbuild128",
+        "tallbuild256",
+        "tenz256",
+        "windows_com_5128"
+      ],
+      "filled": []
+    },
+    "comlights_top02": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/Campus South/files/comlights_top02.dff",
+      "id": 2050,
+      "txd": "comlights.txd",
+      "materials": [
+        "lod_lights_texture"
+      ],
+      "filled": []
+    },
+    "lodk3_flats03": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodk3_flats03.dff",
+      "id": 1924,
+      "txd": "comlod1.txd",
+      "materials": [
+        "block1_flats01__l0_side",
+        "blok3_flats03_l0_side1",
+        "blok3_flats03_l0_side2",
+        "blok3_flats03_l0_side3",
+        "firestation_l0_frnt",
+        "firestation_l0_side",
+        "greyrooftopb64",
+        "harlin64",
+        "plaster_plain64",
+        "sandstone_128",
+        "townhallbig_l0_frnt"
+      ],
+      "filled": []
+    },
+    "lodk3_flats04": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodk3_flats04.dff",
+      "id": 1961,
+      "txd": "comlod1.txd",
+      "materials": [
+        "blok3_flats04_l0_frnt1",
+        "blok3_flats04_l0_frnt2",
+        "blok3_flats04_l0_side1",
+        "blok3_flats04_l0_side2",
+        "blok3_flats04_l0_side3",
+        "greyrooftopb64",
+        "harlin64",
+        "sandstone_128"
+      ],
+      "filled": []
+    },
+    "loduni_gz": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/loduni_gz.dff",
+      "id": 2023,
+      "txd": "comlod1.txd",
+      "materials": [
+        "comsky64",
+        "concretebuild64",
+        "door5_com_64",
+        "grass_64hv",
+        "newalllod_16c",
+        "pave03_128",
+        "sandstone_128"
+      ],
+      "filled": []
+    },
+    "newuni_gz": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/newuni_gz.dff",
+      "id": 2022,
+      "txd": "comuni2.txd",
+      "materials": [
+        "airportdoor1128",
+        "cs_comsky128",
+        "grass_64hv",
+        "newall9b_16c128",
+        "road_blank256hv128",
+        "stonhotel_1_128"
+      ],
+      "filled": []
+    },
+    "flatiron1c": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/flatiron1c.dff",
+      "id": 2174,
+      "txd": "flatironew.txd",
+      "materials": [
+        "build25",
+        "door1_kb_256128",
+        "door5_com_128",
+        "glass2_64",
+        "glassblocks1128",
+        "grass_64hv",
+        "ledge2_64h",
+        "pavedark128",
+        "srnd_colour_1",
+        "srnd_side_2",
+        "srnd_topbit2",
+        "stonesandkb2_128",
+        "uper_floors_2hi128"
+      ],
+      "filled": []
+    },
+    "lodtiron1c": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodtiron1c.dff",
+      "id": 2333,
+      "txd": "comlod2.txd",
+      "materials": [
+        "build25_64",
+        "flaronsandstone_64",
+        "uper_floors_2hi12864"
+      ],
+      "filled": []
+    },
+    "buildingground1": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/buildingground1.dff",
+      "id": 1960,
+      "txd": "buildsite.txd",
+      "materials": [
+        "conc_slab_256",
+        "cratetop128",
+        "cs12soil",
+        "fire_esc",
+        "newall10_seamless",
+        "newall9b_16c",
+        "sewer_end"
+      ],
+      "filled": []
+    },
+    "buildingground5": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/buildingground5.dff",
+      "id": 2046,
+      "txd": "buildsite.txd",
+      "materials": [
+        "banding8_64hv",
+        "conc_slab_256",
+        "cs12soil",
+        "csite_board_128",
+        "glass_64",
+        "old_corugwal_256_128",
+        "plaindoorblue_128",
+        "redband_64ha",
+        "step_64hv",
+        "yellowrust_64"
+      ],
+      "filled": []
+    },
+    "buildingground6": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/buildingground6.dff",
+      "id": 2047,
+      "txd": "buildsite.txd",
+      "materials": [
+        "conc_slab_256",
+        "cs12soil",
+        "newall9b_16c"
+      ],
+      "filled": []
+    },
+    "clnm_stadium": {
+      "package": "GTA3DMap",
+      "source": "Clnm_stadium_GTA3/Clnm_stadium.dff",
+      "id": 1952,
+      "txd": "comstadium.txd",
+      "materials": [
+        "aascaff64",
+        "blackdrum128",
+        "blackmetal",
+        "bricklayer_hi64hv",
+        "coliseum_64",
+        "floodlight",
+        "glass_fence_64hv",
+        "goalposts",
+        "ledge classic 64h",
+        "new_stadium_ground",
+        "new_stadium_seating",
+        "newall2",
+        "romanpillar_64hv",
+        "sandstone_128",
+        "scoreboardvgn_256"
+      ],
+      "filled": []
+    },
+    "com_hospital": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/com_hospital.dff",
+      "id": 1887,
+      "txd": "comhospital.txd",
+      "materials": [
+        "ambulanceparking_64",
+        "bricklayerdark_hi64hv",
+        "bridgeconc_side2",
+        "carson_hosp_1",
+        "carson_hosp_2",
+        "com_hosp_enviro_temp",
+        "dirtgaz64b",
+        "drip_shit",
+        "er",
+        "exit_noexit128",
+        "greyrooftopb64",
+        "hospital_blank",
+        "hospital_bottom",
+        "hospital_mid",
+        "hospital_top",
+        "industdoor1",
+        "industdoor7bot",
+        "newindow4",
+        "plainwoodoor2",
+        "steel64",
+        "stone2_com_256",
+        "striplights",
+        "subplat"
+      ],
+      "filled": []
+    },
+    "cons_buid02": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/cons_buid02.dff",
+      "id": 1941,
+      "txd": "buildsite.txd",
+      "materials": [
+        "chipboard_256",
+        "cs12beam",
+        "gridwire64hv",
+        "scaff_64hv",
+        "wire_64alpha",
+        "wood02"
+      ],
+      "filled": []
+    },
+    "girders01": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/girders01.dff",
+      "id": 1942,
+      "txd": "buildsite.txd",
+      "materials": [
+        "cs12beam"
+      ],
+      "filled": []
+    },
+    "girders02": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/girders02.dff",
+      "id": 1938,
+      "txd": "buildsite.txd",
+      "materials": [
+        "concretelump64hv",
+        "cs12beam",
+        "greyfence",
+        "jettyfloor02",
+        "rust_64ha"
+      ],
+      "filled": []
+    },
+    "lod_hospital": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lod_hospital.dff",
+      "id": 1921,
+      "txd": "comlod1.txd",
+      "materials": [
+        "com_hosp_enviro_temp",
+        "com_hospital_l0_frnt",
+        "com_hospital_l0_frntb",
+        "com_hospital_l0_frntc",
+        "com_hospital_l0_frntd",
+        "com_land125_l0_top",
+        "firestation_l0_frnt",
+        "firestation_l0_side",
+        "greyrooftopb64",
+        "new_ground_l0_top",
+        "townhallbig_l0_frnt"
+      ],
+      "filled": []
+    },
+    "lodcom058": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodcom058.dff",
+      "id": 1935,
+      "txd": "comlod1.txd",
+      "materials": [
+        "lo1road_128"
+      ],
+      "filled": []
+    },
+    "lodcom059": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodcom059.dff",
+      "id": 1903,
+      "txd": "comlod1.txd",
+      "materials": [
+        "lo1road_128"
+      ],
+      "filled": []
+    },
+    "lodcom061": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodcom061.dff",
+      "id": 1904,
+      "txd": "comlod1.txd",
+      "materials": [
+        "lo1road_128"
+      ],
+      "filled": []
+    },
+    "lodcom070": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodcom070.dff",
+      "id": 1910,
+      "txd": "comlod1.txd",
+      "materials": [
+        "lo1road_128"
+      ],
+      "filled": []
+    },
+    "lodders01": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodders01.dff",
+      "id": 1985,
+      "txd": "comlod1.txd",
+      "materials": [
+        "girder_red_64hv"
+      ],
+      "filled": []
+    },
+    "lodders02": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodders02.dff",
+      "id": 1986,
+      "txd": "comlod1.txd",
+      "materials": [
+        "concretelump64hv",
+        "girder_red_64hv",
+        "jettyfloor02"
+      ],
+      "filled": []
+    },
+    "lodldingground1": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodldingground1.dff",
+      "id": 2058,
+      "txd": "comlod1.txd",
+      "materials": [
+        "build_site",
+        "newall10_seamless64"
+      ],
+      "filled": []
+    },
+    "lodldingground5": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodldingground5.dff",
+      "id": 2062,
+      "txd": "comlod1.txd",
+      "materials": [
+        "build_site",
+        "newall10_seamless64"
+      ],
+      "filled": []
+    },
+    "lodldingground6": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodldingground6.dff",
+      "id": 2063,
+      "txd": "comlod1.txd",
+      "materials": [
+        "build_site"
+      ],
+      "filled": []
+    },
+    "lodm_stadium": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lodm_stadium.dff",
+      "id": 1968,
+      "txd": "comlod1.txd",
+      "materials": [
+        "stadium"
+      ],
+      "filled": []
+    },
+    "lods_buid02": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/shared/District/files/lods_buid02.dff",
+      "id": 1987,
+      "txd": "comlod1.txd",
+      "materials": [
+        "girder_red_64hv"
+      ],
+      "filled": []
+    },
+    "casino": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/Oicho-Kabu Casino/casino.dff",
+      "id": 1568,
+      "txd": "casino.txd",
+      "materials": [
+        "airportdoor1128",
+        "casino_btmlft_64v",
+        "casino_toplft_64v",
+        "casinosign",
+        "conchev_64hv",
+        "darkgrey64",
+        "glass_fence_64hv",
+        "japflagkb_128",
+        "kenjissign_128",
+        "lift_exterior_64",
+        "light_64a",
+        "marblekb_256128",
+        "marblewhite2_64hv",
+        "neon_yellowstrip02_64",
+        "road_blank256hv",
+        "sandstone_128",
+        "shopdoor4_64",
+        "storehousered64",
+        "ventc128",
+        "white64",
+        "window59_64hv",
+        "window62b_64hv"
+      ],
+      "filled": []
+    },
+    "casino_garden": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/Oicho-Kabu Casino/casino_garden.dff",
+      "id": 1570,
+      "txd": "casinogarden.txd",
+      "materials": [
+        "bark",
+        "boards_brown02_64hv",
+        "casino_garden_blak",
+        "gravelkb2_128",
+        "jap_bush2_texture",
+        "jap_bush_texture",
+        "jap_screen_kb128",
+        "jap_scroll2kb_128",
+        "jap_scroll64",
+        "jap_wall_kb128",
+        "jap_wall_kbripl",
+        "japaneseprint_128",
+        "jpa_tbl_legs_128",
+        "lift_exterior_64",
+        "lounger_back",
+        "lounger_bits",
+        "sandstone_128",
+        "shade green 64hv",
+        "slab2_64hv",
+        "tiles_blue_64hv",
+        "tilesblue_64",
+        "tunnel64",
+        "water_pattern64parkhv"
+      ],
+      "filled": []
+    },
+    "lodino": {
+      "package": "GTA3DMap",
+      "source": "Beta files/Beta/Oicho-Kabu Casino/lodino.dff",
+      "id": 1540,
+      "txd": "comlod1.txd",
+      "materials": [
+        "kenjisignlod",
+        "sandstone_128",
+        "window59_64hv",
+        "window61_64hv",
+        "window65a_64hv",
+        "window66_64hv",
+        "window97_64hv"
+      ],
+      "filled": []
+    },
+    "ind_tendragblk2": {
+      "package": "GTA3DMap",
+      "source": "ind_tendragblk2_GTA3 (1)/ind_tendragblk2.dff",
+      "id": 964,
+      "txd": "inditaly.txd",
+      "materials": [
+        "mottled_grey_64hv",
+        "pave04_128",
+        "plaindoor_64v",
+        "stepflat_64hv",
+        "td2_bills",
+        "td2_blue",
+        "td2_brick",
+        "td2_brown",
+        "td2_browncap",
+        "td2_crown",
+        "td2_ivory",
+        "td2_ivorywall",
+        "td2_longsash",
+        "td2_render",
+        "td2_terra",
+        "td2_terrahang",
+        "tenwhitebrick64",
+        "vent_64"
+      ],
+      "filled": []
+    },
+    "indhibuild10": {
+      "package": "GTA3DMap",
+      "source": "indhibuild9_10_GTA3 (2)/indhibuild10.dff",
+      "id": 258,
+      "txd": "indhibuildns.txd",
+      "materials": [
+        "bluestones_64hv",
+        "forsale2_64",
+        "ih10_arch128",
+        "ih10_dbrick128",
+        "ih10_loft128",
+        "subindwall2128"
+      ],
+      "filled": []
+    },
+    "indhibuild9": {
+      "package": "GTA3DMap",
+      "source": "indhibuild9_10_GTA3 (2)/indhibuild9.dff",
+      "id": 249,
+      "txd": "indhibuildns.txd",
+      "materials": [
+        "build14win",
+        "corrugated64hv",
+        "craneblnk_128",
+        "dustytar_64hv",
+        "ih09_brick128",
+        "ih09_window128",
+        "inddoor2",
+        "strip_brown_64hv",
+        "subindwall2128",
+        "tolet1_64"
+      ],
+      "filled": []
+    },
+    "ind_mainten1": {
+      "package": "GTA3DMap",
+      "source": "inditaly1_GTA3/DFF/ind_mainten1.dff",
+      "id": 472,
+      "txd": "inditaly1.txd",
+      "materials": [
+        "dustytar_64hv",
+        "inddoor4",
+        "it6_granite",
+        "it7_sash",
+        "mottled_grey_64hv",
+        "pave04_128",
+        "stepflat_64hv",
+        "tendbrown5_128",
+        "tendbrown5alt1_128",
+        "tenterr2_128",
+        "vent_64"
+      ],
+      "filled": []
+    },
+    "ind_newbuilds06": {
+      "package": "GTA3DMap",
+      "source": "inditaly1_GTA3/DFF/ind_newbuilds06.dff",
+      "id": 442,
+      "txd": "inditaly1.txd",
+      "materials": [
+        "banding3_64hv",
+        "dustytar_64hv",
+        "ind_tentop128",
+        "inddoor4",
+        "it6_board",
+        "it6_brick",
+        "it6_claret",
+        "it6_glint",
+        "it6_granite",
+        "it6_lower",
+        "it6_signa",
+        "it6_signb",
+        "it6_slabs",
+        "it6_upper",
+        "ledge_uni_64h",
+        "mottled_grey_64hv",
+        "pave04_128",
+        "walldirtynewa256128"
+      ],
+      "filled": []
+    },
+    "ind_newbuilds07": {
+      "package": "GTA3DMap",
+      "source": "inditaly1_GTA3/DFF/ind_newbuilds07.dff",
+      "id": 441,
+      "txd": "inditaly1.txd",
+      "materials": [
+        "dustytar_64hv",
+        "inddoor4",
+        "it6_granite",
+        "it7_sash",
+        "ledge_uni_64h",
+        "mottled_grey_64hv",
+        "pave04_128",
+        "shopdoor3_64",
+        "stepflat_64hv",
+        "tenbeige128",
+        "tendblue5_128",
+        "tendblueblankb_128",
+        "tendbrown5alt1_128",
+        "tenterr2_128",
+        "tenterr2_128_suite",
+        "vent_64"
+      ],
+      "filled": []
+    },
+    "redlightbuild08a": {
+      "package": "GTA3DMap",
+      "source": "redlightbuild08a_Bawdy_GTA3 (1)/redlightbuild08a.dff",
+      "id": 260,
+      "txd": "indredlitblk1b.txd",
+      "materials": [
+        "alumox64b",
+        "banding3_64hv",
+        "bawdy_64",
+        "blackmetal",
+        "bluemetal02",
+        "cheap_64",
+        "concretenewb256128",
+        "cratetop128",
+        "dc_brick",
+        "dc_graffiti",
+        "dc_letter",
+        "dc_paint",
+        "dc_painter",
+        "dc_stamp",
+        "fencekb_64h",
+        "greytendetwall256128",
+        "hose_64",
+        "inddoor3",
+        "industdoor1128",
+        "ledge_classic_0364h",
+        "ledge_uni_64h",
+        "ledgeskuzz64",
+        "newallkb1",
+        "newallktenb1128",
+        "newwin1_64hv",
+        "plaindoorblue_128",
+        "rl8_blue",
+        "rl8_brown",
+        "rl8_buff",
+        "rl8_course",
+        "rl8_gate_beige",
+        "rl8_jamb_beige",
+        "rl8_red",
+        "rl8_redwin",
+        "rl8_shop_beige",
+        "shopneon2_128",
+        "steel256128",
+        "steel64",
+        "strip_weathered3_64hv",
+        "striplights",
+        "tunnelwallwhite"
+      ],
+      "filled": []
+    },
+    "redlightbuild12": {
+      "package": "GTA3DMap",
+      "source": "redlightbuild12_GTA3 (2)/GTA3/redlightbuild12.dff",
+      "id": 259,
+      "txd": "indredlitgrey.txd",
+      "materials": [
+        "alumox64b",
+        "blackmetal",
+        "bricksoftgrey128",
+        "concretemanky",
+        "cratetop128",
+        "dustyconcrete128",
+        "forsale3_64",
+        "inddoor1",
+        "ledge_classic_0364h",
+        "ledgeskuzz64",
+        "rb12_blue",
+        "rb12_brick",
+        "rb12_brown",
+        "rb12_brown_a",
+        "rb12_ezcash",
+        "rb12_service",
+        "rb12_terra",
+        "rb12_terra_w",
+        "rb12_w_blue",
+        "rb12_w_clay1",
+        "rb12_w_clay2",
+        "rb12_w_clay3",
+        "rb12_w_clay4",
+        "rb12_w_end",
+        "rb12_w_factory",
+        "rb12_w_glass",
+        "rb12_w_pawn",
+        "rb12_w_red",
+        "rb12_w_redlite",
+        "rb12_w_redlow",
+        "rb12_w_rise",
+        "rb12_w_shops",
+        "rb12_w_sky",
+        "rb12_w_upper",
+        "rb12_w_wh2",
+        "rb12_w_wh3",
+        "redlitvid256hi128",
+        "shopgrating3128h",
+        "tenwhitebrick64"
+      ],
+      "filled": []
+    },
+    "cat": {
+      "package": "Faces",
+      "source": "Beta files/Beta/shared/Catalina Black Outfit/files/cat.dff",
+      "texture_sources": [
+        "Beta files/Beta/shared/Catalina Black Outfit/files/cat.txd"
+      ]
+    },
+    "colrob": {
+      "package": "Faces",
+      "source": "Beta files/Beta/shared/Beta Characters/files/colrob.dff",
+      "texture_sources": [
+        "Beta files/Beta/shared/Beta Characters/files/colrob.txd"
+      ]
+    },
+    "eight": {
+      "package": "Faces",
+      "texture_sources": [
+        "Beta files/Beta/shared/Beta Characters/files/eight.txd"
+      ]
+    },
+    "eight2": {
+      "package": "Faces",
+      "texture_sources": [
+        "Beta files/Beta/shared/Beta Characters/files/eight2.txd"
+      ]
+    },
+    "eighth": {
+      "package": "Faces",
+      "texture_sources": [
+        "Beta files/Beta/shared/Beta Characters/files/eighth.txd"
+      ]
+    },
+    "luigi": {
+      "package": "MariaLuigi",
+      "source": "Beta files/Beta/shared/Beta Characters/files/luigi.dff",
+      "texture_sources": [
+        "Beta files/Beta/shared/Beta Characters/files/luigi.txd"
+      ]
+    },
+    "luigih": {
+      "package": "MariaLuigi",
+      "texture_sources": [
+        "Beta files/Beta/shared/Beta Characters/files/luigih.txd"
+      ]
+    },
+    "maria": {
+      "package": "MariaLuigi",
+      "source": "Beta files/Beta/shared/Beta Characters/files/maria.dff",
+      "texture_sources": [
+        "Beta files/Beta/shared/Beta Characters/files/maria.txd"
+      ]
+    },
+    "mariah": {
+      "package": "MariaLuigi",
+      "source": "Beta files/Beta/shared/Beta Characters/files/mariah.dff",
+      "texture_sources": [
+        "Beta files/Beta/shared/Beta Characters/files/mariah.txd"
+      ]
+    },
+    "cath": {
+      "package": "Faces",
+      "source": "Beta files/Beta/shared/Catalina Black Outfit/files/cath.dff",
+      "texture_sources": [
+        "Beta files/Beta/shared/Catalina Black Outfit/files/cath.txd"
+      ]
+    },
+    "busker1": {
+      "package": "Buskers",
+      "source": "Beta files/Beta/shared/Street Musicians/gta2k-busker1.rwmodel",
+      "bind_error": 2.220446049250313e-16,
+      "body_atomics": 16,
+      "instrument_atomics": 1,
+      "rig": "existing Beta III animation frames and Blender instrument retained"
+    },
+    "busker2": {
+      "package": "Buskers",
+      "source": "Beta files/Beta/shared/Street Musicians/gta2k-busker2.rwmodel",
+      "bind_error": 2.220446049250313e-16,
+      "body_atomics": 16,
+      "instrument_atomics": 1,
+      "rig": "existing Beta III animation frames and Blender instrument retained"
+    },
+    "busker3": {
+      "package": "Buskers",
+      "source": "Beta files/Beta/shared/Street Musicians/gta2k-busker3.rwmodel",
+      "bind_error": 2.220446049250313e-16,
+      "body_atomics": 16,
+      "instrument_atomics": 1,
+      "rig": "existing Beta III animation frames and Blender instrument retained"
+    },
+    "busker4": {
+      "package": "Buskers",
+      "source": "Beta files/Beta/shared/Street Musicians/gta2k-busker4.rwmodel",
+      "bind_error": 2.220446049250313e-16,
+      "body_atomics": 16,
+      "instrument_atomics": 1,
+      "rig": "existing Beta III animation frames and Blender instrument retained"
+    },
+    "wheels": {
+      "package": "VehiclePack",
+      "source": "Beta files/Beta/shared/Classic Wheels/Sport Rims/files/models/generic/wheels.dff"
+    },
+    "aw_magnum": {
+      "package": "Darkel",
+      "id": 5400,
+      "source": "Beta files/Beta/GTA III Beta Story/Darkel Missions/assets/betadk/aw_magnum.dff",
+      "usage": "registered collection prop; existing mission script preserved"
+    },
+    "aw_minigun": {
+      "package": "Darkel",
+      "id": 5401,
+      "source": "Beta files/Beta/GTA III Beta Story/Darkel Missions/assets/betadk/aw_minigun.dff",
+      "usage": "registered collection prop; existing mission script preserved"
+    },
+    "gun_cane": {
+      "package": "Darkel",
+      "id": 5402,
+      "source": "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/gun_cane.dff",
+      "usage": "registered collection prop; existing mission script preserved"
+    }
+  },
+  "collisions": {
+    "com_cust_roads19": {
+      "vertices": 55,
+      "triangles": 80,
+      "surface": "default concrete",
+      "method": "transformed visible triangles; degenerate faces removed"
+    },
+    "com_cust_roads20": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/Campus South/files/collision-overlays/data/maps/comroad/comroad.col"
+    },
+    "com_cust_roads23": {
+      "vertices": 70,
+      "triangles": 102,
+      "surface": "default concrete",
+      "method": "transformed visible triangles; degenerate faces removed"
+    },
+    "com_cust_roads29": {
+      "vertices": 95,
+      "triangles": 144,
+      "surface": "default concrete",
+      "method": "transformed visible triangles; degenerate faces removed"
+    },
+    "com_cust_roads310": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "com_land_128": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "com_roadkb03": {
+      "vertices": 120,
+      "triangles": 138,
+      "surface": "default concrete",
+      "method": "transformed visible triangles; degenerate faces removed"
+    },
+    "com_roadkb06": {
+      "vertices": 42,
+      "triangles": 54,
+      "surface": "default concrete",
+      "method": "transformed visible triangles; degenerate faces removed"
+    },
+    "com_roadkb07": {
+      "vertices": 55,
+      "triangles": 80,
+      "surface": "default concrete",
+      "method": "transformed visible triangles; degenerate faces removed"
+    },
+    "com_roadkb11": {
+      "vertices": 59,
+      "triangles": 82,
+      "surface": "default concrete",
+      "method": "transformed visible triangles; degenerate faces removed"
+    },
+    "comtopuni1": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "cs12junct": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "cs12road10": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "cs12road20": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "uni_grndkb": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "blok3_flats02": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "skyscrpunbuilt2": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "subntrnce_n": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "subntrnce_n2": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "blok3_flats03": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "blok3_flats04": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "newuni_gz": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "flatiron1c": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/Campus Tower Roof/files/collision-overlays/data/maps/comnbtm/comnbtm.col"
+    },
+    "buildingground1": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "buildingground5": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "buildingground6": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "clnm_stadium": {
+      "method": "supplied COL1 record",
+      "source": "Clnm_stadium_GTA3/Clnm_stadium.col"
+    },
+    "com_hospital": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "cons_buid02": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "girders01": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "girders02": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/shared/District/files/data/maps/comntop/comntop.col"
+    },
+    "casino": {
+      "method": "supplied COL1 record",
+      "source": "Beta files/Beta/Oicho-Kabu Casino/collision-overlays/data/maps/comse/comSE.col"
+    },
+    "casino_garden": {
+      "vertices": 773,
+      "triangles": 1035,
+      "surface": "default concrete",
+      "method": "transformed visible triangles; degenerate faces removed"
+    },
+    "ind_tendragblk2": {
+      "vertices": 2055,
+      "triangles": 3460,
+      "surface": "default concrete",
+      "method": "transformed visible triangles; degenerate faces removed"
+    },
+    "indhibuild10": {
+      "method": "supplied COL1 record",
+      "source": "indhibuild9_10_GTA3 (2)/Sources/indhibuild10.col"
+    },
+    "indhibuild9": {
+      "method": "supplied COL1 record",
+      "source": "indhibuild9_10_GTA3 (2)/Sources/indhibuild9.col"
+    },
+    "ind_mainten1": {
+      "method": "supplied COL1 record",
+      "source": "inditaly1_GTA3/COL/ind_mainten1.col"
+    },
+    "ind_newbuilds06": {
+      "method": "supplied COL1 record",
+      "source": "inditaly1_GTA3/COL/ind_newbuilds06.col"
+    },
+    "ind_newbuilds07": {
+      "method": "supplied COL1 record",
+      "source": "inditaly1_GTA3/COL/ind_newbuilds07.col"
+    },
+    "redlightbuild08a": {
+      "method": "supplied COL1 record",
+      "source": "redlightbuild08a_Bawdy_GTA3 (1)/redlightbuild08a.col"
+    },
+    "redlightbuild12": {
+      "method": "supplied COL1 record",
+      "source": "redlightbuild12_GTA3 (2)/GTA3/redlightbuild12.col"
+    },
+    "gun_cane": {
+      "vertices": 60,
+      "triangles": 116,
+      "surface": "default concrete",
+      "method": "transformed visible triangles; degenerate faces removed"
+    }
+  },
+  "variants": [
+    {
+      "name": "comtopuni1.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/comtopuni1.dff",
+      "selected": "Beta files/Beta/shared/Campus Courtyard/files/comtopuni1.dff"
+    },
+    {
+      "name": "lodtopuni1.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/lodtopuni1.dff",
+      "selected": "Beta files/Beta/shared/Campus Courtyard/files/lodtopuni1.dff"
+    },
+    {
+      "name": "comtopuni1.dff",
+      "unused": "Beta files/Beta/shared/Campus Courtyard/files/comtopuni1.dff",
+      "selected": "Beta files/Beta/shared/Campus Materials/files/comtopuni1.dff"
+    },
+    {
+      "name": "lodtopuni1.dff",
+      "unused": "Beta files/Beta/shared/Campus Courtyard/files/lodtopuni1.dff",
+      "selected": "Beta files/Beta/shared/Campus Materials/files/lodtopuni1.dff"
+    },
+    {
+      "name": "betacampus.txd",
+      "unused": "Beta files/Beta/shared/Campus Courtyard/files/betacampus.txd",
+      "selected": "Beta files/Beta/shared/Campus Materials/files/texture-overlays/gta3.img/betacampus.txd"
+    },
+    {
+      "name": "comtopuni1.dff",
+      "unused": "Beta files/Beta/shared/Campus Materials/files/comtopuni1.dff",
+      "selected": "Beta files/Beta/shared/Campus Roofs/files/comtopuni1.dff"
+    },
+    {
+      "name": "lodtopuni1.dff",
+      "unused": "Beta files/Beta/shared/Campus Materials/files/lodtopuni1.dff",
+      "selected": "Beta files/Beta/shared/Campus Roofs/files/lodtopuni1.dff"
+    },
+    {
+      "name": "betacampus.txd",
+      "unused": "Beta files/Beta/shared/Campus Materials/files/texture-overlays/gta3.img/betacampus.txd",
+      "selected": "Beta files/Beta/shared/Campus Roofs/files/texture-overlays/gta3.img/betacampus.txd"
+    },
+    {
+      "name": "blok3_flats02.dff",
+      "unused": "Beta files/Beta/shared/Campus Courtyard/files/blok3_flats02.dff",
+      "selected": "Beta files/Beta/shared/Campus South/files/blok3_flats02.dff"
+    },
+    {
+      "name": "comlights_top03.dff",
+      "unused": "Beta files/Beta/shared/Campus Roofs/files/comlights_top03.dff",
+      "selected": "Beta files/Beta/shared/Campus South/files/comlights_top03.dff"
+    },
+    {
+      "name": "lodk3_flats02.dff",
+      "unused": "Beta files/Beta/shared/Campus Courtyard/files/lodk3_flats02.dff",
+      "selected": "Beta files/Beta/shared/Campus South/files/lodk3_flats02.dff"
+    },
+    {
+      "name": "lodscrpunbuilt2.dff",
+      "unused": "Beta files/Beta/shared/Campus Courtyard/files/lodscrpunbuilt2.dff",
+      "selected": "Beta files/Beta/shared/Campus South/files/lodscrpunbuilt2.dff"
+    },
+    {
+      "name": "skyscrpunbuilt2.dff",
+      "unused": "Beta files/Beta/shared/Campus Courtyard/files/skyscrpunbuilt2.dff",
+      "selected": "Beta files/Beta/shared/Campus South/files/skyscrpunbuilt2.dff"
+    },
+    {
+      "name": "uni_grndkb.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/uni_grndkb.dff",
+      "selected": "Beta files/Beta/shared/Campus South/files/uni_grndkb.dff"
+    },
+    {
+      "name": "blok3_flats02.dff",
+      "unused": "Beta files/Beta/shared/Campus South/files/blok3_flats02.dff",
+      "selected": "Beta files/Beta/shared/District/files/blok3_flats02.dff"
+    },
+    {
+      "name": "blok3_flats03.dff",
+      "unused": "Beta files/Beta/shared/Campus South/files/blok3_flats03.dff",
+      "selected": "Beta files/Beta/shared/District/files/blok3_flats03.dff"
+    },
+    {
+      "name": "blok3_flats04.dff",
+      "unused": "Beta files/Beta/shared/Campus South/files/blok3_flats04.dff",
+      "selected": "Beta files/Beta/shared/District/files/blok3_flats04.dff"
+    },
+    {
+      "name": "buildsite.txd",
+      "unused": "Beta files/Beta/shared/Campus South/files/texture-overlays/gta3.img/buildsite.txd",
+      "selected": "Beta files/Beta/shared/District/files/buildsite.txd"
+    },
+    {
+      "name": "com_cust_roads19.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/com_cust_roads19.dff",
+      "selected": "Beta files/Beta/shared/District/files/com_cust_roads19.dff"
+    },
+    {
+      "name": "com_cust_roads20.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/com_cust_roads20.dff",
+      "selected": "Beta files/Beta/shared/District/files/com_cust_roads20.dff"
+    },
+    {
+      "name": "com_cust_roads23.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/com_cust_roads23.dff",
+      "selected": "Beta files/Beta/shared/District/files/com_cust_roads23.dff"
+    },
+    {
+      "name": "com_cust_roads29.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/com_cust_roads29.dff",
+      "selected": "Beta files/Beta/shared/District/files/com_cust_roads29.dff"
+    },
+    {
+      "name": "com_cust_roads310.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/com_cust_roads310.dff",
+      "selected": "Beta files/Beta/shared/District/files/com_cust_roads310.dff"
+    },
+    {
+      "name": "com_land_128.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/com_land_128.dff",
+      "selected": "Beta files/Beta/shared/District/files/com_land_128.dff"
+    },
+    {
+      "name": "com_roadkb03.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/com_roadkb03.dff",
+      "selected": "Beta files/Beta/shared/District/files/com_roadkb03.dff"
+    },
+    {
+      "name": "com_roadkb06.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/com_roadkb06.dff",
+      "selected": "Beta files/Beta/shared/District/files/com_roadkb06.dff"
+    },
+    {
+      "name": "com_roadkb07.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/com_roadkb07.dff",
+      "selected": "Beta files/Beta/shared/District/files/com_roadkb07.dff"
+    },
+    {
+      "name": "com_roadkb11.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/com_roadkb11.dff",
+      "selected": "Beta files/Beta/shared/District/files/com_roadkb11.dff"
+    },
+    {
+      "name": "comtopuni1.dff",
+      "unused": "Beta files/Beta/shared/Campus Roofs/files/comtopuni1.dff",
+      "selected": "Beta files/Beta/shared/District/files/comtopuni1.dff"
+    },
+    {
+      "name": "cs12junct.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/cs12junct.dff",
+      "selected": "Beta files/Beta/shared/District/files/cs12junct.dff"
+    },
+    {
+      "name": "cs12road10.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/cs12road10.dff",
+      "selected": "Beta files/Beta/shared/District/files/cs12road10.dff"
+    },
+    {
+      "name": "cs12road20.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/cs12road20.dff",
+      "selected": "Beta files/Beta/shared/District/files/cs12road20.dff"
+    },
+    {
+      "name": "flatiron1c.dff",
+      "unused": "Beta files/Beta/shared/Campus Tower Roof/files/flatiron1c.dff",
+      "selected": "Beta files/Beta/shared/District/files/flatiron1c.dff"
+    },
+    {
+      "name": "lod_grndkb.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/lod_grndkb.dff",
+      "selected": "Beta files/Beta/shared/District/files/lod_grndkb.dff"
+    },
+    {
+      "name": "lod_land_128.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/lod_land_128.dff",
+      "selected": "Beta files/Beta/shared/District/files/lod_land_128.dff"
+    },
+    {
+      "name": "lodcom057.dff",
+      "unused": "Beta files/Beta/shared/Campus Ground/files/lodcom057.dff",
+      "selected": "Beta files/Beta/shared/District/files/lodcom057.dff"
+    },
+    {
+      "name": "lodk3_flats02.dff",
+      "unused": "Beta files/Beta/shared/Campus South/files/lodk3_flats02.dff",
+      "selected": "Beta files/Beta/shared/District/files/lodk3_flats02.dff"
+    },
+    {
+      "name": "lodk3_flats03.dff",
+      "unused": "Beta files/Beta/shared/Campus South/files/lodk3_flats03.dff",
+      "selected": "Beta files/Beta/shared/District/files/lodk3_flats03.dff"
+    },
+    {
+      "name": "lodk3_flats04.dff",
+      "unused": "Beta files/Beta/shared/Campus South/files/lodk3_flats04.dff",
+      "selected": "Beta files/Beta/shared/District/files/lodk3_flats04.dff"
+    },
+    {
+      "name": "lodscrpunbuilt2.dff",
+      "unused": "Beta files/Beta/shared/Campus South/files/lodscrpunbuilt2.dff",
+      "selected": "Beta files/Beta/shared/District/files/lodscrpunbuilt2.dff"
+    },
+    {
+      "name": "lodtiron1c.dff",
+      "unused": "Beta files/Beta/shared/Campus Tower Roof/files/lodtiron1c.dff",
+      "selected": "Beta files/Beta/shared/District/files/lodtiron1c.dff"
+    },
+    {
+      "name": "lodtopuni1.dff",
+      "unused": "Beta files/Beta/shared/Campus Roofs/files/lodtopuni1.dff",
+      "selected": "Beta files/Beta/shared/District/files/lodtopuni1.dff"
+    },
+    {
+      "name": "loduni_gz.dff",
+      "unused": "Beta files/Beta/shared/Campus South/files/loduni_gz.dff",
+      "selected": "Beta files/Beta/shared/District/files/loduni_gz.dff"
+    },
+    {
+      "name": "newuni_gz.dff",
+      "unused": "Beta files/Beta/shared/Campus South/files/newuni_gz.dff",
+      "selected": "Beta files/Beta/shared/District/files/newuni_gz.dff"
+    },
+    {
+      "name": "skyscrpunbuilt2.dff",
+      "unused": "Beta files/Beta/shared/Campus South/files/skyscrpunbuilt2.dff",
+      "selected": "Beta files/Beta/shared/District/files/skyscrpunbuilt2.dff"
+    },
+    {
+      "name": "betacampus.txd",
+      "unused": "Beta files/Beta/shared/Campus Roofs/files/texture-overlays/gta3.img/betacampus.txd",
+      "selected": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/betacampus.txd"
+    },
+    {
+      "name": "buildsite.txd",
+      "unused": "Beta files/Beta/shared/District/files/buildsite.txd",
+      "selected": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/buildsite.txd"
+    },
+    {
+      "name": "colcomp_new.txd",
+      "unused": "Beta files/Beta/shared/Campus South/files/colcomp_new.txd",
+      "selected": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/colcomp_new.txd"
+    },
+    {
+      "name": "comlod1.txd",
+      "unused": "Beta files/Beta/shared/Campus South/files/texture-overlays/gta3.img/comlod1.txd",
+      "selected": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/comlod1.txd"
+    },
+    {
+      "name": "comuni2.txd",
+      "unused": "Beta files/Beta/shared/Campus South/files/comuni2.txd",
+      "selected": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/comuni2.txd"
+    },
+    {
+      "name": "uni_grndkb.dff",
+      "unused": "Beta files/Beta/shared/Campus South/files/uni_grndkb.dff",
+      "selected": "Beta files/Beta/shared/District/files/uni_grndkb.dff"
+    },
+    {
+      "name": "clnm_stadium.dff",
+      "unused": "Beta files/Beta/shared/District/files/clnm_stadium.dff",
+      "selected": "Clnm_stadium_GTA3/Clnm_stadium.dff"
+    },
+    {
+      "name": "comstadium.txd",
+      "unused": "Beta files/Beta/shared/District/files/texture-overlays/gta3.img/comstadium.txd",
+      "selected": "Clnm_stadium_GTA3/comstadium.txd"
+    },
+    {
+      "name": "indredlitgrey.txd",
+      "unused": "redlightbuild12_GTA3 (1)/GTA3/indredlitgrey.txd",
+      "selected": "redlightbuild12_GTA3 (2)/GTA3/indredlitgrey.txd"
+    },
+    {
+      "name": "redlightbuild12.dff",
+      "unused": "redlightbuild12_GTA3 (1)/GTA3/redlightbuild12.dff",
+      "selected": "redlightbuild12_GTA3 (2)/GTA3/redlightbuild12.dff"
+    }
+  ],
+  "material_repairs": {
+    "comtopuni1": {
+      "camp_brief": "camp_notice",
+      "camp_return": "camp_side",
+      "camp_shade": "camp_plaster"
+    },
+    "lodtopuni1": {
+      "camp_brief": "camp_notice",
+      "camp_return": "camp_side",
+      "camp_shade": "camp_plaster"
+    }
+  },
+  "stadium_tree": {
+    "path": "data/gta3dmap/maps/industne/industne.ipl",
+    "removed": [
+      "1429, veg_treenew16, 0, -162.917, 54.5397, 1, 1, 1, 0, 0, -0.92388, -0.382683"
+    ],
+    "position": [
+      0,
+      -162.917,
+      54.5397
+    ]
+  },
+  "files_active": [
+    {
+      "source": "Beta files/Beta/shared/Classic Wheels/Dark Wheels/files/texture-overlays/models/misc.txd",
+      "path": "models/misc.txd",
+      "package": "VehiclePack"
+    },
+    {
+      "source": "Beta files/Beta/shared/Classic Wheels/Sport Rims/files/models/generic/wheels.dff",
+      "path": "models/generic/wheels.dff",
+      "package": "VehiclePack"
+    },
+    {
+      "source": "art.txd",
+      "path": "models/re3beta/HUD.TXD",
+      "package": "PS2Hud",
+      "mode": "named raster overlay"
+    },
+    {
+      "source": "e3-mission-portraits.txd",
+      "path": "models/re3beta/HUD.TXD",
+      "package": "PS2Hud",
+      "mode": "named raster overlay"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc1.txd",
+      "path": "txd/loadsc1.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc10.txd",
+      "path": "txd/loadsc10.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc11.txd",
+      "path": "txd/loadsc11.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc12.txd",
+      "path": "txd/loadsc12.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc13.txd",
+      "path": "txd/loadsc13.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc14.txd",
+      "path": "txd/loadsc14.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc15.txd",
+      "path": "txd/loadsc15.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc16.txd",
+      "path": "txd/loadsc16.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc17.txd",
+      "path": "txd/loadsc17.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc18.txd",
+      "path": "txd/loadsc18.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc19.txd",
+      "path": "txd/loadsc19.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc2.txd",
+      "path": "txd/loadsc2.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc20.txd",
+      "path": "txd/loadsc20.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc21.txd",
+      "path": "txd/loadsc21.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc22.txd",
+      "path": "txd/loadsc22.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc23.txd",
+      "path": "txd/loadsc23.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc25.txd",
+      "path": "txd/loadsc25.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc3.txd",
+      "path": "txd/loadsc3.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc4.txd",
+      "path": "txd/loadsc4.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc5.txd",
+      "path": "txd/loadsc5.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc6.txd",
+      "path": "txd/loadsc6.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc7.txd",
+      "path": "txd/loadsc7.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc8.txd",
+      "path": "txd/loadsc8.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/files/txd/loadsc9.txd",
+      "path": "txd/loadsc9.txd",
+      "package": "Intro"
+    },
+    {
+      "source": "Beta files/Beta/shared/Early Weather/files/data/timecyc.dat",
+      "path": "data/timecyc.dat",
+      "package": "Timecycle"
+    }
+  ],
+  "logo": {
+    "source": "gta3betalogo_real.png",
+    "size": [
+      1128,
+      877
+    ],
+    "location": "main menu upper right; absent during pause"
+  },
+  "collection_only": [
+    "Beta files/Beta/GTA III Beta Story/Beta Credits/Dollars.wav",
+    "Beta files/Beta/GTA III Beta Story/Beta Credits/Maria.wav",
+    "Beta files/Beta/GTA III Beta Story/Beta Credits/mod.xml",
+    "Beta files/Beta/GTA III Beta Story/Beta Joey/files/collection-live/beta-joey/Read Me.txt",
+    "Beta files/Beta/GTA III Beta Story/Beta Joey/mod.xml",
+    "Beta files/Beta/GTA III Beta Story/Beta Paramedic/files/collection-live/beta-paramedic/dispatch.gxt",
+    "Beta files/Beta/GTA III Beta Story/Beta Paramedic/files/collection-live/beta-paramedic/story.xml",
+    "Beta files/Beta/GTA III Beta Story/Beta Paramedic/mod.xml",
+    "Beta files/Beta/GTA III Beta Story/Beta Story Cars/files/data/main.scm",
+    "Beta files/Beta/GTA III Beta Story/Beta Story Cars/mod.xml",
+    "Beta files/Beta/GTA III Beta Story/Blue Loading Screens/mod.xml",
+    "Beta files/Beta/GTA III Beta Story/Campus Story Heights/files/data/main.scm",
+    "Beta files/Beta/GTA III Beta Story/Campus Story Heights/mod.xml",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk01.dat",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk01.ifp",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk01.lines",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk01.wav",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk03.dat",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk03.ifp",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk03.lines",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/anim/beta-darkel/dk03.wav",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/models/betadk.dat",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/files/models/betadk.tbl",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/mod.xml",
+    "Beta files/Beta/GTA III Beta Story/Darkel Missions/trainer-locations.txt",
+    "Beta files/Beta/GTA III Beta Story/Donald Love's Butler/mod.xml",
+    "Beta files/Beta/GTA III Beta Story/Luigi's Girls/mod.xml",
+    "Beta files/Beta/GTA III Beta Story/Marty Chonks Payphone/files/collection-live/beta-marty/story.xml",
+    "Beta files/Beta/GTA III Beta Story/Marty Chonks Payphone/mod.xml",
+    "Beta files/Beta/GTA III Beta Story/PS2 Cutscene Dialogue/files/audio/a3_ss.wav",
+    "Beta files/Beta/GTA III Beta Story/PS2 Cutscene Dialogue/files/audio/c1_tex.mp3",
+    "Beta files/Beta/GTA III Beta Story/PS2 Cutscene Dialogue/files/TEXT/american.gxt",
+    "Beta files/Beta/GTA III Beta Story/PS2 Cutscene Dialogue/files/TEXT/english.gxt",
+    "Beta files/Beta/GTA III Beta Story/PS2 Cutscene Dialogue/mod.xml",
+    "Beta files/Beta/GTA III Beta Story/Scene Skip/mod.xml",
+    "Beta files/Beta/shared/Beta Characters/mod.xml",
+    "Beta files/Beta/shared/Campus Courtyard/mod.xml",
+    "Beta files/Beta/shared/Campus Ground/mod.xml",
+    "Beta files/Beta/shared/Campus Materials/mod.xml",
+    "Beta files/Beta/shared/Campus Roofs/mod.xml",
+    "Beta files/Beta/shared/Campus South/mod.xml",
+    "Beta files/Beta/shared/Campus Tower Roof/mod.xml",
+    "Beta files/Beta/shared/Catalina Black Outfit/mod.xml",
+    "Beta files/Beta/shared/Classic Wheels/collection-pack.xml",
+    "Beta files/Beta/shared/District/mod.xml",
+    "Beta files/Beta/shared/Early Weather/files/data/timecyc.dat",
+    "Beta files/Beta/shared/FusionFix for re3/mod.xml",
+    "Beta files/Beta/shared/Long RC Antennas/files/data/rcwhip.dat",
+    "Beta files/Beta/shared/Street Musicians/audio/busker-song.mp3",
+    "Beta files/Beta/shared/Street Musicians/audio/busker-thanks.wav",
+    "Beta files/Beta/shared/Trainer/trainer-re3.dll",
+    "Beta files/Beta/shared/Trainer/trainer.ini",
+    "ind_tendragblk2_GTA3 (1)/README_RU.txt",
+    "ind_tendragblk2_GTA3 (1)/Textures/atlas_prompt.txt",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_bills.png",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_blue.png",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_brick.png",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_brown.png",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_browncap.png",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_crown.png",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_ivory.png",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_ivorywall.png",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_longsash.png",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_render.png",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_terra.png",
+    "ind_tendragblk2_GTA3 (1)/Textures/td2_terrahang.png",
+    "indhibuild9_10_GTA3 (2)/README_RU.txt",
+    "indhibuild9_10_GTA3 (2)/Sources/indhibuild10_prompt.txt",
+    "indhibuild9_10_GTA3 (2)/Sources/indhibuild10_windows.png",
+    "indhibuild9_10_GTA3 (2)/Textures/ih09_brick128.png",
+    "indhibuild9_10_GTA3 (2)/Textures/ih09_window128.png",
+    "indhibuild9_10_GTA3 (2)/Textures/ih10_arch128.png",
+    "indhibuild9_10_GTA3 (2)/Textures/ih10_dbrick128.png",
+    "indhibuild9_10_GTA3 (2)/Textures/ih10_loft128.png",
+    "redlightbuild12_GTA3 (1)/Blender/redlightbuild12.glb",
+    "redlightbuild12_GTA3 (1)/Preview/01_Pawn.png",
+    "redlightbuild12_GTA3 (1)/Preview/02_Shops.png",
+    "redlightbuild12_GTA3 (1)/Preview/03_Overview.png",
+    "redlightbuild12_GTA3 (1)/Preview/05_Uphill.png",
+    "redlightbuild12_GTA3 (1)/Preview/06_Garages.png",
+    "redlightbuild12_GTA3 (1)/Preview/07_Rear.png",
+    "redlightbuild12_GTA3 (1)/Preview/08_Rear_Windows.png",
+    "redlightbuild12_GTA3 (1)/Preview/09_Red_House.png",
+    "redlightbuild12_GTA3 (1)/Preview/10_Corner.png",
+    "redlightbuild12_GTA3 (1)/Preview/11_Corner_Compare.png",
+    "redlightbuild12_GTA3 (1)/Preview/12_Entrance.png",
+    "redlightbuild12_GTA3 (1)/Preview/redlightbuild12_3D.html",
+    "redlightbuild12_GTA3 (2)/Blender/redlightbuild12.glb"
+  ],
+  "imported_mesh_count": 81,
+  "texture_only_groups": [
+    "eight",
+    "eight2",
+    "eighth",
+    "luigih"
+  ]
+}

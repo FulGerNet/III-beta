@@ -20,9 +20,14 @@ class FeatureOptions(unittest.TestCase):
   for name in packages:self.assertTrue(defaults.getboolean('BetaExperience',names.get(name,name)))
   self.assertFalse(defaults.getboolean('ExtraAddons','FirstPerson'))
   self.assertEqual(list(defaults['ExtraAddons']),['LCSPedsAddon','Passengers','TrafficEnhanced','PedestriansEnhanced','FirstPerson'])
- def test_e3_hud_is_unmodified_and_ammo_matches_native_gold(self):
+ def test_e3_hud_preserves_icons_with_sprp_overlays_and_native_gold(self):
   source=ROOT.parent/'da aggiungere/The Beta Collection/HUD and UI/E3/HUD.TXD'
-  self.assertEqual(source.read_bytes(),(PACKAGE/'models/re3beta/HUD.TXD').read_bytes())
+  from import_gta3d import textures
+  hud=textures((PACKAGE/'models/re3beta/HUD.TXD').read_bytes())
+  expected=textures(source.read_bytes())
+  for path in ('art.txd','e3-mission-portraits.txd'):
+   expected.update(textures((ROOT.parent/'pacchettosprp'/path).read_bytes()))
+  for key,value in expected.items():self.assertEqual(hud[key],value,key)
   from extract_original_screens import images
   from collections import Counter
   colours=Counter(pixel for pixel in images(source)['pistol'].get_flattened_data() if pixel[3]==255 and max(pixel[:3])>0)

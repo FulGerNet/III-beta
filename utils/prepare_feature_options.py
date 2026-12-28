@@ -24,7 +24,7 @@ PS2_MENU_LABELS = {
 GROUPS = {
  'SchoolBus': 'school', 'PantoLuton': 'panto luton', 'BeamerHachura': 'beamer hachura',
  'PoliceEnforcer': 'police enforcer', 'Bobcat':'bobcat', 'Taxi':'taxi', 'Cheetah':'cheetah',
- 'Infernus':'infernus', 'Bug':'bug', 'Faces':'eight eight2 eighth tony tonyh',
+ 'Infernus':'infernus', 'Bug':'bug', 'Faces':'eight eight2 eighth tony tonyh cat cath colrob',
  'Buskers':'busker1 busker2 busker3 busker4', 'Sculpture':'kb_scrap_6 avery',
  'Darkel':'dyablo buggys novy xmags', 'PoliceTexture':'cop',
 }

@@ -24,8 +24,10 @@ class NextPackages(unittest.TestCase):
   for n in ('busker1','busker2','busker3','busker4'):self.assertNotIn(n+'.dff',self.peds)
  def test_alex_models_preserve_supplied_meshes_and_cover_their_materials(self):
   source=ROOT.parent/'da aggiungere/betamapbyAlexMoreau888'
+  imported=json.loads((ROOT/'beta-assets/sprp-integration.json').read_text())['models']
   for p in source.rglob('*.dff'):
-   name=p.stem.lower();self.assertEqual(digest(self.map[p.name.lower()]),digest(trim(p.read_bytes())))
+   name=p.stem.lower();selected=ROOT.parent/'pacchettosprp'/imported[name]['source'] if name in imported else p
+   self.assertEqual(digest(self.map[p.name.lower()]),digest(trim(selected.read_bytes())))
    txd={'clnm_stadium':'comstadium','com_hospital':'comhospital','com_land_128':'comhospital','redlightbuild08a':'indredlitblk1b','ind_mainten2':'maindragn'}[name]
    generic=textures((GAME/'models/re3beta/gta3dmapgen.txd').read_bytes())
    self.assertTrue(texture_names(self.map[name+'.dff'])<=textures(self.map[txd+'.txd']).keys()|generic.keys(),name)
@@ -33,7 +35,7 @@ class NextPackages(unittest.TestCase):
   from prepare_beta_assets import collision_records
   dat=(GAME/'data/gta3dmap.dat').read_text();self.assertIn('COLFILE 2 DATA/GTA3DMAP/ALEX-STAUNTON.COL',dat)
   collision=collision_records(GAME/'data/gta3dmap/alex-staunton.col')
-  source=collision_records(ROOT.parent/'da aggiungere/betamapbyAlexMoreau888/Beta Stadium/Clnm_stadium.col')
+  source=collision_records(ROOT.parent/'pacchettosprp/Clnm_stadium_GTA3/Clnm_stadium.col')
   for n,d in source.items():self.assertEqual(collision[n],d)
  def test_luigi_beta_shape_has_native_facial_weights_and_animated_mouth(self):
   model=self.actors['luigih.dff'];native=original(BASE,'img:luigih.dff')

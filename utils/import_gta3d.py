@@ -125,7 +125,9 @@ def geometries(data):
         raw = next(v for k, v in children(geo) if k == 1)
         flags, nt, nv, nm = struct.unpack_from('<4I', raw)
         nuv = (flags >> 16) & 255 or (2 if flags & 128 else 1 if flags & 4 else 0)
-        start = 28 + (nv * 4 if flags & 8 else 0)
+        packed_version = struct.unpack_from('<I', geo, 8)[0]
+        version = (((packed_version >> 14) & 0x3FF00) + 0x30000 | ((packed_version >> 16) & 0x3F)) if packed_version & 0xFFFF0000 else packed_version << 8
+        start = (28 if version < 0x34000 else 16) + (nv * 4 if flags & 8 else 0)
         uvs = np.frombuffer(raw, '<f4', nv * 2, start).reshape(-1, 2).copy() if nuv else np.zeros((nv, 2))
         start += nv * 8 * nuv
         rows = np.frombuffer(raw, '<u2', nt * 4, start).reshape(-1, 4)

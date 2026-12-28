@@ -1,5 +1,7 @@
 # III Beta credits
 
+Special thanks to **SP:RP Team**, tecvalkyrie, AlexMoreau888 and rebeldavid2010 for the beta model and texture collection supplied by AlexMoreau888. The 0.3.0 integration and variant decisions are recorded in [the SP:RP integration notes](docs/sprp-integration.md).
+
 III Beta is maintained by **FulGerNet**. The integration combines contributions from several authors; their work remains credited to its respective creators. The attributions below come from local readmes, integration notes and credit strings in `utils/prepare_beta_assets.py`. Unverified attributions are explicitly identified.
 
 ## Engine and upstream project

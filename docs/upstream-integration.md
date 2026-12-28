@@ -1,4 +1,10 @@
-# Upstream integration â€” 2026-12-03
+# Upstream integration — 2026-12-28
+
+Merged master through `5f84f8d3`, 38 commits after the previous `21737abc` integration. Existing uncommitted changes were saved in `0d50a201` before merge `b6113c51`. Upstream fixes cover frame-independent doors/camera, loading settlement, statistics scrolling, aspect scaling and enhancements. Fork README/issue templates, the larger audio filename buffer, streaming regression mode and custom frontend packages remain intact. GXT changes are merged by key into the engine texts and every applicable bundle variant.
+
+The upstream density controls move to Enhancements while retaining Beta III's traffic label. See [0.3.0 preparation](RELEASE-v0.3.0.md) for current validation and pending gameplay checks.
+
+## Previous integration — 2026-12-03
 
 Merged Hezkore/hez-gta-re3 master through `21737abc` (33 commits after `54e32e6b`) into Beta III, preserving the existing fork history. The pre-update state is retained as `backup/pre-upstream-20261203` at `972bbe2d`.
 
