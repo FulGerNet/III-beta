@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.15)
+project(SavedVehicleModelTests LANGUAGES CXX)
+add_executable(saved_vehicle_model_test main.cpp)
+target_include_directories(saved_vehicle_model_test PRIVATE . ../../src/save)
+target_compile_features(saved_vehicle_model_test PRIVATE cxx_std_17)

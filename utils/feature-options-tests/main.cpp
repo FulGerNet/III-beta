@@ -32,7 +32,7 @@ int main(int argc, char **argv) {
  fs::current_path(scratch / "game");
  LoadBetaFeaturePreferences();
  for (int i=0;i<BETA_FEATURE_COUNT;++i) {
-  bool expected=i!=BETA_FirstPerson;
+  bool expected=i!=BETA_FirstPerson && i!=BETA_Reserved09;
   check(Re3FeatureSelected((Re3BetaFeature)i)==expected && Re3FeatureEnabled((Re3BetaFeature)i)==expected, "beta packages and GTA 3D map and peds default On");
  }
  // SP:RP additions must follow the same package gates as their parent assets.
@@ -116,7 +116,7 @@ int main(int argc, char **argv) {
  check(Re3FeatureEnabled(BETA_VehiclePack), "Darkel Off preserves separate beta vehicle pack");
  Re3SaveFeaturePreference(BETA_Darkel, true);LoadBetaFeaturePreferences();
  Re3SaveFeaturePreference(BETA_VehiclePack, false);LoadBetaFeaturePreferences();
- for (auto feature : { BETA_VehiclePack, BETA_Bobcat, BETA_Taxi, BETA_Cheetah, BETA_Infernus, BETA_Bug, BETA_VehicleTextures, BETA_VehicleNames })
+ for (auto feature : { BETA_VehiclePack, BETA_Bobcat, BETA_Taxi, BETA_Cheetah, BETA_Infernus, BETA_VehicleTextures, BETA_VehicleNames })
   check(!Re3FeatureEnabled(feature), "vehicle package disables every model, texture and name");
  check(Re3FeatureEnabled(BETA_Darkel), "vehicle pack Off preserves complete Darkel package");
  Re3SaveFeaturePreference(BETA_VehiclePack, true);LoadBetaFeaturePreferences();

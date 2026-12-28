@@ -1888,7 +1888,7 @@ Re3BetaFeature Re3FeaturePackage(Re3BetaFeature feature) {
  switch (feature) {
  case BETA_SchoolBus: case BETA_PantoLuton: case BETA_BeamerHachura: case BETA_PoliceEnforcer:
   return BETA_Darkel;
- case BETA_Bobcat: case BETA_Taxi: case BETA_Cheetah: case BETA_Infernus: case BETA_Bug:
+ case BETA_Bobcat: case BETA_Taxi: case BETA_Cheetah: case BETA_Infernus:
  case BETA_VehicleNames: case BETA_VehicleTextures:
   return BETA_VehiclePack;
  case BETA_Red3DArrow: case BETA_RedMoney: case BETA_Radar: return BETA_PS2Hud;
@@ -1900,11 +1900,11 @@ Re3BetaFeature Re3FeaturePackage(Re3BetaFeature feature) {
  }
 }
 bool Re3FeatureSelected(Re3BetaFeature feature) {
- return feature >= 0 && feature < BETA_FEATURE_COUNT && featureSelected[Re3FeaturePackage(feature)];
+ return feature >= 0 && feature < BETA_FEATURE_COUNT && feature != BETA_Reserved09 && featureSelected[Re3FeaturePackage(feature)];
 }
 bool Re3FeatureEnabled(Re3BetaFeature feature) {
  if ((feature == BETA_GTA3DMap || feature == BETA_GTA3DPeds) && BetaMultiplayer::IsActive()) return false;
- return betaEnabled && feature >= 0 && feature < BETA_FEATURE_COUNT && featureActive[Re3FeaturePackage(feature)];
+ return betaEnabled && feature >= 0 && feature < BETA_FEATURE_COUNT && feature != BETA_Reserved09 && featureActive[Re3FeaturePackage(feature)];
 }
 const char *Re3SaveDirectoryName() {
  return Re3FeatureEnabled(BETA_Darkel) ? "userfiles-darkel" : "userfiles";
@@ -1920,7 +1920,7 @@ bool Re3ApplySaveProfile(unsigned int flags) {
  return true;
 }
 bool Re3SaveFeaturePreference(Re3BetaFeature feature, bool enabled) {
- if (feature < 0 || feature >= BETA_FEATURE_COUNT) return false;
+ if (feature < 0 || feature >= BETA_FEATURE_COUNT || feature == BETA_Reserved09) return false;
  feature = Re3FeaturePackage(feature);
  if (!WriteBetaPreference(L"BetaPackages", featureNames[feature], enabled ? L"1" : L"0")) return false;
  featureSelected[feature] = enabled;
@@ -1929,6 +1929,7 @@ bool Re3SaveFeaturePreference(Re3BetaFeature feature, bool enabled) {
 
 static void LoadBetaFeaturePreferences() {
  for (int i = 0; i < BETA_FEATURE_COUNT; ++i) {
+  if(i == BETA_Reserved09) { featureActive[i] = featureSelected[i] = false; continue; }
   auto package = Re3FeaturePackage((Re3BetaFeature)i);
   int fallback = package == BETA_FirstPerson ? 0 : 1;
   int previous = BetaPreferenceInt(L"BetaExperience", featureNames[package], fallback);

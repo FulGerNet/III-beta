@@ -320,7 +320,6 @@ enum
 	MI_TOYZ,
 	MI_GHOST,
 
-	MI_BUG = 155,
 	MI_MRWONGS = 154, // original van retained separately from Luton
 	// Unused Vice City leftovers must not alias restored GTA III vehicles.
 	MI_MIAMI_RCBARON = -154,

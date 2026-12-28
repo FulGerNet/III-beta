@@ -1,6 +1,7 @@
 #pragma once
 
 // Stable IDs are also used by the installed feature data templates. Append new entries.
+// Reserved09 is retired and permanently inactive; do not reuse it or emit a menu label.
 #define RE3_BETA_FEATURES(X) \
  X(Darkel, "RBX00", "Beta missions and vehicles") \
  X(SchoolBus, "RBX01", "School Bus") \
@@ -11,7 +12,7 @@
  X(Taxi, "RBX06", "Beta Taxi") \
  X(Cheetah, "RBX07", "Beta Cheetah") \
  X(Infernus, "RBX08", "Beta Infernus") \
- X(Bug, "RBX09", "Beta Bug") \
+ X(Reserved09, "RBX09", "Unused") \
  X(VehiclePack, "RBX10", "Beta vehicles and names") \
  X(Faces, "RBX11", "Beta characters and police") \
  X(Claude, "RBX12", "Claude beta and alpha outfits") \

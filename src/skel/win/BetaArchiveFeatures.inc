@@ -14,8 +14,6 @@
  { "blista.txd", BETA_VehicleTextures },
  { "bobcat.dff", BETA_Bobcat },
  { "bobcat.txd", BETA_Bobcat },
- { "bug.dff", BETA_Bug },
- { "bug.txd", BETA_Bug },
  { "buggys.dff", BETA_Darkel },
  { "buggys.txd", BETA_Darkel },
  { "bus.dff", BETA_VehiclePack },

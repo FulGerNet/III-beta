@@ -249,14 +249,14 @@ static void ProcessStreamingTest() {
         // Allow the ambient performer to load and find a sidewalk after LoadScene.
         next = CTimer::GetTimeInMilliseconds() + 20000;
     } else if (phase == 1) {
-        CVehicle *testCar = SpawnCarInFrontOfPlayer(155);
+        CVehicle *testCar = SpawnCarInFrontOfPlayer(MI_IDAHO);
         if (testCar) {
             CVector offset = testCar->GetPosition() - FindPlayerEntity()->GetPosition();
             StreamingTestLog(DotProduct(offset, FindPlayerEntity()->GetForward()) > 3.0f
-                ? "PASS: Bug loaded and spawned in front" : "FAIL: vehicle spawn direction", 155);
+                ? "PASS: vehicle loaded and spawned in front" : "FAIL: vehicle spawn direction", MI_IDAHO);
             CWorld::Remove(testCar);
             delete testCar;
-        } else StreamingTestLog("FAIL: Bug could not load or spawn", 155);
+        } else StreamingTestLog("FAIL: vehicle could not load or spawn", MI_IDAHO);
         StreamingTestLog("triggering death", island * 4 + 2);
         ped->m_fHealth = 0.0f;
         phase = 2;

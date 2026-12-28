@@ -10,6 +10,7 @@
 #include "Population.h"
 #include "ProjectileInfo.h"
 #include "SaveBuf.h"
+#include "SavedVehicleModel.h"
 #include "Streaming.h"
 #include "Wanted.h"
 #include "World.h"
@@ -141,6 +142,7 @@ INITSAVEBUF
 
 		ReadSaveBuf(&type, buf);
 		ReadSaveBuf(&model, buf);
+		model = Re3SavedVehicleModel(model, type == VEHICLE_TYPE_BOAT);
 		CStreaming::RequestModel(model, STREAMFLAGS_DEPENDENCY);
 		CStreaming::LoadAllRequestedModels(false);
 		ReadSaveBuf(&slot, buf);

@@ -12,11 +12,16 @@ In-game validation is left to FulGerNet. Check main/pause menus across languages
 
 ## Automated validation
 
-- Windows x64/D3D9/OpenAL Release build succeeds; 3,781 bundle resources verify and install in `artifacts/re3beta-win64-selettore`.
-- Python suite: 74 tests, 73 pass and one maintainer-source fixture is skipped. Includes nine SP:RP integration checks and 3,150 native IFP pose samples from the existing animation regressions.
-- librw parses 1,410 installed DFFs: 1,347 map, 55 beta, four story-character, three collection-prop and one wheel models.
+- Windows x64/D3D9/OpenAL Release build succeeds; 3,779 bundle resources verify and install in `artifacts/re3beta-win64-selettore`.
+- Python suite: 78 tests, 77 pass and one maintainer-source fixture is skipped. Includes nine SP:RP integration checks, four concept-car removal checks and 3,150 native IFP pose samples from the existing animation regressions.
+- librw parses 1,409 installed DFFs: 1,347 map, 54 beta, four story-character, three collection-prop and one wheel models. The updated 54-model beta archive is revalidated after the concept-car removal.
 - Production PS2 tab navigation tests pass for mouse/controller, disabled pages, binding/progress guards, click-release ownership and theme Off.
 - Production options tests pass, including the new SP:RP file gates and story-character archive ownership, restart semantics and master Off fallback.
 - Production collision loader accepts the supplied large stadium record and rejects malformed/truncated files. Imported map collision records have unique names, finite vertices, complete payloads and in-range triangle indices.
+- Production saved-vehicle resolver tests pass for the removed addon slot, valid car/boat IDs, the Dodo, incompatible classes, nonvehicle IDs and out-of-range indices. Both pool and garage restoration use the resolver.
 
 The import inventories all 313 supplied files and selects 81 distinct meshes. Texture-only character groups and overlapping source variants are tracked separately in the machine-readable report.
+
+## Final concept-vehicle removal
+
+The concept Bug/Beetle is removed entirely from the current package, its data templates, text/credits and asset regeneration path. The retired internal feature ID stays unused; other package IDs are unchanged. Old saves referencing missing vehicle models use a retail fallback, including garage records. See [SP:RP story and weapon status](sprp-script-status.md) for what the collection's weapon and script files currently do.

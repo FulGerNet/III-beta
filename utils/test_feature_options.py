@@ -53,12 +53,11 @@ class FeatureOptions(unittest.TestCase):
   self.assertNotIn('83, novy',no_darkel)
  def test_custom_vehicles_can_be_disabled_separately(self):
   data=self.data('default.ide')
-  for feature,model in [('Bug','bug'),('SchoolBus','school'),('PantoLuton','panto'),('BeamerHachura','hachura')]:
+  for feature,model in [('SchoolBus','school'),('PantoLuton','panto'),('BeamerHachura','hachura')]:
    with self.subTest(feature=feature):
     text=render_template(data,lambda f:f!=IDS[feature]).decode('latin1')
     import re
     self.assertIsNone(re.search(r'^\d+,\s*'+model+r'\s*,',text,re.M))
-    if feature!='Bug':self.assertIn('155, bug, bug',text)
  def test_menu_ids_match_array_positions_and_all_links(self):
   import re
   header=(ROOT/'src/core/Frontend.h').read_text()
@@ -97,7 +96,9 @@ class FeatureOptions(unittest.TestCase):
    for path in (PACKAGE/folder).glob('*.gxt'):
     with self.subTest(path=path):
      entries=read_gxt(path)
-     for _,key,label in FEATURES:self.assertEqual(entries[key.encode().ljust(8,b'\0')],(label+'\0').encode('utf-16le'))
+     for name,key,label in FEATURES:
+      if name=='Reserved09':self.assertNotIn(key.encode().ljust(8,b'\0'),entries)
+      else:self.assertEqual(entries[key.encode().ljust(8,b'\0')],(label+'\0').encode('utf-16le'))
      for key in ('RB_EXT','RB_EXP','RB_PASS'):self.assertIn(key.encode().ljust(8,b'\0'),entries)
      self.assertLessEqual(path.stat().st_size,0x80000)
  def test_names_and_restored_subtitles_are_independent(self):

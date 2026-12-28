@@ -29,6 +29,8 @@ The misplaced `veg_treenew16` instance at `(0, -162.917, 54.5397)` in the Portla
 
 ## Collection runtime boundary
 
+See [the detailed story and weapon status](sprp-script-status.md) for the currently active mission script, the three weapon/prop models and the donor script compatibility requirements.
+
 The collection also contains XML dispatch/story files, alternative SCMs, a trainer DLL, weapon gameplay tables and audio tied to those systems. Their hashes remain inventoried. Beta III does not replace its working mission SCM with these unrelated scripts or load the external trainer. The imported weapon models are registered props; this change does not add new firing mechanics or port the collection's mission runtime. Existing independent busker audio is retained. The collection's RC antenna configuration and manual-reload metadata are not engine implementations.
 
 ## Validation and gameplay handoff

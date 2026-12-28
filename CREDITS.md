@@ -29,7 +29,6 @@ III Beta is maintained by **FulGerNet**. The integration combines contributions 
 | Beta Cheetah | **Author unverified** | Local `beta cetaah car` pack |
 | Beta police officer texture | **Author unverified** | `beta policeman texture/Beta-GTAIII-Characters-COP2Texture.webp`, integrated through a patch to the original TXD |
 | Beta Infernus | **Author unverified** | Local `beta infernus car` pack |
-| Bug / Beetle | **Reconstruction author unverified**; based on *Hurby* by **boesher gta freaks** (2002) | `beta maggiolino/BUG/Readme.txt`; the base model's author is not presented as the pack author |
 | Face of Liberty: Newport sculpture | **B_Smiles** | Local readme and [B_Smiles' Workshop](https://gtaforums.com/topic/892452-b_smiles-workshop/page/2/#comment-1070244611) |
 | Street Musicians from Beta Version | **Rockstar Games**, original assets; **Voider Dev**, restoration | [Pack page](https://libertycity.net/files/gta-3/222554-street-musicians-from-beta-version.html), already cited in the notes |
 | GTA III BUSKERS MOD for San Andreas: pose reference | **Pack author unverified**; the former single music track is no longer used | Local pack |

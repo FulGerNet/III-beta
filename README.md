@@ -46,7 +46,7 @@ This remains an experimental build. The maintainer has approved the in-game test
 - **Restored multiplayer maps**: five selectable maps for singleplayer exploration, converted to PC by Zmey20009. **F6 / Back+A** toggles noclip; **F5 / Back+B** opens the mod menu. [Controls and credits](docs/multiplayer-maps.md).
 
 - **Six Darkel missions** from *GTA 3 - Beta Cars in Action*, with changes to traffic, pedestrians and parked vehicles.
-- **Beta and reconstructed vehicles**: School Bus, Hachura, Beamer, Panto, Luton, Dyablo, Buggys, Police and Enforcer, plus Bobcat, Cheetah, Infernus, Taxi and Bug from dedicated packs.
+- **Beta and reconstructed vehicles**: School Bus, Hachura, Beamer, Panto, Luton, Dyablo, Buggys, Police and Enforcer, plus Bobcat, Cheetah, Infernus and Taxi from dedicated packs.
 - **26 additional vehicle models** from the supplied *Vehicles.dff Files* pack, covering cars, utility and emergency vehicles, buses, a boat, helicopter, plane and subway train. Seven existing replacements are preserved. Derrick Keno's texture reconstructions supply 49 previously unresolved names. See the [vehicle integration notes](docs/vehicle-pack.md) before testing.
 - **Claude Beta** by default, with **Claude Alpha** and Claude Final available as alternatives. Claude Beta also replaces the prison outfit in the first mission.
 - **Street musicians**: one solo musician at a time, randomly selected from four variants, in front of a wall facing the street. Authored animations, positional music and normal civilian reactions remain active; automatic spawning and the F5 menu both create one performer.

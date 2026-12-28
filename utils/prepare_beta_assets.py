@@ -116,13 +116,13 @@ RE3BETA_TEXT = {
 
 # Keep feature names in the same stable registry as the native menu.
 for _name, _key, _label in re.findall(r'X\((\w+), "(RBX\d+)", "([^"]+)"\)', (Path(__file__).resolve().parents[1] / "src/skel/win/BetaFeatures.h").read_text()):
-    RE3BETA_TEXT[_key] = _label
+    if _name != 'Reserved09': RE3BETA_TEXT[_key] = _label
 RE3BETA_TEXT.update(RB_EXP="Beta experience", RB_EXT="Extra addons", RB_PASS="Passengers addon", RB_RST="Restart Beta III to apply package changes.")
 
 # GXT vehicle display keys: retain model IDs, handling and script references.
 BETA_VEHICLE_NAMES = {
     "MANANA": "Ariant", "SECURI": "Armored Truck", "BARRCKS": "Army Truck",
-    "MOONBM": "Aster", "SENTINL": "Beamer", "RCBANDT": "Bug",
+    "MOONBM": "Aster", "SENTINL": "Beamer",
     "BFINJC": "Buggy", "POLICAR": "Cop Car", "DIABLCR": "Diablo Car",
     "INFERNS": "Dyablo", "ESPERAN": "Esparanto", "FIRETRK": "Fire Truck",
     "REEFER": "Fishing Boat", "TRASHM": "Garbage Truck", "IDAHO": "Hachura",
@@ -462,9 +462,6 @@ def prepare(packs, base, output):
             name = f"busker{number}.dff"
             models[name] = (performances / name).read_bytes()
         (output / "data/re3buskers_anim.dat").write_bytes((performances / "re3buskers_anim.dat").read_bytes())
-    bug = packs / "beta maggiolino/BUG"
-    models["bug.dff"] = (bug / "Modloader/Vehicle models/idaho.dff").read_bytes()
-    models["bug.txd"] = (bug / "Modloader/Vehicle models/idaho.txd").read_bytes()
     models["cop.txd"] = prepare_cop_texture(packs, base)
     for source, texture, dictionaries in (
         ("betatonyface.png", b"tony128", ("tony.txd", "tonyh.txd")),
@@ -522,9 +519,6 @@ def prepare(packs, base, output):
     vehicles.pop(b"policeoriginal")
     vehicles.pop(b"enforceroriginal")
     vehicles.update(collision_records(packs / "beta infernus car/infernus.col"))
-    bug_col = bytearray(collision_records(bug / "COL - EDIT/idaho.col")[b"idaho"])
-    bug_col[8:30] = b"bug".ljust(22, b"\0")
-    vehicles[b"bug"] = bytes(bug_col)
     write(output, "models/Coll/vehicles.col", b"".join(vehicles.values()))
 
     city_collision = "data/maps/comnbtm/comNbtm.col"
@@ -533,21 +527,14 @@ def prepare(packs, base, output):
     write(output, city_collision, b"".join(city.values()))
 
     patch_peds(output, base, darkel)
-    ide = (output / "data/default.ide").read_text(encoding="latin-1")
-    if re.search(r"^155\s*,", ide, re.MULTILINE): raise ValueError("Slot Bug 155 occupato")
-    ide = ide.replace("\ncars\n", "\ncars\n155, bug, bug, car, BUG, BUG, poorfamily, 10, 7, 0, 163, 0.64\n")
-    write(output, "data/default.ide", ide)
     handling = patch_rows(darkel / "data/handling.cfg", {"INFERNUS": INFERNUS}).decode("latin-1")
-    bug_handling = (bug / "bug handling.txt").read_text().strip().replace("IDAHO", "BUG", 1)
-    write(output, "data/handling.cfg", handling.replace(";the end", bug_handling + "\n;the end"))
+    write(output, "data/handling.cfg", handling)
     colours = {
         "cheetah": "cheetah, 1,0, 49,0, 67,0, 53,0, 3,0, 6,0, 71,0, 74,0",
         "infernus": "infernus, 3,3, 6,6, 57,57, 1,1, 60,60, 74,74, 70,70, 26,26",
         "taxi": "taxi, 6,75, 6,73, 6,76, 6,6",
     }
     carcols = patch_rows(darkel / "data/carcols.dat", colours).decode("latin-1")
-    bug_colours = next(line for line in (bug / "Data/carcols.dat").read_text().splitlines() if line.startswith("idaho,"))
-    carcols = carcols.replace("\ncar\n", "\ncar\n" + bug_colours.replace("idaho,", "bug,", 1) + "\n")
     write(output, "data/carcols.dat", carcols)
     write(output, "data/main.scm", (darkel / "data/main.scm").read_bytes())
     write(output, "data/RE3BETA-DARKEL", "Beta Cars in Action\n")
@@ -555,9 +542,7 @@ def prepare(packs, base, output):
     mod_text = read_gxt(darkel / "TEXT/american.gxt")
     original_text = read_gxt(base / "TEXT/american.gxt")
     new_text = {key: value for key, value in mod_text.items() if key not in original_text}
-    new_text[b"BUG\0\0\0\0\0"] = "Bug\0".encode("utf-16-le")
     changed_text = {key: value for key, value in mod_text.items() if original_text.get(key) != value}
-    changed_text[b"BUG\0\0\0\0\0"] = "Bug\0".encode("utf-16-le")
     bundled_text = Path(__file__).resolve().parents[1] / "gamefiles/TEXT"
     for path in bundled_text.glob("*.gxt"):
         strings = read_gxt(path)

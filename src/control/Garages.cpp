@@ -26,6 +26,7 @@
 #include "Wanted.h"
 #include "World.h"
 #include "SaveBuf.h"
+#include "SavedVehicleModel.h"
 
 #define ROTATED_DOOR_OPEN_SPEED (0.015f)
 #define ROTATED_DOOR_CLOSE_SPEED (0.02f)
@@ -1872,6 +1873,14 @@ void CStoredCar::StoreCar(CVehicle* pVehicle)
 
 CVehicle* CStoredCar::RestoreCar()
 {
+	CBaseModelInfo *savedInfo = m_nModelIndex >= 0 && m_nModelIndex < MODELINFOSIZE ? CModelInfo::GetModelInfo(m_nModelIndex) : nil;
+	bool boat = savedInfo && savedInfo->GetModelType() == MITYPE_VEHICLE &&
+	            static_cast<CVehicleModelInfo *>(savedInfo)->m_vehicleType == VEHICLE_TYPE_BOAT;
+	int32 resolved = Re3SavedVehicleModel(m_nModelIndex, boat);
+	if (resolved != m_nModelIndex) {
+		m_nModelIndex = resolved;
+		m_nVariationA = m_nVariationB = -1;
+	}
 	CStreaming::RequestModel(m_nModelIndex, STREAMFLAGS_DEPENDENCY);
 	if (!CStreaming::HasModelLoaded(m_nModelIndex))
 		return nil;

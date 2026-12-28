@@ -168,6 +168,8 @@ def export_bundle(packs, base, destination):
     (destination / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     # Preserve the supplied authors' notices without copying unused mod assets.
     for path in packs.rglob('*'):
+        if 'beta maggiolino' in path.relative_to(packs).parts:
+            continue
         if path.is_file() and any(word in path.name.lower().replace('.', '') for word in ('readme', 'license', 'credit')):
             target = destination / 'credits' / path.relative_to(packs)
             target.parent.mkdir(parents=True, exist_ok=True)

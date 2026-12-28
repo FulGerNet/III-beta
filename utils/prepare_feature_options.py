@@ -24,7 +24,7 @@ PS2_MENU_LABELS = {
 GROUPS = {
  'SchoolBus': 'school', 'PantoLuton': 'panto luton', 'BeamerHachura': 'beamer hachura',
  'PoliceEnforcer': 'police enforcer', 'Bobcat':'bobcat', 'Taxi':'taxi', 'Cheetah':'cheetah',
- 'Infernus':'infernus', 'Bug':'bug', 'Faces':'eight eight2 eighth tony tonyh cat cath colrob',
+ 'Infernus':'infernus', 'Faces':'eight eight2 eighth tony tonyh cat cath colrob',
  'Buskers':'busker1 busker2 busker3 busker4', 'Sculpture':'kb_scrap_6 avery',
  'Darkel':'dyablo buggys novy xmags', 'PoliceTexture':'cop',
 }
@@ -109,7 +109,7 @@ def prepare(base, output):
   assert render_template(data,lambda f:True)==after
   assert render_template(data,lambda f:False)==before
   store('features/templates/'+path+'.bin',data,path)
- labels={key:label for _,key,label in FEATURES}
+ labels={key:label for name,key,label in FEATURES if name!='Reserved09'}
  labels.update(PS2_MENU_LABELS)
  labels.update(RB_EXP='Beta experience',RB_EXT='Extra addons',RB_PASS='Passengers addon',RB_LCS='LCS Peds addon',RB_FP='First person settings',RB_RST='Restart Beta III to apply package changes.')
  # Preserve every language and all existing text when adding labels.
