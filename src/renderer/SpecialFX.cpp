@@ -523,15 +523,22 @@ C3dMarkers::Render()
 	}
 }
 
+static void
+BetaMarkerColour(uint16 type, uint8 &r, uint8 &g, uint8 &b)
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	if ((type == MARKERTYPE_ARROW && Re3FeatureEnabled(BETA_Red3DArrow)) ||
+	    (type == MARKERTYPE_CYLINDER && Re3FeatureEnabled(BETA_PS2Hud) && r == 0 && g == 128 && b == 255)) {
+		r = 255; g = 0; b = 0;
+	}
+#endif
+}
+
 C3dMarker *
 C3dMarkers::PlaceMarker(uint32 identifier, uint16 type, CVector &pos, float size, uint8 r, uint8 g, uint8 b, uint8 a, uint16 pulsePeriod, float pulseFraction, int16 rotateRate)
 {
 	C3dMarker *pMarker;
-#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	if (type == MARKERTYPE_ARROW && Re3FeatureEnabled(BETA_Red3DArrow)) {
-		r = 255; g = 0; b = 0;
-	}
-#endif
+	BetaMarkerColour(type, r, g, b);
 
 	pMarker = nil;
 	float dist = Sqrt((pos.x - FindPlayerCentreOfWorld(0).x) * (pos.x - FindPlayerCentreOfWorld(0).x) + (pos.y - FindPlayerCentreOfWorld(0).y) * (pos.y - FindPlayerCentreOfWorld(0).y));
@@ -569,6 +576,9 @@ C3dMarkers::PlaceMarker(uint32 identifier, uint16 type, CVector &pos, float size
 	if (pMarker == nil) return pMarker;
 
 	pMarker->m_fCameraRange = dist;
+	pMarker->m_Color.red = r;
+	pMarker->m_Color.green = g;
+	pMarker->m_Color.blue = b;
 	if (pMarker->m_nIdentifier == identifier && pMarker->m_nType == type) {
 		if (type == MARKERTYPE_ARROW) {
 			if (dist < 25.0f) {

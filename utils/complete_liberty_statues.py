@@ -61,29 +61,53 @@ def filter_geometry(data):
   output.append(rename(k,v,p))
  return encode(15,gv,b''.join(output)),dict(triangles=656,vertices=len(used),local_bounds=[selected.min(0).tolist(),selected.max(0).tolist()])
 
+def merge_geometry(large,small):
+ # Static map loading stores one atomic per LOD slot. Two atomics at LOD 0
+ # overwrite one another, so append the small statue inside the original mesh.
+ def unpack(blob):
+  k,version,body=list(chunks(blob))[0];entries=list(chunks(body));raw=next(p for k,v,p in entries if k==1)
+  flags,nt,nv,nm=struct.unpack_from('<4I',raw);assert nm==1
+  rw=(((version>>14)&0x3ff00)+0x30000|((version>>16)&0x3f)) if version&0xffff0000 else version<<8
+  head=28 if rw<0x34000 else 16;pos=head;arrays=[]
+  if flags&8:arrays.append(raw[pos:pos+nv*4]);pos+=nv*4
+  nuv=(flags>>16)&255 or (2 if flags&128 else 1 if flags&4 else 0)
+  for _ in range(nuv):arrays.append(raw[pos:pos+nv*8]);pos+=nv*8
+  tri=np.frombuffer(raw,'<u2',nt*4,pos).reshape(-1,4).copy();pos+=nt*8
+  hasv,hasn=struct.unpack_from('<II',raw,pos+16);assert hasv==1
+  points=raw[pos+24:pos+24+nv*12];normals=raw[pos+24+nv*12:pos+24+nv*24] if hasn else b''
+  mats=list(chunks(next(p for k,v,p in entries if k==8)));material=[(k,v,p) for k,v,p in mats if k==7]
+  return version,entries,raw[:head],flags,nt,nv,arrays,tri,points,normals,material,mats[0][1]
+ av,ae,ah,af,at,an,aa,atr,ap,ann,am,amv=unpack(large)
+ bv,be,bh,bf,bt,bn,ba,btr,bp,bnn,bm,bmv=unpack(small)
+ assert af==bf and bool(ann)==bool(bnn) and len(aa)==len(ba) and an+bn<65536
+ for col in (0,1,3):btr[:,col]+=an
+ btr[:,2]+=len(am);tri=np.concatenate((atr,btr));header=bytearray(ah);struct.pack_into('<II',header,4,at+bt,an+bn)
+ points=ap+bp;vertices=np.frombuffer(points,'<f4').reshape(-1,3);center=(vertices.min(0)+vertices.max(0))/2;radius=np.linalg.norm(vertices-center,axis=1).max()
+ raw=bytes(header)+b''.join(a+b for a,b in zip(aa,ba))+tri.astype('<u2').tobytes()+struct.pack('<4fII',*center,radius,1,int(bool(ann)))+points+ann+bnn
+ mats=am+bm;matlist=encode(1,amv,struct.pack('<I',len(mats))+struct.pack('<%di'%len(mats),*([-1]*len(mats))))+b''.join(encode(k,v,p) for k,v,p in mats)
+ groups={}
+ for a,b,mat,c in tri:groups.setdefault(int(mat),[]).extend((int(b),int(a),int(c)))
+ binmesh=struct.pack('<III',0,len(groups),len(tri)*3)+b''.join(struct.pack('<II',len(ix),mat)+struct.pack('<%dI'%len(ix),*ix) for mat,ix in sorted(groups.items()))
+ out=[]
+ for k,v,p in ae:
+  if k==1:p=raw
+  if k==8:p=matlist
+  if k==3:p=b''.join(encode(ek,ev,ep) for ek,ev,ep in chunks(p) if ek!=0x50e)+encode(0x50e,av,binmesh)
+  out.append(encode(k,v,p))
+ return encode(15,av,b''.join(out))
+
 def main():
  b=Bundle();members=b.members('beta');retained=BUNDLE/'sources/liberty-statues';retained.mkdir(parents=True,exist_ok=True)
  before=retained/'original-kb_scrap_6.dff'
  if not before.exists():before.write_bytes(members['kb_scrap_6.dff'])
  old=repair_legacy_clump(before.read_bytes());small,details=filter_geometry(repair_legacy_clump((SOURCE/'kb_scrap_6.dff').read_bytes()))
- root=list(chunks(old))[0];parts=list(chunks(root[2]));out=[];small_frame=None
+ root=list(chunks(old))[0];parts=list(chunks(root[2]));out=[]
  for k,v,p in parts:
-  if k==1:
-   p=bytearray(p);struct.pack_into('<I',p,0,struct.unpack_from('<I',p)[0]+1);p=bytes(p)
-  if k==14:
-   fp=list(chunks(p));raw=fp[0][2];small_frame=struct.unpack_from('<I',raw)[0]
-   matrix=struct.pack('<12fii',1,0,0,0,1,0,0,0,1,0,0,0,0,0)
-   raw=struct.pack('<I',small_frame+1)+raw[4:]+matrix
-   p=encode(1,fp[0][1],raw)+b''.join(encode(a,c,d) for a,c,d in fp[1:])+encode(3,v,encode(0x253f2fe,v,b'rnc_small_statue\0'))
   if k==26:
-   gp=list(chunks(p));count=struct.unpack_from('<I',gp[0][2])[0];assert count==1
-   p=encode(1,gp[0][1],struct.pack('<I',2))+b''.join(encode(a,c,d) for a,c,d in gp[1:])+small
+   gp=list(chunks(p));assert struct.unpack_from('<I',gp[0][2])[0]==1
+   p=b''.join(merge_geometry(encode(a,c,d),small) if a==15 else encode(a,c,d) for a,c,d in gp)
   out.append(encode(k,v,p))
- atomic=next((k,v,p) for k,v,p in parts if k==20);ap=[]
- for k,v,p in chunks(atomic[2]):
-  if k==1:p=struct.pack('<II',small_frame,1)+p[8:]
-  ap.append(encode(k,v,p))
- out.insert(-1,encode(20,atomic[1],b''.join(ap)));model=encode(16,root[1],b''.join(out))
+ model=encode(16,root[1],b''.join(out))
  members['kb_scrap_6.dff']=model
  own=textures(members['avery.txd']);source=textures((SOURCE/'avery.txd').read_bytes())
  for name,native in source.items():
@@ -112,7 +136,7 @@ def main():
  assert render_template(template,lambda f:True)==b''.join(records.values())
  b.store(path,b''.join(records.values()),'data/maps/comnbtm/comnbtm.col')
  b.store('features/templates/'+path+'.bin',template,'data/maps/comnbtm/comnbtm.col')
- b.finish();report=dict(package='Sculpture',model='kb_scrap_6',large_statue_preserved=True,small_statue=details,
+ b.finish();report=dict(package='Sculpture',model='kb_scrap_6',large_statue_preserved=True,static_atomic_count=1,small_statue=details,
    combined_sha256=digest(model),collision=counts,collision_sha256=digest(collision),collision_paths=[globalpath,path],sculpture_off_uses_retail_collision=True,
    source='Race n Chase / Open Beta Portland City kb_scrap_6 variant; small sculpture only')
  (BUNDLE/'liberty-statues.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

@@ -51,3 +51,11 @@ The final run additionally covers real Windows PowerShell/.NET installer executi
 Final verification: **112 Python tests: 111 passed, one maintainer-source fixture skipped**; **3,827 bundle resources** reconstructed and verified. Native production option/record routing, train/door tests and native statue/Claude load/clone/destroy checks passed. Seven Windows installer tests passed without starting the game.
 
 The playable build is `artifacts/re3beta-win64-selettore/re3.exe`. Clean release staging and its ZIP use `artifacts/releases/Beta-III-v0.3.0-windows-x64`. Source inventories are `beta-assets/rnc-map-integration.json`, `beta-assets/claude-head-v030.json`, `beta-assets/loading-final.json` and `beta-assets/beta-weapon-textures.json`.
+
+
+## Final 0.3.0 corrections
+
+- Restored the original Face of Liberty area while retaining the added small statue. Both meshes share one static LOD0 atomic: separate LOD0 atomics previously replaced one another in the static model loader. Existing collision coverage for both statues is retained.
+- E3 HUD and mission markers now makes the default blue cylindrical mission-entry markers red. Custom marker colours, transparency and pulsing remain unchanged; disabling the option restores blue.
+- The opening cutscene resolves its PLAYERX actor to the selected Beta Claude playerp model and texture when Beta Claude is active. Other skin selections and cutscene actors retain their original resolution.
+- Verification: production-helper native checks cover marker colours and intro actor selection; asset checks verify one static atomic, original geometry preservation and both statue collisions. In-game verification is left to the user.

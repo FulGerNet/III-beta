@@ -24,7 +24,7 @@ Stable BETA_* IDs are never renumbered. Internal components resolve to their use
 
 The seven new map groups belong to BetaMap. Placement IDs resolve against current model names; shared dictionaries and named collision records retain existing SP:RP work. The native alternate-map visibility path avoids applying retail culling indices to the beta city. Newport’s legacy tower is suppressed only while the E3 beta map owns the same model; the prior skybridge removal is preserved.
 
-Both Liberty sculptures belong to Sculpture. The smaller statue is appended as a separate atomic/frame, retaining the existing large sculpture/building. Its rasters use private rncsm_ names. Both surfaces contribute to the generated 2,576-triangle COL record. The original-map COL follows Sculpture; the map-local COMNBTM collision uses a BFT1 record switch so Sculpture Off restores the retail record without removing other BetaMap collisions.
+Both Liberty sculptures belong to Sculpture. The smaller statue is merged into the original static geometry, retaining the existing large sculpture/building in one LOD0 atomic. Its rasters use private rncsm_ names. Both surfaces contribute to the generated 2,576-triangle COL record. The original-map COL follows Sculpture; the map-local COMNBTM collision uses a BFT1 record switch so Sculpture Off restores the retail record without removing other BetaMap collisions.
 
 Vehicle and Uzi rasters share misc.txd. Four prebuilt misc-00/01/10/11 variants keep VehiclePack and WeaponTextures independent. E3Hud retains icons, pager/portraits, markers, HUD colours and red Wasted/Busted; it does not own world weapon textures.
 

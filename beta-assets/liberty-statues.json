@@ -2,6 +2,7 @@
   "package": "Sculpture",
   "model": "kb_scrap_6",
   "large_statue_preserved": true,
+  "static_atomic_count": 1,
   "small_statue": {
     "triangles": 656,
     "vertices": 1957,
@@ -18,7 +19,7 @@
       ]
     ]
   },
-  "combined_sha256": "2fa02d68ed85099dd683a2df0be4fdda7f38d529e61154fd2222b6b383896f56",
+  "combined_sha256": "f8234f9e194ac0f6494318fa9996eb30a8cc49cf2c0a5587300ac819362debe6",
   "collision": {
     "vertices": 1448,
     "triangles": 2576,

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "BetaMultiplayer.h"
+#include "PlayerSkin.h"
 
 #include "General.h"
 #include "Pad.h"
@@ -913,9 +914,22 @@ CStreaming::RequestIslands(eLevelName level)
 	}
 }
 
+static const char *
+SelectedCutscenePlayerModel(const char *modelName)
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+	// The opening BET scene requests PLAYERX, not the gameplay player model.
+	// playerp is indexed from the selected beta skin archive with its own TXD.
+	if (CPlayerSkin::IsBetaActive() && CGeneral::faststricmp(modelName, "playerx") == 0)
+		return "playerp";
+#endif
+	return modelName;
+}
+
 void
 CStreaming::RequestSpecialModel(int32 modelId, const char *modelName, int32 flags)
 {
+	modelName = SelectedCutscenePlayerModel(modelName);
 	CBaseModelInfo *mi;
 	int txdId;
 	char oldName[48];

@@ -10,14 +10,18 @@ class LibertyStatues(unittest.TestCase):
  def test_original_sculpture_and_new_small_sculpture_have_matching_collision(self):
   b=Bundle();members=b.members('beta');model=members['kb_scrap_6.dff'];report=json.loads((BUNDLE/'liberty-statues.json').read_text())
   old=next(iter(geometries(repair_legacy_clump((BUNDLE/'sources/liberty-statues/original-kb_scrap_6.dff').read_bytes())).values()))
-  current=geometries(model);self.assertEqual(len(current),2)
-  large=current['kb_scrap_6_l0'];small=current['rnc_small_statue']
-  for a,c in zip(old[:4],large[:4]):np.testing.assert_array_equal(a,c)
-  self.assertEqual(len(small[2]),656)
+  current=geometries(model);self.assertEqual(len(current),1)
+  from retarget_lcs_peds import chunks
+  parts=list(chunks(next(p for k,v,p in chunks(model) if k==16)))
+  self.assertEqual(sum(k==20 for k,v,p in parts),1,'static loader must receive exactly one LOD-0 atomic')
+  large=current['kb_scrap_6_l0']
+  for a,c in zip(old[:4],large[:4]):np.testing.assert_array_equal(a,c[:len(a)])
+  self.assertEqual(len(large[2])-len(old[2]),656)
+  self.assertTrue((large[2][len(old[2]):]>=len(old[0])).all())
   self.assertTrue(texture_names(model)<=textures(members['avery.txd']).keys())
   for path in report['collision_paths']:
    record=split_collision(b.load(path))[b'kb_scrap_6'];self.assertEqual(digest(record),report['collision_sha256'])
-  self.assertEqual(report['collision']['triangles'],len(large[2])+len(small[2]))
+  self.assertEqual(report['collision']['triangles'],len(large[2]))
  def test_sculpture_off_uses_retail_collision_without_removing_other_map_records(self):
   b=Bundle();report=json.loads((BUNDLE/'liberty-statues.json').read_text());path=report['collision_paths'][1]
   data=b.load('features/templates/'+path+'.bin');on=split_collision(render_template(data,lambda f:True))
