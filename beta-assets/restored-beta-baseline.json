@@ -1,0 +1,18 @@
+{
+  "baseline": "0d50a201",
+  "buskers": {
+    "busker1.dff": "47af12f98ece6c83f9a54f8703208ddef7fe4c7f8e5a7abc27d3c4ddc3163354",
+    "busker1.txd": "4ebeb225dd224ff5c96120f1c614bdfc95248b27fda46a2c6bfadb8a22c442aa",
+    "busker2.dff": "5de8a8bc9881042c662fd4fa04c5872a738ba52a82eafe037dcfe6cb5fb3ccd2",
+    "busker2.txd": "682bb51c3925f7da018c235b7db08e546645ea868d22aafc87116cc4a0f572a0",
+    "busker3.dff": "7937d8170ba3bc229b41d9f2af196c67c9058c20f4abf6977f6e7a2ec0d4435a",
+    "busker3.txd": "666aacc31a7a97c348b522c2aebd3de287cd52a417337acb19406de02f4b7dcd",
+    "busker4.dff": "f2b07972567e32891c7050f0b3bfea9ee33a1c4d3b3e8ecc4555d3a176dc49d3",
+    "busker4.txd": "29ef324e5ad5a2099cb179b70aa57616bbd16eec9dbdaa1fa36aef4188c4aea7"
+  },
+  "timecycle": {
+    "path": "data/TIMECYC.DAT",
+    "sha256": "a7b078c279b21b2ede4056c4676383782e77cbbaa6752a66d2b110177ff01588",
+    "status": "Historical reference only; supplied SP:RP Early Weather retained by user request"
+  }
+}

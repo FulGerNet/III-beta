@@ -1,35 +1,37 @@
 # SP:RP story and weapon status
 
-## Active in Beta III
+## Active campaigns and save compatibility
 
-The existing Maru89/Beta Cars in Action mission script remains active when the Beta missions and vehicles option is enabled. `data/main.scm` is still 662,055 bytes, SHA-256 `9a6078e6a1c26ca8e4483c8bb8fc062cdd77580a5d205c416c92df847e6869a4`. The SP:RP import did not replace it or merge new mission bytecode into it. Classic/Darkel save profiles remain separate.
+New games with **Beta missions and vehicles** enabled use a three-way merge of our Maru89/Beta Cars in Action script and the supplied SP:RP Campus Story Heights variant, with the supplied Beta Paramedic and Marty Chonks XML blocks applied after all 13 SHA-256 preconditions pass. The merged SCM retains 86 mission entries, our original globals, mission offsets, main size (111,184) and largest mission size (25,494). Every branch and global operand is decoded and validated. Our six Darkel missions and all unrelated mission programs remain byte-for-byte unchanged. Four conflicting vehicle operands retain our Dyablo, while the SP:RP mission staging is incorporated.
 
-SP:RP contributes imported map/character/vehicle/HUD/loading assets under the existing options. IDE model definitions, IPL placements, COL collision records and campus path nodes are map/asset data; those changes do not activate the collection's missions.
+The affected programs are INTRO, AMBULAN, EIGHT, LUIGI2, LUIGI3 and LUIGI5, plus the main script (Marty telephone logic, campus activation heights and paramedic state). The audit and final hash are in `beta-assets/sprp-story-merge.json`. The importer merges decoded instructions and relocates typed labels; it never applies retail byte offsets directly to our campaign. Opcode arities are documented in [Sanny Builder Library](https://github.com/sannybuilder/library/blob/master/gta3/gta3.json), with the mission-audio string width verified against our engine source.
 
-## Darkel weapon assets
+Previous saves automatically use the exact legacy script, SHA-256 `9a6078e6a1c26ca8e4483c8bb8fc062cdd77580a5d205c416c92df847e6869a4`, packaged as `data/re3beta-story-legacy.scm`. They continue to save with that campaign revision. Start a new game to use the combined SP:RP campaign. The native additional Darkel jobs below are available with either beta campaign. Classic mode retains the original game script.
 
-| Source model | Beta III ID | Current status |
+## Two additional Darkel jobs
+
+All six existing Maru89 Darkel missions are preserved. Both additional jobs unlock with that series after Joey's **The Getaway (JM6)**, using the existing DARK_PH pager/contact thread and saved first-Darkel completion global. No additional contact, blip or job is available before that story milestone. The supplied collection has two new briefs and matching animation/camera/dialogue resources, but its replacement SCMs do not implement these Darkel jobs. Beta III implements their gameplay natively from those briefs:
+
+- **Cold Reception:** meet Darkel at the Portland tunnel `(1320, -371.5, 15)`, press Enter/Cross on foot, watch `dk01`, collect the ice-cream van at the docks, take it to the marked yard, play its tune while stopped for five seconds, then leave and destroy it. Reward $3,000.
+- **Twenty Suits:** return to Darkel after the first job, watch `dk03`, travel to Chinatown and eliminate the twenty mission targets within one minute. Reward $6,000. The minute begins on arrival.
+
+These are supplemental jobs, not an exact SCM port of absent donor mission code. Supplied `dk01` and `dk03` IFPs animate Darkel and the player; the original camera DATs, WAV voices and timed dialogue lines play together, with pause/resume and cutscene skip support. The jobs reserve the normal mission flag, prohibit saves mid-job, clean up mission entities and retain progress in a versioned save extension before the existing profile footer. Failure allows a retry. The private actor is model 5403; the source trainer and source weapon table are not loaded.
+
+## Darkel props and existing weapons
+
+| Source model | Beta III ID | Status |
 | --- | --- | --- |
-| `aw_magnum` | 5400 | Model, matching texture and collision registered as an object. |
-| `aw_minigun` | 5401 | Model, matching texture and collision registered as an object. |
-| `gun_cane` | 5402 | Cane/cutscene prop, texture and generated mesh collision registered. |
+| `aw_magnum` | 5400 | Darkel prop with matching texture and collision. |
+| `aw_minigun` | 5401 | Darkel prop with matching texture and collision. |
+| `gun_cane` | 5402 | Darkel/cutscene prop with matching texture and collision. |
 
-These are not new usable weapon types. No inventory slot, firing implementation, damage/ammunition behavior, pickup, AI weapon logic or new weapon animation binding has been added. `betadk.tbl` contains the donor's weapon parameters but is not consumed by Beta III. The source definitions use IDs 5584/5587; the imported graphics use safe free slots inside this engine's existing model table instead. Registering a model does not register a weapon.
+No new inventory weapon types, slots, pickups, firing mechanics or weapon animations are added. The new jobs use the existing grenade and UZI types. The three supplied models remain props. Source weapon IDs 5584/5587 are outside our model-table bounds and are never registered.
 
-The collection also supplies `dk01` and `dk03` animation/camera/dialogue resources (`.ifp`, `.dat`, `.wav`, `.lines`). They have not been connected to Beta III's mission and cutscene triggers. Adding playable weapons and those missions is a separate native-code/script integration task.
+## The two supplied main.scm files
 
-## Why the collection scripts were not copied over
+Both donor files are 606,553 bytes. **Beta Story Cars** (`febcf23d1f008274b102710d78441030ee7b8f096cd80060364169376c57bba9`) supplies the base SP:RP story changes. **Campus Story Heights** (`7996728a650bf7c15ff7082774e79b385853f13516aa6ca64a115385dd24147f`) is that same script with only two changed bytes, at offsets 71144 and 71513. Those are type-6 fixed-point Z operands: 20.0625 becomes 16.125 and 20.125 becomes 16.1875, lowering two campus activation coordinates by 3.9375 units. They are alternative variants of one campaign, not two different campaigns. Beta III uses the campus-height variant as the donor for its combined campaign.
 
-The two supplied replacement mission scripts are each 606,553 bytes, but differ from one another and from the active Beta III script:
-
-- Beta Story Cars: SHA-256 `febcf23d1f008274b102710d78441030ee7b8f096cd80060364169376c57bba9`.
-- Campus Story Heights: SHA-256 `7996728a650bf7c15ff7082774e79b385853f13516aa6ca64a115385dd24147f`.
-
-Only one `main.scm` can be loaded. Replacing it wholesale would replace the current campaign rather than combine the contributions.
-
-Beta Paramedic provides seven XML binary-patch blocks and Marty Chonks Payphone six. Each block specifies an offset, an expected SHA-256 and replacement bytes. They depend on the exact script version and a collection patch loader; Beta III does not apply these patches. Their branches, jump addresses, globals, models and save compatibility need checking against the intended mission script before merging.
-
-Collection XML manifests describe package selection/dependencies; copying them does not add a loader to re3. The external trainer DLL, collection-specific manual reload/RC antenna configuration, source dialogue changes and story modules have not been activated by this import. Their source inventory is retained in `beta-assets/sprp-integration.json`. Existing independently implemented Beta III features continue to use their current code/assets.
+Collection XML dispatch metadata, the external trainer, manual reload/RC antenna configurations and weapon gameplay tables are not engine implementations. Their inventory remains in `beta-assets/sprp-integration.json`. Existing independently authored Beta III features continue to use their own code and assets.
 
 ## Removed concept car
 

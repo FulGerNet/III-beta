@@ -68,6 +68,54 @@
       "asset": "patches/TEXT/spanish.gxt.json.gz"
     },
     {
+      "path": "anim/beta-darkel/dk01.dat",
+      "size": 4276,
+      "sha256": "5a4c90e27e5043668608fc8e63ca89d0a4a45ffe15755b89c0f63dc5b115c1b0",
+      "asset": "files/anim/beta-darkel/dk01.dat"
+    },
+    {
+      "path": "anim/beta-darkel/dk01.ifp",
+      "size": 521328,
+      "sha256": "d857871ad70c023a1fbc0cb6a80aa982344ed61776627f0ab930e12d939c9c6c",
+      "asset": "files/anim/beta-darkel/dk01.ifp"
+    },
+    {
+      "path": "anim/beta-darkel/dk01.lines",
+      "size": 411,
+      "sha256": "0d8bab90e969badfef04daa2c8cd2ae09f5d33c6fa01e014cf65fbfaf2c9a839",
+      "asset": "files/anim/beta-darkel/dk01.lines"
+    },
+    {
+      "path": "anim/beta-darkel/dk01.wav",
+      "size": 1488044,
+      "sha256": "a4eb0fb5cafbf8325abac3615727339b814bd77688c2ae015939ad66d9f56abc",
+      "asset": "files/anim/beta-darkel/dk01.wav"
+    },
+    {
+      "path": "anim/beta-darkel/dk03.dat",
+      "size": 4251,
+      "sha256": "9f82de7c1f2de58c4239986f0ef775b43865ef57ad9912ab9c2d3435010cf9a1",
+      "asset": "files/anim/beta-darkel/dk03.dat"
+    },
+    {
+      "path": "anim/beta-darkel/dk03.ifp",
+      "size": 591048,
+      "sha256": "5ed802dd711b7803351b1707e2a8b43190fb7446d768586b73987360dd3cf3bf",
+      "asset": "files/anim/beta-darkel/dk03.ifp"
+    },
+    {
+      "path": "anim/beta-darkel/dk03.lines",
+      "size": 372,
+      "sha256": "71726f1e40f121a1bb1de75c4b1b86045430c49082eb6a2529875ccf553a48ba",
+      "asset": "files/anim/beta-darkel/dk03.lines"
+    },
+    {
+      "path": "anim/beta-darkel/dk03.wav",
+      "size": 1488044,
+      "sha256": "b54d6d69751514989c1ed7ea99e937150a7468d85321f309e61aedfbf11e14d4",
+      "asset": "files/anim/beta-darkel/dk03.wav"
+    },
+    {
       "path": "anim/fps.ifp",
       "sha256": "8e1b73c53f78ee97fc64422a7d4c1c3e00f087daaac50e4773fc6b13cdb7ed57",
       "size": 260300,
@@ -209,50 +257,50 @@
     },
     {
       "path": "archive-members/beta/busker1.dff",
-      "size": 51424,
-      "sha256": "717118894580f5683e00729bba22de015fec2151fd6ec0adb00952fdcb8dcc2b",
+      "size": 103372,
+      "sha256": "47af12f98ece6c83f9a54f8703208ddef7fe4c7f8e5a7abc27d3c4ddc3163354",
       "asset": "files/archive-members/beta/busker1.dff"
     },
     {
       "path": "archive-members/beta/busker1.txd",
-      "size": 35196,
-      "sha256": "d515a78f02a697305c389d18eea5a16d56f46bb449f7647d09a093e3164deaaf",
+      "size": 18432,
+      "sha256": "4ebeb225dd224ff5c96120f1c614bdfc95248b27fda46a2c6bfadb8a22c442aa",
       "asset": "files/archive-members/beta/busker1.txd"
     },
     {
       "path": "archive-members/beta/busker2.dff",
-      "size": 57228,
-      "sha256": "bcababcdbca4146d9acd951c45339616dfe0ff97e3ef126e847028213b5d6ca4",
+      "size": 106620,
+      "sha256": "5de8a8bc9881042c662fd4fa04c5872a738ba52a82eafe037dcfe6cb5fb3ccd2",
       "asset": "files/archive-members/beta/busker2.dff"
     },
     {
       "path": "archive-members/beta/busker2.txd",
-      "size": 35196,
-      "sha256": "4adbc72d6f91b6a918b1e6592f17e4d87a3b86aa75ec78bb25da4b9c7201e8b3",
+      "size": 18432,
+      "sha256": "682bb51c3925f7da018c235b7db08e546645ea868d22aafc87116cc4a0f572a0",
       "asset": "files/archive-members/beta/busker2.txd"
     },
     {
       "path": "archive-members/beta/busker3.dff",
-      "size": 50692,
-      "sha256": "63ffd629899a57e1b8bc78fddc7c7d624eda31e3b1096c4dd69dd2c10a4949bb",
+      "size": 99196,
+      "sha256": "7937d8170ba3bc229b41d9f2af196c67c9058c20f4abf6977f6e7a2ec0d4435a",
       "asset": "files/archive-members/beta/busker3.dff"
     },
     {
       "path": "archive-members/beta/busker3.txd",
-      "size": 35196,
-      "sha256": "a203e8e0e4a8cdcac3efd6413e82dcf801c4809740f49bd72d3b210bf8914d1c",
+      "size": 18432,
+      "sha256": "666aacc31a7a97c348b522c2aebd3de287cd52a417337acb19406de02f4b7dcd",
       "asset": "files/archive-members/beta/busker3.txd"
     },
     {
       "path": "archive-members/beta/busker4.dff",
-      "size": 53344,
-      "sha256": "8eaaaecc33fa7bf2595f9d2a2ddd6d64c3fefea492bb5f39259478ecad9368c0",
+      "size": 107084,
+      "sha256": "f2b07972567e32891c7050f0b3bfea9ee33a1c4d3b3e8ecc4555d3a176dc49d3",
       "asset": "files/archive-members/beta/busker4.dff"
     },
     {
       "path": "archive-members/beta/busker4.txd",
-      "size": 35196,
-      "sha256": "343e6eb1f6cc0fd76e3b708430fc01f58c7e655503562df4a7ad1fe3197e96f3",
+      "size": 18432,
+      "sha256": "29ef324e5ad5a2099cb179b70aa57616bbd16eec9dbdaa1fa36aef4188c4aea7",
       "asset": "files/archive-members/beta/busker4.txd"
     },
     {
@@ -892,6 +940,30 @@
       "size": 8360,
       "sha256": "f626e59dde8d1a83b3be729e3af134fce93820f9aaaa363f18059d88893edcab",
       "asset": "files/archive-members/betaml/mariah.txd"
+    },
+    {
+      "path": "archive-members/claudebeta/player.dff",
+      "size": 76099,
+      "sha256": "6a7d5190d90872c1f57af5faeb68be9748079676aa340e757f23c84bafb35c2d",
+      "asset": "files/archive-members/claudebeta/player.dff"
+    },
+    {
+      "path": "archive-members/claudebeta/player.txd",
+      "size": 6421560,
+      "sha256": "2f090fe031ec7a4daa778229bc335c07d370908bd469e8e992d88a5ed3c2dfeb",
+      "asset": "files/archive-members/claudebeta/player.txd"
+    },
+    {
+      "path": "archive-members/claudebeta/playerp.dff",
+      "size": 76099,
+      "sha256": "6a7d5190d90872c1f57af5faeb68be9748079676aa340e757f23c84bafb35c2d",
+      "asset": "files/archive-members/claudebeta/playerp.dff"
+    },
+    {
+      "path": "archive-members/claudebeta/playerp.txd",
+      "size": 6421560,
+      "sha256": "2f090fe031ec7a4daa778229bc335c07d370908bd469e8e992d88a5ed3c2dfeb",
+      "asset": "files/archive-members/claudebeta/playerp.txd"
     },
     {
       "path": "archive-members/gta3dmap/3d8ball.dff",
@@ -3806,12 +3878,6 @@
       "asset": "files/archive-members/gta3dmap/gdyn_barrier17.dff"
     },
     {
-      "path": "archive-members/gta3dmap/generic.txd",
-      "size": 159528,
-      "sha256": "009b41c27b40c3e6a0b0622c7cb34b7278b9b8822c6b9f6ed44b7cd528899b2d",
-      "asset": "files/archive-members/gta3dmap/generic.txd"
-    },
-    {
       "path": "archive-members/gta3dmap/girders01.dff",
       "size": 35312,
       "sha256": "52079412ac5ab168aae608c01cbdb6fed9c4942771e38226e766373aec3d9a1e",
@@ -5073,20 +5139,20 @@
     },
     {
       "path": "archive-members/gta3dmap/ind_land089a.dff",
-      "size": 11758,
-      "sha256": "a74963c7f600037c582d105faa883e8fe068094eeaf357a677104089ba8a1310",
+      "size": 14218,
+      "sha256": "f6d0ca60211e1fad7f70785bba26a3126c21a14b4e25d45aa8bdb72905e1d96e",
       "asset": "files/archive-members/gta3dmap/ind_land089a.dff"
     },
     {
       "path": "archive-members/gta3dmap/ind_land089b.dff",
-      "size": 26769,
-      "sha256": "d843dbe5ea34c7c75cfe416f14dde1eaf0d682f1254c3024ea0db23fb4f6dc83",
+      "size": 34749,
+      "sha256": "9ec1749d3a869f2fd78ef37ad8f40369b7a78b99f8358121f85c8fac558a3b90",
       "asset": "files/archive-members/gta3dmap/ind_land089b.dff"
     },
     {
       "path": "archive-members/gta3dmap/ind_land089c.dff",
-      "size": 73604,
-      "sha256": "745bf0e362cbbac021a5fd7bd15317392cdd66914b7954b715e0ce52cd00b501",
+      "size": 90784,
+      "sha256": "adcc0ef4baade4895a0aaffabbec183d1c0f6fe39f462dcc3d28e198b26137eb",
       "asset": "files/archive-members/gta3dmap/ind_land089c.dff"
     },
     {
@@ -10800,6 +10866,12 @@
       "size": 985,
       "sha256": "1c0b658513a39298c6703b4ada1be0bfd803d7407f951d9f1ed1ec9540fef3e7",
       "asset": "files/archive-members/gta3dmap/spraydoor.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/sprpgen.txd",
+      "size": 1630504,
+      "sha256": "65256b5d3b6815ae7af50ccf98f6c56f30b124110d48385068fcd2b4afefd1f2",
+      "asset": "files/archive-members/gta3dmap/sprpgen.txd"
     },
     {
       "path": "archive-members/gta3dmap/staircase.dff",
@@ -21532,6 +21604,18 @@
       "asset": "files/archive-members/sprpdk/aw_minigun.txd"
     },
     {
+      "path": "archive-members/sprpdk/darkel.dff",
+      "size": 47843,
+      "sha256": "825755261220d953095f94f400431bba283b8fc97783a0413e5f098fe245b0c5",
+      "asset": "files/archive-members/sprpdk/darkel.dff"
+    },
+    {
+      "path": "archive-members/sprpdk/darkel.txd",
+      "size": 15784,
+      "sha256": "f80d2db18c63766c0cc58f756d300ad8d0faf53d6df40daf3f397b5b10488d80",
+      "asset": "files/archive-members/sprpdk/darkel.txd"
+    },
+    {
       "path": "archive-members/sprpdk/gun_cane.dff",
       "size": 4532,
       "sha256": "e76babb1b76da4efb00bc62fb521d7f4464be2bc161b3c08b34eb9db854b1240",
@@ -21739,8 +21823,8 @@
     },
     {
       "path": "credits/SPRP/README.txt",
-      "size": 370,
-      "sha256": "a3b39abbe32b77c2fe9b4f634b7ffd259b5d9f12e7d2a2ca90045abddfdedb61",
+      "size": 383,
+      "sha256": "2e6f6726d32485541c5ed41f51a0b9c6dc9260d1351f192b91d07aa8f04f3af8",
       "asset": "files/credits/SPRP/README.txt"
     },
     {
@@ -21805,14 +21889,14 @@
     },
     {
       "path": "data/gta3dmap/maps/generic/barriers.ide",
-      "size": 1929,
-      "sha256": "7e86137575a77b55dc1ecea96d0613a884ca2f3db0f23c63150a6a82a945429c",
+      "size": 1956,
+      "sha256": "fdad841b50b0a250e0fe86c32d4f5e37458b110a5db92555477e1c4a6e52c292",
       "asset": "files/data/gta3dmap/maps/generic/barriers.ide"
     },
     {
       "path": "data/gta3dmap/maps/generic/dynamic.ide",
-      "size": 6407,
-      "sha256": "476e9a18a6763619038f211253d28b3e1199f7969388ea7576c837bbdc8ab3ec",
+      "size": 6462,
+      "sha256": "58fea85288a1902e2f3c875a99081455852a1f9c6bef647e1db0ccea3d221d2b",
       "asset": "files/data/gta3dmap/maps/generic/dynamic.ide"
     },
     {
@@ -21823,8 +21907,8 @@
     },
     {
       "path": "data/gta3dmap/maps/generic/service.ide",
-      "size": 4784,
-      "sha256": "1eab728657721200193c9d921544c4dd859c2db207380b465ff86368a7f54753",
+      "size": 4790,
+      "sha256": "fbef733e345069e4c60ec20f833c94a0f5d63a7974d20e65f490e0bbaa9f0318",
       "asset": "files/data/gta3dmap/maps/generic/service.ide"
     },
     {
@@ -21860,7 +21944,7 @@
     {
       "path": "data/gta3dmap/maps/industne/industne.ide",
       "size": 8465,
-      "sha256": "67fb0e5978f66d8515e90fc3ff12083b11a08d87ecc737f2323af65899b9cd81",
+      "sha256": "856736e0778d6fb37559734058f0a1169612bb3090724c416568bb8a34d06ea3",
       "asset": "files/data/gta3dmap/maps/industne/industne.ide"
     },
     {
@@ -22012,8 +22096,10 @@
     {
       "path": "data/gta3dmap/sprp/comntop.ide",
       "size": 40386,
-      "sha256": "0d8c5b4a1900cd6c7b1fec621137a49e5cedae3a7cbea997c93f06e1e17f51b6",
-      "asset": "files/data/gta3dmap/sprp/comntop.ide"
+      "sha256": "a99c67f1350bbd63593a916dc45851767fe6ed5038ddfced471856d10f262dbb",
+      "base": "data/maps/comntop/comntop.ide",
+      "base_sha256": "63df66009c5868f0336689cebb877aedf59e8b0b1519945a90f530a741383abf",
+      "asset": "patches/data/gta3dmap/sprp/comntop.ide.json.gz"
     },
     {
       "path": "data/gta3dmap/sprp/comntop.ipl",
@@ -22034,8 +22120,10 @@
     {
       "path": "data/gta3dmap/sprp/comroad.ide",
       "size": 83831,
-      "sha256": "ec276efed0238d39b791d4dfe630e96c7d3ff6e024f04dcf87d3ddc8c737fc4d",
-      "asset": "files/data/gta3dmap/sprp/comroad.ide"
+      "sha256": "1c9d703a2a6e6d95ad274af5ad40b50a9743a7759a2a862238a604813f34b0b5",
+      "base": "data/maps/comroad/comroad.ide",
+      "base_sha256": "f4907e61cc5e0bbedd7f42b044c1eccfa8160300caf2b0a275b6e993d094c764",
+      "asset": "patches/data/gta3dmap/sprp/comroad.ide.json.gz"
     },
     {
       "path": "data/gta3dmap/sprp/comse.col",
@@ -22097,8 +22185,8 @@
     },
     {
       "path": "data/main.scm",
-      "sha256": "9a6078e6a1c26ca8e4483c8bb8fc062cdd77580a5d205c416c92df847e6869a4",
-      "size": 662055,
+      "size": 633529,
+      "sha256": "1f62f992e784dcc961791e27854c33a08633990156e839cd466689e05f17653b",
       "base": "data/main.scm",
       "base_sha256": "e4f809e770418842565c86d133edf88f42c85d61a4825d1322cd70c584d17e96",
       "asset": "patches/data/main.scm.json.gz"
@@ -22295,9 +22383,17 @@
     },
     {
       "path": "data/re3beta-sprp.ide",
-      "size": 123,
-      "sha256": "c813b1bce2019126148234da41d9355e944c93a8f8c44f24a4ccdc20f20e2a8a",
+      "size": 187,
+      "sha256": "c8b8b56ca99997312064e922dc9d16ee057d6190121fe63e259cc37d577bf931",
       "asset": "files/data/re3beta-sprp.ide"
+    },
+    {
+      "path": "data/re3beta-story-legacy.scm",
+      "size": 662055,
+      "sha256": "9a6078e6a1c26ca8e4483c8bb8fc062cdd77580a5d205c416c92df847e6869a4",
+      "base": "data/main.scm",
+      "base_sha256": "e4f809e770418842565c86d133edf88f42c85d61a4825d1322cd70c584d17e96",
+      "asset": "patches/data/re3beta-story-legacy.scm.json.gz"
     },
     {
       "path": "data/re3buskers.ide",
@@ -22615,8 +22711,8 @@
     },
     {
       "path": "models/misc.txd",
-      "size": 52520,
-      "sha256": "a811c29fd3f079e496023a04edcd59cad99316c9146530a21d53fc1de9dbd883",
+      "size": 107176,
+      "sha256": "3cb8ea81d5f2ef8af1be88f42f13d51b83d145f2ce4b8e59482aa7fe354c65bc",
       "base": "models/misc.txd",
       "base_sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6",
       "asset": "patches/models/misc.txd.json.gz"
@@ -22656,18 +22752,6 @@
       "sha256": "f692f7f5286dcd615b93c17a9d21dd6ad2d92028aca73a332e5043923a42a81d",
       "size": 231424,
       "asset": "files/models/re3beta/buskers.img"
-    },
-    {
-      "path": "models/re3beta/claudebeta.dir",
-      "size": 128,
-      "sha256": "f4174a2f99d31bb755d66b7ae3c8551401d4c2327a7a783eadea830af757d8a9",
-      "asset": "files/models/re3beta/claudebeta.dir"
-    },
-    {
-      "path": "models/re3beta/claudebeta.img",
-      "size": 12328960,
-      "sha256": "10b578bc95c022229ff0779bdeba86d85286542356dfd8d4800353d6e130a07a",
-      "asset": "files/models/re3beta/claudebeta.img"
     },
     {
       "path": "models/re3beta/gta3dmapgen.txd",
@@ -29106,6 +29190,562 @@
       ]
     },
     {
+      "path": "models/re3beta/beta",
+      "members": [
+        {
+          "name": "ambulan.dff",
+          "path": "archive-members/beta/ambulan.dff"
+        },
+        {
+          "name": "ambulan.txd",
+          "path": "archive-members/beta/ambulan.txd"
+        },
+        {
+          "name": "avery.txd",
+          "path": "archive-members/beta/avery.txd"
+        },
+        {
+          "name": "banshee.dff",
+          "path": "archive-members/beta/banshee.dff"
+        },
+        {
+          "name": "banshee.txd",
+          "path": "archive-members/beta/banshee.txd"
+        },
+        {
+          "name": "barracks.dff",
+          "path": "archive-members/beta/barracks.dff"
+        },
+        {
+          "name": "barracks.txd",
+          "path": "archive-members/beta/barracks.txd"
+        },
+        {
+          "name": "beamer.dff",
+          "path": "archive-members/beta/beamer.dff"
+        },
+        {
+          "name": "beamer.txd",
+          "path": "archive-members/beta/beamer.txd"
+        },
+        {
+          "name": "bfinject.dff",
+          "path": "archive-members/beta/bfinject.dff"
+        },
+        {
+          "name": "bfinject.txd",
+          "path": "archive-members/beta/bfinject.txd"
+        },
+        {
+          "name": "blista.dff",
+          "path": "archive-members/beta/blista.dff"
+        },
+        {
+          "name": "blista.txd",
+          "path": "archive-members/beta/blista.txd"
+        },
+        {
+          "name": "bobcat.dff",
+          "path": "archive-members/beta/bobcat.dff"
+        },
+        {
+          "name": "bobcat.txd",
+          "path": "archive-members/beta/bobcat.txd"
+        },
+        {
+          "name": "buggys.dff",
+          "path": "archive-members/beta/buggys.dff"
+        },
+        {
+          "name": "buggys.txd",
+          "path": "archive-members/beta/buggys.txd"
+        },
+        {
+          "name": "bus.dff",
+          "path": "archive-members/beta/bus.dff"
+        },
+        {
+          "name": "bus.txd",
+          "path": "archive-members/beta/bus.txd"
+        },
+        {
+          "name": "busker1.dff",
+          "path": "archive-members/beta/busker1.dff"
+        },
+        {
+          "name": "busker1.txd",
+          "path": "archive-members/beta/busker1.txd"
+        },
+        {
+          "name": "busker2.dff",
+          "path": "archive-members/beta/busker2.dff"
+        },
+        {
+          "name": "busker2.txd",
+          "path": "archive-members/beta/busker2.txd"
+        },
+        {
+          "name": "busker3.dff",
+          "path": "archive-members/beta/busker3.dff"
+        },
+        {
+          "name": "busker3.txd",
+          "path": "archive-members/beta/busker3.txd"
+        },
+        {
+          "name": "busker4.dff",
+          "path": "archive-members/beta/busker4.dff"
+        },
+        {
+          "name": "busker4.txd",
+          "path": "archive-members/beta/busker4.txd"
+        },
+        {
+          "name": "cabbie.dff",
+          "path": "archive-members/beta/cabbie.dff"
+        },
+        {
+          "name": "cabbie.txd",
+          "path": "archive-members/beta/cabbie.txd"
+        },
+        {
+          "name": "cat.dff",
+          "path": "archive-members/beta/cat.dff"
+        },
+        {
+          "name": "cat.txd",
+          "path": "archive-members/beta/cat.txd"
+        },
+        {
+          "name": "cath.dff",
+          "path": "archive-members/beta/cath.dff"
+        },
+        {
+          "name": "cath.txd",
+          "path": "archive-members/beta/cath.txd"
+        },
+        {
+          "name": "cheetah.dff",
+          "path": "archive-members/beta/cheetah.dff"
+        },
+        {
+          "name": "cheetah.txd",
+          "path": "archive-members/beta/cheetah.txd"
+        },
+        {
+          "name": "chopper.dff",
+          "path": "archive-members/beta/chopper.dff"
+        },
+        {
+          "name": "chopper.txd",
+          "path": "archive-members/beta/chopper.txd"
+        },
+        {
+          "name": "coach.dff",
+          "path": "archive-members/beta/coach.dff"
+        },
+        {
+          "name": "coach.txd",
+          "path": "archive-members/beta/coach.txd"
+        },
+        {
+          "name": "colrob.dff",
+          "path": "archive-members/beta/colrob.dff"
+        },
+        {
+          "name": "colrob.txd",
+          "path": "archive-members/beta/colrob.txd"
+        },
+        {
+          "name": "cop.txd",
+          "path": "archive-members/beta/cop.txd"
+        },
+        {
+          "name": "dodo.dff",
+          "path": "archive-members/beta/dodo.dff"
+        },
+        {
+          "name": "dodo.txd",
+          "path": "archive-members/beta/dodo.txd"
+        },
+        {
+          "name": "dyablo.dff",
+          "path": "archive-members/beta/dyablo.dff"
+        },
+        {
+          "name": "dyablo.txd",
+          "path": "archive-members/beta/dyablo.txd"
+        },
+        {
+          "name": "eight.txd",
+          "path": "archive-members/beta/eight.txd"
+        },
+        {
+          "name": "eight2.txd",
+          "path": "archive-members/beta/eight2.txd"
+        },
+        {
+          "name": "eighth.txd",
+          "path": "archive-members/beta/eighth.txd"
+        },
+        {
+          "name": "enforcer.dff",
+          "path": "archive-members/beta/enforcer.dff"
+        },
+        {
+          "name": "enforcer.txd",
+          "path": "archive-members/beta/enforcer.txd"
+        },
+        {
+          "name": "esperant.dff",
+          "path": "archive-members/beta/esperant.dff"
+        },
+        {
+          "name": "esperant.txd",
+          "path": "archive-members/beta/esperant.txd"
+        },
+        {
+          "name": "firetruk.dff",
+          "path": "archive-members/beta/firetruk.dff"
+        },
+        {
+          "name": "firetruk.txd",
+          "path": "archive-members/beta/firetruk.txd"
+        },
+        {
+          "name": "hachura.dff",
+          "path": "archive-members/beta/hachura.dff"
+        },
+        {
+          "name": "hachura.txd",
+          "path": "archive-members/beta/hachura.txd"
+        },
+        {
+          "name": "idaho.dff",
+          "path": "archive-members/beta/idaho.dff"
+        },
+        {
+          "name": "idaho.txd",
+          "path": "archive-members/beta/idaho.txd"
+        },
+        {
+          "name": "infernus.dff",
+          "path": "archive-members/beta/infernus.dff"
+        },
+        {
+          "name": "infernus.txd",
+          "path": "archive-members/beta/infernus.txd"
+        },
+        {
+          "name": "kb_scrap_6.dff",
+          "path": "archive-members/beta/kb_scrap_6.dff"
+        },
+        {
+          "name": "kuruma.dff",
+          "path": "archive-members/beta/kuruma.dff"
+        },
+        {
+          "name": "kuruma.txd",
+          "path": "archive-members/beta/kuruma.txd"
+        },
+        {
+          "name": "linerun.dff",
+          "path": "archive-members/beta/linerun.dff"
+        },
+        {
+          "name": "linerun.txd",
+          "path": "archive-members/beta/linerun.txd"
+        },
+        {
+          "name": "luton.dff",
+          "path": "archive-members/beta/luton.dff"
+        },
+        {
+          "name": "luton.txd",
+          "path": "archive-members/beta/luton.txd"
+        },
+        {
+          "name": "manana.dff",
+          "path": "archive-members/beta/manana.dff"
+        },
+        {
+          "name": "manana.txd",
+          "path": "archive-members/beta/manana.txd"
+        },
+        {
+          "name": "moonbeam.dff",
+          "path": "archive-members/beta/moonbeam.dff"
+        },
+        {
+          "name": "moonbeam.txd",
+          "path": "archive-members/beta/moonbeam.txd"
+        },
+        {
+          "name": "mrwhoop.dff",
+          "path": "archive-members/beta/mrwhoop.dff"
+        },
+        {
+          "name": "mrwhoop.txd",
+          "path": "archive-members/beta/mrwhoop.txd"
+        },
+        {
+          "name": "mule.dff",
+          "path": "archive-members/beta/mule.dff"
+        },
+        {
+          "name": "mule.txd",
+          "path": "archive-members/beta/mule.txd"
+        },
+        {
+          "name": "novy.dff",
+          "path": "archive-members/beta/novy.dff"
+        },
+        {
+          "name": "novy.txd",
+          "path": "archive-members/beta/novy.txd"
+        },
+        {
+          "name": "panto.dff",
+          "path": "archive-members/beta/panto.dff"
+        },
+        {
+          "name": "panto.txd",
+          "path": "archive-members/beta/panto.txd"
+        },
+        {
+          "name": "patriot.dff",
+          "path": "archive-members/beta/patriot.dff"
+        },
+        {
+          "name": "patriot.txd",
+          "path": "archive-members/beta/patriot.txd"
+        },
+        {
+          "name": "peren.dff",
+          "path": "archive-members/beta/peren.dff"
+        },
+        {
+          "name": "peren.txd",
+          "path": "archive-members/beta/peren.txd"
+        },
+        {
+          "name": "police.dff",
+          "path": "archive-members/beta/police.dff"
+        },
+        {
+          "name": "police.txd",
+          "path": "archive-members/beta/police.txd"
+        },
+        {
+          "name": "predator.dff",
+          "path": "archive-members/beta/predator.dff"
+        },
+        {
+          "name": "predator.txd",
+          "path": "archive-members/beta/predator.txd"
+        },
+        {
+          "name": "rhino.dff",
+          "path": "archive-members/beta/rhino.dff"
+        },
+        {
+          "name": "rhino.txd",
+          "path": "archive-members/beta/rhino.txd"
+        },
+        {
+          "name": "rumpo.dff",
+          "path": "archive-members/beta/rumpo.dff"
+        },
+        {
+          "name": "rumpo.txd",
+          "path": "archive-members/beta/rumpo.txd"
+        },
+        {
+          "name": "school.dff",
+          "path": "archive-members/beta/school.dff"
+        },
+        {
+          "name": "school.txd",
+          "path": "archive-members/beta/school.txd"
+        },
+        {
+          "name": "securica.dff",
+          "path": "archive-members/beta/securica.dff"
+        },
+        {
+          "name": "securica.txd",
+          "path": "archive-members/beta/securica.txd"
+        },
+        {
+          "name": "sentinel.dff",
+          "path": "archive-members/beta/sentinel.dff"
+        },
+        {
+          "name": "sentinel.txd",
+          "path": "archive-members/beta/sentinel.txd"
+        },
+        {
+          "name": "stallion.dff",
+          "path": "archive-members/beta/stallion.dff"
+        },
+        {
+          "name": "stallion.txd",
+          "path": "archive-members/beta/stallion.txd"
+        },
+        {
+          "name": "stinger.dff",
+          "path": "archive-members/beta/stinger.dff"
+        },
+        {
+          "name": "stinger.txd",
+          "path": "archive-members/beta/stinger.txd"
+        },
+        {
+          "name": "stretch.dff",
+          "path": "archive-members/beta/stretch.dff"
+        },
+        {
+          "name": "stretch.txd",
+          "path": "archive-members/beta/stretch.txd"
+        },
+        {
+          "name": "taxi.dff",
+          "path": "archive-members/beta/taxi.dff"
+        },
+        {
+          "name": "taxi.txd",
+          "path": "archive-members/beta/taxi.txd"
+        },
+        {
+          "name": "tony.txd",
+          "path": "archive-members/beta/tony.txd"
+        },
+        {
+          "name": "tonyh.txd",
+          "path": "archive-members/beta/tonyh.txd"
+        },
+        {
+          "name": "train.dff",
+          "path": "archive-members/beta/train.dff"
+        },
+        {
+          "name": "train.txd",
+          "path": "archive-members/beta/train.txd"
+        },
+        {
+          "name": "trash.dff",
+          "path": "archive-members/beta/trash.dff"
+        },
+        {
+          "name": "trash.txd",
+          "path": "archive-members/beta/trash.txd"
+        },
+        {
+          "name": "xmags.dff",
+          "path": "archive-members/beta/xmags.dff"
+        },
+        {
+          "name": "xmags.txd",
+          "path": "archive-members/beta/xmags.txd"
+        }
+      ]
+    },
+    {
+      "path": "models/re3beta/betaml",
+      "members": [
+        {
+          "name": "luigi.dff",
+          "path": "archive-members/betaml/luigi.dff"
+        },
+        {
+          "name": "luigi.txd",
+          "path": "archive-members/betaml/luigi.txd"
+        },
+        {
+          "name": "luigih.dff",
+          "path": "archive-members/betaml/luigih.dff"
+        },
+        {
+          "name": "luigih.txd",
+          "path": "archive-members/betaml/luigih.txd"
+        },
+        {
+          "name": "maria.dff",
+          "path": "archive-members/betaml/maria.dff"
+        },
+        {
+          "name": "maria.txd",
+          "path": "archive-members/betaml/maria.txd"
+        },
+        {
+          "name": "mariah.dff",
+          "path": "archive-members/betaml/mariah.dff"
+        },
+        {
+          "name": "mariah.txd",
+          "path": "archive-members/betaml/mariah.txd"
+        }
+      ]
+    },
+    {
+      "path": "models/re3beta/sprpdk",
+      "members": [
+        {
+          "name": "aw_magnum.dff",
+          "path": "archive-members/sprpdk/aw_magnum.dff"
+        },
+        {
+          "name": "aw_magnum.txd",
+          "path": "archive-members/sprpdk/aw_magnum.txd"
+        },
+        {
+          "name": "aw_minigun.dff",
+          "path": "archive-members/sprpdk/aw_minigun.dff"
+        },
+        {
+          "name": "aw_minigun.txd",
+          "path": "archive-members/sprpdk/aw_minigun.txd"
+        },
+        {
+          "name": "darkel.dff",
+          "path": "archive-members/sprpdk/darkel.dff"
+        },
+        {
+          "name": "darkel.txd",
+          "path": "archive-members/sprpdk/darkel.txd"
+        },
+        {
+          "name": "gun_cane.dff",
+          "path": "archive-members/sprpdk/gun_cane.dff"
+        },
+        {
+          "name": "gun_cane.txd",
+          "path": "archive-members/sprpdk/gun_cane.txd"
+        }
+      ]
+    },
+    {
+      "path": "models/re3beta/claudebeta",
+      "members": [
+        {
+          "name": "player.dff",
+          "path": "archive-members/claudebeta/player.dff"
+        },
+        {
+          "name": "player.txd",
+          "path": "archive-members/claudebeta/player.txd"
+        },
+        {
+          "name": "playerp.dff",
+          "path": "archive-members/claudebeta/playerp.dff"
+        },
+        {
+          "name": "playerp.txd",
+          "path": "archive-members/claudebeta/playerp.txd"
+        }
+      ]
+    },
+    {
       "path": "models/re3beta/gta3dmap",
       "members": [
         {
@@ -31031,10 +31671,6 @@
         {
           "name": "gdyn_barrier17.dff",
           "path": "archive-members/gta3dmap/gdyn_barrier17.dff"
-        },
-        {
-          "name": "generic.txd",
-          "path": "archive-members/gta3dmap/generic.txd"
         },
         {
           "name": "girders01.dff",
@@ -35429,6 +36065,10 @@
           "path": "archive-members/gta3dmap/spraydoor.dff"
         },
         {
+          "name": "sprpgen.txd",
+          "path": "archive-members/gta3dmap/sprpgen.txd"
+        },
+        {
           "name": "staircase.dff",
           "path": "archive-members/gta3dmap/staircase.dff"
         },
@@ -36375,533 +37015,6 @@
         {
           "name": "woodpanels.txd",
           "path": "archive-members/gta3dmap/woodpanels.txd"
-        }
-      ]
-    },
-    {
-      "path": "models/re3beta/beta",
-      "members": [
-        {
-          "name": "ambulan.dff",
-          "path": "archive-members/beta/ambulan.dff"
-        },
-        {
-          "name": "ambulan.txd",
-          "path": "archive-members/beta/ambulan.txd"
-        },
-        {
-          "name": "avery.txd",
-          "path": "archive-members/beta/avery.txd"
-        },
-        {
-          "name": "banshee.dff",
-          "path": "archive-members/beta/banshee.dff"
-        },
-        {
-          "name": "banshee.txd",
-          "path": "archive-members/beta/banshee.txd"
-        },
-        {
-          "name": "barracks.dff",
-          "path": "archive-members/beta/barracks.dff"
-        },
-        {
-          "name": "barracks.txd",
-          "path": "archive-members/beta/barracks.txd"
-        },
-        {
-          "name": "beamer.dff",
-          "path": "archive-members/beta/beamer.dff"
-        },
-        {
-          "name": "beamer.txd",
-          "path": "archive-members/beta/beamer.txd"
-        },
-        {
-          "name": "bfinject.dff",
-          "path": "archive-members/beta/bfinject.dff"
-        },
-        {
-          "name": "bfinject.txd",
-          "path": "archive-members/beta/bfinject.txd"
-        },
-        {
-          "name": "blista.dff",
-          "path": "archive-members/beta/blista.dff"
-        },
-        {
-          "name": "blista.txd",
-          "path": "archive-members/beta/blista.txd"
-        },
-        {
-          "name": "bobcat.dff",
-          "path": "archive-members/beta/bobcat.dff"
-        },
-        {
-          "name": "bobcat.txd",
-          "path": "archive-members/beta/bobcat.txd"
-        },
-        {
-          "name": "buggys.dff",
-          "path": "archive-members/beta/buggys.dff"
-        },
-        {
-          "name": "buggys.txd",
-          "path": "archive-members/beta/buggys.txd"
-        },
-        {
-          "name": "bus.dff",
-          "path": "archive-members/beta/bus.dff"
-        },
-        {
-          "name": "bus.txd",
-          "path": "archive-members/beta/bus.txd"
-        },
-        {
-          "name": "busker1.dff",
-          "path": "archive-members/beta/busker1.dff"
-        },
-        {
-          "name": "busker1.txd",
-          "path": "archive-members/beta/busker1.txd"
-        },
-        {
-          "name": "busker2.dff",
-          "path": "archive-members/beta/busker2.dff"
-        },
-        {
-          "name": "busker2.txd",
-          "path": "archive-members/beta/busker2.txd"
-        },
-        {
-          "name": "busker3.dff",
-          "path": "archive-members/beta/busker3.dff"
-        },
-        {
-          "name": "busker3.txd",
-          "path": "archive-members/beta/busker3.txd"
-        },
-        {
-          "name": "busker4.dff",
-          "path": "archive-members/beta/busker4.dff"
-        },
-        {
-          "name": "busker4.txd",
-          "path": "archive-members/beta/busker4.txd"
-        },
-        {
-          "name": "cabbie.dff",
-          "path": "archive-members/beta/cabbie.dff"
-        },
-        {
-          "name": "cabbie.txd",
-          "path": "archive-members/beta/cabbie.txd"
-        },
-        {
-          "name": "cat.dff",
-          "path": "archive-members/beta/cat.dff"
-        },
-        {
-          "name": "cat.txd",
-          "path": "archive-members/beta/cat.txd"
-        },
-        {
-          "name": "cath.dff",
-          "path": "archive-members/beta/cath.dff"
-        },
-        {
-          "name": "cath.txd",
-          "path": "archive-members/beta/cath.txd"
-        },
-        {
-          "name": "cheetah.dff",
-          "path": "archive-members/beta/cheetah.dff"
-        },
-        {
-          "name": "cheetah.txd",
-          "path": "archive-members/beta/cheetah.txd"
-        },
-        {
-          "name": "chopper.dff",
-          "path": "archive-members/beta/chopper.dff"
-        },
-        {
-          "name": "chopper.txd",
-          "path": "archive-members/beta/chopper.txd"
-        },
-        {
-          "name": "coach.dff",
-          "path": "archive-members/beta/coach.dff"
-        },
-        {
-          "name": "coach.txd",
-          "path": "archive-members/beta/coach.txd"
-        },
-        {
-          "name": "colrob.dff",
-          "path": "archive-members/beta/colrob.dff"
-        },
-        {
-          "name": "colrob.txd",
-          "path": "archive-members/beta/colrob.txd"
-        },
-        {
-          "name": "cop.txd",
-          "path": "archive-members/beta/cop.txd"
-        },
-        {
-          "name": "dodo.dff",
-          "path": "archive-members/beta/dodo.dff"
-        },
-        {
-          "name": "dodo.txd",
-          "path": "archive-members/beta/dodo.txd"
-        },
-        {
-          "name": "dyablo.dff",
-          "path": "archive-members/beta/dyablo.dff"
-        },
-        {
-          "name": "dyablo.txd",
-          "path": "archive-members/beta/dyablo.txd"
-        },
-        {
-          "name": "eight.txd",
-          "path": "archive-members/beta/eight.txd"
-        },
-        {
-          "name": "eight2.txd",
-          "path": "archive-members/beta/eight2.txd"
-        },
-        {
-          "name": "eighth.txd",
-          "path": "archive-members/beta/eighth.txd"
-        },
-        {
-          "name": "enforcer.dff",
-          "path": "archive-members/beta/enforcer.dff"
-        },
-        {
-          "name": "enforcer.txd",
-          "path": "archive-members/beta/enforcer.txd"
-        },
-        {
-          "name": "esperant.dff",
-          "path": "archive-members/beta/esperant.dff"
-        },
-        {
-          "name": "esperant.txd",
-          "path": "archive-members/beta/esperant.txd"
-        },
-        {
-          "name": "firetruk.dff",
-          "path": "archive-members/beta/firetruk.dff"
-        },
-        {
-          "name": "firetruk.txd",
-          "path": "archive-members/beta/firetruk.txd"
-        },
-        {
-          "name": "hachura.dff",
-          "path": "archive-members/beta/hachura.dff"
-        },
-        {
-          "name": "hachura.txd",
-          "path": "archive-members/beta/hachura.txd"
-        },
-        {
-          "name": "idaho.dff",
-          "path": "archive-members/beta/idaho.dff"
-        },
-        {
-          "name": "idaho.txd",
-          "path": "archive-members/beta/idaho.txd"
-        },
-        {
-          "name": "infernus.dff",
-          "path": "archive-members/beta/infernus.dff"
-        },
-        {
-          "name": "infernus.txd",
-          "path": "archive-members/beta/infernus.txd"
-        },
-        {
-          "name": "kb_scrap_6.dff",
-          "path": "archive-members/beta/kb_scrap_6.dff"
-        },
-        {
-          "name": "kuruma.dff",
-          "path": "archive-members/beta/kuruma.dff"
-        },
-        {
-          "name": "kuruma.txd",
-          "path": "archive-members/beta/kuruma.txd"
-        },
-        {
-          "name": "linerun.dff",
-          "path": "archive-members/beta/linerun.dff"
-        },
-        {
-          "name": "linerun.txd",
-          "path": "archive-members/beta/linerun.txd"
-        },
-        {
-          "name": "luton.dff",
-          "path": "archive-members/beta/luton.dff"
-        },
-        {
-          "name": "luton.txd",
-          "path": "archive-members/beta/luton.txd"
-        },
-        {
-          "name": "manana.dff",
-          "path": "archive-members/beta/manana.dff"
-        },
-        {
-          "name": "manana.txd",
-          "path": "archive-members/beta/manana.txd"
-        },
-        {
-          "name": "moonbeam.dff",
-          "path": "archive-members/beta/moonbeam.dff"
-        },
-        {
-          "name": "moonbeam.txd",
-          "path": "archive-members/beta/moonbeam.txd"
-        },
-        {
-          "name": "mrwhoop.dff",
-          "path": "archive-members/beta/mrwhoop.dff"
-        },
-        {
-          "name": "mrwhoop.txd",
-          "path": "archive-members/beta/mrwhoop.txd"
-        },
-        {
-          "name": "mule.dff",
-          "path": "archive-members/beta/mule.dff"
-        },
-        {
-          "name": "mule.txd",
-          "path": "archive-members/beta/mule.txd"
-        },
-        {
-          "name": "novy.dff",
-          "path": "archive-members/beta/novy.dff"
-        },
-        {
-          "name": "novy.txd",
-          "path": "archive-members/beta/novy.txd"
-        },
-        {
-          "name": "panto.dff",
-          "path": "archive-members/beta/panto.dff"
-        },
-        {
-          "name": "panto.txd",
-          "path": "archive-members/beta/panto.txd"
-        },
-        {
-          "name": "patriot.dff",
-          "path": "archive-members/beta/patriot.dff"
-        },
-        {
-          "name": "patriot.txd",
-          "path": "archive-members/beta/patriot.txd"
-        },
-        {
-          "name": "peren.dff",
-          "path": "archive-members/beta/peren.dff"
-        },
-        {
-          "name": "peren.txd",
-          "path": "archive-members/beta/peren.txd"
-        },
-        {
-          "name": "police.dff",
-          "path": "archive-members/beta/police.dff"
-        },
-        {
-          "name": "police.txd",
-          "path": "archive-members/beta/police.txd"
-        },
-        {
-          "name": "predator.dff",
-          "path": "archive-members/beta/predator.dff"
-        },
-        {
-          "name": "predator.txd",
-          "path": "archive-members/beta/predator.txd"
-        },
-        {
-          "name": "rhino.dff",
-          "path": "archive-members/beta/rhino.dff"
-        },
-        {
-          "name": "rhino.txd",
-          "path": "archive-members/beta/rhino.txd"
-        },
-        {
-          "name": "rumpo.dff",
-          "path": "archive-members/beta/rumpo.dff"
-        },
-        {
-          "name": "rumpo.txd",
-          "path": "archive-members/beta/rumpo.txd"
-        },
-        {
-          "name": "school.dff",
-          "path": "archive-members/beta/school.dff"
-        },
-        {
-          "name": "school.txd",
-          "path": "archive-members/beta/school.txd"
-        },
-        {
-          "name": "securica.dff",
-          "path": "archive-members/beta/securica.dff"
-        },
-        {
-          "name": "securica.txd",
-          "path": "archive-members/beta/securica.txd"
-        },
-        {
-          "name": "sentinel.dff",
-          "path": "archive-members/beta/sentinel.dff"
-        },
-        {
-          "name": "sentinel.txd",
-          "path": "archive-members/beta/sentinel.txd"
-        },
-        {
-          "name": "stallion.dff",
-          "path": "archive-members/beta/stallion.dff"
-        },
-        {
-          "name": "stallion.txd",
-          "path": "archive-members/beta/stallion.txd"
-        },
-        {
-          "name": "stinger.dff",
-          "path": "archive-members/beta/stinger.dff"
-        },
-        {
-          "name": "stinger.txd",
-          "path": "archive-members/beta/stinger.txd"
-        },
-        {
-          "name": "stretch.dff",
-          "path": "archive-members/beta/stretch.dff"
-        },
-        {
-          "name": "stretch.txd",
-          "path": "archive-members/beta/stretch.txd"
-        },
-        {
-          "name": "taxi.dff",
-          "path": "archive-members/beta/taxi.dff"
-        },
-        {
-          "name": "taxi.txd",
-          "path": "archive-members/beta/taxi.txd"
-        },
-        {
-          "name": "tony.txd",
-          "path": "archive-members/beta/tony.txd"
-        },
-        {
-          "name": "tonyh.txd",
-          "path": "archive-members/beta/tonyh.txd"
-        },
-        {
-          "name": "train.dff",
-          "path": "archive-members/beta/train.dff"
-        },
-        {
-          "name": "train.txd",
-          "path": "archive-members/beta/train.txd"
-        },
-        {
-          "name": "trash.dff",
-          "path": "archive-members/beta/trash.dff"
-        },
-        {
-          "name": "trash.txd",
-          "path": "archive-members/beta/trash.txd"
-        },
-        {
-          "name": "xmags.dff",
-          "path": "archive-members/beta/xmags.dff"
-        },
-        {
-          "name": "xmags.txd",
-          "path": "archive-members/beta/xmags.txd"
-        }
-      ]
-    },
-    {
-      "path": "models/re3beta/betaml",
-      "members": [
-        {
-          "name": "luigi.dff",
-          "path": "archive-members/betaml/luigi.dff"
-        },
-        {
-          "name": "luigi.txd",
-          "path": "archive-members/betaml/luigi.txd"
-        },
-        {
-          "name": "luigih.dff",
-          "path": "archive-members/betaml/luigih.dff"
-        },
-        {
-          "name": "luigih.txd",
-          "path": "archive-members/betaml/luigih.txd"
-        },
-        {
-          "name": "maria.dff",
-          "path": "archive-members/betaml/maria.dff"
-        },
-        {
-          "name": "maria.txd",
-          "path": "archive-members/betaml/maria.txd"
-        },
-        {
-          "name": "mariah.dff",
-          "path": "archive-members/betaml/mariah.dff"
-        },
-        {
-          "name": "mariah.txd",
-          "path": "archive-members/betaml/mariah.txd"
-        }
-      ]
-    },
-    {
-      "path": "models/re3beta/sprpdk",
-      "members": [
-        {
-          "name": "aw_magnum.dff",
-          "path": "archive-members/sprpdk/aw_magnum.dff"
-        },
-        {
-          "name": "aw_magnum.txd",
-          "path": "archive-members/sprpdk/aw_magnum.txd"
-        },
-        {
-          "name": "aw_minigun.dff",
-          "path": "archive-members/sprpdk/aw_minigun.dff"
-        },
-        {
-          "name": "aw_minigun.txd",
-          "path": "archive-members/sprpdk/aw_minigun.txd"
-        },
-        {
-          "name": "gun_cane.dff",
-          "path": "archive-members/sprpdk/gun_cane.dff"
-        },
-        {
-          "name": "gun_cane.txd",
-          "path": "archive-members/sprpdk/gun_cane.txd"
         }
       ]
     }

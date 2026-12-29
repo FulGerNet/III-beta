@@ -4,6 +4,7 @@
 #include "Draw.h"
 #include "Camera.h"
 #include "Sprite.h"
+#include "SpriteProjection.h"
 
 #ifdef ASPECT_RATIO_SCALE
 #include "Frontend.h"
@@ -37,14 +38,16 @@ CSprite::CalcScreenCoors(const RwV3d &in, RwV3d *out, float *outw, float *outh, 
 	// this is used to scale correctly if you zoom in with sniper rifle
 	float fovScale = fov / CDraw::GetFOV();
 
+ // Use the same perspective projection as the world camera. Linear FOV
+ // ratios shrink wide-screen sprites and become stale when changing aspect.
+ *outw=fovScale*SCREEN_SCALE_AR(recip)*SCREEN_WIDTH;
+ *outh=fovScale*recip*SCREEN_HEIGHT;
 #ifdef FIX_SPRITES
-	// this fix compensates for the window's pixel aspect differing from the render aspect
-	*outw = CDraw::ms_bFixSprites ? (fovScale * recip * SCREEN_HEIGHT * ((SCREEN_WIDTH / SCREEN_HEIGHT) / SCREEN_ASPECT_RATIO))
-		: (fovScale * SCREEN_SCALE_AR(recip) * SCREEN_WIDTH);
-#else
-	*outw = fovScale * SCREEN_SCALE_AR(recip) * SCREEN_WIDTH;
+ if(CDraw::ms_bFixSprites) {
+  const RwV2d *view=RwCameraGetViewWindow(Scene.camera);
+  SpriteProjection::Scale(SCREEN_WIDTH,SCREEN_HEIGHT,view->x,view->y,out->z,*outw,*outh);
+ }
 #endif
-	*outh = fovScale * recip * SCREEN_HEIGHT;
 
 	return true;
 }

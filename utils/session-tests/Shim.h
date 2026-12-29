@@ -49,3 +49,5 @@ struct CGame {
  }
  static void TidyUpMemory(bool,bool){}
 };
+
+namespace BetaDarkelStory {inline void Reset(){} inline void NewGame(){}}

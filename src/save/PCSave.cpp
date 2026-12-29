@@ -1,5 +1,6 @@
 #define WITHWINDOWS
 #include "common.h"
+#include "BetaDarkelStory.h"
 #include "BetaMultiplayer.h"
 #include "crossplatform.h"
 
@@ -99,6 +100,7 @@ void C_PcSave::PrepareLoadSlot() {
 bool C_PcSave::ApplyLoadedProfile() {
  unsigned int flags = ReadProfile(LoadFileName, FolderProfile(LoadFileName));
  if (!Re3ApplySaveProfile(flags)) return false;
+ BetaDarkelStory::PrepareLoad(LoadFileName);
  BetaMultiplayer::selectedMap=-1;
  BetaMultiplayer::activeMap=-1;
  SetSaveDirectory(Re3SaveDirectoryName());
@@ -137,7 +139,7 @@ bool
 C_PcSave::SaveSlot(int32 slot)
 {
 	// Never open/truncate a story save from the map exploration session.
-	if (BetaMultiplayer::IsActive()) {
+	if (BetaMultiplayer::IsActive() || BetaDarkelStory::IsActive()) {
 		nErrorCode = SAVESTATUS_ERR_SAVE_CREATE;
 		return false;
 	}
@@ -154,7 +156,7 @@ C_PcSave::SaveSlot(int32 slot)
 			if (!!CFileMgr::CloseFile(file))
 				nErrorCode = SAVESTATUS_ERR_SAVE_CLOSE;
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-			else WriteProfile(ValidSaveName);
+			else { BetaDarkelStory::WriteProgress(ValidSaveName); WriteProfile(ValidSaveName); }
 #endif
 			return true;
 		}

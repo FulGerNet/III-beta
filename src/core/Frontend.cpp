@@ -1161,7 +1161,7 @@ CMenuManager::Draw()
                 float y=100-scroll;int creditRows=0;
                 auto line=[&](const wchar *left,const wchar *right) {
                  if(y>=92 && y<=296) {
-                  CSprite2d::DrawRect(CRect(MENU_X_LEFT_ALIGNED(66),MENU_Y(y-2),MENU_X_LEFT_ALIGNED(574),MENU_Y(y+32)),CRGBA(0,0,0,155));
+                  CFont::SetBackgroundOff();
                   CFont::SetCentreOff();CFont::SetRightJustifyOff();
                   auto column=[&](const wchar *text,float x,float width,CRGBA color) {
                    CFont::SetScale(MENU_X(0.4f),MENU_Y(0.61f));
@@ -1181,11 +1181,14 @@ CMenuManager::Draw()
                  creditRows++;
                 };
                 wchar left[1024],right[1024];
+                AsciiToUnicode("BETA III by FulGer",left);right[0]=0;line(left,right);
+                y+=64;
                 AsciiToUnicode("SP:RP Team",left);AsciiToUnicode("Special thanks",right);line(left,right);
                 static const char *specialThanks[]={"tecvalkyrie","AlexMoreau888","rebeldavid2010"};
                 for(const char *name:specialThanks) {
                  AsciiToUnicode(name,left);AsciiToUnicode("SP:RP beta assets",right);line(left,right);
                 }
+                y+=64;
                 for(const char *key:credits) {
                  const wchar *text=TheText.Get(key);
                  bool modFirst=!strncmp(key,"RB_C",4) || !strcmp(key,"RB_FPC0") || !strcmp(key,"RB_3DC0") || !strcmp(key,"RB_V00");
@@ -1207,7 +1210,7 @@ CMenuManager::Draw()
                   begin=text[end]==';'?end+1:end;
                  } while(text[begin] && begin<1000);
                 }
-                if(scroll>creditRows*36.0f+240)scroll=0;
+                if(scroll>y+scroll+160)scroll=0;
                 CFont::SetWrapx(MENU_X_RIGHT_ALIGNED(MENU_X_MARGIN));
 
 			} else {
@@ -1458,6 +1461,7 @@ CMenuManager::Draw()
 
 #ifdef MENU_MAP
 	if (m_nCurrScreen == MENUPAGE_MAP) {
+        if(UsePS2Menu())return;
 		// Back button
 		wchar *backTx = TheText.Get("FEDS_TB");
 		CFont::SetDropShadowPosition(1);
@@ -6816,6 +6820,7 @@ CMenuManager::PrintMap(void)
 	fMapCenterY = Min(fMapCenterY, fMapSize); // To not show beyond north border
 
 	bMenuMapActive = false;
+    if(UsePS2Menu())return; // PS2 footer owns all map help text.
 
 	CSprite2d::DrawRect(CRect(MENU_X(14.0f), SCREEN_STRETCH_FROM_BOTTOM(95.0f),
 		SCREEN_STRETCH_FROM_RIGHT(11.0f), SCREEN_STRETCH_FROM_BOTTOM(59.0f)),

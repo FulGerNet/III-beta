@@ -1,0 +1,4626 @@
+{
+ "source": "https://github.com/sannybuilder/library/blob/master/gta3/gta3.json",
+ "version": "0.396",
+ "commands": {
+  "0000": [
+   "NOP",
+   ""
+  ],
+  "0001": [
+   "WAIT",
+   "a"
+  ],
+  "0002": [
+   "GOTO",
+   "l"
+  ],
+  "0003": [
+   "SHAKE_CAM",
+   "a"
+  ],
+  "0004": [
+   "SET_VAR_INT",
+   "aa"
+  ],
+  "0005": [
+   "SET_VAR_FLOAT",
+   "aa"
+  ],
+  "0006": [
+   "SET_LVAR_INT",
+   "aa"
+  ],
+  "0007": [
+   "SET_LVAR_FLOAT",
+   "aa"
+  ],
+  "0008": [
+   "ADD_VAL_TO_INT_VAR",
+   "aa"
+  ],
+  "0009": [
+   "ADD_VAL_TO_FLOAT_VAR",
+   "aa"
+  ],
+  "000A": [
+   "ADD_VAL_TO_INT_LVAR",
+   "aa"
+  ],
+  "000B": [
+   "ADD_VAL_TO_FLOAT_LVAR",
+   "aa"
+  ],
+  "000C": [
+   "SUB_VAL_FROM_INT_VAR",
+   "aa"
+  ],
+  "000D": [
+   "SUB_VAL_FROM_FLOAT_VAR",
+   "aa"
+  ],
+  "000E": [
+   "SUB_VAL_FROM_INT_LVAR",
+   "aa"
+  ],
+  "000F": [
+   "SUB_VAL_FROM_FLOAT_LVAR",
+   "aa"
+  ],
+  "0010": [
+   "MULT_INT_VAR_BY_VAL",
+   "aa"
+  ],
+  "0011": [
+   "MULT_FLOAT_VAR_BY_VAL",
+   "aa"
+  ],
+  "0012": [
+   "MULT_INT_LVAR_BY_VAL",
+   "aa"
+  ],
+  "0013": [
+   "MULT_FLOAT_LVAR_BY_VAL",
+   "aa"
+  ],
+  "0014": [
+   "DIV_INT_VAR_BY_VAL",
+   "aa"
+  ],
+  "0015": [
+   "DIV_FLOAT_VAR_BY_VAL",
+   "aa"
+  ],
+  "0016": [
+   "DIV_INT_LVAR_BY_VAL",
+   "aa"
+  ],
+  "0017": [
+   "DIV_FLOAT_LVAR_BY_VAL",
+   "aa"
+  ],
+  "0018": [
+   "IS_INT_VAR_GREATER_THAN_NUMBER",
+   "aa"
+  ],
+  "0019": [
+   "IS_INT_LVAR_GREATER_THAN_NUMBER",
+   "aa"
+  ],
+  "001A": [
+   "IS_NUMBER_GREATER_THAN_INT_VAR",
+   "aa"
+  ],
+  "001B": [
+   "IS_NUMBER_GREATER_THAN_INT_LVAR",
+   "aa"
+  ],
+  "001C": [
+   "IS_INT_VAR_GREATER_THAN_INT_VAR",
+   "aa"
+  ],
+  "001D": [
+   "IS_INT_LVAR_GREATER_THAN_INT_LVAR",
+   "aa"
+  ],
+  "001E": [
+   "IS_INT_VAR_GREATER_THAN_INT_LVAR",
+   "aa"
+  ],
+  "001F": [
+   "IS_INT_LVAR_GREATER_THAN_INT_VAR",
+   "aa"
+  ],
+  "0020": [
+   "IS_FLOAT_VAR_GREATER_THAN_NUMBER",
+   "aa"
+  ],
+  "0021": [
+   "IS_FLOAT_LVAR_GREATER_THAN_NUMBER",
+   "aa"
+  ],
+  "0022": [
+   "IS_NUMBER_GREATER_THAN_FLOAT_VAR",
+   "aa"
+  ],
+  "0023": [
+   "IS_NUMBER_GREATER_THAN_FLOAT_LVAR",
+   "aa"
+  ],
+  "0024": [
+   "IS_FLOAT_VAR_GREATER_THAN_FLOAT_VAR",
+   "aa"
+  ],
+  "0025": [
+   "IS_FLOAT_LVAR_GREATER_THAN_FLOAT_LVAR",
+   "aa"
+  ],
+  "0026": [
+   "IS_FLOAT_VAR_GREATER_THAN_FLOAT_LVAR",
+   "aa"
+  ],
+  "0027": [
+   "IS_FLOAT_LVAR_GREATER_THAN_FLOAT_VAR",
+   "aa"
+  ],
+  "0028": [
+   "IS_INT_VAR_GREATER_OR_EQUAL_TO_NUMBER",
+   "aa"
+  ],
+  "0029": [
+   "IS_INT_LVAR_GREATER_OR_EQUAL_TO_NUMBER",
+   "aa"
+  ],
+  "002A": [
+   "IS_NUMBER_GREATER_OR_EQUAL_TO_INT_VAR",
+   "aa"
+  ],
+  "002B": [
+   "IS_NUMBER_GREATER_OR_EQUAL_TO_INT_LVAR",
+   "aa"
+  ],
+  "002C": [
+   "IS_INT_VAR_GREATER_OR_EQUAL_TO_INT_VAR",
+   "aa"
+  ],
+  "002D": [
+   "IS_INT_LVAR_GREATER_OR_EQUAL_TO_INT_LVAR",
+   "aa"
+  ],
+  "002E": [
+   "IS_INT_VAR_GREATER_OR_EQUAL_TO_INT_LVAR",
+   "aa"
+  ],
+  "002F": [
+   "IS_INT_LVAR_GREATER_OR_EQUAL_TO_INT_VAR",
+   "aa"
+  ],
+  "0030": [
+   "IS_FLOAT_VAR_GREATER_OR_EQUAL_TO_NUMBER",
+   "aa"
+  ],
+  "0031": [
+   "IS_FLOAT_LVAR_GREATER_OR_EQUAL_TO_NUMBER",
+   "aa"
+  ],
+  "0032": [
+   "IS_NUMBER_GREATER_OR_EQUAL_TO_FLOAT_VAR",
+   "aa"
+  ],
+  "0033": [
+   "IS_NUMBER_GREATER_OR_EQUAL_TO_FLOAT_LVAR",
+   "aa"
+  ],
+  "0034": [
+   "IS_FLOAT_VAR_GREATER_OR_EQUAL_TO_FLOAT_VAR",
+   "aa"
+  ],
+  "0035": [
+   "IS_FLOAT_LVAR_GREATER_OR_EQUAL_TO_FLOAT_LVAR",
+   "aa"
+  ],
+  "0036": [
+   "IS_FLOAT_VAR_GREATER_OR_EQUAL_TO_FLOAT_LVAR",
+   "aa"
+  ],
+  "0037": [
+   "IS_FLOAT_LVAR_GREATER_OR_EQUAL_TO_FLOAT_VAR",
+   "aa"
+  ],
+  "0038": [
+   "IS_INT_VAR_EQUAL_TO_NUMBER",
+   "aa"
+  ],
+  "0039": [
+   "IS_INT_LVAR_EQUAL_TO_NUMBER",
+   "aa"
+  ],
+  "003A": [
+   "IS_INT_VAR_EQUAL_TO_INT_VAR",
+   "aa"
+  ],
+  "003B": [
+   "IS_INT_LVAR_EQUAL_TO_INT_LVAR",
+   "aa"
+  ],
+  "003C": [
+   "IS_INT_VAR_EQUAL_TO_INT_LVAR",
+   "aa"
+  ],
+  "003D": [
+   "IS_INT_VAR_NOT_EQUAL_TO_NUMBER",
+   ""
+  ],
+  "003E": [
+   "IS_INT_LVAR_NOT_EQUAL_TO_NUMBER",
+   ""
+  ],
+  "003F": [
+   "IS_INT_VAR_NOT_EQUAL_TO_INT_VAR",
+   ""
+  ],
+  "0040": [
+   "IS_INT_LVAR_NOT_EQUAL_TO_INT_LVAR",
+   ""
+  ],
+  "0041": [
+   "IS_INT_VAR_NOT_EQUAL_TO_INT_LVAR",
+   ""
+  ],
+  "0042": [
+   "IS_FLOAT_VAR_EQUAL_TO_NUMBER",
+   "aa"
+  ],
+  "0043": [
+   "IS_FLOAT_LVAR_EQUAL_TO_NUMBER",
+   "aa"
+  ],
+  "0044": [
+   "IS_FLOAT_VAR_EQUAL_TO_FLOAT_VAR",
+   "aa"
+  ],
+  "0045": [
+   "IS_FLOAT_LVAR_EQUAL_TO_FLOAT_LVAR",
+   "aa"
+  ],
+  "0046": [
+   "IS_FLOAT_VAR_EQUAL_TO_FLOAT_LVAR",
+   "aa"
+  ],
+  "0047": [
+   "IS_FLOAT_VAR_NOT_EQUAL_TO_NUMBER",
+   ""
+  ],
+  "0048": [
+   "IS_FLOAT_LVAR_NOT_EQUAL_TO_NUMBER",
+   ""
+  ],
+  "0049": [
+   "IS_FLOAT_VAR_NOT_EQUAL_TO_FLOAT_VAR",
+   ""
+  ],
+  "004A": [
+   "IS_FLOAT_LVAR_NOT_EQUAL_TO_FLOAT_LVAR",
+   ""
+  ],
+  "004B": [
+   "IS_FLOAT_VAR_NOT_EQUAL_TO_FLOAT_LVAR",
+   ""
+  ],
+  "004C": [
+   "GOTO_IF_TRUE",
+   "l"
+  ],
+  "004D": [
+   "GOTO_IF_FALSE",
+   "l"
+  ],
+  "004E": [
+   "TERMINATE_THIS_SCRIPT",
+   ""
+  ],
+  "004F": [
+   "START_NEW_SCRIPT",
+   "lv"
+  ],
+  "0050": [
+   "GOSUB",
+   "l"
+  ],
+  "0051": [
+   "RETURN",
+   ""
+  ],
+  "0052": [
+   "LINE",
+   "aaaaaa"
+  ],
+  "0053": [
+   "CREATE_PLAYER",
+   "aaaaa"
+  ],
+  "0054": [
+   "GET_PLAYER_COORDINATES",
+   "aaaa"
+  ],
+  "0055": [
+   "SET_PLAYER_COORDINATES",
+   "aaaa"
+  ],
+  "0056": [
+   "IS_PLAYER_IN_AREA_2D",
+   "aaaaaa"
+  ],
+  "0057": [
+   "IS_PLAYER_IN_AREA_3D",
+   "aaaaaaaa"
+  ],
+  "0058": [
+   "ADD_INT_VAR_TO_INT_VAR",
+   "aa"
+  ],
+  "0059": [
+   "ADD_FLOAT_VAR_TO_FLOAT_VAR",
+   "aa"
+  ],
+  "005A": [
+   "ADD_INT_LVAR_TO_INT_LVAR",
+   "aa"
+  ],
+  "005B": [
+   "ADD_FLOAT_LVAR_TO_FLOAT_LVAR",
+   "aa"
+  ],
+  "005C": [
+   "ADD_INT_VAR_TO_INT_LVAR",
+   "aa"
+  ],
+  "005D": [
+   "ADD_FLOAT_VAR_TO_FLOAT_LVAR",
+   "aa"
+  ],
+  "005E": [
+   "ADD_INT_LVAR_TO_INT_VAR",
+   "aa"
+  ],
+  "005F": [
+   "ADD_FLOAT_LVAR_TO_FLOAT_VAR",
+   "aa"
+  ],
+  "0060": [
+   "SUB_INT_VAR_FROM_INT_VAR",
+   "aa"
+  ],
+  "0061": [
+   "SUB_FLOAT_VAR_FROM_FLOAT_VAR",
+   "aa"
+  ],
+  "0062": [
+   "SUB_INT_LVAR_FROM_INT_LVAR",
+   "aa"
+  ],
+  "0063": [
+   "SUB_FLOAT_LVAR_FROM_FLOAT_LVAR",
+   "aa"
+  ],
+  "0064": [
+   "SUB_INT_VAR_FROM_INT_LVAR",
+   "aa"
+  ],
+  "0065": [
+   "SUB_FLOAT_VAR_FROM_FLOAT_LVAR",
+   "aa"
+  ],
+  "0066": [
+   "SUB_INT_LVAR_FROM_INT_VAR",
+   "aa"
+  ],
+  "0067": [
+   "SUB_FLOAT_LVAR_FROM_FLOAT_VAR",
+   "aa"
+  ],
+  "0068": [
+   "MULT_INT_VAR_BY_INT_VAR",
+   "aa"
+  ],
+  "0069": [
+   "MULT_FLOAT_VAR_BY_FLOAT_VAR",
+   "aa"
+  ],
+  "006A": [
+   "MULT_INT_LVAR_BY_INT_LVAR",
+   "aa"
+  ],
+  "006B": [
+   "MULT_FLOAT_LVAR_BY_FLOAT_LVAR",
+   "aa"
+  ],
+  "006C": [
+   "MULT_INT_VAR_BY_INT_LVAR",
+   "aa"
+  ],
+  "006D": [
+   "MULT_FLOAT_VAR_BY_FLOAT_LVAR",
+   "aa"
+  ],
+  "006E": [
+   "MULT_INT_LVAR_BY_INT_VAR",
+   "aa"
+  ],
+  "006F": [
+   "MULT_FLOAT_LVAR_BY_FLOAT_VAR",
+   "aa"
+  ],
+  "0070": [
+   "DIV_INT_VAR_BY_INT_VAR",
+   "aa"
+  ],
+  "0071": [
+   "DIV_FLOAT_VAR_BY_FLOAT_VAR",
+   "aa"
+  ],
+  "0072": [
+   "DIV_INT_LVAR_BY_INT_LVAR",
+   "aa"
+  ],
+  "0073": [
+   "DIV_FLOAT_LVAR_BY_FLOAT_LVAR",
+   "aa"
+  ],
+  "0074": [
+   "DIV_INT_VAR_BY_INT_LVAR",
+   "aa"
+  ],
+  "0075": [
+   "DIV_FLOAT_VAR_BY_FLOAT_LVAR",
+   "aa"
+  ],
+  "0076": [
+   "DIV_INT_LVAR_BY_INT_VAR",
+   "aa"
+  ],
+  "0077": [
+   "DIV_FLOAT_LVAR_BY_FLOAT_VAR",
+   "aa"
+  ],
+  "0078": [
+   "ADD_TIMED_VAL_TO_FLOAT_VAR",
+   "aa"
+  ],
+  "0079": [
+   "ADD_TIMED_VAL_TO_FLOAT_LVAR",
+   "aa"
+  ],
+  "007A": [
+   "ADD_TIMED_FLOAT_VAR_TO_FLOAT_VAR",
+   "aa"
+  ],
+  "007B": [
+   "ADD_TIMED_FLOAT_LVAR_TO_FLOAT_LVAR",
+   "aa"
+  ],
+  "007C": [
+   "ADD_TIMED_FLOAT_VAR_TO_FLOAT_LVAR",
+   "aa"
+  ],
+  "007D": [
+   "ADD_TIMED_FLOAT_LVAR_TO_FLOAT_VAR",
+   "aa"
+  ],
+  "007E": [
+   "SUB_TIMED_VAL_FROM_FLOAT_VAR",
+   "aa"
+  ],
+  "007F": [
+   "SUB_TIMED_VAL_FROM_FLOAT_LVAR",
+   "aa"
+  ],
+  "0080": [
+   "SUB_TIMED_FLOAT_VAR_FROM_FLOAT_VAR",
+   "aa"
+  ],
+  "0081": [
+   "SUB_TIMED_FLOAT_LVAR_FROM_FLOAT_LVAR",
+   "aa"
+  ],
+  "0082": [
+   "SUB_TIMED_FLOAT_VAR_FROM_FLOAT_LVAR",
+   "aa"
+  ],
+  "0083": [
+   "SUB_TIMED_FLOAT_LVAR_FROM_FLOAT_VAR",
+   "aa"
+  ],
+  "0084": [
+   "SET_VAR_INT_TO_VAR_INT",
+   "aa"
+  ],
+  "0085": [
+   "SET_LVAR_INT_TO_LVAR_INT",
+   "aa"
+  ],
+  "0086": [
+   "SET_VAR_FLOAT_TO_VAR_FLOAT",
+   "aa"
+  ],
+  "0087": [
+   "SET_LVAR_FLOAT_TO_LVAR_FLOAT",
+   "aa"
+  ],
+  "0088": [
+   "SET_VAR_FLOAT_TO_LVAR_FLOAT",
+   "aa"
+  ],
+  "0089": [
+   "SET_LVAR_FLOAT_TO_VAR_FLOAT",
+   "aa"
+  ],
+  "008A": [
+   "SET_VAR_INT_TO_LVAR_INT",
+   "aa"
+  ],
+  "008B": [
+   "SET_LVAR_INT_TO_VAR_INT",
+   "aa"
+  ],
+  "008C": [
+   "CSET_VAR_INT_TO_VAR_FLOAT",
+   "aa"
+  ],
+  "008D": [
+   "CSET_VAR_FLOAT_TO_VAR_INT",
+   "aa"
+  ],
+  "008E": [
+   "CSET_LVAR_INT_TO_VAR_FLOAT",
+   "aa"
+  ],
+  "008F": [
+   "CSET_LVAR_FLOAT_TO_VAR_INT",
+   "aa"
+  ],
+  "0090": [
+   "CSET_VAR_INT_TO_LVAR_FLOAT",
+   "aa"
+  ],
+  "0091": [
+   "CSET_VAR_FLOAT_TO_LVAR_INT",
+   "aa"
+  ],
+  "0092": [
+   "CSET_LVAR_INT_TO_LVAR_FLOAT",
+   "aa"
+  ],
+  "0093": [
+   "CSET_LVAR_FLOAT_TO_LVAR_INT",
+   "aa"
+  ],
+  "0094": [
+   "ABS_VAR_INT",
+   "a"
+  ],
+  "0095": [
+   "ABS_LVAR_INT",
+   "a"
+  ],
+  "0096": [
+   "ABS_VAR_FLOAT",
+   "a"
+  ],
+  "0097": [
+   "ABS_LVAR_FLOAT",
+   "a"
+  ],
+  "0098": [
+   "GENERATE_RANDOM_FLOAT",
+   "a"
+  ],
+  "0099": [
+   "GENERATE_RANDOM_INT",
+   "a"
+  ],
+  "009A": [
+   "CREATE_CHAR",
+   "aaaaaa"
+  ],
+  "009B": [
+   "DELETE_CHAR",
+   "a"
+  ],
+  "009C": [
+   "CHAR_WANDER_DIR",
+   "aa"
+  ],
+  "009D": [
+   "CHAR_WANDER_RANGE",
+   ""
+  ],
+  "009E": [
+   "CHAR_FOLLOW_PATH",
+   "aaaa"
+  ],
+  "009F": [
+   "CHAR_SET_IDLE",
+   "a"
+  ],
+  "00A0": [
+   "GET_CHAR_COORDINATES",
+   "aaaa"
+  ],
+  "00A1": [
+   "SET_CHAR_COORDINATES",
+   "aaaa"
+  ],
+  "00A2": [
+   "IS_CHAR_STILL_ALIVE",
+   "a"
+  ],
+  "00A3": [
+   "IS_CHAR_IN_AREA_2D",
+   "aaaaaa"
+  ],
+  "00A4": [
+   "IS_CHAR_IN_AREA_3D",
+   "aaaaaaaa"
+  ],
+  "00A5": [
+   "CREATE_CAR",
+   "aaaaa"
+  ],
+  "00A6": [
+   "DELETE_CAR",
+   "a"
+  ],
+  "00A7": [
+   "CAR_GOTO_COORDINATES",
+   "aaaa"
+  ],
+  "00A8": [
+   "CAR_WANDER_RANDOMLY",
+   "a"
+  ],
+  "00A9": [
+   "CAR_SET_IDLE",
+   "a"
+  ],
+  "00AA": [
+   "GET_CAR_COORDINATES",
+   "aaaa"
+  ],
+  "00AB": [
+   "SET_CAR_COORDINATES",
+   "aaaa"
+  ],
+  "00AC": [
+   "IS_CAR_STILL_ALIVE",
+   "a"
+  ],
+  "00AD": [
+   "SET_CAR_CRUISE_SPEED",
+   "aa"
+  ],
+  "00AE": [
+   "SET_CAR_DRIVING_STYLE",
+   "aa"
+  ],
+  "00AF": [
+   "SET_CAR_MISSION",
+   "aa"
+  ],
+  "00B0": [
+   "IS_CAR_IN_AREA_2D",
+   "aaaaaa"
+  ],
+  "00B1": [
+   "IS_CAR_IN_AREA_3D",
+   "aaaaaaaa"
+  ],
+  "00B2": [
+   "SPECIAL_0",
+   ""
+  ],
+  "00B3": [
+   "SPECIAL_1",
+   ""
+  ],
+  "00B4": [
+   "SPECIAL_2",
+   ""
+  ],
+  "00B5": [
+   "SPECIAL_3",
+   ""
+  ],
+  "00B6": [
+   "SPECIAL_4",
+   ""
+  ],
+  "00B7": [
+   "SPECIAL_5",
+   ""
+  ],
+  "00B8": [
+   "SPECIAL_6",
+   ""
+  ],
+  "00B9": [
+   "SPECIAL_7",
+   ""
+  ],
+  "00BA": [
+   "PRINT_BIG",
+   "saa"
+  ],
+  "00BB": [
+   "PRINT",
+   "saa"
+  ],
+  "00BC": [
+   "PRINT_NOW",
+   "saa"
+  ],
+  "00BD": [
+   "PRINT_SOON",
+   "saa"
+  ],
+  "00BE": [
+   "CLEAR_PRINTS",
+   ""
+  ],
+  "00BF": [
+   "GET_TIME_OF_DAY",
+   "aa"
+  ],
+  "00C0": [
+   "SET_TIME_OF_DAY",
+   "aa"
+  ],
+  "00C1": [
+   "GET_MINUTES_TO_TIME_OF_DAY",
+   "aaa"
+  ],
+  "00C2": [
+   "IS_POINT_ON_SCREEN",
+   "aaaa"
+  ],
+  "00C3": [
+   "DEBUG_ON",
+   ""
+  ],
+  "00C4": [
+   "DEBUG_OFF",
+   ""
+  ],
+  "00C5": [
+   "RETURN_TRUE",
+   ""
+  ],
+  "00C6": [
+   "RETURN_FALSE",
+   ""
+  ],
+  "00C7": [
+   "VAR_INT",
+   ""
+  ],
+  "00C8": [
+   "VAR_FLOAT",
+   ""
+  ],
+  "00C9": [
+   "LVAR_INT",
+   ""
+  ],
+  "00CA": [
+   "LVAR_FLOAT",
+   ""
+  ],
+  "00CB": [
+   "{",
+   ""
+  ],
+  "00CC": [
+   "}",
+   ""
+  ],
+  "00CD": [
+   "REPEAT",
+   ""
+  ],
+  "00CE": [
+   "ENDREPEAT",
+   ""
+  ],
+  "00CF": [
+   "IF_INTERNAL",
+   ""
+  ],
+  "00D0": [
+   "IFNOT",
+   ""
+  ],
+  "00D1": [
+   "ELSE",
+   ""
+  ],
+  "00D2": [
+   "ENDIF",
+   ""
+  ],
+  "00D3": [
+   "WHILE",
+   ""
+  ],
+  "00D4": [
+   "WHILENOT",
+   ""
+  ],
+  "00D5": [
+   "ENDWHILE",
+   ""
+  ],
+  "00D6": [
+   "IF",
+   "a"
+  ],
+  "00D7": [
+   "LAUNCH_MISSION",
+   "l"
+  ],
+  "00D8": [
+   "MISSION_HAS_FINISHED",
+   ""
+  ],
+  "00D9": [
+   "STORE_CAR_CHAR_IS_IN",
+   "aa"
+  ],
+  "00DA": [
+   "STORE_CAR_PLAYER_IS_IN",
+   "aa"
+  ],
+  "00DB": [
+   "IS_CHAR_IN_CAR",
+   "aa"
+  ],
+  "00DC": [
+   "IS_PLAYER_IN_CAR",
+   "aa"
+  ],
+  "00DD": [
+   "IS_CHAR_IN_MODEL",
+   "aa"
+  ],
+  "00DE": [
+   "IS_PLAYER_IN_MODEL",
+   "aa"
+  ],
+  "00DF": [
+   "IS_CHAR_IN_ANY_CAR",
+   "a"
+  ],
+  "00E0": [
+   "IS_PLAYER_IN_ANY_CAR",
+   "a"
+  ],
+  "00E1": [
+   "IS_BUTTON_PRESSED",
+   "aa"
+  ],
+  "00E2": [
+   "GET_PAD_STATE",
+   "aaa"
+  ],
+  "00E3": [
+   "LOCATE_PLAYER_ANY_MEANS_2D",
+   "aaaaaa"
+  ],
+  "00E4": [
+   "LOCATE_PLAYER_ON_FOOT_2D",
+   "aaaaaa"
+  ],
+  "00E5": [
+   "LOCATE_PLAYER_IN_CAR_2D",
+   "aaaaaa"
+  ],
+  "00E6": [
+   "LOCATE_STOPPED_PLAYER_ANY_MEANS_2D",
+   "aaaaaa"
+  ],
+  "00E7": [
+   "LOCATE_STOPPED_PLAYER_ON_FOOT_2D",
+   "aaaaaa"
+  ],
+  "00E8": [
+   "LOCATE_STOPPED_PLAYER_IN_CAR_2D",
+   "aaaaaa"
+  ],
+  "00E9": [
+   "LOCATE_PLAYER_ANY_MEANS_CHAR_2D",
+   "aaaaa"
+  ],
+  "00EA": [
+   "LOCATE_PLAYER_ON_FOOT_CHAR_2D",
+   "aaaaa"
+  ],
+  "00EB": [
+   "LOCATE_PLAYER_IN_CAR_CHAR_2D",
+   "aaaaa"
+  ],
+  "00EC": [
+   "LOCATE_CHAR_ANY_MEANS_2D",
+   "aaaaaa"
+  ],
+  "00ED": [
+   "LOCATE_CHAR_ON_FOOT_2D",
+   "aaaaaa"
+  ],
+  "00EE": [
+   "LOCATE_CHAR_IN_CAR_2D",
+   "aaaaaa"
+  ],
+  "00EF": [
+   "LOCATE_STOPPED_CHAR_ANY_MEANS_2D",
+   "aaaaaa"
+  ],
+  "00F0": [
+   "LOCATE_STOPPED_CHAR_ON_FOOT_2D",
+   "aaaaaa"
+  ],
+  "00F1": [
+   "LOCATE_STOPPED_CHAR_IN_CAR_2D",
+   "aaaaaa"
+  ],
+  "00F2": [
+   "LOCATE_CHAR_ANY_MEANS_CHAR_2D",
+   "aaaaa"
+  ],
+  "00F3": [
+   "LOCATE_CHAR_ON_FOOT_CHAR_2D",
+   "aaaaa"
+  ],
+  "00F4": [
+   "LOCATE_CHAR_IN_CAR_CHAR_2D",
+   "aaaaa"
+  ],
+  "00F5": [
+   "LOCATE_PLAYER_ANY_MEANS_3D",
+   "aaaaaaaa"
+  ],
+  "00F6": [
+   "LOCATE_PLAYER_ON_FOOT_3D",
+   "aaaaaaaa"
+  ],
+  "00F7": [
+   "LOCATE_PLAYER_IN_CAR_3D",
+   "aaaaaaaa"
+  ],
+  "00F8": [
+   "LOCATE_STOPPED_PLAYER_ANY_MEANS_3D",
+   "aaaaaaaa"
+  ],
+  "00F9": [
+   "LOCATE_STOPPED_PLAYER_ON_FOOT_3D",
+   "aaaaaaaa"
+  ],
+  "00FA": [
+   "LOCATE_STOPPED_PLAYER_IN_CAR_3D",
+   "aaaaaaaa"
+  ],
+  "00FB": [
+   "LOCATE_PLAYER_ANY_MEANS_CHAR_3D",
+   "aaaaaa"
+  ],
+  "00FC": [
+   "LOCATE_PLAYER_ON_FOOT_CHAR_3D",
+   "aaaaaa"
+  ],
+  "00FD": [
+   "LOCATE_PLAYER_IN_CAR_CHAR_3D",
+   "aaaaaa"
+  ],
+  "00FE": [
+   "LOCATE_CHAR_ANY_MEANS_3D",
+   "aaaaaaaa"
+  ],
+  "00FF": [
+   "LOCATE_CHAR_ON_FOOT_3D",
+   "aaaaaaaa"
+  ],
+  "0100": [
+   "LOCATE_CHAR_IN_CAR_3D",
+   "aaaaaaaa"
+  ],
+  "0101": [
+   "LOCATE_STOPPED_CHAR_ANY_MEANS_3D",
+   "aaaaaaaa"
+  ],
+  "0102": [
+   "LOCATE_STOPPED_CHAR_ON_FOOT_3D",
+   "aaaaaaaa"
+  ],
+  "0103": [
+   "LOCATE_STOPPED_CHAR_IN_CAR_3D",
+   "aaaaaaaa"
+  ],
+  "0104": [
+   "LOCATE_CHAR_ANY_MEANS_CHAR_3D",
+   "aaaaaa"
+  ],
+  "0105": [
+   "LOCATE_CHAR_ON_FOOT_CHAR_3D",
+   "aaaaaa"
+  ],
+  "0106": [
+   "LOCATE_CHAR_IN_CAR_CHAR_3D",
+   "aaaaaa"
+  ],
+  "0107": [
+   "CREATE_OBJECT",
+   "aaaaa"
+  ],
+  "0108": [
+   "DELETE_OBJECT",
+   "a"
+  ],
+  "0109": [
+   "ADD_SCORE",
+   "aa"
+  ],
+  "010A": [
+   "IS_SCORE_GREATER",
+   "aa"
+  ],
+  "010B": [
+   "STORE_SCORE",
+   "aa"
+  ],
+  "010C": [
+   "GIVE_REMOTE_CONTROLLED_CAR_TO_PLAYER",
+   "aaaaa"
+  ],
+  "010D": [
+   "ALTER_WANTED_LEVEL",
+   "aa"
+  ],
+  "010E": [
+   "ALTER_WANTED_LEVEL_NO_DROP",
+   "aa"
+  ],
+  "010F": [
+   "IS_WANTED_LEVEL_GREATER",
+   "aa"
+  ],
+  "0110": [
+   "CLEAR_WANTED_LEVEL",
+   "a"
+  ],
+  "0111": [
+   "SET_DEATHARREST_STATE",
+   "a"
+  ],
+  "0112": [
+   "HAS_DEATHARREST_BEEN_EXECUTED",
+   ""
+  ],
+  "0113": [
+   "ADD_AMMO_TO_PLAYER",
+   "aaa"
+  ],
+  "0114": [
+   "ADD_AMMO_TO_CHAR",
+   "aaa"
+  ],
+  "0115": [
+   "ADD_AMMO_TO_CAR",
+   ""
+  ],
+  "0116": [
+   "IS_PLAYER_STILL_ALIVE",
+   ""
+  ],
+  "0117": [
+   "IS_PLAYER_DEAD",
+   "a"
+  ],
+  "0118": [
+   "IS_CHAR_DEAD",
+   "a"
+  ],
+  "0119": [
+   "IS_CAR_DEAD",
+   "a"
+  ],
+  "011A": [
+   "SET_CHAR_THREAT_SEARCH",
+   "aa"
+  ],
+  "011B": [
+   "SET_CHAR_THREAT_REACTION",
+   ""
+  ],
+  "011C": [
+   "SET_CHAR_OBJ_NO_OBJ",
+   "a"
+  ],
+  "011D": [
+   "ORDER_DRIVER_OUT_OF_CAR",
+   ""
+  ],
+  "011E": [
+   "ORDER_CHAR_TO_DRIVE_CAR",
+   ""
+  ],
+  "011F": [
+   "ADD_PATROL_POINT",
+   ""
+  ],
+  "0120": [
+   "IS_PLAYER_IN_GANGZONE",
+   ""
+  ],
+  "0121": [
+   "IS_PLAYER_IN_ZONE",
+   "as"
+  ],
+  "0122": [
+   "IS_PLAYER_PRESSING_HORN",
+   "a"
+  ],
+  "0123": [
+   "HAS_CHAR_SPOTTED_PLAYER",
+   "aa"
+  ],
+  "0124": [
+   "ORDER_CHAR_TO_BACKDOOR",
+   ""
+  ],
+  "0125": [
+   "ADD_CHAR_TO_GANG",
+   ""
+  ],
+  "0126": [
+   "IS_CHAR_OBJECTIVE_PASSED",
+   "a"
+  ],
+  "0127": [
+   "SET_CHAR_DRIVE_AGGRESSION",
+   ""
+  ],
+  "0128": [
+   "SET_CHAR_MAX_DRIVESPEED",
+   ""
+  ],
+  "0129": [
+   "CREATE_CHAR_INSIDE_CAR",
+   "aaaa"
+  ],
+  "012A": [
+   "WARP_PLAYER_FROM_CAR_TO_COORD",
+   "aaaa"
+  ],
+  "012B": [
+   "MAKE_CHAR_DO_NOTHING",
+   ""
+  ],
+  "012C": [
+   "SET_CHAR_INVINCIBLE",
+   ""
+  ],
+  "012D": [
+   "SET_PLAYER_INVINCIBLE",
+   ""
+  ],
+  "012E": [
+   "SET_CHAR_GRAPHIC_TYPE",
+   ""
+  ],
+  "012F": [
+   "SET_PLAYER_GRAPHIC_TYPE",
+   ""
+  ],
+  "0130": [
+   "HAS_PLAYER_BEEN_ARRESTED",
+   "a"
+  ],
+  "0131": [
+   "STOP_CHAR_DRIVING",
+   ""
+  ],
+  "0132": [
+   "KILL_CHAR",
+   ""
+  ],
+  "0133": [
+   "SET_FAVOURITE_CAR_MODEL_FOR_CHAR",
+   ""
+  ],
+  "0134": [
+   "SET_CHAR_OCCUPATION",
+   ""
+  ],
+  "0135": [
+   "CHANGE_CAR_LOCK",
+   "aa"
+  ],
+  "0136": [
+   "SHAKE_CAM_WITH_POINT",
+   "aaaa"
+  ],
+  "0137": [
+   "IS_CAR_MODEL",
+   "aa"
+  ],
+  "0138": [
+   "IS_CAR_REMAP",
+   ""
+  ],
+  "0139": [
+   "HAS_CAR_JUST_SUNK",
+   ""
+  ],
+  "013A": [
+   "SET_CAR_NO_COLLIDE",
+   ""
+  ],
+  "013B": [
+   "IS_CAR_DEAD_IN_AREA_2D",
+   "aaaaaa"
+  ],
+  "013C": [
+   "IS_CAR_DEAD_IN_AREA_3D",
+   "aaaaaaaa"
+  ],
+  "013D": [
+   "IS_TRAILER_ATTACHED",
+   ""
+  ],
+  "013E": [
+   "IS_CAR_ON_TRAILER",
+   ""
+  ],
+  "013F": [
+   "HAS_CAR_GOT_WEAPON",
+   ""
+  ],
+  "0140": [
+   "PARK",
+   ""
+  ],
+  "0141": [
+   "HAS_PARK_FINISHED",
+   ""
+  ],
+  "0142": [
+   "KILL_ALL_PASSENGERS",
+   ""
+  ],
+  "0143": [
+   "SET_CAR_BULLETPROOF",
+   ""
+  ],
+  "0144": [
+   "SET_CAR_FLAMEPROOF",
+   ""
+  ],
+  "0145": [
+   "SET_CAR_ROCKETPROOF",
+   ""
+  ],
+  "0146": [
+   "IS_CARBOMB_ACTIVE",
+   ""
+  ],
+  "0147": [
+   "GIVE_CAR_ALARM",
+   ""
+  ],
+  "0148": [
+   "PUT_CAR_ON_TRAILER",
+   ""
+  ],
+  "0149": [
+   "IS_CAR_CRUSHED",
+   "a"
+  ],
+  "014A": [
+   "CREATE_GANG_CAR",
+   ""
+  ],
+  "014B": [
+   "CREATE_CAR_GENERATOR",
+   "aaaaaaaaaaaaa"
+  ],
+  "014C": [
+   "SWITCH_CAR_GENERATOR",
+   "aa"
+  ],
+  "014D": [
+   "ADD_PAGER_MESSAGE",
+   "saaa"
+  ],
+  "014E": [
+   "DISPLAY_ONSCREEN_TIMER",
+   "a"
+  ],
+  "014F": [
+   "CLEAR_ONSCREEN_TIMER",
+   "a"
+  ],
+  "0150": [
+   "DISPLAY_ONSCREEN_COUNTER",
+   "aa"
+  ],
+  "0151": [
+   "CLEAR_ONSCREEN_COUNTER",
+   "a"
+  ],
+  "0152": [
+   "SET_ZONE_CAR_INFO",
+   "saaaaaaaaaaaaaaaa"
+  ],
+  "0153": [
+   "IS_CHAR_IN_GANG_ZONE",
+   ""
+  ],
+  "0154": [
+   "IS_CHAR_IN_ZONE",
+   "as"
+  ],
+  "0155": [
+   "SET_CAR_DENSITY",
+   "saa"
+  ],
+  "0156": [
+   "SET_PED_DENSITY",
+   "saa"
+  ],
+  "0157": [
+   "POINT_CAMERA_AT_PLAYER",
+   "aaa"
+  ],
+  "0158": [
+   "POINT_CAMERA_AT_CAR",
+   "aaa"
+  ],
+  "0159": [
+   "POINT_CAMERA_AT_CHAR",
+   "aaa"
+  ],
+  "015A": [
+   "RESTORE_CAMERA",
+   ""
+  ],
+  "015B": [
+   "SHAKE_PAD",
+   "aaa"
+  ],
+  "015C": [
+   "SET_ZONE_PED_INFO",
+   "saaaaaaaaaa"
+  ],
+  "015D": [
+   "SET_TIME_SCALE",
+   "a"
+  ],
+  "015E": [
+   "IS_CAR_IN_AIR",
+   "a"
+  ],
+  "015F": [
+   "SET_FIXED_CAMERA_POSITION",
+   "aaaaaa"
+  ],
+  "0160": [
+   "POINT_CAMERA_AT_POINT",
+   "aaaa"
+  ],
+  "0161": [
+   "ADD_BLIP_FOR_CAR_OLD",
+   "aaaa"
+  ],
+  "0162": [
+   "ADD_BLIP_FOR_CHAR_OLD",
+   "aaaa"
+  ],
+  "0163": [
+   "ADD_BLIP_FOR_OBJECT_OLD",
+   "aaaa"
+  ],
+  "0164": [
+   "REMOVE_BLIP",
+   "a"
+  ],
+  "0165": [
+   "CHANGE_BLIP_COLOUR",
+   "aa"
+  ],
+  "0166": [
+   "DIM_BLIP",
+   "aa"
+  ],
+  "0167": [
+   "ADD_BLIP_FOR_COORD_OLD",
+   "aaaaaa"
+  ],
+  "0168": [
+   "CHANGE_BLIP_SCALE",
+   "aa"
+  ],
+  "0169": [
+   "SET_FADING_COLOUR",
+   "aaa"
+  ],
+  "016A": [
+   "DO_FADE",
+   "aa"
+  ],
+  "016B": [
+   "GET_FADING_STATUS",
+   ""
+  ],
+  "016C": [
+   "ADD_HOSPITAL_RESTART",
+   "aaaa"
+  ],
+  "016D": [
+   "ADD_POLICE_RESTART",
+   "aaaa"
+  ],
+  "016E": [
+   "OVERRIDE_NEXT_RESTART",
+   "aaaa"
+  ],
+  "016F": [
+   "DRAW_SHADOW",
+   "aaaaaaaaaa"
+  ],
+  "0170": [
+   "GET_PLAYER_HEADING",
+   "aa"
+  ],
+  "0171": [
+   "SET_PLAYER_HEADING",
+   "aa"
+  ],
+  "0172": [
+   "GET_CHAR_HEADING",
+   "aa"
+  ],
+  "0173": [
+   "SET_CHAR_HEADING",
+   "aa"
+  ],
+  "0174": [
+   "GET_CAR_HEADING",
+   "aa"
+  ],
+  "0175": [
+   "SET_CAR_HEADING",
+   "aa"
+  ],
+  "0176": [
+   "GET_OBJECT_HEADING",
+   "aa"
+  ],
+  "0177": [
+   "SET_OBJECT_HEADING",
+   "aa"
+  ],
+  "0178": [
+   "IS_PLAYER_TOUCHING_OBJECT",
+   "aa"
+  ],
+  "0179": [
+   "IS_CHAR_TOUCHING_OBJECT",
+   "aa"
+  ],
+  "017A": [
+   "SET_PLAYER_AMMO",
+   "aaa"
+  ],
+  "017B": [
+   "SET_CHAR_AMMO",
+   "aaa"
+  ],
+  "017C": [
+   "SET_CAR_AMMO",
+   ""
+  ],
+  "017D": [
+   "LOAD_CAMERA_SPLINE",
+   ""
+  ],
+  "017E": [
+   "MOVE_CAMERA_ALONG_SPLINE",
+   ""
+  ],
+  "017F": [
+   "GET_CAMERA_POSITION_ALONG_SPLINE",
+   ""
+  ],
+  "0180": [
+   "DECLARE_MISSION_FLAG",
+   "a"
+  ],
+  "0181": [
+   "DECLARE_MISSION_FLAG_FOR_CONTACT",
+   "aa"
+  ],
+  "0182": [
+   "DECLARE_BASE_BRIEF_ID_FOR_CONTACT",
+   "aa"
+  ],
+  "0183": [
+   "IS_PLAYER_HEALTH_GREATER",
+   "aa"
+  ],
+  "0184": [
+   "IS_CHAR_HEALTH_GREATER",
+   "aa"
+  ],
+  "0185": [
+   "IS_CAR_HEALTH_GREATER",
+   "aa"
+  ],
+  "0186": [
+   "ADD_BLIP_FOR_CAR",
+   "aa"
+  ],
+  "0187": [
+   "ADD_BLIP_FOR_CHAR",
+   "aa"
+  ],
+  "0188": [
+   "ADD_BLIP_FOR_OBJECT",
+   "aa"
+  ],
+  "0189": [
+   "ADD_BLIP_FOR_CONTACT_POINT",
+   "aaaa"
+  ],
+  "018A": [
+   "ADD_BLIP_FOR_COORD",
+   "aaaa"
+  ],
+  "018B": [
+   "CHANGE_BLIP_DISPLAY",
+   "aa"
+  ],
+  "018C": [
+   "ADD_ONE_OFF_SOUND",
+   "aaaa"
+  ],
+  "018D": [
+   "ADD_CONTINUOUS_SOUND",
+   "aaaaa"
+  ],
+  "018E": [
+   "REMOVE_SOUND",
+   "a"
+  ],
+  "018F": [
+   "IS_CAR_STUCK_ON_ROOF",
+   "a"
+  ],
+  "0190": [
+   "ADD_UPSIDEDOWN_CAR_CHECK",
+   "a"
+  ],
+  "0191": [
+   "REMOVE_UPSIDEDOWN_CAR_CHECK",
+   "a"
+  ],
+  "0192": [
+   "SET_CHAR_OBJ_WAIT_ON_FOOT",
+   "a"
+  ],
+  "0193": [
+   "SET_CHAR_OBJ_FLEE_ON_FOOT_TILL_SAFE",
+   "a"
+  ],
+  "0194": [
+   "SET_CHAR_OBJ_GUARD_SPOT",
+   "aaaa"
+  ],
+  "0195": [
+   "SET_CHAR_OBJ_GUARD_AREA",
+   "aaaaa"
+  ],
+  "0196": [
+   "SET_CHAR_OBJ_WAIT_IN_CAR",
+   "a"
+  ],
+  "0197": [
+   "IS_PLAYER_IN_AREA_ON_FOOT_2D",
+   "aaaaaa"
+  ],
+  "0198": [
+   "IS_PLAYER_IN_AREA_IN_CAR_2D",
+   "aaaaaa"
+  ],
+  "0199": [
+   "IS_PLAYER_STOPPED_IN_AREA_2D",
+   "aaaaaa"
+  ],
+  "019A": [
+   "IS_PLAYER_STOPPED_IN_AREA_ON_FOOT_2D",
+   "aaaaaa"
+  ],
+  "019B": [
+   "IS_PLAYER_STOPPED_IN_AREA_IN_CAR_2D",
+   "aaaaaa"
+  ],
+  "019C": [
+   "IS_PLAYER_IN_AREA_ON_FOOT_3D",
+   "aaaaaaaa"
+  ],
+  "019D": [
+   "IS_PLAYER_IN_AREA_IN_CAR_3D",
+   "aaaaaaaa"
+  ],
+  "019E": [
+   "IS_PLAYER_STOPPED_IN_AREA_3D",
+   "aaaaaaaa"
+  ],
+  "019F": [
+   "IS_PLAYER_STOPPED_IN_AREA_ON_FOOT_3D",
+   "aaaaaaaa"
+  ],
+  "01A0": [
+   "IS_PLAYER_STOPPED_IN_AREA_IN_CAR_3D",
+   "aaaaaaaa"
+  ],
+  "01A1": [
+   "IS_CHAR_IN_AREA_ON_FOOT_2D",
+   "aaaaaa"
+  ],
+  "01A2": [
+   "IS_CHAR_IN_AREA_IN_CAR_2D",
+   "aaaaaa"
+  ],
+  "01A3": [
+   "IS_CHAR_STOPPED_IN_AREA_2D",
+   "aaaaaa"
+  ],
+  "01A4": [
+   "IS_CHAR_STOPPED_IN_AREA_ON_FOOT_2D",
+   "aaaaaa"
+  ],
+  "01A5": [
+   "IS_CHAR_STOPPED_IN_AREA_IN_CAR_2D",
+   "aaaaaa"
+  ],
+  "01A6": [
+   "IS_CHAR_IN_AREA_ON_FOOT_3D",
+   "aaaaaaaa"
+  ],
+  "01A7": [
+   "IS_CHAR_IN_AREA_IN_CAR_3D",
+   "aaaaaaaa"
+  ],
+  "01A8": [
+   "IS_CHAR_STOPPED_IN_AREA_3D",
+   "aaaaaaaa"
+  ],
+  "01A9": [
+   "IS_CHAR_STOPPED_IN_AREA_ON_FOOT_3D",
+   "aaaaaaaa"
+  ],
+  "01AA": [
+   "IS_CHAR_STOPPED_IN_AREA_IN_CAR_3D",
+   "aaaaaaaa"
+  ],
+  "01AB": [
+   "IS_CAR_STOPPED_IN_AREA_2D",
+   "aaaaaa"
+  ],
+  "01AC": [
+   "IS_CAR_STOPPED_IN_AREA_3D",
+   "aaaaaaaa"
+  ],
+  "01AD": [
+   "LOCATE_CAR_2D",
+   "aaaaaa"
+  ],
+  "01AE": [
+   "LOCATE_STOPPED_CAR_2D",
+   "aaaaaa"
+  ],
+  "01AF": [
+   "LOCATE_CAR_3D",
+   "aaaaaaaa"
+  ],
+  "01B0": [
+   "LOCATE_STOPPED_CAR_3D",
+   "aaaaaaaa"
+  ],
+  "01B1": [
+   "GIVE_WEAPON_TO_PLAYER",
+   "aaa"
+  ],
+  "01B2": [
+   "GIVE_WEAPON_TO_CHAR",
+   "aaa"
+  ],
+  "01B3": [
+   "GIVE_WEAPON_TO_CAR",
+   ""
+  ],
+  "01B4": [
+   "SET_PLAYER_CONTROL",
+   "aa"
+  ],
+  "01B5": [
+   "FORCE_WEATHER",
+   "a"
+  ],
+  "01B6": [
+   "FORCE_WEATHER_NOW",
+   "a"
+  ],
+  "01B7": [
+   "RELEASE_WEATHER",
+   ""
+  ],
+  "01B8": [
+   "SET_CURRENT_PLAYER_WEAPON",
+   "aa"
+  ],
+  "01B9": [
+   "SET_CURRENT_CHAR_WEAPON",
+   "aa"
+  ],
+  "01BA": [
+   "SET_CURRENT_CAR_WEAPON",
+   ""
+  ],
+  "01BB": [
+   "GET_OBJECT_COORDINATES",
+   "aaaa"
+  ],
+  "01BC": [
+   "SET_OBJECT_COORDINATES",
+   "aaaa"
+  ],
+  "01BD": [
+   "GET_GAME_TIMER",
+   "a"
+  ],
+  "01BE": [
+   "TURN_CHAR_TO_FACE_COORD",
+   "aaaa"
+  ],
+  "01BF": [
+   "TURN_PLAYER_TO_FACE_COORD",
+   "aaaa"
+  ],
+  "01C0": [
+   "STORE_WANTED_LEVEL",
+   "aa"
+  ],
+  "01C1": [
+   "IS_CAR_STOPPED",
+   "a"
+  ],
+  "01C2": [
+   "MARK_CHAR_AS_NO_LONGER_NEEDED",
+   "a"
+  ],
+  "01C3": [
+   "MARK_CAR_AS_NO_LONGER_NEEDED",
+   "a"
+  ],
+  "01C4": [
+   "MARK_OBJECT_AS_NO_LONGER_NEEDED",
+   "a"
+  ],
+  "01C5": [
+   "DONT_REMOVE_CHAR",
+   "a"
+  ],
+  "01C6": [
+   "DONT_REMOVE_CAR",
+   "a"
+  ],
+  "01C7": [
+   "DONT_REMOVE_OBJECT",
+   "a"
+  ],
+  "01C8": [
+   "CREATE_CHAR_AS_PASSENGER",
+   "aaaaa"
+  ],
+  "01C9": [
+   "SET_CHAR_OBJ_KILL_CHAR_ON_FOOT",
+   "aa"
+  ],
+  "01CA": [
+   "SET_CHAR_OBJ_KILL_PLAYER_ON_FOOT",
+   "aa"
+  ],
+  "01CB": [
+   "SET_CHAR_OBJ_KILL_CHAR_ANY_MEANS",
+   "aa"
+  ],
+  "01CC": [
+   "SET_CHAR_OBJ_KILL_PLAYER_ANY_MEANS",
+   "aa"
+  ],
+  "01CD": [
+   "SET_CHAR_OBJ_FLEE_CHAR_ON_FOOT_TILL_SAFE",
+   "aa"
+  ],
+  "01CE": [
+   "SET_CHAR_OBJ_FLEE_PLAYER_ON_FOOT_TILL_SAFE",
+   "aa"
+  ],
+  "01CF": [
+   "SET_CHAR_OBJ_FLEE_CHAR_ON_FOOT_ALWAYS",
+   "aa"
+  ],
+  "01D0": [
+   "SET_CHAR_OBJ_FLEE_PLAYER_ON_FOOT_ALWAYS",
+   "aa"
+  ],
+  "01D1": [
+   "SET_CHAR_OBJ_GOTO_CHAR_ON_FOOT",
+   "aa"
+  ],
+  "01D2": [
+   "SET_CHAR_OBJ_GOTO_PLAYER_ON_FOOT",
+   "aa"
+  ],
+  "01D3": [
+   "SET_CHAR_OBJ_LEAVE_CAR",
+   "aa"
+  ],
+  "01D4": [
+   "SET_CHAR_OBJ_ENTER_CAR_AS_PASSENGER",
+   "aa"
+  ],
+  "01D5": [
+   "SET_CHAR_OBJ_ENTER_CAR_AS_DRIVER",
+   "aa"
+  ],
+  "01D6": [
+   "SET_CHAR_OBJ_FOLLOW_CAR_IN_CAR",
+   ""
+  ],
+  "01D7": [
+   "SET_CHAR_OBJ_FIRE_AT_OBJECT_FROM_VEHICLE",
+   ""
+  ],
+  "01D8": [
+   "SET_CHAR_OBJ_DESTROY_OBJECT",
+   ""
+  ],
+  "01D9": [
+   "SET_CHAR_OBJ_DESTROY_CAR",
+   "aa"
+  ],
+  "01DA": [
+   "SET_CHAR_OBJ_GOTO_AREA_ON_FOOT",
+   "aaaaa"
+  ],
+  "01DB": [
+   "SET_CHAR_OBJ_GOTO_AREA_IN_CAR",
+   ""
+  ],
+  "01DC": [
+   "SET_CHAR_OBJ_FOLLOW_CAR_ON_FOOT_WITH_OFFSET",
+   ""
+  ],
+  "01DD": [
+   "SET_CHAR_OBJ_GUARD_ATTACK",
+   ""
+  ],
+  "01DE": [
+   "SET_CHAR_AS_LEADER",
+   "aa"
+  ],
+  "01DF": [
+   "SET_PLAYER_AS_LEADER",
+   "aa"
+  ],
+  "01E0": [
+   "LEAVE_GROUP",
+   "a"
+  ],
+  "01E1": [
+   "SET_CHAR_OBJ_FOLLOW_ROUTE",
+   "aaa"
+  ],
+  "01E2": [
+   "ADD_ROUTE_POINT",
+   "aaaa"
+  ],
+  "01E3": [
+   "PRINT_WITH_NUMBER_BIG",
+   "saaa"
+  ],
+  "01E4": [
+   "PRINT_WITH_NUMBER",
+   "saaa"
+  ],
+  "01E5": [
+   "PRINT_WITH_NUMBER_NOW",
+   "saaa"
+  ],
+  "01E6": [
+   "PRINT_WITH_NUMBER_SOON",
+   ""
+  ],
+  "01E7": [
+   "SWITCH_ROADS_ON",
+   "aaaaaa"
+  ],
+  "01E8": [
+   "SWITCH_ROADS_OFF",
+   "aaaaaa"
+  ],
+  "01E9": [
+   "GET_NUMBER_OF_PASSENGERS",
+   "aa"
+  ],
+  "01EA": [
+   "GET_MAXIMUM_NUMBER_OF_PASSENGERS",
+   "aa"
+  ],
+  "01EB": [
+   "SET_CAR_DENSITY_MULTIPLIER",
+   "a"
+  ],
+  "01EC": [
+   "SET_CAR_HEAVY",
+   "aa"
+  ],
+  "01ED": [
+   "CLEAR_CHAR_THREAT_SEARCH",
+   "a"
+  ],
+  "01EE": [
+   "ACTIVATE_CRANE",
+   "aaaaaaaaaa"
+  ],
+  "01EF": [
+   "DEACTIVATE_CRANE",
+   "aa"
+  ],
+  "01F0": [
+   "SET_MAX_WANTED_LEVEL",
+   "a"
+  ],
+  "01F1": [
+   "SAVE_VAR_INT",
+   ""
+  ],
+  "01F2": [
+   "SAVE_VAR_FLOAT",
+   ""
+  ],
+  "01F3": [
+   "IS_CAR_IN_AIR_PROPER",
+   "a"
+  ],
+  "01F4": [
+   "IS_CAR_UPSIDEDOWN",
+   "a"
+  ],
+  "01F5": [
+   "GET_PLAYER_CHAR",
+   "aa"
+  ],
+  "01F6": [
+   "CANCEL_OVERRIDE_RESTART",
+   ""
+  ],
+  "01F7": [
+   "SET_POLICE_IGNORE_PLAYER",
+   "aa"
+  ],
+  "01F8": [
+   "ADD_PAGER_MESSAGE_WITH_NUMBER",
+   "saaaa"
+  ],
+  "01F9": [
+   "START_KILL_FRENZY",
+   "saaaaaaaa"
+  ],
+  "01FA": [
+   "READ_KILL_FRENZY_STATUS",
+   "a"
+  ],
+  "01FB": [
+   "SQRT",
+   "aa"
+  ],
+  "01FC": [
+   "LOCATE_PLAYER_ANY_MEANS_CAR_2D",
+   "aaaaa"
+  ],
+  "01FD": [
+   "LOCATE_PLAYER_ON_FOOT_CAR_2D",
+   "aaaaa"
+  ],
+  "01FE": [
+   "LOCATE_PLAYER_IN_CAR_CAR_2D",
+   "aaaaa"
+  ],
+  "01FF": [
+   "LOCATE_PLAYER_ANY_MEANS_CAR_3D",
+   "aaaaaa"
+  ],
+  "0200": [
+   "LOCATE_PLAYER_ON_FOOT_CAR_3D",
+   "aaaaaa"
+  ],
+  "0201": [
+   "LOCATE_PLAYER_IN_CAR_CAR_3D",
+   "aaaaaa"
+  ],
+  "0202": [
+   "LOCATE_CHAR_ANY_MEANS_CAR_2D",
+   "aaaaa"
+  ],
+  "0203": [
+   "LOCATE_CHAR_ON_FOOT_CAR_2D",
+   "aaaaa"
+  ],
+  "0204": [
+   "LOCATE_CHAR_IN_CAR_CAR_2D",
+   "aaaaa"
+  ],
+  "0205": [
+   "LOCATE_CHAR_ANY_MEANS_CAR_3D",
+   "aaaaaa"
+  ],
+  "0206": [
+   "LOCATE_CHAR_ON_FOOT_CAR_3D",
+   "aaaaaa"
+  ],
+  "0207": [
+   "LOCATE_CHAR_IN_CAR_CAR_3D",
+   "aaaaaa"
+  ],
+  "0208": [
+   "GENERATE_RANDOM_FLOAT_IN_RANGE",
+   "aaa"
+  ],
+  "0209": [
+   "GENERATE_RANDOM_INT_IN_RANGE",
+   "aaa"
+  ],
+  "020A": [
+   "LOCK_CAR_DOORS",
+   "aa"
+  ],
+  "020B": [
+   "EXPLODE_CAR",
+   "a"
+  ],
+  "020C": [
+   "ADD_EXPLOSION",
+   "aaaa"
+  ],
+  "020D": [
+   "IS_CAR_UPRIGHT",
+   "a"
+  ],
+  "020E": [
+   "TURN_CHAR_TO_FACE_CHAR",
+   "aa"
+  ],
+  "020F": [
+   "TURN_CHAR_TO_FACE_PLAYER",
+   "aa"
+  ],
+  "0210": [
+   "TURN_PLAYER_TO_FACE_CHAR",
+   "aa"
+  ],
+  "0211": [
+   "SET_CHAR_OBJ_GOTO_COORD_ON_FOOT",
+   "aaa"
+  ],
+  "0212": [
+   "SET_CHAR_OBJ_GOTO_COORD_IN_CAR",
+   ""
+  ],
+  "0213": [
+   "CREATE_PICKUP",
+   "aaaaaa"
+  ],
+  "0214": [
+   "HAS_PICKUP_BEEN_COLLECTED",
+   "a"
+  ],
+  "0215": [
+   "REMOVE_PICKUP",
+   "a"
+  ],
+  "0216": [
+   "SET_TAXI_LIGHTS",
+   "aa"
+  ],
+  "0217": [
+   "PRINT_BIG_Q",
+   "saa"
+  ],
+  "0218": [
+   "PRINT_WITH_NUMBER_BIG_Q",
+   "saaa"
+  ],
+  "0219": [
+   "SET_GARAGE",
+   "aaaaaaaa"
+  ],
+  "021A": [
+   "SET_GARAGE_WITH_CAR_MODEL",
+   "aaaaaaaaa"
+  ],
+  "021B": [
+   "SET_TARGET_CAR_FOR_MISSION_GARAGE",
+   "aa"
+  ],
+  "021C": [
+   "IS_CAR_IN_MISSION_GARAGE",
+   "a"
+  ],
+  "021D": [
+   "SET_FREE_BOMBS",
+   "a"
+  ],
+  "021E": [
+   "SET_POWERPOINT",
+   ""
+  ],
+  "021F": [
+   "SET_ALL_TAXI_LIGHTS",
+   "a"
+  ],
+  "0220": [
+   "IS_CAR_ARMED_WITH_ANY_BOMB",
+   "a"
+  ],
+  "0221": [
+   "APPLY_BRAKES_TO_PLAYERS_CAR",
+   "aa"
+  ],
+  "0222": [
+   "SET_PLAYER_HEALTH",
+   "aa"
+  ],
+  "0223": [
+   "SET_CHAR_HEALTH",
+   "aa"
+  ],
+  "0224": [
+   "SET_CAR_HEALTH",
+   "aa"
+  ],
+  "0225": [
+   "GET_PLAYER_HEALTH",
+   "aa"
+  ],
+  "0226": [
+   "GET_CHAR_HEALTH",
+   "aa"
+  ],
+  "0227": [
+   "GET_CAR_HEALTH",
+   "aa"
+  ],
+  "0228": [
+   "IS_CAR_ARMED_WITH_BOMB",
+   "aa"
+  ],
+  "0229": [
+   "CHANGE_CAR_COLOUR",
+   "aaa"
+  ],
+  "022A": [
+   "SWITCH_PED_ROADS_ON",
+   "aaaaaa"
+  ],
+  "022B": [
+   "SWITCH_PED_ROADS_OFF",
+   "aaaaaa"
+  ],
+  "022C": [
+   "CHAR_LOOK_AT_CHAR_ALWAYS",
+   "aa"
+  ],
+  "022D": [
+   "CHAR_LOOK_AT_PLAYER_ALWAYS",
+   "aa"
+  ],
+  "022E": [
+   "PLAYER_LOOK_AT_CHAR_ALWAYS",
+   "aa"
+  ],
+  "022F": [
+   "STOP_CHAR_LOOKING",
+   "a"
+  ],
+  "0230": [
+   "STOP_PLAYER_LOOKING",
+   "a"
+  ],
+  "0231": [
+   "SWITCH_HELICOPTER",
+   "a"
+  ],
+  "0232": [
+   "SET_GANG_ATTITUDE",
+   ""
+  ],
+  "0233": [
+   "SET_GANG_GANG_ATTITUDE",
+   ""
+  ],
+  "0234": [
+   "SET_GANG_PLAYER_ATTITUDE",
+   ""
+  ],
+  "0235": [
+   "SET_GANG_PED_MODELS",
+   ""
+  ],
+  "0236": [
+   "SET_GANG_CAR_MODEL",
+   "aa"
+  ],
+  "0237": [
+   "SET_GANG_WEAPONS",
+   "aaa"
+  ],
+  "0238": [
+   "SET_CHAR_OBJ_RUN_TO_AREA",
+   "aaaaa"
+  ],
+  "0239": [
+   "SET_CHAR_OBJ_RUN_TO_COORD",
+   "aaa"
+  ],
+  "023A": [
+   "IS_PLAYER_TOUCHING_OBJECT_ON_FOOT",
+   "aa"
+  ],
+  "023B": [
+   "IS_CHAR_TOUCHING_OBJECT_ON_FOOT",
+   "aa"
+  ],
+  "023C": [
+   "LOAD_SPECIAL_CHARACTER",
+   "as"
+  ],
+  "023D": [
+   "HAS_SPECIAL_CHARACTER_LOADED",
+   "a"
+  ],
+  "023E": [
+   "FLASH_CAR",
+   "aa"
+  ],
+  "023F": [
+   "FLASH_CHAR",
+   "aa"
+  ],
+  "0240": [
+   "FLASH_OBJECT",
+   "aa"
+  ],
+  "0241": [
+   "IS_PLAYER_IN_REMOTE_MODE",
+   "a"
+  ],
+  "0242": [
+   "ARM_CAR_WITH_BOMB",
+   "aa"
+  ],
+  "0243": [
+   "SET_CHAR_PERSONALITY",
+   "aa"
+  ],
+  "0244": [
+   "SET_CUTSCENE_OFFSET",
+   "aaa"
+  ],
+  "0245": [
+   "SET_ANIM_GROUP_FOR_CHAR",
+   "aa"
+  ],
+  "0246": [
+   "SET_ANIM_GROUP_FOR_PLAYER",
+   "aa"
+  ],
+  "0247": [
+   "REQUEST_MODEL",
+   "a"
+  ],
+  "0248": [
+   "HAS_MODEL_LOADED",
+   "a"
+  ],
+  "0249": [
+   "MARK_MODEL_AS_NO_LONGER_NEEDED",
+   "a"
+  ],
+  "024A": [
+   "GRAB_PHONE",
+   "aaa"
+  ],
+  "024B": [
+   "SET_REPEATED_PHONE_MESSAGE",
+   "as"
+  ],
+  "024C": [
+   "SET_PHONE_MESSAGE",
+   "as"
+  ],
+  "024D": [
+   "HAS_PHONE_DISPLAYED_MESSAGE",
+   "a"
+  ],
+  "024E": [
+   "TURN_PHONE_OFF",
+   "a"
+  ],
+  "024F": [
+   "DRAW_CORONA",
+   "aaaaaaaaa"
+  ],
+  "0250": [
+   "DRAW_LIGHT",
+   "aaaaaa"
+  ],
+  "0251": [
+   "STORE_WEATHER",
+   ""
+  ],
+  "0252": [
+   "RESTORE_WEATHER",
+   ""
+  ],
+  "0253": [
+   "STORE_CLOCK",
+   ""
+  ],
+  "0254": [
+   "RESTORE_CLOCK",
+   ""
+  ],
+  "0255": [
+   "RESTART_CRITICAL_MISSION",
+   "aaaa"
+  ],
+  "0256": [
+   "IS_PLAYER_PLAYING",
+   "a"
+  ],
+  "0257": [
+   "SET_COLL_OBJ_NO_OBJ",
+   ""
+  ],
+  "0258": [
+   "SET_COLL_OBJ_WAIT_ON_FOOT",
+   ""
+  ],
+  "0259": [
+   "SET_COLL_OBJ_FLEE_ON_FOOT_TILL_SAFE",
+   ""
+  ],
+  "025A": [
+   "SET_COLL_OBJ_GUARD_SPOT",
+   ""
+  ],
+  "025B": [
+   "SET_COLL_OBJ_GUARD_AREA",
+   ""
+  ],
+  "025C": [
+   "SET_COLL_OBJ_WAIT_IN_CAR",
+   ""
+  ],
+  "025D": [
+   "SET_COLL_OBJ_KILL_CHAR_ON_FOOT",
+   ""
+  ],
+  "025E": [
+   "SET_COLL_OBJ_KILL_PLAYER_ON_FOOT",
+   ""
+  ],
+  "025F": [
+   "SET_COLL_OBJ_KILL_CHAR_ANY_MEANS",
+   ""
+  ],
+  "0260": [
+   "SET_COLL_OBJ_KILL_PLAYER_ANY_MEANS",
+   ""
+  ],
+  "0261": [
+   "SET_COLL_OBJ_FLEE_CHAR_ON_FOOT_TILL_SAFE",
+   ""
+  ],
+  "0262": [
+   "SET_COLL_OBJ_FLEE_PLAYER_ON_FOOT_TILL_SAFE",
+   ""
+  ],
+  "0263": [
+   "SET_COLL_OBJ_FLEE_CHAR_ON_FOOT_ALWAYS",
+   ""
+  ],
+  "0264": [
+   "SET_COLL_OBJ_FLEE_PLAYER_ON_FOOT_ALWAYS",
+   ""
+  ],
+  "0265": [
+   "SET_COLL_OBJ_GOTO_CHAR_ON_FOOT",
+   ""
+  ],
+  "0266": [
+   "SET_COLL_OBJ_GOTO_PLAYER_ON_FOOT",
+   ""
+  ],
+  "0267": [
+   "SET_COLL_OBJ_LEAVE_CAR",
+   ""
+  ],
+  "0268": [
+   "SET_COLL_OBJ_ENTER_CAR_AS_PASSENGER",
+   ""
+  ],
+  "0269": [
+   "SET_COLL_OBJ_ENTER_CAR_AS_DRIVER",
+   ""
+  ],
+  "026A": [
+   "SET_COLL_OBJ_FOLLOW_CAR_IN_CAR",
+   ""
+  ],
+  "026B": [
+   "SET_COLL_OBJ_FIRE_AT_OBJECT_FROM_VEHICLE",
+   ""
+  ],
+  "026C": [
+   "SET_COLL_OBJ_DESTROY_OBJECT",
+   ""
+  ],
+  "026D": [
+   "SET_COLL_OBJ_DESTROY_CAR",
+   ""
+  ],
+  "026E": [
+   "SET_COLL_OBJ_GOTO_AREA_ON_FOOT",
+   ""
+  ],
+  "026F": [
+   "SET_COLL_OBJ_GOTO_AREA_IN_CAR",
+   ""
+  ],
+  "0270": [
+   "SET_COLL_OBJ_FOLLOW_CAR_ON_FOOT_WITH_OFFSET",
+   ""
+  ],
+  "0271": [
+   "SET_COLL_OBJ_GUARD_ATTACK",
+   ""
+  ],
+  "0272": [
+   "SET_COLL_OBJ_FOLLOW_ROUTE",
+   ""
+  ],
+  "0273": [
+   "SET_COLL_OBJ_GOTO_COORD_ON_FOOT",
+   ""
+  ],
+  "0274": [
+   "SET_COLL_OBJ_GOTO_COORD_IN_CAR",
+   ""
+  ],
+  "0275": [
+   "SET_COLL_OBJ_RUN_TO_AREA",
+   ""
+  ],
+  "0276": [
+   "SET_COLL_OBJ_RUN_TO_COORD",
+   ""
+  ],
+  "0277": [
+   "ADD_PEDS_IN_AREA_TO_COLL",
+   ""
+  ],
+  "0278": [
+   "ADD_PEDS_IN_VEHICLE_TO_COLL",
+   ""
+  ],
+  "0279": [
+   "CLEAR_COLL",
+   ""
+  ],
+  "027A": [
+   "IS_COLL_IN_CARS",
+   ""
+  ],
+  "027B": [
+   "LOCATE_COLL_ANY_MEANS_2D",
+   ""
+  ],
+  "027C": [
+   "LOCATE_COLL_ON_FOOT_2D",
+   ""
+  ],
+  "027D": [
+   "LOCATE_COLL_IN_CAR_2D",
+   ""
+  ],
+  "027E": [
+   "LOCATE_STOPPED_COLL_ANY_MEANS_2D",
+   ""
+  ],
+  "027F": [
+   "LOCATE_STOPPED_COLL_ON_FOOT_2D",
+   ""
+  ],
+  "0280": [
+   "LOCATE_STOPPED_COLL_IN_CAR_2D",
+   ""
+  ],
+  "0281": [
+   "LOCATE_COLL_ANY_MEANS_CHAR_2D",
+   ""
+  ],
+  "0282": [
+   "LOCATE_COLL_ON_FOOT_CHAR_2D",
+   ""
+  ],
+  "0283": [
+   "LOCATE_COLL_IN_CAR_CHAR_2D",
+   ""
+  ],
+  "0284": [
+   "LOCATE_COLL_ANY_MEANS_CAR_2D",
+   ""
+  ],
+  "0285": [
+   "LOCATE_COLL_ON_FOOT_CAR_2D",
+   ""
+  ],
+  "0286": [
+   "LOCATE_COLL_IN_CAR_CAR_2D",
+   ""
+  ],
+  "0287": [
+   "LOCATE_COLL_ANY_MEANS_PLAYER_2D",
+   ""
+  ],
+  "0288": [
+   "LOCATE_COLL_ON_FOOT_PLAYER_2D",
+   ""
+  ],
+  "0289": [
+   "LOCATE_COLL_IN_CAR_PLAYER_2D",
+   ""
+  ],
+  "028A": [
+   "IS_COLL_IN_AREA_2D",
+   ""
+  ],
+  "028B": [
+   "IS_COLL_IN_AREA_ON_FOOT_2D",
+   ""
+  ],
+  "028C": [
+   "IS_COLL_IN_AREA_IN_CAR_2D",
+   ""
+  ],
+  "028D": [
+   "IS_COLL_STOPPED_IN_AREA_2D",
+   ""
+  ],
+  "028E": [
+   "IS_COLL_STOPPED_IN_AREA_ON_FOOT_2D",
+   ""
+  ],
+  "028F": [
+   "IS_COLL_STOPPED_IN_AREA_IN_CAR_2D",
+   ""
+  ],
+  "0290": [
+   "GET_NUMBER_OF_PEDS_IN_COLL",
+   ""
+  ],
+  "0291": [
+   "SET_CHAR_HEED_THREATS",
+   "aa"
+  ],
+  "0292": [
+   "SET_PLAYER_HEED_THREATS",
+   "aa"
+  ],
+  "0293": [
+   "GET_CONTROLLER_MODE",
+   "a"
+  ],
+  "0294": [
+   "SET_CAN_RESPRAY_CAR",
+   "aa"
+  ],
+  "0295": [
+   "IS_TAXI",
+   "a"
+  ],
+  "0296": [
+   "UNLOAD_SPECIAL_CHARACTER",
+   "a"
+  ],
+  "0297": [
+   "RESET_NUM_OF_MODELS_KILLED_BY_PLAYER",
+   ""
+  ],
+  "0298": [
+   "GET_NUM_OF_MODELS_KILLED_BY_PLAYER",
+   "aa"
+  ],
+  "0299": [
+   "ACTIVATE_GARAGE",
+   "a"
+  ],
+  "029A": [
+   "SWITCH_TAXI_TIMER",
+   "a"
+  ],
+  "029B": [
+   "CREATE_OBJECT_NO_OFFSET",
+   "aaaaa"
+  ],
+  "029C": [
+   "IS_BOAT",
+   "a"
+  ],
+  "029D": [
+   "SET_CHAR_OBJ_GOTO_AREA_ANY_MEANS",
+   "aaaaa"
+  ],
+  "029E": [
+   "SET_COLL_OBJ_GOTO_AREA_ANY_MEANS",
+   ""
+  ],
+  "029F": [
+   "IS_PLAYER_STOPPED",
+   "a"
+  ],
+  "02A0": [
+   "IS_CHAR_STOPPED",
+   "a"
+  ],
+  "02A1": [
+   "MESSAGE_WAIT",
+   "aa"
+  ],
+  "02A2": [
+   "ADD_PARTICLE_EFFECT",
+   "aaaaa"
+  ],
+  "02A3": [
+   "SWITCH_WIDESCREEN",
+   "a"
+  ],
+  "02A4": [
+   "ADD_SPRITE_BLIP_FOR_CAR",
+   "aaa"
+  ],
+  "02A5": [
+   "ADD_SPRITE_BLIP_FOR_CHAR",
+   "aaa"
+  ],
+  "02A6": [
+   "ADD_SPRITE_BLIP_FOR_OBJECT",
+   "aaa"
+  ],
+  "02A7": [
+   "ADD_SPRITE_BLIP_FOR_CONTACT_POINT",
+   "aaaaa"
+  ],
+  "02A8": [
+   "ADD_SPRITE_BLIP_FOR_COORD",
+   "aaaaa"
+  ],
+  "02A9": [
+   "SET_CHAR_ONLY_DAMAGED_BY_PLAYER",
+   "aa"
+  ],
+  "02AA": [
+   "SET_CAR_ONLY_DAMAGED_BY_PLAYER",
+   "aa"
+  ],
+  "02AB": [
+   "SET_CHAR_PROOFS",
+   "aaaaaa"
+  ],
+  "02AC": [
+   "SET_CAR_PROOFS",
+   "aaaaaa"
+  ],
+  "02AD": [
+   "IS_PLAYER_IN_ANGLED_AREA_2D",
+   "aaaaaaa"
+  ],
+  "02AE": [
+   "IS_PLAYER_IN_ANGLED_AREA_ON_FOOT_2D",
+   "aaaaaaa"
+  ],
+  "02AF": [
+   "IS_PLAYER_IN_ANGLED_AREA_IN_CAR_2D",
+   "aaaaaaa"
+  ],
+  "02B0": [
+   "IS_PLAYER_STOPPED_IN_ANGLED_AREA_2D",
+   "aaaaaaa"
+  ],
+  "02B1": [
+   "IS_PLAYER_STOPPED_IN_ANGLED_AREA_ON_FOOT_2D",
+   "aaaaaaa"
+  ],
+  "02B2": [
+   "IS_PLAYER_STOPPED_IN_ANGLED_AREA_IN_CAR_2D",
+   "aaaaaaa"
+  ],
+  "02B3": [
+   "IS_PLAYER_IN_ANGLED_AREA_3D",
+   "aaaaaaaaa"
+  ],
+  "02B4": [
+   "IS_PLAYER_IN_ANGLED_AREA_ON_FOOT_3D",
+   "aaaaaaaaa"
+  ],
+  "02B5": [
+   "IS_PLAYER_IN_ANGLED_AREA_IN_CAR_3D",
+   "aaaaaaaaa"
+  ],
+  "02B6": [
+   "IS_PLAYER_STOPPED_IN_ANGLED_AREA_3D",
+   "aaaaaaaaa"
+  ],
+  "02B7": [
+   "IS_PLAYER_STOPPED_IN_ANGLED_AREA_ON_FOOT_3D",
+   "aaaaaaaaa"
+  ],
+  "02B8": [
+   "IS_PLAYER_STOPPED_IN_ANGLED_AREA_IN_CAR_3D",
+   "aaaaaaaaa"
+  ],
+  "02B9": [
+   "DEACTIVATE_GARAGE",
+   "a"
+  ],
+  "02BA": [
+   "GET_NUMBER_OF_CARS_COLLECTED_BY_GARAGE",
+   "aa"
+  ],
+  "02BB": [
+   "HAS_CAR_BEEN_TAKEN_TO_GARAGE",
+   "aa"
+  ],
+  "02BC": [
+   "SET_SWAT_REQUIRED",
+   "a"
+  ],
+  "02BD": [
+   "SET_FBI_REQUIRED",
+   ""
+  ],
+  "02BE": [
+   "SET_ARMY_REQUIRED",
+   ""
+  ],
+  "02BF": [
+   "IS_CAR_IN_WATER",
+   "a"
+  ],
+  "02C0": [
+   "GET_CLOSEST_CHAR_NODE",
+   "aaaaaa"
+  ],
+  "02C1": [
+   "GET_CLOSEST_CAR_NODE",
+   "aaaaaa"
+  ],
+  "02C2": [
+   "CAR_GOTO_COORDINATES_ACCURATE",
+   "aaaa"
+  ],
+  "02C3": [
+   "START_PACMAN_RACE",
+   "a"
+  ],
+  "02C4": [
+   "START_PACMAN_RECORD",
+   ""
+  ],
+  "02C5": [
+   "GET_NUMBER_OF_POWER_PILLS_EATEN",
+   "a"
+  ],
+  "02C6": [
+   "CLEAR_PACMAN",
+   ""
+  ],
+  "02C7": [
+   "START_PACMAN_SCRAMBLE",
+   "aaaaa"
+  ],
+  "02C8": [
+   "GET_NUMBER_OF_POWER_PILLS_CARRIED",
+   "a"
+  ],
+  "02C9": [
+   "CLEAR_NUMBER_OF_POWER_PILLS_CARRIED",
+   ""
+  ],
+  "02CA": [
+   "IS_CAR_ON_SCREEN",
+   "a"
+  ],
+  "02CB": [
+   "IS_CHAR_ON_SCREEN",
+   "a"
+  ],
+  "02CC": [
+   "IS_OBJECT_ON_SCREEN",
+   "a"
+  ],
+  "02CD": [
+   "GOSUB_FILE",
+   "ll"
+  ],
+  "02CE": [
+   "GET_GROUND_Z_FOR_3D_COORD",
+   "aaaa"
+  ],
+  "02CF": [
+   "START_SCRIPT_FIRE",
+   "aaaa"
+  ],
+  "02D0": [
+   "IS_SCRIPT_FIRE_EXTINGUISHED",
+   "a"
+  ],
+  "02D1": [
+   "REMOVE_SCRIPT_FIRE",
+   "a"
+  ],
+  "02D2": [
+   "SET_COMEDY_CONTROLS",
+   "aa"
+  ],
+  "02D3": [
+   "BOAT_GOTO_COORDS",
+   "aaaa"
+  ],
+  "02D4": [
+   "BOAT_STOP",
+   "a"
+  ],
+  "02D5": [
+   "IS_PLAYER_SHOOTING_IN_AREA",
+   "aaaaaa"
+  ],
+  "02D6": [
+   "IS_CHAR_SHOOTING_IN_AREA",
+   "aaaaaa"
+  ],
+  "02D7": [
+   "IS_CURRENT_PLAYER_WEAPON",
+   "aa"
+  ],
+  "02D8": [
+   "IS_CURRENT_CHAR_WEAPON",
+   "aa"
+  ],
+  "02D9": [
+   "CLEAR_NUMBER_OF_POWER_PILLS_EATEN",
+   ""
+  ],
+  "02DA": [
+   "ADD_POWER_PILL",
+   "aaa"
+  ],
+  "02DB": [
+   "SET_BOAT_CRUISE_SPEED",
+   "aa"
+  ],
+  "02DC": [
+   "GET_RANDOM_CHAR_IN_AREA",
+   "aaaaa"
+  ],
+  "02DD": [
+   "GET_RANDOM_CHAR_IN_ZONE",
+   "sa"
+  ],
+  "02DE": [
+   "IS_PLAYER_IN_TAXI",
+   "a"
+  ],
+  "02DF": [
+   "IS_PLAYER_SHOOTING",
+   "a"
+  ],
+  "02E0": [
+   "IS_CHAR_SHOOTING",
+   "a"
+  ],
+  "02E1": [
+   "CREATE_MONEY_PICKUP",
+   "aaaaa"
+  ],
+  "02E2": [
+   "SET_CHAR_ACCURACY",
+   "aa"
+  ],
+  "02E3": [
+   "GET_CAR_SPEED",
+   "aa"
+  ],
+  "02E4": [
+   "LOAD_CUTSCENE",
+   "s"
+  ],
+  "02E5": [
+   "CREATE_CUTSCENE_OBJECT",
+   "aa"
+  ],
+  "02E6": [
+   "SET_CUTSCENE_ANIM",
+   "as"
+  ],
+  "02E7": [
+   "START_CUTSCENE",
+   ""
+  ],
+  "02E8": [
+   "GET_CUTSCENE_TIME",
+   "a"
+  ],
+  "02E9": [
+   "HAS_CUTSCENE_FINISHED",
+   ""
+  ],
+  "02EA": [
+   "CLEAR_CUTSCENE",
+   ""
+  ],
+  "02EB": [
+   "RESTORE_CAMERA_JUMPCUT",
+   ""
+  ],
+  "02EC": [
+   "CREATE_COLLECTABLE1",
+   "aaa"
+  ],
+  "02ED": [
+   "SET_COLLECTABLE1_TOTAL",
+   "a"
+  ],
+  "02EE": [
+   "IS_PROJECTILE_IN_AREA",
+   "aaaaaa"
+  ],
+  "02EF": [
+   "DESTROY_PROJECTILES_IN_AREA",
+   "aaaaaa"
+  ],
+  "02F0": [
+   "DROP_MINE",
+   "aaa"
+  ],
+  "02F1": [
+   "DROP_NAUTICAL_MINE",
+   "aaa"
+  ],
+  "02F2": [
+   "IS_CHAR_MODEL",
+   "aa"
+  ],
+  "02F3": [
+   "LOAD_SPECIAL_MODEL",
+   "as"
+  ],
+  "02F4": [
+   "CREATE_CUTSCENE_HEAD",
+   "aaa"
+  ],
+  "02F5": [
+   "SET_CUTSCENE_HEAD_ANIM",
+   "as"
+  ],
+  "02F6": [
+   "SIN",
+   "aa"
+  ],
+  "02F7": [
+   "COS",
+   "aa"
+  ],
+  "02F8": [
+   "GET_CAR_FORWARD_X",
+   "aa"
+  ],
+  "02F9": [
+   "GET_CAR_FORWARD_Y",
+   "aa"
+  ],
+  "02FA": [
+   "CHANGE_GARAGE_TYPE",
+   "aa"
+  ],
+  "02FB": [
+   "ACTIVATE_CRUSHER_CRANE",
+   "aaaaaaaaaa"
+  ],
+  "02FC": [
+   "PRINT_WITH_2_NUMBERS",
+   "saaaa"
+  ],
+  "02FD": [
+   "PRINT_WITH_2_NUMBERS_NOW",
+   "saaaa"
+  ],
+  "02FE": [
+   "PRINT_WITH_2_NUMBERS_SOON",
+   "saaaa"
+  ],
+  "02FF": [
+   "PRINT_WITH_3_NUMBERS",
+   "saaaaa"
+  ],
+  "0300": [
+   "PRINT_WITH_3_NUMBERS_NOW",
+   "saaaaa"
+  ],
+  "0301": [
+   "PRINT_WITH_3_NUMBERS_SOON",
+   ""
+  ],
+  "0302": [
+   "PRINT_WITH_4_NUMBERS",
+   "saaaaaa"
+  ],
+  "0303": [
+   "PRINT_WITH_4_NUMBERS_NOW",
+   "saaaaaa"
+  ],
+  "0304": [
+   "PRINT_WITH_4_NUMBERS_SOON",
+   ""
+  ],
+  "0305": [
+   "PRINT_WITH_5_NUMBERS",
+   "saaaaaaa"
+  ],
+  "0306": [
+   "PRINT_WITH_5_NUMBERS_NOW",
+   "saaaaaaa"
+  ],
+  "0307": [
+   "PRINT_WITH_5_NUMBERS_SOON",
+   ""
+  ],
+  "0308": [
+   "PRINT_WITH_6_NUMBERS",
+   "saaaaaaaa"
+  ],
+  "0309": [
+   "PRINT_WITH_6_NUMBERS_NOW",
+   "saaaaaaaa"
+  ],
+  "030A": [
+   "PRINT_WITH_6_NUMBERS_SOON",
+   ""
+  ],
+  "030B": [
+   "SET_CHAR_OBJ_FOLLOW_CHAR_IN_FORMATION",
+   "aaa"
+  ],
+  "030C": [
+   "PLAYER_MADE_PROGRESS",
+   "a"
+  ],
+  "030D": [
+   "SET_PROGRESS_TOTAL",
+   "a"
+  ],
+  "030E": [
+   "REGISTER_JUMP_DISTANCE",
+   "a"
+  ],
+  "030F": [
+   "REGISTER_JUMP_HEIGHT",
+   "a"
+  ],
+  "0310": [
+   "REGISTER_JUMP_FLIPS",
+   "a"
+  ],
+  "0311": [
+   "REGISTER_JUMP_SPINS",
+   "a"
+  ],
+  "0312": [
+   "REGISTER_JUMP_STUNT",
+   "a"
+  ],
+  "0313": [
+   "REGISTER_UNIQUE_JUMP_FOUND",
+   ""
+  ],
+  "0314": [
+   "SET_UNIQUE_JUMPS_TOTAL",
+   "a"
+  ],
+  "0315": [
+   "REGISTER_PASSENGER_DROPPED_OFF_TAXI",
+   ""
+  ],
+  "0316": [
+   "REGISTER_MONEY_MADE_TAXI",
+   "a"
+  ],
+  "0317": [
+   "REGISTER_MISSION_GIVEN",
+   ""
+  ],
+  "0318": [
+   "REGISTER_MISSION_PASSED",
+   "s"
+  ],
+  "0319": [
+   "SET_CHAR_RUNNING",
+   "aa"
+  ],
+  "031A": [
+   "REMOVE_ALL_SCRIPT_FIRES",
+   ""
+  ],
+  "031B": [
+   "IS_FIRST_CAR_COLOUR",
+   "aa"
+  ],
+  "031C": [
+   "IS_SECOND_CAR_COLOUR",
+   "aa"
+  ],
+  "031D": [
+   "HAS_CHAR_BEEN_DAMAGED_BY_WEAPON",
+   "aa"
+  ],
+  "031E": [
+   "HAS_CAR_BEEN_DAMAGED_BY_WEAPON",
+   "aa"
+  ],
+  "031F": [
+   "IS_CHAR_IN_CHARS_GROUP",
+   "aa"
+  ],
+  "0320": [
+   "IS_CHAR_IN_PLAYERS_GROUP",
+   "aa"
+  ],
+  "0321": [
+   "EXPLODE_CHAR_HEAD",
+   "a"
+  ],
+  "0322": [
+   "EXPLODE_PLAYER_HEAD",
+   "a"
+  ],
+  "0323": [
+   "ANCHOR_BOAT",
+   "aa"
+  ],
+  "0324": [
+   "SET_ZONE_GROUP",
+   "saa"
+  ],
+  "0325": [
+   "START_CAR_FIRE",
+   "aa"
+  ],
+  "0326": [
+   "START_CHAR_FIRE",
+   "aa"
+  ],
+  "0327": [
+   "GET_RANDOM_CAR_OF_TYPE_IN_AREA",
+   "aaaaaa"
+  ],
+  "0328": [
+   "GET_RANDOM_CAR_OF_TYPE_IN_ZONE",
+   "saa"
+  ],
+  "0329": [
+   "HAS_RESPRAY_HAPPENED",
+   "a"
+  ],
+  "032A": [
+   "SET_CAMERA_ZOOM",
+   "a"
+  ],
+  "032B": [
+   "CREATE_PICKUP_WITH_AMMO",
+   "aaaaaaa"
+  ],
+  "032C": [
+   "SET_CAR_RAM_CAR",
+   "aa"
+  ],
+  "032D": [
+   "SET_CAR_BLOCK_CAR",
+   "aa"
+  ],
+  "032E": [
+   "SET_CHAR_OBJ_CATCH_TRAIN",
+   "a"
+  ],
+  "032F": [
+   "SET_COLL_OBJ_CATCH_TRAIN",
+   ""
+  ],
+  "0330": [
+   "SET_PLAYER_NEVER_GETS_TIRED",
+   "aa"
+  ],
+  "0331": [
+   "SET_PLAYER_FAST_RELOAD",
+   "aa"
+  ],
+  "0332": [
+   "SET_CHAR_BLEEDING",
+   "aa"
+  ],
+  "0333": [
+   "SET_CAR_FUNNY_SUSPENSION",
+   "aa"
+  ],
+  "0334": [
+   "SET_CAR_BIG_WHEELS",
+   "aa"
+  ],
+  "0335": [
+   "SET_FREE_RESPRAYS",
+   "a"
+  ],
+  "0336": [
+   "SET_PLAYER_VISIBLE",
+   "aa"
+  ],
+  "0337": [
+   "SET_CHAR_VISIBLE",
+   "aa"
+  ],
+  "0338": [
+   "SET_CAR_VISIBLE",
+   "aa"
+  ],
+  "0339": [
+   "IS_AREA_OCCUPIED",
+   "aaaaaaaaaaa"
+  ],
+  "033A": [
+   "START_DRUG_RUN",
+   ""
+  ],
+  "033B": [
+   "HAS_DRUG_RUN_BEEN_COMPLETED",
+   ""
+  ],
+  "033C": [
+   "HAS_DRUG_PLANE_BEEN_SHOT_DOWN",
+   ""
+  ],
+  "033D": [
+   "SAVE_PLAYER_FROM_FIRES",
+   "a"
+  ],
+  "033E": [
+   "DISPLAY_TEXT",
+   "aas"
+  ],
+  "033F": [
+   "SET_TEXT_SCALE",
+   "aa"
+  ],
+  "0340": [
+   "SET_TEXT_COLOUR",
+   "aaaa"
+  ],
+  "0341": [
+   "SET_TEXT_JUSTIFY",
+   "a"
+  ],
+  "0342": [
+   "SET_TEXT_CENTRE",
+   "a"
+  ],
+  "0343": [
+   "SET_TEXT_WRAPX",
+   "a"
+  ],
+  "0344": [
+   "SET_TEXT_CENTRE_SIZE",
+   "a"
+  ],
+  "0345": [
+   "SET_TEXT_BACKGROUND",
+   "a"
+  ],
+  "0346": [
+   "SET_TEXT_BACKGROUND_COLOUR",
+   "aaaa"
+  ],
+  "0347": [
+   "SET_TEXT_BACKGROUND_ONLY_TEXT",
+   "a"
+  ],
+  "0348": [
+   "SET_TEXT_PROPORTIONAL",
+   "a"
+  ],
+  "0349": [
+   "SET_TEXT_FONT",
+   "a"
+  ],
+  "034A": [
+   "INDUSTRIAL_PASSED",
+   ""
+  ],
+  "034B": [
+   "COMMERCIAL_PASSED",
+   ""
+  ],
+  "034C": [
+   "SUBURBAN_PASSED",
+   ""
+  ],
+  "034D": [
+   "ROTATE_OBJECT",
+   "aaaa"
+  ],
+  "034E": [
+   "SLIDE_OBJECT",
+   "aaaaaaaa"
+  ],
+  "034F": [
+   "REMOVE_CHAR_ELEGANTLY",
+   "a"
+  ],
+  "0350": [
+   "SET_CHAR_STAY_IN_SAME_PLACE",
+   "aa"
+  ],
+  "0351": [
+   "IS_NASTY_GAME",
+   ""
+  ],
+  "0352": [
+   "UNDRESS_CHAR",
+   "as"
+  ],
+  "0353": [
+   "DRESS_CHAR",
+   "a"
+  ],
+  "0354": [
+   "START_CHASE_SCENE",
+   "a"
+  ],
+  "0355": [
+   "STOP_CHASE_SCENE",
+   ""
+  ],
+  "0356": [
+   "IS_EXPLOSION_IN_AREA",
+   "aaaaaaa"
+  ],
+  "0357": [
+   "IS_EXPLOSION_IN_ZONE",
+   "as"
+  ],
+  "0358": [
+   "START_DRUG_DROP_OFF",
+   ""
+  ],
+  "0359": [
+   "HAS_DROP_OFF_PLANE_BEEN_SHOT_DOWN",
+   ""
+  ],
+  "035A": [
+   "FIND_DROP_OFF_PLANE_COORDINATES",
+   "aaa"
+  ],
+  "035B": [
+   "CREATE_FLOATING_PACKAGE",
+   "aaaa"
+  ],
+  "035C": [
+   "PLACE_OBJECT_RELATIVE_TO_CAR",
+   "aaaaa"
+  ],
+  "035D": [
+   "MAKE_OBJECT_TARGETTABLE",
+   "a"
+  ],
+  "035E": [
+   "ADD_ARMOUR_TO_PLAYER",
+   "aa"
+  ],
+  "035F": [
+   "ADD_ARMOUR_TO_CHAR",
+   "aa"
+  ],
+  "0360": [
+   "OPEN_GARAGE",
+   "a"
+  ],
+  "0361": [
+   "CLOSE_GARAGE",
+   "a"
+  ],
+  "0362": [
+   "WARP_CHAR_FROM_CAR_TO_COORD",
+   "aaaa"
+  ],
+  "0363": [
+   "SET_VISIBILITY_OF_CLOSEST_OBJECT_OF_TYPE",
+   "aaaaaa"
+  ],
+  "0364": [
+   "HAS_CHAR_SPOTTED_CHAR",
+   "aa"
+  ],
+  "0365": [
+   "SET_CHAR_OBJ_HAIL_TAXI",
+   "a"
+  ],
+  "0366": [
+   "HAS_OBJECT_BEEN_DAMAGED",
+   "a"
+  ],
+  "0367": [
+   "START_KILL_FRENZY_HEADSHOT",
+   "saaaaaaaa"
+  ],
+  "0368": [
+   "ACTIVATE_MILITARY_CRANE",
+   "aaaaaaaaaa"
+  ],
+  "0369": [
+   "WARP_PLAYER_INTO_CAR",
+   "aa"
+  ],
+  "036A": [
+   "WARP_CHAR_INTO_CAR",
+   "aa"
+  ],
+  "036B": [
+   "SWITCH_CAR_RADIO",
+   ""
+  ],
+  "036C": [
+   "SET_AUDIO_STREAM",
+   ""
+  ],
+  "036D": [
+   "PRINT_WITH_2_NUMBERS_BIG",
+   "saaaa"
+  ],
+  "036E": [
+   "PRINT_WITH_3_NUMBERS_BIG",
+   "saaaaa"
+  ],
+  "036F": [
+   "PRINT_WITH_4_NUMBERS_BIG",
+   "saaaaaa"
+  ],
+  "0370": [
+   "PRINT_WITH_5_NUMBERS_BIG",
+   "saaaaaaa"
+  ],
+  "0371": [
+   "PRINT_WITH_6_NUMBERS_BIG",
+   "saaaaaaaa"
+  ],
+  "0372": [
+   "SET_CHAR_WAIT_STATE",
+   "aaa"
+  ],
+  "0373": [
+   "SET_CAMERA_BEHIND_PLAYER",
+   ""
+  ],
+  "0374": [
+   "SET_MOTION_BLUR",
+   "a"
+  ],
+  "0375": [
+   "PRINT_STRING_IN_STRING",
+   "ssaa"
+  ],
+  "0376": [
+   "CREATE_RANDOM_CHAR",
+   "aaaa"
+  ],
+  "0377": [
+   "SET_CHAR_OBJ_STEAL_ANY_CAR",
+   "a"
+  ],
+  "0378": [
+   "SET_2_REPEATED_PHONE_MESSAGES",
+   "ass"
+  ],
+  "0379": [
+   "SET_2_PHONE_MESSAGES",
+   "ass"
+  ],
+  "037A": [
+   "SET_3_REPEATED_PHONE_MESSAGES",
+   "asss"
+  ],
+  "037B": [
+   "SET_3_PHONE_MESSAGES",
+   "asss"
+  ],
+  "037C": [
+   "SET_4_REPEATED_PHONE_MESSAGES",
+   "assss"
+  ],
+  "037D": [
+   "SET_4_PHONE_MESSAGES",
+   "assss"
+  ],
+  "037E": [
+   "IS_SNIPER_BULLET_IN_AREA",
+   "aaaaaa"
+  ],
+  "037F": [
+   "GIVE_PLAYER_DETONATOR",
+   ""
+  ],
+  "0380": [
+   "SET_COLL_OBJ_STEAL_ANY_CAR",
+   ""
+  ],
+  "0381": [
+   "SET_OBJECT_VELOCITY",
+   "aaaa"
+  ],
+  "0382": [
+   "SET_OBJECT_COLLISION",
+   "aa"
+  ],
+  "0383": [
+   "IS_ICECREAM_JINGLE_ON",
+   "a"
+  ],
+  "0384": [
+   "PRINT_STRING_IN_STRING_NOW",
+   "ssaa"
+  ],
+  "0385": [
+   "PRINT_STRING_IN_STRING_SOON",
+   ""
+  ],
+  "0386": [
+   "SET_5_REPEATED_PHONE_MESSAGES",
+   "asssss"
+  ],
+  "0387": [
+   "SET_5_PHONE_MESSAGES",
+   "asssss"
+  ],
+  "0388": [
+   "SET_6_REPEATED_PHONE_MESSAGES",
+   "assssss"
+  ],
+  "0389": [
+   "SET_6_PHONE_MESSAGES",
+   "assssss"
+  ],
+  "038A": [
+   "IS_POINT_OBSCURED_BY_A_MISSION_ENTITY",
+   "aaaaaa"
+  ],
+  "038B": [
+   "LOAD_ALL_MODELS_NOW",
+   ""
+  ],
+  "038C": [
+   "ADD_TO_OBJECT_VELOCITY",
+   "aaaa"
+  ],
+  "038D": [
+   "DRAW_SPRITE",
+   "aaaaaaaaa"
+  ],
+  "038E": [
+   "DRAW_RECT",
+   "aaaaaaaa"
+  ],
+  "038F": [
+   "LOAD_SPRITE",
+   "as"
+  ],
+  "0390": [
+   "LOAD_TEXTURE_DICTIONARY",
+   "s"
+  ],
+  "0391": [
+   "REMOVE_TEXTURE_DICTIONARY",
+   ""
+  ],
+  "0392": [
+   "SET_OBJECT_DYNAMIC",
+   "aa"
+  ],
+  "0393": [
+   "SET_CHAR_ANIM_SPEED",
+   "aa"
+  ],
+  "0394": [
+   "PLAY_MISSION_PASSED_TUNE",
+   "a"
+  ],
+  "0395": [
+   "CLEAR_AREA",
+   "aaaaa"
+  ],
+  "0396": [
+   "FREEZE_ONSCREEN_TIMER",
+   "a"
+  ],
+  "0397": [
+   "SWITCH_CAR_SIREN",
+   "aa"
+  ],
+  "0398": [
+   "SWITCH_PED_ROADS_ON_ANGLED",
+   "aaaaaaa"
+  ],
+  "0399": [
+   "SWITCH_PED_ROADS_OFF_ANGLED",
+   "aaaaaaa"
+  ],
+  "039A": [
+   "SWITCH_ROADS_ON_ANGLED",
+   "aaaaaaa"
+  ],
+  "039B": [
+   "SWITCH_ROADS_OFF_ANGLED",
+   "aaaaaaa"
+  ],
+  "039C": [
+   "SET_CAR_WATERTIGHT",
+   "aa"
+  ],
+  "039D": [
+   "ADD_MOVING_PARTICLE_EFFECT",
+   "aaaaaaaaaaaa"
+  ],
+  "039E": [
+   "SET_CHAR_CANT_BE_DRAGGED_OUT",
+   "aa"
+  ],
+  "039F": [
+   "TURN_CAR_TO_FACE_COORD",
+   "aaa"
+  ],
+  "03A0": [
+   "IS_CRANE_LIFTING_CAR",
+   "aaa"
+  ],
+  "03A1": [
+   "DRAW_SPHERE",
+   "aaaa"
+  ],
+  "03A2": [
+   "SET_CAR_STATUS",
+   "aa"
+  ],
+  "03A3": [
+   "IS_CHAR_MALE",
+   "a"
+  ],
+  "03A4": [
+   "SCRIPT_NAME",
+   "s"
+  ],
+  "03A5": [
+   "CHANGE_GARAGE_TYPE_WITH_CAR_MODEL",
+   "aaa"
+  ],
+  "03A6": [
+   "FIND_DRUG_PLANE_COORDINATES",
+   "aaa"
+  ],
+  "03A7": [
+   "SAVE_INT_TO_DEBUG_FILE",
+   "a"
+  ],
+  "03A8": [
+   "SAVE_FLOAT_TO_DEBUG_FILE",
+   "a"
+  ],
+  "03A9": [
+   "SAVE_NEWLINE_TO_DEBUG_FILE",
+   ""
+  ],
+  "03AA": [
+   "POLICE_RADIO_MESSAGE",
+   "aaa"
+  ],
+  "03AB": [
+   "SET_CAR_STRONG",
+   "aa"
+  ],
+  "03AC": [
+   "REMOVE_ROUTE",
+   "a"
+  ],
+  "03AD": [
+   "SWITCH_RUBBISH",
+   "a"
+  ],
+  "03AE": [
+   "REMOVE_PARTICLE_EFFECTS_IN_AREA",
+   "aaaaaa"
+  ],
+  "03AF": [
+   "SWITCH_STREAMING",
+   "a"
+  ],
+  "03B0": [
+   "IS_GARAGE_OPEN",
+   "a"
+  ],
+  "03B1": [
+   "IS_GARAGE_CLOSED",
+   "a"
+  ],
+  "03B2": [
+   "START_CATALINA_HELI",
+   ""
+  ],
+  "03B3": [
+   "CATALINA_HELI_TAKE_OFF",
+   ""
+  ],
+  "03B4": [
+   "REMOVE_CATALINA_HELI",
+   ""
+  ],
+  "03B5": [
+   "HAS_CATALINA_HELI_BEEN_SHOT_DOWN",
+   ""
+  ],
+  "03B6": [
+   "SWAP_NEAREST_BUILDING_MODEL",
+   "aaaaaa"
+  ],
+  "03B7": [
+   "SWITCH_WORLD_PROCESSING",
+   "a"
+  ],
+  "03B8": [
+   "REMOVE_ALL_PLAYER_WEAPONS",
+   "a"
+  ],
+  "03B9": [
+   "GRAB_CATALINA_HELI",
+   "a"
+  ],
+  "03BA": [
+   "CLEAR_AREA_OF_CARS",
+   "aaaaaa"
+  ],
+  "03BB": [
+   "SET_ROTATING_GARAGE_DOOR",
+   "a"
+  ],
+  "03BC": [
+   "ADD_SPHERE",
+   "aaaaa"
+  ],
+  "03BD": [
+   "REMOVE_SPHERE",
+   "a"
+  ],
+  "03BE": [
+   "CATALINA_HELI_FLY_AWAY",
+   ""
+  ],
+  "03BF": [
+   "SET_EVERYONE_IGNORE_PLAYER",
+   "aa"
+  ],
+  "03C0": [
+   "STORE_CAR_CHAR_IS_IN_NO_SAVE",
+   "aa"
+  ],
+  "03C1": [
+   "STORE_CAR_PLAYER_IS_IN_NO_SAVE",
+   "aa"
+  ],
+  "03C2": [
+   "IS_PHONE_DISPLAYING_MESSAGE",
+   "a"
+  ],
+  "03C3": [
+   "DISPLAY_ONSCREEN_TIMER_WITH_STRING",
+   "as"
+  ],
+  "03C4": [
+   "DISPLAY_ONSCREEN_COUNTER_WITH_STRING",
+   "aas"
+  ],
+  "03C5": [
+   "CREATE_RANDOM_CAR_FOR_CAR_PARK",
+   "aaaa"
+  ],
+  "03C6": [
+   "IS_COLLISION_IN_MEMORY",
+   "a"
+  ],
+  "03C7": [
+   "SET_WANTED_MULTIPLIER",
+   "a"
+  ],
+  "03C8": [
+   "SET_CAMERA_IN_FRONT_OF_PLAYER",
+   ""
+  ],
+  "03C9": [
+   "IS_CAR_VISIBLY_DAMAGED",
+   "a"
+  ],
+  "03CA": [
+   "DOES_OBJECT_EXIST",
+   "a"
+  ],
+  "03CB": [
+   "LOAD_SCENE",
+   "aaa"
+  ],
+  "03CC": [
+   "ADD_STUCK_CAR_CHECK",
+   "aaa"
+  ],
+  "03CD": [
+   "REMOVE_STUCK_CAR_CHECK",
+   "a"
+  ],
+  "03CE": [
+   "IS_CAR_STUCK",
+   "a"
+  ],
+  "03CF": [
+   "LOAD_MISSION_AUDIO",
+   "s"
+  ],
+  "03D0": [
+   "HAS_MISSION_AUDIO_LOADED",
+   ""
+  ],
+  "03D1": [
+   "PLAY_MISSION_AUDIO",
+   ""
+  ],
+  "03D2": [
+   "HAS_MISSION_AUDIO_FINISHED",
+   ""
+  ],
+  "03D3": [
+   "GET_CLOSEST_CAR_NODE_WITH_HEADING",
+   "aaaaaaa"
+  ],
+  "03D4": [
+   "HAS_IMPORT_GARAGE_SLOT_BEEN_FILLED",
+   "aa"
+  ],
+  "03D5": [
+   "CLEAR_THIS_PRINT",
+   "s"
+  ],
+  "03D6": [
+   "CLEAR_THIS_BIG_PRINT",
+   "s"
+  ],
+  "03D7": [
+   "SET_MISSION_AUDIO_POSITION",
+   "aaa"
+  ],
+  "03D8": [
+   "ACTIVATE_SAVE_MENU",
+   ""
+  ],
+  "03D9": [
+   "HAS_SAVE_GAME_FINISHED",
+   ""
+  ],
+  "03DA": [
+   "NO_SPECIAL_CAMERA_FOR_THIS_GARAGE",
+   "a"
+  ],
+  "03DB": [
+   "ADD_BLIP_FOR_PICKUP_OLD",
+   "aaaa"
+  ],
+  "03DC": [
+   "ADD_BLIP_FOR_PICKUP",
+   "aa"
+  ],
+  "03DD": [
+   "ADD_SPRITE_BLIP_FOR_PICKUP",
+   "aaa"
+  ],
+  "03DE": [
+   "SET_PED_DENSITY_MULTIPLIER",
+   "a"
+  ],
+  "03DF": [
+   "FORCE_RANDOM_PED_TYPE",
+   "a"
+  ],
+  "03E0": [
+   "SET_TEXT_DRAW_BEFORE_FADE",
+   "a"
+  ],
+  "03E1": [
+   "GET_COLLECTABLE1S_COLLECTED",
+   "a"
+  ],
+  "03E2": [
+   "REGISTER_EL_BURRO_TIME",
+   "a"
+  ],
+  "03E3": [
+   "SET_SPRITES_DRAW_BEFORE_FADE",
+   "a"
+  ],
+  "03E4": [
+   "SET_TEXT_RIGHT_JUSTIFY",
+   "a"
+  ],
+  "03E5": [
+   "PRINT_HELP",
+   "s"
+  ],
+  "03E6": [
+   "CLEAR_HELP",
+   ""
+  ],
+  "03E7": [
+   "FLASH_HUD_OBJECT",
+   "a"
+  ],
+  "03E8": [
+   "FLASH_RADAR_BLIP",
+   ""
+  ],
+  "03E9": [
+   "IS_CHAR_IN_CONTROL",
+   "a"
+  ],
+  "03EA": [
+   "SET_GENERATE_CARS_AROUND_CAMERA",
+   "a"
+  ],
+  "03EB": [
+   "CLEAR_SMALL_PRINTS",
+   ""
+  ],
+  "03EC": [
+   "HAS_MILITARY_CRANE_COLLECTED_ALL_CARS",
+   ""
+  ],
+  "03ED": [
+   "SET_UPSIDEDOWN_CAR_NOT_DAMAGED",
+   "aa"
+  ],
+  "03EE": [
+   "CAN_PLAYER_START_MISSION",
+   "a"
+  ],
+  "03EF": [
+   "MAKE_PLAYER_SAFE_FOR_CUTSCENE",
+   "a"
+  ],
+  "03F0": [
+   "USE_TEXT_COMMANDS",
+   "a"
+  ],
+  "03F1": [
+   "SET_THREAT_FOR_PED_TYPE",
+   "aa"
+  ],
+  "03F2": [
+   "CLEAR_THREAT_FOR_PED_TYPE",
+   "aa"
+  ],
+  "03F3": [
+   "GET_CAR_COLOURS",
+   "aaa"
+  ],
+  "03F4": [
+   "SET_ALL_CARS_CAN_BE_DAMAGED",
+   "a"
+  ],
+  "03F5": [
+   "SET_CAR_CAN_BE_DAMAGED",
+   "aa"
+  ],
+  "03F6": [
+   "MAKE_PLAYER_UNSAFE",
+   ""
+  ],
+  "03F7": [
+   "LOAD_COLLISION",
+   "a"
+  ],
+  "03F8": [
+   "GET_BODY_CAST_HEALTH",
+   "a"
+  ],
+  "03F9": [
+   "SET_CHARS_CHATTING",
+   "aaa"
+  ],
+  "03FA": [
+   "MAKE_PLAYER_SAFE",
+   ""
+  ],
+  "03FB": [
+   "SET_CAR_STAYS_IN_CURRENT_LEVEL",
+   "aa"
+  ],
+  "03FC": [
+   "SET_CHAR_STAYS_IN_CURRENT_LEVEL",
+   "aa"
+  ],
+  "03FD": [
+   "REGISTER_4X4_ONE_TIME",
+   "a"
+  ],
+  "03FE": [
+   "REGISTER_4X4_TWO_TIME",
+   "a"
+  ],
+  "03FF": [
+   "REGISTER_4X4_THREE_TIME",
+   "a"
+  ],
+  "0400": [
+   "REGISTER_4X4_MAYHEM_TIME",
+   "a"
+  ],
+  "0401": [
+   "REGISTER_LIFE_SAVED",
+   ""
+  ],
+  "0402": [
+   "REGISTER_CRIMINAL_CAUGHT",
+   ""
+  ],
+  "0403": [
+   "REGISTER_AMBULANCE_LEVEL",
+   "a"
+  ],
+  "0404": [
+   "REGISTER_FIRE_EXTINGUISHED",
+   ""
+  ],
+  "0405": [
+   "TURN_PHONE_ON",
+   "a"
+  ],
+  "0406": [
+   "REGISTER_LONGEST_DODO_FLIGHT",
+   "a"
+  ],
+  "0407": [
+   "REGISTER_DEFUSE_BOMB_TIME",
+   "a"
+  ],
+  "0408": [
+   "SET_TOTAL_NUMBER_OF_KILL_FRENZIES",
+   "a"
+  ],
+  "0409": [
+   "BLOW_UP_RC_BUGGY",
+   ""
+  ],
+  "040A": [
+   "REMOVE_CAR_FROM_CHASE",
+   "a"
+  ],
+  "040B": [
+   "IS_FRENCH_GAME",
+   ""
+  ],
+  "040C": [
+   "IS_GERMAN_GAME",
+   ""
+  ],
+  "040D": [
+   "CLEAR_MISSION_AUDIO",
+   ""
+  ],
+  "040E": [
+   "SET_FADE_IN_AFTER_NEXT_ARREST",
+   "a"
+  ],
+  "040F": [
+   "SET_FADE_IN_AFTER_NEXT_DEATH",
+   "a"
+  ],
+  "0410": [
+   "SET_GANG_PED_MODEL_PREFERENCE",
+   "aa"
+  ],
+  "0411": [
+   "SET_CHAR_USE_PEDNODE_SEEK",
+   "aa"
+  ],
+  "0412": [
+   "SWITCH_VEHICLE_WEAPONS",
+   "aa"
+  ],
+  "0413": [
+   "SET_GET_OUT_OF_JAIL_FREE",
+   "aa"
+  ],
+  "0414": [
+   "SET_FREE_HEALTH_CARE",
+   "aa"
+  ],
+  "0415": [
+   "IS_CAR_DOOR_CLOSED",
+   "aa"
+  ],
+  "0416": [
+   "LOAD_AND_LAUNCH_MISSION",
+   ""
+  ],
+  "0417": [
+   "LOAD_AND_LAUNCH_MISSION_INTERNAL",
+   "a"
+  ],
+  "0418": [
+   "SET_OBJECT_DRAW_LAST",
+   "aa"
+  ],
+  "0419": [
+   "GET_AMMO_IN_PLAYER_WEAPON",
+   "aaa"
+  ],
+  "041A": [
+   "GET_AMMO_IN_CHAR_WEAPON",
+   "aaa"
+  ],
+  "041B": [
+   "REGISTER_KILL_FRENZY_PASSED",
+   ""
+  ],
+  "041C": [
+   "SET_CHAR_SAY",
+   "aa"
+  ],
+  "041D": [
+   "SET_NEAR_CLIP",
+   "a"
+  ],
+  "041E": [
+   "SET_RADIO_CHANNEL",
+   "aa"
+  ],
+  "041F": [
+   "OVERRIDE_HOSPITAL_LEVEL",
+   "a"
+  ],
+  "0420": [
+   "OVERRIDE_POLICE_STATION_LEVEL",
+   "a"
+  ],
+  "0421": [
+   "FORCE_RAIN",
+   "a"
+  ],
+  "0422": [
+   "DOES_GARAGE_CONTAIN_CAR",
+   "aa"
+  ],
+  "0423": [
+   "SET_CAR_TRACTION",
+   "aa"
+  ],
+  "0424": [
+   "ARE_MEASUREMENTS_IN_METRES",
+   ""
+  ],
+  "0425": [
+   "CONVERT_METRES_TO_FEET",
+   "aa"
+  ],
+  "0426": [
+   "MARK_ROADS_BETWEEN_LEVELS",
+   "aaaaaa"
+  ],
+  "0427": [
+   "MARK_PED_ROADS_BETWEEN_LEVELS",
+   "aaaaaa"
+  ],
+  "0428": [
+   "SET_CAR_AVOID_LEVEL_TRANSITIONS",
+   "aa"
+  ],
+  "0429": [
+   "SET_CHAR_AVOID_LEVEL_TRANSITIONS",
+   "aa"
+  ],
+  "042A": [
+   "IS_THREAT_FOR_PED_TYPE",
+   "aa"
+  ],
+  "042B": [
+   "CLEAR_AREA_OF_CHARS",
+   "aaaaaa"
+  ],
+  "042C": [
+   "SET_TOTAL_NUMBER_OF_MISSIONS",
+   "a"
+  ],
+  "042D": [
+   "CONVERT_METRES_TO_FEET_INT",
+   "aa"
+  ],
+  "042E": [
+   "REGISTER_FASTEST_TIME",
+   "aa"
+  ],
+  "042F": [
+   "REGISTER_HIGHEST_SCORE",
+   "aa"
+  ],
+  "0430": [
+   "WARP_CHAR_INTO_CAR_AS_PASSENGER",
+   ""
+  ],
+  "0431": [
+   "IS_CAR_PASSENGER_SEAT_FREE",
+   "aa"
+  ],
+  "0432": [
+   "GET_CHAR_IN_CAR_PASSENGER_SEAT",
+   "aaa"
+  ],
+  "0433": [
+   "SET_CHAR_IS_CHRIS_CRIMINAL",
+   "aa"
+  ],
+  "0434": [
+   "START_CREDITS",
+   ""
+  ],
+  "0435": [
+   "STOP_CREDITS",
+   ""
+  ],
+  "0436": [
+   "ARE_CREDITS_FINISHED",
+   ""
+  ],
+  "0437": [
+   "CREATE_SINGLE_PARTICLE",
+   "aaaaaaaa"
+  ],
+  "0438": [
+   "SET_CHAR_IGNORE_LEVEL_TRANSITIONS",
+   "aa"
+  ],
+  "0439": [
+   "GET_CHASE_CAR",
+   "aa"
+  ],
+  "043A": [
+   "START_BOAT_FOAM_ANIMATION",
+   ""
+  ],
+  "043B": [
+   "UPDATE_BOAT_FOAM_ANIMATION",
+   "a"
+  ],
+  "043C": [
+   "SET_MUSIC_DOES_FADE",
+   "a"
+  ],
+  "043D": [
+   "SET_INTRO_IS_PLAYING",
+   "a"
+  ],
+  "043E": [
+   "SET_PLAYER_HOOKER",
+   "aa"
+  ],
+  "043F": [
+   "PLAY_END_OF_GAME_TUNE",
+   ""
+  ],
+  "0440": [
+   "STOP_END_OF_GAME_TUNE",
+   ""
+  ],
+  "0441": [
+   "GET_CAR_MODEL",
+   "aa"
+  ],
+  "0442": [
+   "IS_PLAYER_SITTING_IN_CAR",
+   "aa"
+  ],
+  "0443": [
+   "IS_PLAYER_SITTING_IN_ANY_CAR",
+   "a"
+  ],
+  "0444": [
+   "SET_SCRIPT_FIRE_AUDIO",
+   "aa"
+  ],
+  "0445": [
+   "ARE_ANY_CAR_CHEATS_ACTIVATED",
+   ""
+  ],
+  "0446": [
+   "SET_CHAR_SUFFERS_CRITICAL_HITS",
+   "aa"
+  ],
+  "0447": [
+   "IS_PLAYER_LIFTING_A_PHONE",
+   "a"
+  ],
+  "0448": [
+   "IS_CHAR_SITTING_IN_CAR",
+   "aa"
+  ],
+  "0449": [
+   "IS_CHAR_SITTING_IN_ANY_CAR",
+   "a"
+  ],
+  "044A": [
+   "IS_PLAYER_ON_FOOT",
+   "a"
+  ],
+  "044B": [
+   "IS_CHAR_ON_FOOT",
+   "a"
+  ],
+  "044C": [
+   "LOAD_COLLISION_WITH_SCREEN",
+   "a"
+  ],
+  "044D": [
+   "LOAD_SPLASH_SCREEN",
+   "s"
+  ],
+  "044E": [
+   "SET_CAR_IGNORE_LEVEL_TRANSITIONS",
+   "aa"
+  ],
+  "044F": [
+   "MAKE_CRAIGS_CAR_A_BIT_STRONGER",
+   "aa"
+  ],
+  "0450": [
+   "SET_JAMES_CAR_ON_PATH_TO_PLAYER",
+   "a"
+  ],
+  "0451": [
+   "LOAD_END_OF_GAME_TUNE",
+   ""
+  ],
+  "0452": [
+   "ENABLE_PLAYER_CONTROL_CAMERA",
+   ""
+  ],
+  "0453": [
+   "SET_OBJECT_ROTATION",
+   "aaaa"
+  ],
+  "0454": [
+   "GET_DEBUG_CAMERA_COORDINATES",
+   "aaa"
+  ],
+  "0455": [
+   "GET_DEBUG_CAMERA_FRONT_VECTOR",
+   "aaa"
+  ],
+  "0456": [
+   "IS_PLAYER_TARGETTING_ANY_CHAR",
+   "a"
+  ],
+  "0457": [
+   "IS_PLAYER_TARGETTING_CHAR",
+   "aa"
+  ],
+  "0458": [
+   "IS_PLAYER_TARGETTING_OBJECT",
+   "aa"
+  ],
+  "0459": [
+   "TERMINATE_ALL_SCRIPTS_WITH_THIS_NAME",
+   "s"
+  ],
+  "045A": [
+   "DISPLAY_TEXT_WITH_NUMBER",
+   "aasa"
+  ],
+  "045B": [
+   "DISPLAY_TEXT_WITH_2_NUMBERS",
+   "aasaa"
+  ],
+  "045C": [
+   "FAIL_CURRENT_MISSION",
+   ""
+  ],
+  "045D": [
+   "GET_CLOSEST_OBJECT_OF_TYPE",
+   "aaaaaa"
+  ],
+  "045E": [
+   "PLACE_OBJECT_RELATIVE_TO_OBJECT",
+   "aaaaa"
+  ],
+  "045F": [
+   "SET_ALL_OCCUPANTS_OF_CAR_LEAVE_CAR",
+   "a"
+  ],
+  "0460": [
+   "SET_INTERPOLATION_PARAMETERS",
+   "aa"
+  ],
+  "0461": [
+   "GET_CLOSEST_CAR_NODE_WITH_HEADING_TOWARDS_POINT",
+   "aaaaaaaaa"
+  ],
+  "0462": [
+   "GET_CLOSEST_CAR_NODE_WITH_HEADING_AWAY_POINT",
+   "aaaaaaaaa"
+  ],
+  "0463": [
+   "GET_DEBUG_CAMERA_POINT_AT",
+   "aaa"
+  ],
+  "0464": [
+   "ATTACH_CHAR_TO_CAR",
+   ""
+  ],
+  "0465": [
+   "DETACH_CHAR_FROM_CAR",
+   ""
+  ],
+  "0466": [
+   "SET_CAR_CHANGE_LANE",
+   "aa"
+  ],
+  "0467": [
+   "CLEAR_CHAR_LAST_WEAPON_DAMAGE",
+   "a"
+  ],
+  "0468": [
+   "CLEAR_CAR_LAST_WEAPON_DAMAGE",
+   "a"
+  ],
+  "0469": [
+   "GET_RANDOM_COP_IN_AREA",
+   "aaaaa"
+  ],
+  "046A": [
+   "GET_RANDOM_COP_IN_ZONE",
+   "sa"
+  ],
+  "046B": [
+   "SET_CHAR_OBJ_FLEE_CAR",
+   "aa"
+  ],
+  "046C": [
+   "GET_DRIVER_OF_CAR",
+   "aa"
+  ],
+  "046D": [
+   "GET_NUMBER_OF_FOLLOWERS",
+   "aa"
+  ],
+  "046E": [
+   "GIVE_REMOTE_CONTROLLED_MODEL_TO_PLAYER",
+   "aaaaaa"
+  ],
+  "046F": [
+   "GET_CURRENT_PLAYER_WEAPON",
+   "aa"
+  ],
+  "0470": [
+   "GET_CURRENT_CHAR_WEAPON",
+   "aa"
+  ],
+  "0471": [
+   "LOCATE_CHAR_ANY_MEANS_OBJECT_2D",
+   "aaaaa"
+  ],
+  "0472": [
+   "LOCATE_CHAR_ON_FOOT_OBJECT_2D",
+   "aaaaa"
+  ],
+  "0473": [
+   "LOCATE_CHAR_IN_CAR_OBJECT_2D",
+   "aaaaa"
+  ],
+  "0474": [
+   "LOCATE_CHAR_ANY_MEANS_OBJECT_3D",
+   "aaaaaa"
+  ],
+  "0475": [
+   "LOCATE_CHAR_ON_FOOT_OBJECT_3D",
+   "aaaaaa"
+  ],
+  "0476": [
+   "LOCATE_CHAR_IN_CAR_OBJECT_3D",
+   "aaaaaa"
+  ],
+  "0477": [
+   "SET_CAR_HANDBRAKE_TURN_LEFT",
+   "aa"
+  ],
+  "0478": [
+   "SET_CAR_HANDBRAKE_TURN_RIGHT",
+   "aa"
+  ],
+  "0479": [
+   "SET_CAR_HANDBRAKE_STOP",
+   "aa"
+  ],
+  "047A": [
+   "IS_CHAR_ON_ANY_BIKE",
+   "a"
+  ],
+  "047B": [
+   "LOCATE_SNIPER_BULLET_2D",
+   "aaaaa"
+  ],
+  "047C": [
+   "LOCATE_SNIPER_BULLET_3D",
+   "aaaaaaa"
+  ],
+  "047D": [
+   "GET_NUMBER_OF_SEATS_IN_MODEL",
+   "aa"
+  ],
+  "047E": [
+   "IS_PLAYER_ON_ANY_BIKE",
+   "a"
+  ],
+  "047F": [
+   "IS_CHAR_LYING_DOWN",
+   "a"
+  ],
+  "0480": [
+   "CAN_CHAR_SEE_DEAD_CHAR",
+   "aa"
+  ],
+  "0481": [
+   "SET_ENTER_CAR_RANGE_MULTIPLIER",
+   "a"
+  ],
+  "0482": [
+   "SET_THREAT_REACTION_RANGE_MULTIPLIER",
+   "a"
+  ]
+ }
+}

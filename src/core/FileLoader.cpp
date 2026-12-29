@@ -1110,12 +1110,12 @@ CFileLoader::LoadObject(const char *line)
 {
 	int id, numObjs;
 	char model[24], txd[24];
-	float dist[3];
-	uint32 flags;
-	int damaged;
+	float dist[3] = {};
+	uint32 flags = 0; // Early GTA3D IDEs omit the optional flag column.
+	int damaged = 0;
 	CSimpleModelInfo *mi;
 
-	if(sscanf(line, "%d %s %s %d", &id, model, txd, &numObjs) != 4)
+	if(sscanf(line, "%d %23s %23s %d", &id, model, txd, &numObjs) != 4 || numObjs<1 || numObjs>3 || id<0 || id>=MODELINFOSIZE)
 		return;
 
 	switch(numObjs){
@@ -1206,10 +1206,10 @@ CFileLoader::LoadTimeObject(const char *line)
 {
 	int id, numObjs;
 	char model[24], txd[24];
-	float dist[3];
-	uint32 flags;
+	float dist[3] = {};
+	uint32 flags = 0;
 	int timeOn, timeOff;
-	int damaged;
+	int damaged = 0;
 	CTimeModelInfo *mi, *other;
 
 	if(sscanf(line, "%d %s %s %d", &id, model, txd, &numObjs) != 4)

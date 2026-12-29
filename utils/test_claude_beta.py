@@ -8,7 +8,8 @@ from prepare_buskers import children
 class ClaudeSkeletonTests(unittest.TestCase):
     def test_packaged_skeleton_matches_native_animation_order(self):
         root = Path(__file__).resolve().parents[1]
-        data = (root / 'beta-assets/files/models/re3beta/claudebeta.img').read_bytes()
+        from update_beta_packages import Bundle
+        data = Bundle().members('claudebeta')['player.dff']
         length = unpack_from('<I', data, 4)[0] + 12
         clump = next(v for k, v in children(data[:length]) if k == 16)
         parts = list(children(clump))

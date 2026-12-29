@@ -273,7 +273,7 @@ void RestoreDefRe3(int8 action) {
 			IslandLoadingAfterChange(islandLoading, FrontEndMenuManager.m_PrefsIslandLoading);
 	#endif
 		#ifdef EXTENDED_COLOURFILTER
-			CPostFX::MotionBlur = CPostFX::MBLUR_FAINT;
+			CPostFX::MotionBlur = CPostFX::MBLUR_OFF;
 		#endif
 		#ifdef SCREEN_DROPLETS
 			int8 dropletsBefore = CPostFX::Droplets;

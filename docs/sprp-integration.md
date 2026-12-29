@@ -8,12 +8,12 @@ Special thanks to SP:RP Team, tecvalkyrie, AlexMoreau888 and rebeldavid2010. The
 | --- | --- |
 | Beta map | Assembled campus/district, casino, petrol advertisements, stadium, Portland tenements, Little Italy and Red Light buildings; associated IDE/IPL and named collision records. |
 | Beta characters and police | Catalina, her black outfit/head, Colombian robber and the supplied Eight Ball textures; Maria/Luigi bodies and textures use the existing internal MariaLuigi subpackage. The native Luigi facial head and weights are retained. |
-| Street musicians | Four supplied rigid body meshes, fitted to the existing native animation frames while preserving the independent instruments and Blender performance clips. |
+| Street musicians | Our four pre-import bodies and textures restored exactly from baseline 0d50a201, retaining our independent instruments, audio and Blender performance clips. |
 | Beta vehicles and names | Classic sport wheels and dark wheel texture overlay; unrelated MISC rasters remain present. |
 | E3 HUD and mission markers | Supplied pager and mission portraits, merged by raster name into the E3 HUD. Existing weapon icons remain intact. |
 | Beta intro and loading screens | Supplied blue loading dictionaries, retaining the existing initial loading and main-screen artwork. |
 | Beta weather and lighting | Supplied early timecycle. |
-| Beta missions and vehicles | Magnum, minigun and cane collection models, registered as props at IDs 5400–5402 with matching TXDs and collisions. Existing Darkel gameplay and mission script remain in place. |
+| Beta missions and vehicles | Magnum, minigun and cane collection models, registered as props at IDs 5400–5402 with matching TXDs and collisions. The six existing Darkel missions remain, with two native additional jobs using supplied scenes/audio; new games use the merged SP:RP campaign. |
 
 Package switches retain their stable IDs. Changes require restarting the process, as with the existing asset packages. New wheel, HUD and Darkel resources use the same file/archive gates as their owning options. Beta map Off selects the original city DAT and does not load SP:RP placements or collision overlays.
 
@@ -31,8 +31,10 @@ The misplaced `veg_treenew16` instance at `(0, -162.917, 54.5397)` in the Portla
 
 See [the detailed story and weapon status](sprp-script-status.md) for the currently active mission script, the three weapon/prop models and the donor script compatibility requirements.
 
-The collection also contains XML dispatch/story files, alternative SCMs, a trainer DLL, weapon gameplay tables and audio tied to those systems. Their hashes remain inventoried. Beta III does not replace its working mission SCM with these unrelated scripts or load the external trainer. The imported weapon models are registered props; this change does not add new firing mechanics or port the collection's mission runtime. Existing independent busker audio is retained. The collection's RC antenna configuration and manual-reload metadata are not engine implementations.
+The two alternative SCMs and the Paramedic/Marty story patches are merged at decoded-instruction boundaries with explicit vehicle conflict resolution. All six pre-existing Darkel missions remain unchanged; two native supplemental jobs use the supplied dk01/dk03 scenes, cameras, voices and subtitles. See the story status document for new-game and legacy-save behavior. The external trainer and donor weapon tables are not loaded.
+
+The supplied road atlas now uses the private streamed name `sprpgen.txd`, bound only to the imported map models. A map archive cannot replace the shared `generic` TXD slot. Wheel overlays start from the complete original MISC dictionary, retaining all ten weapon textures and the train vent as well as the beta wheel variants. Our original busker models are restored exactly. Early Weather and the upstream joystick behavior are retained.
 
 ## Validation and gameplay handoff
 
-Automated checks cover all 313 source-file hashes, 81 imported meshes, complete material bindings, map IDs/placements, collision record integrity and triangle indices, native parsing of model archives, native pedestrian traversal and busker bind-shape preservation. Release compilation and full asset reconstruction are performed locally. The game is not launched: maintainer checks remain pending for building interiors/roof collision, campus traffic and paths, LOD transitions, musician poses, HUD artwork and every relevant package On/Off.
+Automated checks cover the complete supplied source inventory, 77 imported meshes, complete material bindings, map IDs/placements, collision record integrity and triangle indices, native parsing of model archives, native pedestrian traversal and exact busker baseline hashes. Release compilation and full asset reconstruction are performed locally. The game is not launched: maintainer checks remain pending for building interiors/roof collision, campus traffic and paths, LOD transitions, musician poses, HUD artwork and every relevant package On/Off.

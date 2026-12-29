@@ -11,7 +11,7 @@ using uint32=unsigned int;
 #define ARRAY_SIZE(x) (sizeof(x)/sizeof((x)[0]))
 #define MENU_X_LEFT_ALIGNED(x) ((x)*1.5f+30)
 #define MENU_Y(y) ((y)*1.5f)
-enum {MENUPAGE_NONE,MENUPAGE_STATS,MENUPAGE_NEW_GAME,MENUPAGE_BRIEFS,MENUPAGE_CONTROLLER_PC,MENUPAGE_SOUND_SETTINGS,MENUPAGE_DISPLAY_SETTINGS,MENUPAGE_LANGUAGE_SETTINGS,MENUPAGE_START_MENU,MENUPAGES=20,MENUPAGE_DISABLED=-1};
+enum {MENUPAGE_NONE,MENUPAGE_STATS,MENUPAGE_NEW_GAME,MENUPAGE_BRIEFS,MENUPAGE_CONTROLLER_PC,MENUPAGE_SOUND_SETTINGS,MENUPAGE_DISPLAY_SETTINGS,MENUPAGE_LANGUAGE_SETTINGS,MENUPAGE_START_MENU,MENUPAGE_MAP,MENUPAGES=20,MENUPAGE_DISABLED=-1};
 enum {MENUACTION_CFO_DYNAMIC=-1,MENUACTION_CHANGEMENU=2,MENUACTION_CHECKSAVE=3,MENUACTION_POPULATESLOTS_CHANGEMENU=4,FEOPTION_ACTION_FOCUSLOSS=6,SOUND_FRONTEND_MENU_NAVIGATION=1};
 struct PS2MenuTab {const char *label;int page;bool needsGame;};
 static const PS2MenuTab ps2Tabs[]={{"Stats",1,true},{"Load",2,false},{"Briefs",3,true},{"Controls",4,false},{"Audio",5,false},{"Display",6,false},{"Language",7,false}};
@@ -59,6 +59,9 @@ int main(){
  menu.m_bGameNotLoaded=false;check(menu.ProcessPS2Tabs()&&menu.m_nCurrScreen==MENUPAGE_BRIEFS,"Briefs becomes available during a game");
  menu.m_bWaitingForNewKeyBind=true;check(!menu.ProcessPS2Tabs(),"control assignment cannot trigger tab navigation");menu.m_bWaitingForNewKeyBind=false;
  aScreens[menu.m_nCurrScreen].m_PreviousPage[1]=MENUPAGE_DISABLED;check(!menu.ProcessPS2Tabs(),"non-interactive progress screens cannot be interrupted");
+ menu.m_nCurrScreen=MENUPAGE_MAP;pad.right=true;pad.tab=false;menu.m_nMousePosY=0;
+ check(!menu.ProcessPS2Tabs(),"map shoulder buttons stay available for zoom");pad.right=false;pad.tab=true;
+ check(menu.ProcessPS2Tabs(),"map Tab still navigates the footer");pad.tab=false;
  enabled=false;check(!menu.ProcessPS2Tabs(),"theme Off preserves standard input behavior");
  puts("PASS: production PS2 tab navigation covers scaled mouse input, controller wrap, disabled pages, edit/progress guards, focus cleanup and theme Off.");
 }

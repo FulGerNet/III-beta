@@ -3,3 +3,6 @@ objs
 5401, aw_minigun, aw_minigun, 1, 100, 0
 5402, gun_cane, gun_cane, 1, 100, 0
 end
+peds
+5403, darkel, darkel, CIVMALE, STAT_STREET_GUY, man, 4
+end

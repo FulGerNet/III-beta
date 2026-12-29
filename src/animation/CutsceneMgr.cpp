@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaDarkelStory.h"
 
 #include "General.h"
 #include "CutsceneMgr.h"
@@ -185,6 +186,20 @@ CCutsceneMgr::LoadCutsceneData(const char *szCutsceneName)
 	CGame::DrasticTidyUpMemory(true);
 
 	strcpy(ms_cutsceneName, szCutsceneName);
+	if (BetaDarkelStory::IsScene(szCutsceneName)) {
+		if (!BetaDarkelStory::LoadScene(szCutsceneName)) {
+			ms_cutsceneProcessing = false;
+			CTimer::Update();
+			return;
+		}
+		char path[128];
+		sprintf(path,"ANIM/BETA-DARKEL/%s.ifp",szCutsceneName);
+		file=CFileMgr::OpenFile(path,"rb");
+		CAnimManager::LoadAnimFile(file,false);CFileMgr::CloseFile(file);
+		ms_cutsceneAssociations.CreateAssociations(szCutsceneName);ms_animLoaded=true;
+		sprintf(path,"ANIM/BETA-DARKEL/%s.dat",szCutsceneName);
+		file=CFileMgr::OpenFile(path,"rb");TheCamera.LoadPathSplines(file);CFileMgr::CloseFile(file);
+	} else {
 	file = CFileMgr::OpenFile("ANIM\\CUTS.IMG", "rb");
 
 	// Load animations
@@ -209,6 +224,7 @@ CCutsceneMgr::LoadCutsceneData(const char *szCutsceneName)
 	}
 
 	CFileMgr::CloseFile(file);
+	}
 
 	if (CGeneral::faststricmp(ms_cutsceneName, "end")) {
 		DMAudio.ChangeMusicMode(MUSICMODE_CUTSCENE);
@@ -343,6 +359,7 @@ void
 CCutsceneMgr::DeleteCutsceneData(void)
 {
 	if (!ms_loaded) return;
+	if (BetaDarkelStory::IsScene(ms_cutsceneName))BetaDarkelStory::StopSceneAudio();
 
 	ms_cutsceneProcessing = false;
 	ms_useLodMultiplier = false;
@@ -393,7 +410,8 @@ CCutsceneMgr::Update(void)
 	case CUTSCENE_LOADING_AUDIO:
 		SetupCutsceneToStart();
 		if (CGeneral::faststricmp(ms_cutsceneName, "end"))
-			DMAudio.PlayPreloadedCutSceneMusic();
+			if (BetaDarkelStory::IsScene(ms_cutsceneName))BetaDarkelStory::PlaySceneAudio();
+			else DMAudio.PlayPreloadedCutSceneMusic();
 		ms_cutsceneLoadStatus++;
 		break;
 	case CUTSCENE_LOADING_2:

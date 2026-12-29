@@ -1,0 +1,63 @@
+{
+  "optional_flags": {
+    "data/gta3dmap/maps/generic/barriers.ide": 9,
+    "data/gta3dmap/maps/generic/dynamic.ide": 16,
+    "data/gta3dmap/maps/generic/service.ide": 2
+  },
+  "underpass": [
+    {
+      "path": "data/gta3dmap/maps/industne/industne.ide",
+      "model": "ind_land089a",
+      "flags": 0,
+      "draw_distance": 300,
+      "collision": "Unchanged; explicit reverse-winding render faces (no EXTRA_MODEL_FLAGS dependency)"
+    },
+    {
+      "path": "data/gta3dmap/maps/industne/industne.ide",
+      "model": "ind_land089b",
+      "flags": 0,
+      "draw_distance": 300,
+      "collision": "Unchanged; explicit reverse-winding render faces (no EXTRA_MODEL_FLAGS dependency)"
+    },
+    {
+      "path": "data/gta3dmap/maps/industne/industne.ide",
+      "model": "ind_land089c",
+      "flags": 0,
+      "draw_distance": 300,
+      "collision": "Unchanged; explicit reverse-winding render faces (no EXTRA_MODEL_FLAGS dependency)"
+    }
+  ],
+  "recovered_distance": {
+    "model": "lamppost2",
+    "values": [
+      "78",
+      "250",
+      "60",
+      "0"
+    ],
+    "source": "Local original data/maps/generic.ide; matching existing prefix"
+  },
+  "terrain_faces": {
+    "ind_land089a": {
+      "before": "a74963c7f600037c582d105faa883e8fe068094eeaf357a677104089ba8a1310",
+      "after": "f6d0ca60211e1fad7f70785bba26a3126c21a14b4e25d45aa8bdb72905e1d96e",
+      "source_bytes": 11758,
+      "result_bytes": 14218,
+      "method": "Reverse each existing visible face; preserve vertices, UV, materials and all collision data"
+    },
+    "ind_land089b": {
+      "before": "d843dbe5ea34c7c75cfe416f14dde1eaf0d682f1254c3024ea0db23fb4f6dc83",
+      "after": "9ec1749d3a869f2fd78ef37ad8f40369b7a78b99f8358121f85c8fac558a3b90",
+      "source_bytes": 26769,
+      "result_bytes": 34749,
+      "method": "Reverse each existing visible face; preserve vertices, UV, materials and all collision data"
+    },
+    "ind_land089c": {
+      "before": "745bf0e362cbbac021a5fd7bd15317392cdd66914b7954b715e0ce52cd00b501",
+      "after": "adcc0ef4baade4895a0aaffabbec183d1c0f6fe39f462dcc3d28e198b26137eb",
+      "source_bytes": 73604,
+      "result_bytes": 90784,
+      "method": "Reverse each existing visible face; preserve vertices, UV, materials and all collision data"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+#include "BetaDarkelStory.h"
 #if defined RW_D3D9 || defined RWLIBS || defined __MWERKS__
 
 #define _WIN32_WINDOWS 0x0500
@@ -2022,6 +2023,8 @@ Re3DefaultSettingsPath(char *buffer, unsigned int capacity)
 // These maps filter only the beta archive. Retail archive entries remain available.
 bool Re3BetaArchiveMemberEnabled(const char *archive, const char *member)
 {
+ // A map-local atlas must never replace the shared weapons/street-furniture TXD.
+ if (_stricmp(archive,"MODELS\\RE3BETA\\GTA3DMAP.DIR")==0 && _stricmp(member,"generic.txd")==0) return false;
  if (_stricmp(archive, "MODELS\\RE3BETA\\BETA.DIR") != 0) return true;
  static const struct { const char *name; Re3BetaFeature feature; } members[] = {
 #include "BetaArchiveFeatures.inc"
@@ -2043,6 +2046,7 @@ static bool FeatureFileEnabled(const char *relative)
   { "FP_WEAPONS.DAT", BETA_FirstPerson },
   { "DATA\\MAIN.SCM", BETA_Darkel }, { "DATA\\RE3BETA-DARKEL", BETA_Darkel },
   { "DATA\\RE3BETA-SPRP", BETA_Darkel }, { "MODELS\\RE3BETA\\SPRPDK.", BETA_Darkel },
+  { "ANIM\\BETA-DARKEL\\", BETA_Darkel },
   { "MODELS\\GENERIC\\WHEELS.DFF", BETA_VehiclePack }, { "MODELS\\MISC.TXD", BETA_VehiclePack },
   { "MODELS\\RE3BETA\\SPRP\\", BETA_PS2Hud },
   { "DATA\\TIMECYC.DAT", BETA_Timecycle },
@@ -2135,6 +2139,10 @@ Re3ResourcePath(const char *path, char *buffer, unsigned int capacity)
    if (count >= 0 && (unsigned int)count < capacity && GetFileAttributesA(buffer) != INVALID_FILE_ATTRIBUTES) return buffer;
   }
   if (!FeatureFileEnabled(relative)) return path;
+  if (_stricmp(relative,"DATA\\MAIN.SCM")==0 && Re3FeatureEnabled(BETA_Darkel) && BetaDarkelStory::UseLegacyCampaign()) {
+   int count=snprintf(buffer,capacity,"%sdata\\re3beta-story-legacy.scm",packageDirectory);
+   if(count>=0 && (unsigned int)count<capacity && GetFileAttributesA(buffer)!=INVALID_FILE_ATTRIBUTES)return buffer;
+  }
   if (FeatureDataPath(relative, buffer, capacity)) return buffer;
   if (_strnicmp(relative, "TEXT\\", 5) == 0 && (!Re3FeatureEnabled(BETA_VehicleNames) || !Re3FeatureEnabled(BETA_AudioRestoration))) {
    int count = snprintf(buffer, capacity, "%sfeatures\\text-%d%d\\%s", packageDirectory,
@@ -2250,7 +2258,7 @@ SelectGameDirectory(void)
 	settingsPath = executableDirectory + L"re3betamod.ini";
  LoadBetaFeaturePreferences();
 	wchar_t graphicStyle[32];
-	BetaPreferenceString(L"Beta", L"GraphicStyle", L"Modern", graphicStyle, ARRAYSIZE(graphicStyle));
+	BetaPreferenceString(L"Beta", L"GraphicStyle", L"Classic", graphicStyle, ARRAYSIZE(graphicStyle));
 	::graphicStyle = _wcsicmp(graphicStyle, L"Remaster") == 0 ? 2 : _wcsicmp(graphicStyle, L"Classic") == 0 ? 1 : 0;
 	lcsPeds = BetaPreferenceInt(L"Beta", L"LCSPedsAddon", 0) != 0;
 	trafficEnhanced = BetaPreferenceInt(L"Beta", L"TrafficEnhanced", 1) != 0;

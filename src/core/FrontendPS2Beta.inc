@@ -75,10 +75,10 @@ bool CMenuManager::ProcessPS2Tabs() {
   target=hovered;
  }
  if(ps2TabMouseDown && target<0)return true;
- int direction=pad->GetLeftShoulder1JustDown()?-1:pad->GetRightShoulder1JustDown()?1:0;
+ int direction=m_nCurrScreen==MENUPAGE_MAP?0:pad->GetLeftShoulder1JustDown()?-1:pad->GetRightShoulder1JustDown()?1:0;
  if(pad->GetTabJustDown())direction=pad->GetShift()?-1:1;
  int action=aScreens[m_nCurrScreen].m_aEntries[m_nCurrOption].m_Action;
- if(!direction && (action==MENUACTION_CHANGEMENU || action==MENUACTION_CHECKSAVE || action==MENUACTION_POPULATESLOTS_CHANGEMENU))
+ if(m_nCurrScreen!=MENUPAGE_MAP && !direction && (action==MENUACTION_CHANGEMENU || action==MENUACTION_CHECKSAVE || action==MENUACTION_POPULATESLOTS_CHANGEMENU))
   direction=(pad->GetLeftJustDown()||pad->GetDPadLeftJustDown())?-1:(pad->GetRightJustDown()||pad->GetDPadRightJustDown())?1:0;
  if(direction) {
   target=PS2TabForPage(m_nCurrScreen,m_bGameNotLoaded);
@@ -151,11 +151,11 @@ void CMenuManager::DrawPS2Menu() {
  CFont::SetBackgroundOff();CFont::SetPropOn();CFont::SetJustifyOff();CFont::SetCentreOff();CFont::SetRightJustifyOff();
  CFont::SetFontStyle(FONT_LOCALE(FONT_BANK));CFont::SetScale(MENU_X(0.28f),MENU_Y(0.48f));
  CFont::SetDropShadowPosition(0);CFont::SetWrapx(MENU_X_LEFT_ALIGNED(582));CFont::SetColor(CRGBA(0,0,0,255));
- wchar text[160];AsciiToUnicode("~X~ / Enter: SELECT",text);
+ wchar text[160];AsciiToUnicode(m_nCurrScreen==MENUPAGE_MAP?"Mouse / Left stick: MOVE":"~X~ / Enter: SELECT",text);
  CFont::PrintString(MENU_X_LEFT_ALIGNED(72),MENU_Y(369),text);
- AsciiToUnicode(m_bGameNotLoaded?"~T~ / Esc: BACK":"~T~ / Esc: BACK    Start: RESUME",text);
+ AsciiToUnicode(m_nCurrScreen==MENUPAGE_MAP?"PgUp / PgDn / R1 / R2: ZOOM":m_bGameNotLoaded?"~T~ / Esc: BACK":"~T~ / Esc: BACK    Start: RESUME",text);
  CFont::PrintString(MENU_X_LEFT_ALIGNED(72),MENU_Y(383),text);
- AsciiToUnicode("L1 / R1 / Tab: MENU     Left / Right: VALUE",text);
+ AsciiToUnicode(m_nCurrScreen==MENUPAGE_MAP?"Right click: WAYPOINT   Esc: BACK   Tab: MENU":"L1 / R1 / Tab: MENU     Left / Right: VALUE",text);
  CFont::PrintString(MENU_X_LEFT_ALIGNED(72),MENU_Y(400),text);
  int active=PS2TabForPage(m_nCurrScreen,m_bGameNotLoaded);
  static const char *titles[]={"FEP_STA","FEP_SAV","FEP_BRI","FEP_CON","FEP_AUD","FEP_DIS","FEP_LAN"};

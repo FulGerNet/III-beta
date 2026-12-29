@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaDarkelStory.h"
 
 #include "Camera.h"
 #include "DMAudio.h"
@@ -1379,6 +1380,7 @@ void CHud::Draw()
 
 void CHud::DrawAfterFade()
 {
+	BetaDarkelStory::Draw();
 	if (!ShowHud || CTimer::GetIsUserPaused() || CReplay::IsPlayingBack())
 		return;
 

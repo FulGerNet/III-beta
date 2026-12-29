@@ -13,7 +13,7 @@ from beta_bundle import original,digest
 from import_gta3d import textures,dictionary,trim,texture_names,geometries,children,repair_legacy_clump
 from prepare_beta_assets import collision_records,read_gxt,write_gxt
 from prepare_beta_presentation import screen_dictionary
-from prepare_buskers import normalize_busker_model,_read_npc
+from prepare_buskers import normalize_busker_model
 from retarget_lcs_peds import chunks,encode
 
 SOURCE=ROOT.parent/'pacchettosprp'
@@ -24,57 +24,6 @@ def alias_raster(blob,name):
   if ck==1:data=data[:8]+name.encode().ljust(32,b'\0')+data[40:]
   out.append(encode(ck,cv,data))
  return encode(k,v,b''.join(out))
-
-def busker_body(source,current):
- """Use donor body meshes on the existing animated rig and independent prop."""
- donor=normalize_busker_model(repair_legacy_clump(source))
- src=_read_npc(donor);dst=_read_npc(current);lookup={f['name'].lower():i for i,f in enumerate(dst)}
- ck,cv,cp=list(chunks(current))[0];parts=list(chunks(cp))
- sk,sv,sp=list(chunks(donor))[0];s_parts=list(chunks(sp))
- old_geos=[(k,v,p) for k,v,p in chunks(next(p for k,v,p in parts if k==26)) if k==15]
- src_geos=[(k,v,p) for k,v,p in chunks(next(p for k,v,p in s_parts if k==26)) if k==15]
- new_geos=[];atomics=[]
- # Preserve the sole root-owned instrument prepared for our Blender clips.
- for k,v,p in parts:
-  if k!=20:continue
-  a=next(q for j,w,q in chunks(p) if j==1);frame,index=struct.unpack_from('<2I',a)
-  if dst[frame]['parent']>=0:continue
-  idx=len(new_geos);new_geos.append(encode(*old_geos[index]))
-  atomics.append(encode(k,v,b''.join(encode(j,w,struct.pack('<2I',frame,idx)+q[8:] if j==1 else q) for j,w,q in chunks(p))))
- assert len(atomics)==1
- max_error=0
- for k,v,p in s_parts:
-  if k!=20:continue
-  raw=next(q for j,w,q in chunks(p) if j==1);frame,index=struct.unpack_from('<2I',raw)
-  target=lookup[src[frame]['name'].lower()];matrix=np.linalg.inv(dst[target]['world'])@src[frame]['world']
-  gk,gv,geo=src_geos[index];out=[]
-  for j,w,q in chunks(geo):
-   if j==1:
-    q=bytearray(q);flags,nt,nv,nm=struct.unpack_from('<4I',q);assert nm==1
-    uvsets=(flags>>16)&255 or (2 if flags&128 else 1 if flags&4 else 0)
-    start=28+(nv*4 if flags&8 else 0)+nv*8*uvsets+nt*8
-    assert struct.unpack_from('<2I',q,start+16)==(1,1)
-    old=np.frombuffer(q,'<f4',nv*3,start+24).reshape(-1,3).copy();new=old@matrix[:3,:3].T+matrix[:3,3]
-    centre=new.mean(axis=0);radius=np.linalg.norm(new-centre,axis=1).max()
-    struct.pack_into('<4f',q,start,*centre,radius);q[start+24:start+24+nv*12]=new.astype('<f4').tobytes()
-    normals=np.frombuffer(q,'<f4',nv*3,start+24+nv*12).reshape(-1,3).copy()@np.linalg.inv(matrix[:3,:3])
-    normals/=np.maximum(np.linalg.norm(normals,axis=1)[:,None],1e-12)
-    q[start+24+nv*12:start+24+nv*24]=normals.astype('<f4').tobytes()
-    before=old@src[frame]['world'][:3,:3].T+src[frame]['world'][:3,3]
-    after=new@dst[target]['world'][:3,:3].T+dst[target]['world'][:3,3]
-    max_error=max(max_error,float(np.max(np.abs(before-after))))
-   out.append(encode(j,w,q))
-  idx=len(new_geos);new_geos.append(encode(gk,gv,b''.join(out)))
-  atomics.append(encode(k,v,b''.join(encode(j,w,struct.pack('<2I',target,idx)+q[8:] if j==1 else q) for j,w,q in chunks(p))))
- result=[]
- for k,v,p in parts:
-  if k==20:continue
-  if k==1:p=struct.pack('<I',len(atomics))+p[4:]
-  if k==26:p=encode(1,v,struct.pack('<I',len(new_geos)))+b''.join(new_geos)
-  if k==3:result.extend(atomics)
-  result.append(encode(k,v,p))
- assert max_error<1e-5
- return encode(ck,cv,b''.join(result)),dict(bind_error=max_error,body_atomics=len(atomics)-1,instrument_atomics=1,rig='existing Beta III animation frames and Blender instrument retained')
 
 def rows(data):
  out={};section=''
@@ -145,6 +94,16 @@ def main():
     for name,row in rows(p.read_bytes()).items():ide_overrides[name]=row
    elif ext=='.ipl':ipl_overrides[p.name.lower()]=p
  members=b.members('gta3dmap');definitions={};def_files={}
+ # Never let streamed map dictionaries replace the engine's shared generic slot.
+ members.pop('generic.txd',None)
+ old=b.rows.pop('archive-members/gta3dmap/generic.txd',None)
+ if old:
+  for asset in old.get('assets',[old.get('asset')]):
+   target=(BUNDLE/asset).resolve();assert target.is_relative_to(BUNDLE.resolve())
+   if target.is_file():target.unlink()
+ private_generic=textures(original(BASE,'models/generic.txd'))
+ private_generic.update(textures(b.load('models/re3beta/gta3dmapgen.txd')))
+ members['sprpgen.txd']=dictionary(private_generic)
  dat=b.load('data/gta3dmap.dat').decode('latin1')
  def load(path):return b.load(path) if path in b.rows else original(BASE,path)
  for line in dat.splitlines():
@@ -160,6 +119,11 @@ def main():
    path=next(p for p in def_files if p.endswith('/comntop.ide'))
    assert all(old[2][0]!=f[0] for old in definitions.values()),('ID in use',n,f[0])
    definitions[n]=(path,text,f);newdefs[n]=text
+ # Only the supplied map models receive the private dictionary binding.
+ for name in mapfiles:
+  stem=Path(name).stem.lower()
+  if name.endswith('.dff') and stem in definitions and definitions[stem][2][2].lower()=='generic':
+   path,text,f=definitions[stem];f=f.copy();f[2]='sprpgen';definitions[stem]=(path,', '.join(f),f)
  for name,p in mapfiles.items():
   blob=repair_legacy_clump(p.read_bytes()) if p.suffix.lower()=='.dff' else trim(p.read_bytes())
   if name.endswith('.txd'):
@@ -269,12 +233,9 @@ def main():
    txd=n[:-4]+'.txd'
    own=textures(target.get(txd) or original(BASE,'img:'+txd));need=texture_names(target[n])-{''}
    assert need<=own.keys(),(n,need-own.keys())
- for i in range(1,5):
-  folder=shared/'Street Musicians';model=folder/f'gta2k-busker{i}.rwmodel';txd=folder/f'gta2k-busker{i}.rwtexture';name=f'busker{i}'
-  data,details=busker_body(model.read_bytes(),beta[name+'.dff']);beta[name+'.dff']=data
-  merged=textures(beta[name+'.txd']);merged.update(textures(trim(txd.read_bytes())));beta[name+'.txd']=dictionary(merged)
-  assert texture_names(data)-{''}<=merged.keys()
-  report['models'][name]=dict(package='Buskers',source=model.relative_to(SOURCE).as_posix(),**details)
+ # Retain our authored meshes, native traversal and independent instruments.
+ # The collection's bodies are intentionally not substituted into those clips.
+ report['preserved_buskers']={n:digest(beta[n]) for n in beta if n.startswith('busker') and n.endswith(('.dff','.txd'))}
  b.save_members('beta',beta);b.save_members('betaml',ml)
  # Classic wheel variants are byte-identical engine targets; apply one per target.
  for folder in (shared/'Classic Wheels/Dark Wheels/files',shared/'Classic Wheels/Sport Rims/files'):
@@ -282,7 +243,7 @@ def main():
    if p.suffix.lower() in ('.txd','.dff'):
     rel=p.relative_to(folder).as_posix().replace('texture-overlays/','');data=trim(p.read_bytes())
     if p.suffix.lower()=='.txd':
-     merged=textures(b.load(rel) if rel in b.rows else original(BASE,rel));merged.update(textures(data));data=dictionary(merged)
+     merged=textures(original(BASE,rel));merged.update(textures(b.load(rel) if rel in b.rows else original(BASE,rel)));merged.update(textures(data));data=dictionary(merged)
     b.store(rel,data,rel if p.suffix.lower()=='.txd' else None);report.setdefault('files_active',[]).append(dict(source=p.relative_to(SOURCE).as_posix(),path=rel,package='VehiclePack'))
     if p.suffix.lower()=='.dff':report['models']['wheels']=dict(package='VehiclePack',source=p.relative_to(SOURCE).as_posix())
  # Source models for collection-specific Darkel weapons get safe free IDs.
@@ -299,6 +260,8 @@ def main():
   col[b'gun_cane'],details=mesh_collision('gun_cane',weapons['gun_cane.dff']);report['collisions']['gun_cane']=details
  b.store('data/re3beta-sprp.col',b''.join(col.values()))
  b.store('data/re3beta-sprp.dat',b'CDIMAGE MODELS/RE3BETA/SPRPdk.IMG\nIDE DATA/RE3BETA-SPRP.IDE\nCOLFILE 0 DATA/RE3BETA-SPRP.COL\nEXIT\n')
+ from prepare_darkel_story import prepare as prepare_story
+ report['native_darkel_scenes']=prepare_story(b,ROOT,BASE,SOURCE,weapons)
  # UI dictionaries retained under their actual collection names for native use.
  for p in [SOURCE/'art.txd',SOURCE/'e3-mission-portraits.txd']:
   b.store('models/re3beta/sprp/'+p.name,trim(p.read_bytes()))
@@ -308,17 +271,19 @@ def main():
  b.store('models/re3beta/HUD.TXD',dictionary(hud))
  for p in sorted((tree/'GTA III Beta Story/Blue Loading Screens/files/txd').glob('*.txd')):
   b.store('txd/'+p.name.lower(),trim(p.read_bytes()));report.setdefault('files_active',[]).append(dict(source=p.relative_to(SOURCE).as_posix(),path='txd/'+p.name.lower(),package='Intro'))
- p=shared/'Early Weather/files/data/timecyc.dat';b.store('data/timecyc.dat',p.read_bytes(),'data/timecyc.dat');report.setdefault('files_active',[]).append(dict(source=p.relative_to(SOURCE).as_posix(),path='data/timecyc.dat',package='Timecycle'))
+ p=shared/'Early Weather/files/data/timecyc.dat';b.store('data/timecyc.dat',p.read_bytes(),'data/timecyc.dat');report.setdefault('files_active',[]).append(dict(source=p.relative_to(SOURCE).as_posix(),path='data/TIMECYC.DAT',package='Timecycle'))
  # Add logo to the existing independently switchable menu dictionary.
  logo=Image.open(ROOT/'gta3betalogo_real.png').convert('RGBA');logo=logo.crop(logo.getbbox())
  menu=textures(b.load('models/re3beta/ps2menu.txd'));menu.update(textures(screen_dictionary('ps2logo',logo)))
  b.store('models/re3beta/ps2menu.txd',dictionary(menu),'txd/splash3.txd')
  report['logo']=dict(source='gta3betalogo_real.png',size=list(logo.size),location='main menu upper right; absent during pause')
- # Preserve collection metadata and alternative sources without loading its DLLs/SCMs.
+ from merge_sprp_story import prepare as merge_story
+ report['story_merge']=merge_story(b,SOURCE)
+ # Preserve collection metadata and alternative sources without loading its DLLs.
  notice=('SP:RP Team — special thanks to tecvalkyrie, AlexMoreau888 and rebeldavid2010.\n'
   'Source: pacchettosprp supplied by AlexMoreau888.\n'
   'Existing Beta III option packages own the imported resources; see sprp-integration.json.\n'
-  'Collection mission SCMs, XML dispatch, trainer DLL and weapon gameplay tables require a different runtime and are not substituted for Beta III scripts.\n')
+  'Story SCM changes and Paramedic/Marty patches merged into Beta III; legacy saves keep their original SCM. Trainer DLL and new weapon gameplay tables are not loaded.\n')
  b.store('credits/SPRP/README.txt',notice.encode('utf-8'))
  report['collection_only']=[r['path'] for r in report['files'] if Path(r['path']).suffix.lower() not in ('.dff','.txd','.col','.ide','.ipl','.rwmodel','.rwtexture')]
  report['imported_mesh_count']=sum('source' in row for row in report['models'].values())

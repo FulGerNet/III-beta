@@ -1,0 +1,26 @@
+{
+  "scenes": {
+    "dk01": {
+      "ifp": "d857871ad70c023a1fbc0cb6a80aa982344ed61776627f0ab930e12d939c9c6c",
+      "dat": "5a4c90e27e5043668608fc8e63ca89d0a4a45ffe15755b89c0f63dc5b115c1b0",
+      "lines": "0d8bab90e969badfef04daa2c8cd2ae09f5d33c6fa01e014cf65fbfaf2c9a839",
+      "audio_seconds": 31.0,
+      "wav": "a4eb0fb5cafbf8325abac3615727339b814bd77688c2ae015939ad66d9f56abc"
+    },
+    "dk03": {
+      "ifp": "5ed802dd711b7803351b1707e2a8b43190fb7446d768586b73987360dd3cf3bf",
+      "dat": "9f82de7c1f2de58c4239986f0ef775b43865ef57ad9912ab9c2d3435010cf9a1",
+      "lines": "71726f1e40f121a1bb1de75c4b1b86045430c49082eb6a2529875ccf553a48ba",
+      "audio_seconds": 31.0,
+      "wav": "b54d6d69751514989c1ed7ea99e937150a7468d85321f309e61aedfbf11e14d4"
+    }
+  },
+  "actor": 5403,
+  "props": [
+    5400,
+    5401,
+    5402
+  ],
+  "campaign": "Native supplemental jobs; existing SCM preserved",
+  "weapons": "Existing inventory types only"
+}

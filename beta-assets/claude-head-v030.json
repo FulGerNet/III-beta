@@ -1,0 +1,16 @@
+{
+  "changed_vertices": 66,
+  "vertices": 368,
+  "cap_lowering_metres": 0.015,
+  "body_meshes_preserved": 15,
+  "skeleton_preserved": true,
+  "source_sha256": "87d3e068455ba4cafb173fa55451630a463a28cfe03c8a2799643d91c940aea2",
+  "texture_sha256": "9631bbff5d71de4b28a57b4d8e279f4f81d6a1d54b0c38da0a245a7509530ae4",
+  "members": {
+    "player.dff": "6a7d5190d90872c1f57af5faeb68be9748079676aa340e757f23c84bafb35c2d",
+    "player.txd": "2f090fe031ec7a4daa778229bc335c07d370908bd469e8e992d88a5ed3c2dfeb",
+    "playerp.dff": "6a7d5190d90872c1f57af5faeb68be9748079676aa340e757f23c84bafb35c2d",
+    "playerp.txd": "2f090fe031ec7a4daa778229bc335c07d370908bd469e8e992d88a5ed3c2dfeb"
+  },
+  "interpretation": "Low taper and rounded shorter cap inspired by the requested Mafia NPC reference; not claimed to be a recovered original beta model"
+}

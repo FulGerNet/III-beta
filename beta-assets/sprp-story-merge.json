@@ -1,0 +1,182 @@
+{
+  "sizes": {
+    "-1": 88420,
+    "0": 9332,
+    "1": 1250,
+    "2": 2175,
+    "3": 1275,
+    "4": 1275,
+    "5": 1256,
+    "6": 1264,
+    "7": 3988,
+    "8": 3444,
+    "9": 4895,
+    "10": 4871,
+    "11": 12440,
+    "12": 4478,
+    "13": 6791,
+    "14": 7038,
+    "15": 4512,
+    "16": 4853,
+    "17": 3653,
+    "18": 3832,
+    "19": 16745,
+    "20": 4148,
+    "21": 5854,
+    "22": 4599,
+    "23": 15261,
+    "24": 5428,
+    "25": 6615,
+    "26": 2921,
+    "27": 8015,
+    "28": 3607,
+    "29": 10133,
+    "30": 2153,
+    "31": 2728,
+    "32": 8702,
+    "33": 4137,
+    "34": 4102,
+    "35": 21908,
+    "36": 8572,
+    "37": 989,
+    "38": 17971,
+    "39": 4879,
+    "40": 10548,
+    "41": 3560,
+    "42": 1981,
+    "43": 3040,
+    "44": 25494,
+    "45": 3729,
+    "46": 7519,
+    "47": 3284,
+    "48": 2850,
+    "49": 4465,
+    "50": 3615,
+    "51": 7052,
+    "52": 4385,
+    "53": 12568,
+    "54": 3175,
+    "55": 9637,
+    "56": 5298,
+    "57": 12101,
+    "58": 3801,
+    "59": 9317,
+    "60": 6132,
+    "61": 5529,
+    "62": 4245,
+    "63": 8585,
+    "64": 5323,
+    "65": 2055,
+    "66": 3621,
+    "67": 17242,
+    "68": 12020,
+    "69": 3092,
+    "70": 402,
+    "71": 10893,
+    "72": 7803,
+    "73": 9410,
+    "74": 1719,
+    "75": 2121,
+    "76": 2419,
+    "77": 1479,
+    "78": 5650,
+    "79": 9416,
+    "80": 1395,
+    "81": 2118,
+    "82": 2190,
+    "83": 3828,
+    "84": 4883,
+    "85": 9267
+  },
+  "conflict_resolutions": [
+    {
+      "instruction": 32,
+      "decision": "Keep existing Dyablo model 153; preserve SP:RP staging"
+    },
+    {
+      "instruction": 179,
+      "decision": "Keep existing Dyablo model 153; preserve SP:RP staging"
+    },
+    {
+      "instruction": 203,
+      "decision": "Keep existing Dyablo model 153; preserve SP:RP staging"
+    },
+    {
+      "instruction": 501,
+      "decision": "Keep existing Dyablo model 153; preserve SP:RP staging"
+    }
+  ],
+  "main_size": 111184,
+  "largest_mission": 25494,
+  "sha256": "1f62f992e784dcc961791e27854c33a08633990156e839cd466689e05f17653b",
+  "legacy_sha256": "9a6078e6a1c26ca8e4483c8bb8fc062cdd77580a5d205c416c92df847e6869a4",
+  "patches": [
+    {
+      "package": "Beta Paramedic",
+      "offset": 95112,
+      "size": 7
+    },
+    {
+      "package": "Beta Paramedic",
+      "offset": 95148,
+      "size": 7
+    },
+    {
+      "package": "Beta Paramedic",
+      "offset": 96008,
+      "size": 7
+    },
+    {
+      "package": "Beta Paramedic",
+      "offset": 96044,
+      "size": 7
+    },
+    {
+      "package": "Beta Paramedic",
+      "offset": 96904,
+      "size": 7
+    },
+    {
+      "package": "Beta Paramedic",
+      "offset": 96940,
+      "size": 7
+    },
+    {
+      "package": "Beta Paramedic",
+      "offset": 143822,
+      "size": 12440
+    },
+    {
+      "package": "Marty Chonks Payphone",
+      "offset": 39847,
+      "size": 80
+    },
+    {
+      "package": "Marty Chonks Payphone",
+      "offset": 40244,
+      "size": 80
+    },
+    {
+      "package": "Marty Chonks Payphone",
+      "offset": 40641,
+      "size": 80
+    },
+    {
+      "package": "Marty Chonks Payphone",
+      "offset": 41031,
+      "size": 7
+    },
+    {
+      "package": "Marty Chonks Payphone",
+      "offset": 41038,
+      "size": 80
+    },
+    {
+      "package": "Marty Chonks Payphone",
+      "offset": 217969,
+      "size": 8
+    }
+  ],
+  "mission_count": 86,
+  "save_policy": "Existing saves keep legacy SCM; new games use merged SP:RP campaign"
+}

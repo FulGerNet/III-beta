@@ -2,6 +2,11 @@
 #include "main.h"
 
 #include "Timer.h"
+#include "Clock.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#include <vector>
+#endif
 #include "ModelIndices.h"
 #include "FileMgr.h"
 #include "Streaming.h"
@@ -351,10 +356,39 @@ CTrain::PreRender(void)
 	}
 }
 
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+namespace {
+struct TrainWindowState {RpMaterial *material;RwRGBA color;RwSurfaceProperties surface;};
+RpMaterial *LightTrainWindow(RpMaterial *material,void *context) {
+ const RwRGBA &color=material->color;
+ // The early train has 48 dedicated untextured black glass triangles.
+ // Bodywork, advertising and door trim keep their original materials.
+ if(!material->texture && color.red==0 && color.green==0 && color.blue==0 && color.alpha==76) {
+  auto &saved=*(std::vector<TrainWindowState>*)context;
+  saved.push_back({material,material->color,material->surfaceProps});
+  material->color={245,248,255,255};material->surfaceProps={4.0f,0.0f,0.0f};
+ }
+ return material;
+}
+RpAtomic *LightTrainWindows(RpAtomic *atomic,void *context) {
+ RpGeometryForAllMaterials(RpAtomicGetGeometry(atomic),LightTrainWindow,context);return atomic;
+}
+}
+#endif
 void
 CTrain::Render(void)
 {
-	CEntity::Render();
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ std::vector<TrainWindowState> windows;
+ if(Re3FeatureEnabled(BETA_VehiclePack) && m_nTrackId==TRACK_ELTRAIN && m_rwObject &&
+    (CClock::GetHours()>=20 || CClock::GetHours()<6))
+  RpClumpForAllAtomics(GetClump(),LightTrainWindows,&windows);
+ CEntity::Render();
+ // Geometry is shared between trains: restore it before drawing another wagon.
+ for(const auto &state:windows) {state.material->color=state.color;state.material->surfaceProps=state.surface;}
+#else
+ CEntity::Render();
+#endif
 }
 
 void

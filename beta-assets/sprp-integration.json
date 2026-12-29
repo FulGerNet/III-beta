@@ -1572,7 +1572,7 @@
       "package": "GTA3DMap",
       "source": "Beta files/Beta/shared/District/files/com_cust_roads19.dff",
       "id": 1784,
-      "txd": "generic.txd",
+      "txd": "sprpgen.txd",
       "materials": [
         "curb_64h",
         "pave02_128",
@@ -1586,7 +1586,7 @@
       "package": "GTA3DMap",
       "source": "Beta files/Beta/shared/District/files/com_cust_roads20.dff",
       "id": 1828,
-      "txd": "generic.txd",
+      "txd": "sprpgen.txd",
       "materials": [
         "cover7_64",
         "curb_64h",
@@ -1600,7 +1600,7 @@
       "package": "GTA3DMap",
       "source": "Beta files/Beta/shared/District/files/com_cust_roads23.dff",
       "id": 1787,
-      "txd": "generic.txd",
+      "txd": "sprpgen.txd",
       "materials": [
         "cover7_64",
         "curb_64h",
@@ -1614,7 +1614,7 @@
       "package": "GTA3DMap",
       "source": "Beta files/Beta/shared/District/files/com_cust_roads29.dff",
       "id": 1792,
-      "txd": "generic.txd",
+      "txd": "sprpgen.txd",
       "materials": [
         "cover7_64",
         "curb_64h",
@@ -1659,7 +1659,7 @@
       "package": "GTA3DMap",
       "source": "Beta files/Beta/shared/District/files/com_roadkb03.dff",
       "id": 1834,
-      "txd": "generic.txd",
+      "txd": "sprpgen.txd",
       "materials": [
         "curb_64h",
         "dirtywhite",
@@ -1674,7 +1674,7 @@
       "package": "GTA3DMap",
       "source": "Beta files/Beta/shared/District/files/com_roadkb06.dff",
       "id": 1835,
-      "txd": "generic.txd",
+      "txd": "sprpgen.txd",
       "materials": [
         "curb_64h",
         "pave03_128",
@@ -1687,7 +1687,7 @@
       "package": "GTA3DMap",
       "source": "Beta files/Beta/shared/District/files/com_roadkb07.dff",
       "id": 1823,
-      "txd": "generic.txd",
+      "txd": "sprpgen.txd",
       "materials": [
         "curb_64h",
         "pave03_128",
@@ -1700,7 +1700,7 @@
       "package": "GTA3DMap",
       "source": "Beta files/Beta/shared/District/files/com_roadkb11.dff",
       "id": 1824,
-      "txd": "generic.txd",
+      "txd": "sprpgen.txd",
       "materials": [
         "cover7_64",
         "curb_64h",
@@ -1754,7 +1754,7 @@
       "package": "GTA3DMap",
       "source": "Beta files/Beta/shared/District/files/cs12junct.dff",
       "id": 2074,
-      "txd": "generic.txd",
+      "txd": "sprpgen.txd",
       "materials": [
         "curb_64h",
         "dirtywhite",
@@ -1770,7 +1770,7 @@
       "package": "GTA3DMap",
       "source": "Beta files/Beta/shared/District/files/cs12road10.dff",
       "id": 2073,
-      "txd": "generic.txd",
+      "txd": "sprpgen.txd",
       "materials": [
         "cover5_64",
         "curb_64h",
@@ -1784,7 +1784,7 @@
       "package": "GTA3DMap",
       "source": "Beta files/Beta/shared/District/files/cs12road20.dff",
       "id": 2072,
-      "txd": "generic.txd",
+      "txd": "sprpgen.txd",
       "materials": [
         "cover5_64",
         "curb_64h",
@@ -2859,38 +2859,6 @@
         "Beta files/Beta/shared/Catalina Black Outfit/files/cath.txd"
       ]
     },
-    "busker1": {
-      "package": "Buskers",
-      "source": "Beta files/Beta/shared/Street Musicians/gta2k-busker1.rwmodel",
-      "bind_error": 2.220446049250313e-16,
-      "body_atomics": 16,
-      "instrument_atomics": 1,
-      "rig": "existing Beta III animation frames and Blender instrument retained"
-    },
-    "busker2": {
-      "package": "Buskers",
-      "source": "Beta files/Beta/shared/Street Musicians/gta2k-busker2.rwmodel",
-      "bind_error": 2.220446049250313e-16,
-      "body_atomics": 16,
-      "instrument_atomics": 1,
-      "rig": "existing Beta III animation frames and Blender instrument retained"
-    },
-    "busker3": {
-      "package": "Buskers",
-      "source": "Beta files/Beta/shared/Street Musicians/gta2k-busker3.rwmodel",
-      "bind_error": 2.220446049250313e-16,
-      "body_atomics": 16,
-      "instrument_atomics": 1,
-      "rig": "existing Beta III animation frames and Blender instrument retained"
-    },
-    "busker4": {
-      "package": "Buskers",
-      "source": "Beta files/Beta/shared/Street Musicians/gta2k-busker4.rwmodel",
-      "bind_error": 2.220446049250313e-16,
-      "body_atomics": 16,
-      "instrument_atomics": 1,
-      "rig": "existing Beta III animation frames and Blender instrument retained"
-    },
     "wheels": {
       "package": "VehiclePack",
       "source": "Beta files/Beta/shared/Classic Wheels/Sport Rims/files/models/generic/wheels.dff"
@@ -3404,6 +3372,16 @@
       54.5397
     ]
   },
+  "preserved_buskers": {
+    "busker1.dff": "47af12f98ece6c83f9a54f8703208ddef7fe4c7f8e5a7abc27d3c4ddc3163354",
+    "busker1.txd": "4ebeb225dd224ff5c96120f1c614bdfc95248b27fda46a2c6bfadb8a22c442aa",
+    "busker2.dff": "5de8a8bc9881042c662fd4fa04c5872a738ba52a82eafe037dcfe6cb5fb3ccd2",
+    "busker2.txd": "682bb51c3925f7da018c235b7db08e546645ea868d22aafc87116cc4a0f572a0",
+    "busker3.dff": "7937d8170ba3bc229b41d9f2af196c67c9058c20f4abf6977f6e7a2ec0d4435a",
+    "busker3.txd": "666aacc31a7a97c348b522c2aebd3de287cd52a417337acb19406de02f4b7dcd",
+    "busker4.dff": "f2b07972567e32891c7050f0b3bfea9ee33a1c4d3b3e8ecc4555d3a176dc49d3",
+    "busker4.txd": "29ef324e5ad5a2099cb179b70aa57616bbd16eec9dbdaa1fa36aef4188c4aea7"
+  },
   "files_active": [
     {
       "source": "Beta files/Beta/shared/Classic Wheels/Dark Wheels/files/texture-overlays/models/misc.txd",
@@ -3549,10 +3527,26 @@
     },
     {
       "source": "Beta files/Beta/shared/Early Weather/files/data/timecyc.dat",
-      "path": "data/timecyc.dat",
+      "path": "data/TIMECYC.DAT",
       "package": "Timecycle"
     }
   ],
+  "native_darkel_scenes": {
+    "dk01": {
+      "ifp": "d857871ad70c023a1fbc0cb6a80aa982344ed61776627f0ab930e12d939c9c6c",
+      "dat": "5a4c90e27e5043668608fc8e63ca89d0a4a45ffe15755b89c0f63dc5b115c1b0",
+      "lines": "0d8bab90e969badfef04daa2c8cd2ae09f5d33c6fa01e014cf65fbfaf2c9a839",
+      "audio_seconds": 31.0,
+      "wav": "a4eb0fb5cafbf8325abac3615727339b814bd77688c2ae015939ad66d9f56abc"
+    },
+    "dk03": {
+      "ifp": "5ed802dd711b7803351b1707e2a8b43190fb7446d768586b73987360dd3cf3bf",
+      "dat": "9f82de7c1f2de58c4239986f0ef775b43865ef57ad9912ab9c2d3435010cf9a1",
+      "lines": "71726f1e40f121a1bb1de75c4b1b86045430c49082eb6a2529875ccf553a48ba",
+      "audio_seconds": 31.0,
+      "wav": "b54d6d69751514989c1ed7ea99e937150a7468d85321f309e61aedfbf11e14d4"
+    }
+  },
   "logo": {
     "source": "gta3betalogo_real.png",
     "size": [
@@ -3560,6 +3554,188 @@
       877
     ],
     "location": "main menu upper right; absent during pause"
+  },
+  "story_merge": {
+    "sizes": {
+      "-1": 88420,
+      "0": 9332,
+      "1": 1250,
+      "2": 2175,
+      "3": 1275,
+      "4": 1275,
+      "5": 1256,
+      "6": 1264,
+      "7": 3988,
+      "8": 3444,
+      "9": 4895,
+      "10": 4871,
+      "11": 12440,
+      "12": 4478,
+      "13": 6791,
+      "14": 7038,
+      "15": 4512,
+      "16": 4853,
+      "17": 3653,
+      "18": 3832,
+      "19": 16745,
+      "20": 4148,
+      "21": 5854,
+      "22": 4599,
+      "23": 15261,
+      "24": 5428,
+      "25": 6615,
+      "26": 2921,
+      "27": 8015,
+      "28": 3607,
+      "29": 10133,
+      "30": 2153,
+      "31": 2728,
+      "32": 8702,
+      "33": 4137,
+      "34": 4102,
+      "35": 21908,
+      "36": 8572,
+      "37": 989,
+      "38": 17971,
+      "39": 4879,
+      "40": 10548,
+      "41": 3560,
+      "42": 1981,
+      "43": 3040,
+      "44": 25494,
+      "45": 3729,
+      "46": 7519,
+      "47": 3284,
+      "48": 2850,
+      "49": 4465,
+      "50": 3615,
+      "51": 7052,
+      "52": 4385,
+      "53": 12568,
+      "54": 3175,
+      "55": 9637,
+      "56": 5298,
+      "57": 12101,
+      "58": 3801,
+      "59": 9317,
+      "60": 6132,
+      "61": 5529,
+      "62": 4245,
+      "63": 8585,
+      "64": 5323,
+      "65": 2055,
+      "66": 3621,
+      "67": 17242,
+      "68": 12020,
+      "69": 3092,
+      "70": 402,
+      "71": 10893,
+      "72": 7803,
+      "73": 9410,
+      "74": 1719,
+      "75": 2121,
+      "76": 2419,
+      "77": 1479,
+      "78": 5650,
+      "79": 9416,
+      "80": 1395,
+      "81": 2118,
+      "82": 2190,
+      "83": 3828,
+      "84": 4883,
+      "85": 9267
+    },
+    "conflict_resolutions": [
+      {
+        "instruction": 32,
+        "decision": "Keep existing Dyablo model 153; preserve SP:RP staging"
+      },
+      {
+        "instruction": 179,
+        "decision": "Keep existing Dyablo model 153; preserve SP:RP staging"
+      },
+      {
+        "instruction": 203,
+        "decision": "Keep existing Dyablo model 153; preserve SP:RP staging"
+      },
+      {
+        "instruction": 501,
+        "decision": "Keep existing Dyablo model 153; preserve SP:RP staging"
+      }
+    ],
+    "main_size": 111184,
+    "largest_mission": 25494,
+    "sha256": "1f62f992e784dcc961791e27854c33a08633990156e839cd466689e05f17653b",
+    "legacy_sha256": "9a6078e6a1c26ca8e4483c8bb8fc062cdd77580a5d205c416c92df847e6869a4",
+    "patches": [
+      {
+        "package": "Beta Paramedic",
+        "offset": 95112,
+        "size": 7
+      },
+      {
+        "package": "Beta Paramedic",
+        "offset": 95148,
+        "size": 7
+      },
+      {
+        "package": "Beta Paramedic",
+        "offset": 96008,
+        "size": 7
+      },
+      {
+        "package": "Beta Paramedic",
+        "offset": 96044,
+        "size": 7
+      },
+      {
+        "package": "Beta Paramedic",
+        "offset": 96904,
+        "size": 7
+      },
+      {
+        "package": "Beta Paramedic",
+        "offset": 96940,
+        "size": 7
+      },
+      {
+        "package": "Beta Paramedic",
+        "offset": 143822,
+        "size": 12440
+      },
+      {
+        "package": "Marty Chonks Payphone",
+        "offset": 39847,
+        "size": 80
+      },
+      {
+        "package": "Marty Chonks Payphone",
+        "offset": 40244,
+        "size": 80
+      },
+      {
+        "package": "Marty Chonks Payphone",
+        "offset": 40641,
+        "size": 80
+      },
+      {
+        "package": "Marty Chonks Payphone",
+        "offset": 41031,
+        "size": 7
+      },
+      {
+        "package": "Marty Chonks Payphone",
+        "offset": 41038,
+        "size": 80
+      },
+      {
+        "package": "Marty Chonks Payphone",
+        "offset": 217969,
+        "size": 8
+      }
+    ],
+    "mission_count": 86,
+    "save_policy": "Existing saves keep legacy SCM; new games use merged SP:RP campaign"
   },
   "collection_only": [
     "Beta files/Beta/GTA III Beta Story/Beta Credits/Dollars.wav",
@@ -3651,7 +3827,7 @@
     "redlightbuild12_GTA3 (1)/Preview/redlightbuild12_3D.html",
     "redlightbuild12_GTA3 (2)/Blender/redlightbuild12.glb"
   ],
-  "imported_mesh_count": 81,
+  "imported_mesh_count": 77,
   "texture_only_groups": [
     "eight",
     "eight2",

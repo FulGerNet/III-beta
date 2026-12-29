@@ -50,8 +50,8 @@ objs
 1263, sub_floodlite, docklight, 1, 150, 0
 1264, hangar_frate, subhangfrate, 1, 100, 0
 1265, hangar_boxes, subhangbox, 1, 100, 0
-1266, mak_billboardsrvc, billboard, 2, 100, 400
-1267, usedcardelrsign01, USEDCAR, 2, 111, 361
+1266, mak_billboardsrvc, billboard, 2, 100, 400, 0
+1267, usedcardelrsign01, USEDCAR, 2, 111, 361, 0
 1268, 3D8Ball, 3d8ball, 1, 60, 0
 end
 tobj

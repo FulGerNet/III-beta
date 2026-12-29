@@ -11,6 +11,7 @@ using uint32 = uint32_t;
 #include "Re3Paths.h"
 static bool multiplayerActive;
 namespace BetaMultiplayer { bool IsActive() { return multiplayerActive; } }
+namespace BetaDarkelStory { bool legacy; bool UseLegacyCampaign(){return legacy;} }
 #include "ProductionOptions.inc"
 static void check(bool result, const char *description) {
  if (!result) { fprintf(stderr, "FAIL: %s\n", description); exit(1); }
@@ -39,6 +40,7 @@ int main(int argc, char **argv) {
  struct AddedResource { const char *path; Re3BetaFeature owner; };
  const AddedResource added[] = {
   {"DATA\\RE3BETA-SPRP.DAT",BETA_Darkel}, {"DATA\\RE3BETA-SPRP.IDE",BETA_Darkel},
+  {"ANIM\\BETA-DARKEL\\DK01.IFP",BETA_Darkel}, {"ANIM\\BETA-DARKEL\\DK03.WAV",BETA_Darkel},
   {"DATA\\RE3BETA-SPRP.COL",BETA_Darkel}, {"MODELS\\RE3BETA\\SPRPDK.IMG",BETA_Darkel},
   {"MODELS\\GENERIC\\WHEELS.DFF",BETA_VehiclePack}, {"MODELS\\MISC.TXD",BETA_VehiclePack},
   {"MODELS\\RE3BETA\\SPRP\\ART.TXD",BETA_PS2Hud}, {"MODELS\\RE3BETA\\HUD.TXD",BETA_PS2Hud},
@@ -58,6 +60,9 @@ int main(int argc, char **argv) {
   check(Re3BetaArchiveMemberEnabled("MODELS\\GTA3.DIR",name),"retail story actors remain available");
   featureActive[BETA_Faces]=true;
  }
+ check(!Re3BetaArchiveMemberEnabled("MODELS\\RE3BETA\\GTA3DMAP.DIR","generic.txd"),"map archive cannot replace global generic");
+ check(Re3BetaArchiveMemberEnabled("MODELS\\RE3BETA\\GTA3DMAP.DIR","sprpgen.txd"),"private map dictionary remains available");
+ check(Re3BetaArchiveMemberEnabled("MODELS\\GTA3.DIR","generic.txd"),"retail generic remains available");
  // Package changes must affect every owned component without unrelated effects.
  for (auto owner : { BETA_Faces, BETA_Sculpture, BETA_Intro, BETA_RoadCrimes, BETA_MultiplayerMaps, BETA_PS2Hud, BETA_PS2Menu, BETA_ClassicLighting }) {
   check(Re3SaveFeaturePreference(owner,false), "save reorganized package Off");
@@ -104,6 +109,11 @@ int main(int argc, char **argv) {
  LoadBetaFeaturePreferences();check(!Re3FeatureEnabled(BETA_PS2Animations), "PS2 Off persisted on restart");
  check(Re3SaveLcsPedsPreference(true) && Re3LcsPedsEnabled(), "LCS saves separately");
  char buffer[MAX_PATH];
+ write(scratch/"package/data/main.scm","new-story");write(scratch/"package/data/re3beta-story-legacy.scm","legacy-story");
+ featureActive[BETA_Darkel]=true;BetaDarkelStory::legacy=true;
+ check(std::string(Re3ResourcePath("data/main.scm",buffer,sizeof(buffer))).find("re3beta-story-legacy.scm")!=std::string::npos,"old saves resolve the exact legacy campaign");
+ BetaDarkelStory::legacy=false;
+ check(std::string(Re3ResourcePath("data/main.scm",buffer,sizeof(buffer))).find("re3beta-story-legacy.scm")==std::string::npos,"new games resolve the merged story");
  const char *ped="ANIM\\PED.IFP";
  write(scratch/"package/anim/ped.ifp","PS2");
  check(Re3ResourcePath(ped,buffer,sizeof(buffer)) == ped, "disabled PS2 resolves original PC file");

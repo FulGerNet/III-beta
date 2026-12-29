@@ -68,7 +68,7 @@ RwRaster *CPostFX::pFrontBuffer;
 RwRaster *CPostFX::pBackBuffer;
 bool CPostFX::bJustInitialised;
 int CPostFX::EffectSwitch = POSTFX_NORMAL;
-int8 CPostFX::MotionBlur = MBLUR_FAINT;
+int8 CPostFX::MotionBlur = MBLUR_OFF;
 int8 CPostFX::Droplets = CPostFX::DefaultDroplets;
 // how long the trail lingers with each setting, 1 being the game as it was
 static const float aBlurStrength[] = { 0.0f, 0.35f, 0.8f };
@@ -481,9 +481,7 @@ CPostFX::Render(RwCamera *cam, uint32 red, uint32 green, uint32 blue, uint32 blu
  }
 	if (classic) {
 		EffectSwitch = POSTFX_NORMAL;
-		// III's PS2 presentation couples the timecycle colour wash to trails.
-        // Use the original trail response rather than the faint PC preset.
-        MotionBlur = MBLUR_STRONG;
+        // Keep the user setting; the PS2 colour wash does not force motion trails.
         Intensity = 1.0f;
 	}
 #endif

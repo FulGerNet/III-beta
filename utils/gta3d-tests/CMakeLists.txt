@@ -14,3 +14,8 @@ if(GTA3D_ASAN AND MSVC)
  target_compile_options(gta3d_asset_test PRIVATE /fsanitize=address)
  target_link_options(gta3d_asset_test PRIVATE /INCREMENTAL:NO)
 endif()
+
+add_executable(gta3d_material_test materials.cpp)
+target_link_libraries(gta3d_material_test PRIVATE librw::librw)
+target_compile_features(gta3d_material_test PRIVATE cxx_std_17)
+target_compile_definitions(gta3d_material_test PRIVATE _CRT_SECURE_NO_WARNINGS)

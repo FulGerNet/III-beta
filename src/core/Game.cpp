@@ -1,4 +1,5 @@
 #include "common.h"
+#include "BetaDarkelStory.h"
 #include "BetaMultiplayer.h"
 #include "BetaNoclip.h"
 #include "BetaLcsPeds.h"
@@ -783,6 +784,7 @@ bool CGame::ShutDown(void)
  CStreaming::FlushRequestList();
 	BetaNoclip::Reset();
 	BirdsMenu::Reset();
+	BetaDarkelStory::Reset();
 	BetaBuskers::Shutdown();
 	BetaLcsPeds::Reset();
 	CReplay::FinishPlayback();
@@ -953,6 +955,7 @@ void CGame::ReloadIPLs(void)
 
 void CGame::ShutDownForRestart(void)
 {
+ if (!FrontEndMenuManager.m_bWantToLoad) BetaDarkelStory::NewGame();
  // Arena IPLs, paths, zones and model IDs cannot be reused by a story save.
  // Do this here so every load entry point takes the same route.
  if (FrontEndMenuManager.m_bWantToLoad && BetaMultiplayer::IsActive()) {
@@ -962,6 +965,7 @@ void CGame::ShutDownForRestart(void)
  }
 
 	BetaNoclip::Reset();
+	BetaDarkelStory::Reset();
 	BetaBuskers::Reset();
 	BetaLcsPeds::Reset();
 	BirdsMenu::Reset();
@@ -1173,6 +1177,7 @@ void CGame::Process(void)
 	CStreaming::Update();
 	if (!BetaMultiplayer::IsActive()) BetaBuskers::Process();
 	BetaLcsPeds::Process();
+	BetaDarkelStory::Process();
 	if (!CTimer::GetIsPaused())
 	{
 		CTheZones::Update();

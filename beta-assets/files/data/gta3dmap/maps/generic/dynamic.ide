@@ -53,7 +53,7 @@ objs
 1357, rcyclbank01, dynrecycle, 1, 45, 0
 1358, crbaskt02, fishmarket, 1, 42, 0
 1359, strtbarrier01, dyncones, 1, 71, 0
-1360, trafficcone, dyncones, 2, 40, 0
+1360, trafficcone, dyncones, 2, 40, 0, 0
 1361, info, icons, 1, 100, 0
 1362, health, icons, 1, 100, 0
 1363, adrenaline, icons, 1, 100, 0
@@ -86,22 +86,22 @@ objs
 1390, glassfx_composh, generic, 1, 70, 0
 1391, camerapickup, icons, 1, 100, 0
 1392, killfrenzy, icons, 1, 100, 0
-1393, lamppost1, dynsigns, 2, 59, 58
-1394, doublestreetlght1, dynsigns, 2, 71, 70
-1395, bodycast, bodycast, 2, 100, 90
-1396, postbox1, dynpostbx, 2, 42, 42
-1397, newsstand1, dynnewstnd, 2, 42, 42
-1398, parkbench1, benches, 2, 50, 46
-1399, fshcrte01, fishmarket, 2, 47, 47
-1400, papermachn01, dynnewstnd2, 2, 40, 40
-1401, fishstall04, fishmarket, 2, 46, 46
-1402, parktable1, benches, 2, 47, 47
-1403, coffee, coffee, 2, 100, 90
-1404, lamppost2, dynsigns, 3, 78, 250
-1405, trafficlight1, dynsigns, 2, 64, 60
-1406, noodlesbox, noodle, 2, 100, 90
-1407, fishstall03, fishmarket, 2, 46, 46
-1408, gardenbencha, benches, 2, 45, 45
+1393, lamppost1, dynsigns, 2, 59, 58, 0
+1394, doublestreetlght1, dynsigns, 2, 71, 70, 0
+1395, bodycast, bodycast, 2, 100, 90, 0
+1396, postbox1, dynpostbx, 2, 42, 42, 0
+1397, newsstand1, dynnewstnd, 2, 42, 42, 0
+1398, parkbench1, benches, 2, 50, 46, 0
+1399, fshcrte01, fishmarket, 2, 47, 47, 0
+1400, papermachn01, dynnewstnd2, 2, 40, 40, 0
+1401, fishstall04, fishmarket, 2, 46, 46, 0
+1402, parktable1, benches, 2, 47, 47, 0
+1403, coffee, coffee, 2, 100, 90, 0
+1404, lamppost2, dynsigns, 3, 78, 250, 60, 0
+1405, trafficlight1, dynsigns, 2, 64, 60, 0
+1406, noodlesbox, noodle, 2, 100, 90, 0
+1407, fishstall03, fishmarket, 2, 46, 46, 0
+1408, gardenbencha, benches, 2, 45, 45, 0
 1409, fixed_inside, cunt, 1, 150, 0
 1410, broken_inside, cunt, 1, 150, 0
 1411, broken_outside, cunt, 1, 150, 0

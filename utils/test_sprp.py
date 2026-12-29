@@ -56,20 +56,28 @@ class SPRP(unittest.TestCase):
    self.assertEqual(definitions[name][1][0],ident)
    self.assertIn(('ped, '+ident+', '+name).encode(),data)
    self.assertIn(('car, '+ident+', '+name).encode(),data)
- def test_buskers_keep_native_traversal_independent_prop_and_donor_world_shape(self):
-  beta=self.b.members('beta')
+ def test_buskers_match_our_pre_import_baseline(self):
+  beta=self.b.members('beta');baseline=json.loads((ROOT/'beta-assets/restored-beta-baseline.json').read_text())
+  for name,expected in baseline['buskers'].items():self.assertEqual(digest(beta[name]),expected,name)
   for i in range(1,5):
-   name=f'busker{i}';row=self.report['models'][name];self.assertLess(row['bind_error'],1e-5)
-   src=_read_npc(__import__('prepare_buskers').normalize_busker_model(repair_legacy_clump((ROOT.parent/'pacchettosprp'/row['source']).read_bytes())))
-   dst=_read_npc(beta[name+'.dff']);lookup={f['name'].lower():f for f in dst}
-   self.assertIn('geometry',dst[0]);self.assertEqual(len(dst),17)
-   for f in src:
-    if 'geometry' not in f:continue
-    other=lookup[f['name'].lower()]
-    before=f['geometry']['vertices']@f['world'][:3,:3].T+f['world'][:3,3]
-    after=other['geometry']['vertices']@other['world'][:3,:3].T+other['world'][:3,3]
-    np.testing.assert_allclose(before,after,atol=2e-6)
+   name=f'busker{i}'
+   self.assertEqual(len(_read_npc(beta[name+'.dff'])),17)
    self.assertTrue(texture_names(beta[name+'.dff'])-{''}<=textures(beta[name+'.txd']).keys())
+ def test_shared_generic_dictionary_is_not_shadowed_by_map_streaming(self):
+  self.assertNotIn('generic.txd',self.map)
+  self.assertNotIn('archive-members/gta3dmap/generic.txd',self.b.rows)
+  shared=textures(original(BASE,'models/generic.txd'))
+  private=textures(self.map['sprpgen.txd'])
+  self.assertTrue(shared.keys()<=private.keys())
+  needs=texture_names(original(BASE,'models/generic/weapons.dff'))-{''}
+  misc=textures(self.b.load('models/misc.txd'))
+  self.assertTrue(needs<=misc.keys(),needs-misc.keys())
+  self.assertTrue(textures(original(BASE,'models/misc.txd')).keys()<=misc.keys())
+  for path in ('data/gta3dmap/sprp/comntop.ide','data/gta3dmap/sprp/comroad.ide'):
+   self.assertIn(b'sprpgen',self.b.load(path))
+ def test_early_weather_retained(self):
+  source=ROOT.parent/'pacchettosprp/Beta files/Beta/shared/Early Weather/files/data/timecyc.dat'
+  self.assertEqual(self.b.load('data/timecyc.dat'),source.read_bytes())
  def test_hud_overlay_preserves_every_original_weapon_raster(self):
   original_hud=textures((ROOT.parent/'da aggiungere/The Beta Collection/HUD and UI/E3/HUD.TXD').read_bytes())
   actual=textures(self.b.load('models/re3beta/HUD.TXD'))

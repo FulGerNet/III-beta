@@ -1,5 +1,6 @@
 #define WITHWINDOWS
 #include "common.h"
+#include "BetaDarkelStory.h"
 #include "crossplatform.h"
 #include "main.h"
 
@@ -379,6 +380,7 @@ GenericLoad()
 	}
 
 	DoGameSpecificStuffAfterSucessLoad();
+	BetaDarkelStory::LoadProgress(LoadFileName);
 	debug("Game successfully loaded \n");
 	return true;
 }
