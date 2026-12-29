@@ -929,7 +929,8 @@ SelectedCutscenePlayerModel(const char *modelName)
 void
 CStreaming::RequestSpecialModel(int32 modelId, const char *modelName, int32 flags)
 {
-	modelName = SelectedCutscenePlayerModel(modelName);
+	// Keep the script/IFP identity (PLAYERX); only redirect its archive resources.
+	const char *resourceName = SelectedCutscenePlayerModel(modelName);
 	CBaseModelInfo *mi;
 	int txdId;
 	char oldName[48];
@@ -957,13 +958,13 @@ CStreaming::RequestSpecialModel(int32 modelId, const char *modelName, int32 flag
 	}else
 		RemoveModel(modelId);
 
-	bool found = ms_pExtraObjectsDir->FindItem(modelName, pos, size);
+	bool found = ms_pExtraObjectsDir->FindItem(resourceName, pos, size);
 	assert(found);
 	mi->ClearTexDictionary();
-	if(CTxdStore::FindTxdSlot(modelName) == -1)
+	if(CTxdStore::FindTxdSlot(resourceName) == -1)
 		mi->SetTexDictionary("generic");
 	else
-		mi->SetTexDictionary(modelName);
+		mi->SetTexDictionary(resourceName);
 	ms_aInfoForModel[modelId].SetCdPosnAndSize(pos, size);
 	RequestModel(modelId, flags);
 }

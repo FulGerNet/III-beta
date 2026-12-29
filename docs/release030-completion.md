@@ -59,3 +59,5 @@ The playable build is `artifacts/re3beta-win64-selettore/re3.exe`. Clean release
 - E3 HUD and mission markers now makes the default blue cylindrical mission-entry markers red. Custom marker colours, transparency and pulsing remain unchanged; disabling the option restores blue.
 - The opening cutscene resolves its PLAYERX actor to the selected Beta Claude playerp model and texture when Beta Claude is active. Other skin selections and cutscene actors retain their original resolution.
 - Verification: production-helper native checks cover marker colours and intro actor selection; asset checks verify one static atomic, original geometry preservation and both statue collisions. In-game verification is left to the user.
+
+- Intro assertion correction: special-model streaming preserves the PLAYERX script/IFP identity while selecting playerp archive geometry and textures. A native regression executes the production request function and checks the identity/resource separation for Beta On and Off.
