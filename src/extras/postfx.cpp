@@ -23,7 +23,7 @@ static RwRaster *classicRaster;
 void CPostFX::PresentClassic(void)
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	if (!Re3ClassicGraphicsEnabled() || FrontEndMenuManager.m_bMenuActive) {
+	if (!Re3ClassicGraphicsEnabled()) {
 		if (classicRaster) { RwRasterDestroy(classicRaster); classicRaster = nil; }
 		return;
 	}

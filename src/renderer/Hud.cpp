@@ -1362,7 +1362,7 @@ void CHud::Draw()
 				CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(20.0f) + SCREEN_SCALE_X_FIX(4.0f), SCREEN_SCALE_FROM_BOTTOM(CHud::Layout().wastedBustedY) + SCREEN_SCALE_Y(4.0f), m_BigMessage[2]);
 				CRGBA wastedColor(WASTEDBUSTED_COLOR.r,WASTEDBUSTED_COLOR.g,WASTEDBUSTED_COLOR.b,BigMessageAlpha[2]);
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-                if(Re3FeatureEnabled(BETA_PS2Hud)) wastedColor=CRGBA(255,255,255,BigMessageAlpha[2]);
+                if(Re3FeatureEnabled(BETA_PS2Hud)) wastedColor=CRGBA(BETA_MONEY_COLOR.r,BETA_MONEY_COLOR.g,BETA_MONEY_COLOR.b,BigMessageAlpha[2]);
 #endif
                 CFont::SetColor(wastedColor);
 				CFont::PrintString(SCREEN_SCALE_FROM_RIGHT(20.0f), SCREEN_SCALE_FROM_BOTTOM(CHud::Layout().wastedBustedY), m_BigMessage[2]);

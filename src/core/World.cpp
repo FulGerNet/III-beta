@@ -22,6 +22,7 @@
 #include "TempColModels.h"
 #include "WaterLevel.h"
 #include "World.h"
+#include "BetaFeatures.h"
 
 
 #define OBJECT_REPOSITION_OFFSET_Z 2.0f
@@ -64,6 +65,16 @@ CWorld::Initialise()
 void
 CWorld::Add(CEntity *ent)
 {
+ // Retail SCM creates these two bank-door leaves in front of the beta temple.
+ // Keep their script handles valid, including restored saves, but remove their
+ // visible and physical presence only in the beta map. Restore retail on reload.
+ const CVector &pos = ent->GetPosition();
+ if (ent->IsObject() && ent->GetModelIndex() == 1386 &&
+     Abs(pos.x - 1035.5625f) < 0.1f && Abs(pos.z - 15.3125f) < 0.1f &&
+     (Abs(pos.y + 700.75f) < 0.1f || Abs(pos.y + 699.375f) < 0.1f)) {
+  ent->bIsVisible = ent->bUsesCollision = !Re3FeatureEnabled(BETA_GTA3DMap);
+ }
+
 	if(ent->IsVehicle() || ent->IsPed()) DMAudio.SetEntityStatus(((CPhysical *)ent)->m_audioEntityId, TRUE);
 
 	if(ent->bIsBIGBuilding)

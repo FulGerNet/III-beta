@@ -743,7 +743,13 @@ bool
 ShowRe3BetaLoadingScreen()
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	static const char *const names[] = { "loadsc4", "loadsc11", "loadsc14", "loadsc17", "loadsc18", "loadsc21", "loadsc24" };
+	static const char *const names[] = {
+		"loadsc1", "loadsc2", "loadsc3", "loadsc4", "loadsc5",
+		"loadsc6", "loadsc7", "loadsc8", "loadsc9", "loadsc10",
+		"loadsc11", "loadsc12", "loadsc13", "loadsc14", "loadsc15",
+		"loadsc16", "loadsc17", "loadsc18", "loadsc19", "loadsc20",
+		"loadsc21", "loadsc22", "loadsc23", "loadsc24", "loadsc25"
+	};
 	static unsigned int next = RsTimer() % ARRAY_SIZE(names);
 	for (unsigned int i = 0; i < ARRAY_SIZE(names); i++) {
 		const char *name = names[next];

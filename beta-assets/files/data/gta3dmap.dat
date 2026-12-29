@@ -31,12 +31,12 @@ COLFILE 1 data/gta3dmap/maps/industnw/industnw.col
 COLFILE 1 data/gta3dmap/maps/industse/industse.col
 COLFILE 1 data\gta3dmap\maps\industsw\industsw.col
 COLFILE 1 data\gta3dmap\maps\making\making.col
-COLFILE 1 data\gta3dmap\maps\temppart\temppart.col
+COLFILE 1 data/gta3dmap/maps/temppart/temppart.col
 COLFILE 1 data\gta3dmap\maps\new_objects\new_objects.col
 COLFILE 2 DATA/GTA3DMAP/ALEX-STAUNTON.COL
 COLFILE 2 data/gta3dmap/sprp/comnbtm.col
 COLFILE 2 data/gta3dmap/sprp/comse.col
-COLFILE 2 DATA\MAPS\COMSW\COMSW.col
+COLFILE 2 data/gta3dmap/rnc/comsw.col
 COLFILE 2 data/gta3dmap/sprp/comroad.col
 COLFILE 3 DATA\MAPS\LANDne\LANDne.col
 COLFILE 3 DATA\MAPS\LANDsw\LANDsw.col
@@ -44,11 +44,11 @@ COLFILE 3 DATA\MAPS\SUBROADS\SUBROADS.col
 MAPZONE DATA\MAP.ZON
 IPL DATA\GTA3.ZON
 IPL data/gta3dmap/sprp/comntop.ipl
-IPL DATA\MAPS\COMNbtm\COMNbtm.IPL
-IPL DATA\MAPS\COMSE\COMSE.IPL
-IPL DATA\MAPS\COMSW\COMSW.IPL
-IPL DATA\MAPS\LANDne\LANDne.IPL
-IPL DATA\MAPS\LANDsw\LANDsw.IPL
+IPL data/gta3dmap/rnc/comnbtm.ipl
+IPL data/gta3dmap/rnc/comse.ipl
+IPL data/gta3dmap/rnc/comsw.ipl
+IPL data/gta3dmap/rnc/landne.ipl
+IPL data/gta3dmap/rnc/landsw.ipl
 IPL data\gta3dmap\maps\industne\industne.ipl
 IPL data\gta3dmap\maps\industnw\industnw.ipl
 IPL data\gta3dmap\maps\industse\industse.ipl

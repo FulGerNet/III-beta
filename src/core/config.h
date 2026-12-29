@@ -81,7 +81,7 @@ enum Config {
 
 	NUMEXTRADIRECTIONALS = 4,
 	NUMANTENNAS = 8,
-	NUMCORONAS = 56,
+	NUMCORONAS = 256, // Street lights plus the beta train window halos.
 	NUMPOINTLIGHTS = 32,
 	NUM3DMARKERS = 32,
 	NUMBRIGHTLIGHTS = 32,

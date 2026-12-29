@@ -13,6 +13,7 @@
 #include "Pad.h"
 #include "Camera.h"
 #include "Coronas.h"
+#include "PointLights.h"
 #include "World.h"
 #include "Ped.h"
 #include "DMAudio.h"
@@ -295,6 +296,7 @@ CTrain::ProcessControl(void)
 void
 CTrain::PreRender(void)
 {
+	RegisterWindowGlow();
 	CVehicleModelInfo *mi = (CVehicleModelInfo*)CModelInfo::GetModelInfo(GetModelIndex());
 
 	if(m_bIsFirstWagon){
@@ -358,36 +360,134 @@ CTrain::PreRender(void)
 
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 namespace {
-struct TrainWindowState {RpMaterial *material;RwRGBA color;RwSurfaceProperties surface;};
-RpMaterial *LightTrainWindow(RpMaterial *material,void *context) {
- const RwRGBA &color=material->color;
- // The early train has 48 dedicated untextured black glass triangles.
- // Bodywork, advertising and door trim keep their original materials.
- if(!material->texture && color.red==0 && color.green==0 && color.blue==0 && color.alpha==76) {
-  auto &saved=*(std::vector<TrainWindowState>*)context;
-  saved.push_back({material,material->color,material->surfaceProps});
-  material->color={245,248,255,255};material->surfaceProps={4.0f,0.0f,0.0f};
+// Draw the actual beta glass triangles after the vehicle alpha queue.
+// Environment-map setup assigns gpWhiteTexture to originally untextured glass;
+// texture presence must therefore never exclude these window materials.
+RpAtomic *LightTrainWindows(RpAtomic *atomic,void *) {
+ auto *geo=RpAtomicGetGeometry(atomic);
+ if(!geo || !geo->morphTargets || !geo->morphTargets[0].vertices)return atomic;
+ std::vector<RwIm3DVertex> vertices;
+ for(int i=0;i<geo->numTriangles;i++) {
+  const auto &tri=geo->triangles[i];
+  auto *material=geo->matList.materials[tri.matId];
+  const auto &c=material->color;
+  if(c.red!=0 || c.green!=0 || c.blue!=0 || c.alpha!=76)continue;
+  for(int j=0;j<3;j++) {
+   const auto &p=geo->morphTargets[0].vertices[tri.v[j]];
+   RwIm3DVertex vertex={};
+   RwIm3DVertexSetPos(&vertex,p.x,p.y,p.z);
+   RwIm3DVertexSetRGBA(&vertex,255,255,255,255);
+   vertices.push_back(vertex);
+  }
  }
- return material;
-}
-RpAtomic *LightTrainWindows(RpAtomic *atomic,void *context) {
- RpGeometryForAllMaterials(RpAtomicGetGeometry(atomic),LightTrainWindow,context);return atomic;
+ if(!vertices.empty() && RwIm3DTransform(vertices.data(),vertices.size(),
+     RwFrameGetLTM(RpAtomicGetFrame(atomic)),rwIM3D_VERTEXXYZ|rwIM3D_VERTEXRGBA)) {
+  std::vector<RwImVertexIndex> indices(vertices.size());
+  for(unsigned i=0;i<indices.size();i++)indices[i]=i;
+  RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST,indices.data(),indices.size());RwIm3DEnd();
+ }
+ return atomic;
 }
 }
 #endif
 void
-CTrain::Render(void)
+CTrain::RenderWindowLights(void)
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
- std::vector<TrainWindowState> windows;
- if(Re3FeatureEnabled(BETA_VehiclePack) && m_nTrackId==TRACK_ELTRAIN && m_rwObject &&
-    (CClock::GetHours()>=20 || CClock::GetHours()<6))
-  RpClumpForAllAtomics(GetClump(),LightTrainWindows,&windows);
- CEntity::Render();
- // Geometry is shared between trains: restore it before drawing another wagon.
- for(const auto &state:windows) {state.material->color=state.color;state.material->surfaceProps=state.surface;}
-#else
- CEntity::Render();
+ if(Re3FeatureEnabled(BETA_TrainWindowLights) && Re3FeatureEnabled(BETA_VehiclePack) && m_nTrackId==TRACK_ELTRAIN && m_rwObject &&
+    (CClock::GetHours()>=19 || CClock::GetHours()<7)) {
+  RwUInt32 zwrite,ztest,alpha,src,dst,cull;void *texture;
+  RwRenderStateGet(rwRENDERSTATEZWRITEENABLE,&zwrite);
+  RwRenderStateGet(rwRENDERSTATEZTESTENABLE,&ztest);
+  RwRenderStateGet(rwRENDERSTATEVERTEXALPHAENABLE,&alpha);
+  RwRenderStateGet(rwRENDERSTATESRCBLEND,&src);
+  RwRenderStateGet(rwRENDERSTATEDESTBLEND,&dst);
+  RwRenderStateGet(rwRENDERSTATECULLMODE,&cull);
+  RwRenderStateGet(rwRENDERSTATETEXTURERASTER,&texture);
+  RwRenderStateSet(rwRENDERSTATEZTESTENABLE,(void*)TRUE);
+  RwRenderStateSet(rwRENDERSTATEZWRITEENABLE,(void*)FALSE);
+  RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE,(void*)FALSE);
+  RwRenderStateSet(rwRENDERSTATECULLMODE,(void*)rwCULLMODECULLNONE);
+  RwRenderStateSet(rwRENDERSTATETEXTURERASTER,nil);
+  RpClumpForAllAtomics(GetClump(),LightTrainWindows,nil);
+  RwRenderStateSet(rwRENDERSTATEZWRITEENABLE,(void*)(uintptr)zwrite);
+  RwRenderStateSet(rwRENDERSTATEZTESTENABLE,(void*)(uintptr)ztest);
+  RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE,(void*)(uintptr)alpha);
+  RwRenderStateSet(rwRENDERSTATESRCBLEND,(void*)(uintptr)src);
+  RwRenderStateSet(rwRENDERSTATEDESTBLEND,(void*)(uintptr)dst);
+  RwRenderStateSet(rwRENDERSTATECULLMODE,(void*)(uintptr)cull);
+  RwRenderStateSet(rwRENDERSTATETEXTURERASTER,texture);
+ }
+#endif
+}
+
+
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+namespace {
+struct WindowGlowContext {CTrain *train;unsigned index;};
+RpAtomic *RegisterTrainWindowGlow(RpAtomic *atomic,void *data) {
+ auto &context=*(WindowGlowContext*)data;
+ auto *geo=RpAtomicGetGeometry(atomic);
+ if(!geo || !geo->morphTargets || !geo->morphTargets[0].vertices)return atomic;
+ std::vector<int> glass;
+ for(int i=0;i<geo->numTriangles;i++) {
+  const auto &c=geo->matList.materials[geo->triangles[i].matId]->color;
+  if(c.red==0 && c.green==0 && c.blue==0 && c.alpha==76)glass.push_back(i);
+ }
+ std::vector<bool> used(glass.size(),false);
+ for(unsigned i=0;i<glass.size();i++) {
+  if(used[i])continue;
+  const auto &a=geo->triangles[glass[i]];
+  std::vector<CVector> points;
+  for(int j=0;j<3;j++)points.push_back((CVector&)geo->morphTargets[0].vertices[a.v[j]]);
+  // Two triangles sharing an edge are one pane. Use all four unique corners.
+  for(unsigned j=i+1;j<glass.size();j++) {
+   if(used[j])continue;
+   const auto &b=geo->triangles[glass[j]];int shared=0;
+   for(int k=0;k<3;k++)for(int l=0;l<3;l++)
+    if((points[k]-(CVector&)geo->morphTargets[0].vertices[b.v[l]]).MagnitudeSqr()<0.000001f)shared++;
+   if(shared!=2)continue;
+   for(int k=0;k<3;k++) {
+    CVector v=(CVector&)geo->morphTargets[0].vertices[b.v[k]];bool duplicate=false;
+    for(const auto &p:points)if((v-p).MagnitudeSqr()<0.000001f)duplicate=true;
+    if(!duplicate)points.push_back(v);
+   }
+   used[j]=true;break;
+  }
+  CVector centre(0,0,0);for(const auto &p:points)centre+=p;centre*=1.0f/points.size();
+  CVector normal=CrossProduct(points[1]-points[0],points[2]-points[0]);normal.Normalise();
+  if(normal.x*centre.x+normal.y*centre.y<0)normal*=-1.0f;
+  CVector local=centre+normal*0.08f,localNormal=local+normal,world,worldNormal;
+  auto *matrix=RwFrameGetLTM(RpAtomicGetFrame(atomic));
+  RwV3dTransformPoints((RwV3d*)&world,(RwV3d*)&local,1,matrix);
+  RwV3dTransformPoints((RwV3d*)&worldNormal,(RwV3d*)&localNormal,1,matrix);worldNormal-=world;
+  const uint32 id=(uint32)(uintptr)context.train+0x100+context.index++;
+  // Do not shine through the train body or through intervening buildings.
+  if(DotProduct(TheCamera.GetPosition()-world,worldNormal)>0.0f)
+   CCoronas::RegisterCorona(id,255,255,255,190,world,0.65f,120.0f,
+    CCoronas::TYPE_NORMAL,CCoronas::FLARE_NONE,CCoronas::REFLECTION_ON,
+    CCoronas::LOSCHECK_ON,CCoronas::STREAK_OFF,0.0f);
+ }
+ return atomic;
+}
+}
+#endif
+void
+CTrain::RegisterWindowGlow(void)
+{
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+ if(!Re3FeatureEnabled(BETA_TrainWindowLights) || !Re3FeatureEnabled(BETA_VehiclePack) || m_nTrackId!=TRACK_ELTRAIN || !m_rwObject ||
+    (CClock::GetHours()<19 && CClock::GetHours()>=7))return;
+ if((GetPosition()-TheCamera.GetPosition()).MagnitudeSqr()>120.0f*120.0f)return;
+ WindowGlowContext context={this,0};
+ RpClumpForAllAtomics(GetClump(),RegisterTrainWindowGlow,&context);
+ // Four broad white sources cover both sides of the wagon and light nearby
+ // peds, vehicles and ground, using the same point-light system as street lamps.
+ for(int side=-1;side<=1;side+=2)for(int end=-1;end<=1;end+=2) {
+  CVector p=GetMatrix()*CVector(side*1.65f,end*4.5f,2.4f);
+  CPointLights::AddLight(CPointLights::LIGHT_POINT,p,CVector(0,0,0),7.0f,
+   1.35f,1.35f,1.35f,CPointLights::FOG_NONE,false);
+ }
 #endif
 }
 

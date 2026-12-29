@@ -33,16 +33,23 @@ int main(int argc, char **argv) {
  fs::current_path(scratch / "game");
  LoadBetaFeaturePreferences();
  for (int i=0;i<BETA_FEATURE_COUNT;++i) {
-  bool expected=i!=BETA_FirstPerson && i!=BETA_Reserved09;
+  bool expected=i!=BETA_FirstPerson && i!=BETA_TrainWindowLights && i!=BETA_Reserved09;
   check(Re3FeatureSelected((Re3BetaFeature)i)==expected && Re3FeatureEnabled((Re3BetaFeature)i)==expected, "beta packages and GTA 3D map and peds default On");
  }
+ check(Re3SaveFeaturePreference(BETA_TrainWindowLights,true), "save train addon On");
+ check(Re3FeatureEnabled(BETA_TrainWindowLights), "train addon applies immediately");
+ check(GetPrivateProfileIntW(L"ExtraAddons",L"TrainWindowLights",0,settingsPath.c_str())==1,"train lights stored under Extra addons");
+ betaEnabled=false;check(!Re3FeatureEnabled(BETA_TrainWindowLights),"master Off suspends train lights");betaEnabled=true;
+ LoadBetaFeaturePreferences();check(Re3FeatureEnabled(BETA_TrainWindowLights), "train addon persists");
+ check(Re3SaveFeaturePreference(BETA_TrainWindowLights,false), "save train addon Off");
+ check(!Re3FeatureEnabled(BETA_TrainWindowLights), "train addon disables immediately");
  // SP:RP additions must follow the same package gates as their parent assets.
  struct AddedResource { const char *path; Re3BetaFeature owner; };
  const AddedResource added[] = {
   {"DATA\\RE3BETA-SPRP.DAT",BETA_Darkel}, {"DATA\\RE3BETA-SPRP.IDE",BETA_Darkel},
   {"ANIM\\BETA-DARKEL\\DK01.IFP",BETA_Darkel}, {"ANIM\\BETA-DARKEL\\DK03.WAV",BETA_Darkel},
   {"DATA\\RE3BETA-SPRP.COL",BETA_Darkel}, {"MODELS\\RE3BETA\\SPRPDK.IMG",BETA_Darkel},
-  {"MODELS\\GENERIC\\WHEELS.DFF",BETA_VehiclePack}, {"MODELS\\MISC.TXD",BETA_VehiclePack},
+  {"MODELS\\GENERIC\\WHEELS.DFF",BETA_VehiclePack},
   {"MODELS\\RE3BETA\\SPRP\\ART.TXD",BETA_PS2Hud}, {"MODELS\\RE3BETA\\HUD.TXD",BETA_PS2Hud},
   {"MODELS\\RE3BETA\\PS2MENU.TXD",BETA_PS2Menu}, {"DATA\\GTA3DMAP\\SPRP\\COMNTOP.IDE",BETA_GTA3DMap},
   {"DATA\\GTA3DMAP\\SPRP\\COMNTOP.IPL",BETA_GTA3DMap}, {"DATA\\GTA3DMAP\\SPRP\\COMROAD.COL",BETA_GTA3DMap},
@@ -63,6 +70,10 @@ int main(int argc, char **argv) {
  check(!Re3BetaArchiveMemberEnabled("MODELS\\RE3BETA\\GTA3DMAP.DIR","generic.txd"),"map archive cannot replace global generic");
  check(Re3BetaArchiveMemberEnabled("MODELS\\RE3BETA\\GTA3DMAP.DIR","sprpgen.txd"),"private map dictionary remains available");
  check(Re3BetaArchiveMemberEnabled("MODELS\\GTA3.DIR","generic.txd"),"retail generic remains available");
+ check(!Re3BetaArchiveMemberEnabled("MODELS\\NEWPORTBETA\\TOWERS.DIR","block4_scraperl0.dff"),"E3 map tower wins over legacy Newport archive");
+ featureActive[BETA_GTA3DMap]=false;
+ check(Re3BetaArchiveMemberEnabled("MODELS\\NEWPORTBETA\\TOWERS.DIR","block4_scraperl0.dff"),"legacy Newport tower remains available with map Off");
+ featureActive[BETA_GTA3DMap]=true;
  // Package changes must affect every owned component without unrelated effects.
  for (auto owner : { BETA_Faces, BETA_Sculpture, BETA_Intro, BETA_RoadCrimes, BETA_MultiplayerMaps, BETA_PS2Hud, BETA_PS2Menu, BETA_ClassicLighting }) {
   check(Re3SaveFeaturePreference(owner,false), "save reorganized package Off");
@@ -141,6 +152,29 @@ int main(int argc, char **argv) {
  write(scratch/"package/features/text-00/TEXT/american.gxt","retail names and subtitle");
  check(Re3ResourcePath("TEXT\\american.gxt",buffer,sizeof(buffer)) == buffer && strstr(buffer,"text-00"), "independent audio/name variant");
  // The actual composer selects each span independently, including zero-length insertions.
+ // Independent weapon and vehicle rasters share misc.txd without cross-gating.
+ const char *misc="MODELS\\MISC.TXD";
+ bool savedVehicles=featureActive[BETA_VehiclePack],savedWeapons=featureActive[BETA_WeaponTextures];
+ for(int cars=0;cars<2;cars++)for(int weapons=0;weapons<2;weapons++) {
+  featureActive[BETA_VehiclePack]=cars!=0;featureActive[BETA_WeaponTextures]=weapons!=0;
+  char variant[80];snprintf(variant,sizeof(variant),"features/misc-%d%d/models/misc.txd",cars,weapons);
+  write(scratch/"package"/variant,"mixed dictionary fixture");
+  const char *resolved=Re3ResourcePath(misc,buffer,sizeof(buffer));
+  if(!cars&&!weapons)check(resolved==misc,"both packages Off restore retail misc");
+  else {char expected[32];snprintf(expected,sizeof(expected),"misc-%d%d",cars,weapons);
+   check(resolved==buffer&&strstr(buffer,expected),"misc selects independent car/weapon variant");}
+ }
+ featureActive[BETA_VehiclePack]=savedVehicles;featureActive[BETA_WeaponTextures]=savedWeapons;
+ // Statue collision inside BetaMap keeps its independent Sculpture owner.
+ std::string statue="BFT1";uint32 statueHeader[]={uint32(BETA_Sculpture),4,6};
+ statue.append((char*)statueHeader,sizeof(statueHeader));statue+="bothretail";
+ write(scratch/"package/features/templates/data/gta3dmap/sprp/comnbtm.col.bin",statue);
+ featureActive[BETA_Sculpture]=false;
+ check(FeatureDataPath("DATA\\GTA3DMAP\\SPRP\\COMNBTM.COL",buffer,sizeof(buffer)),"compose map-local sculpture collision Off");
+ {std::ifstream input(buffer,std::ios::binary);std::string value((std::istreambuf_iterator<char>(input)),{});check(value=="retail","sculpture Off retains retail collision in the beta map");}
+ featureActive[BETA_Sculpture]=true;++featureDataGeneration;
+ check(FeatureDataPath("DATA\\GTA3DMAP\\SPRP\\COMNBTM.COL",buffer,sizeof(buffer)),"compose map-local sculpture collision On");
+ {std::ifstream input(buffer,std::ios::binary);std::string value((std::istreambuf_iterator<char>(input)),{});check(value=="both","sculpture On loads collision for both statues");}
  // Loading artwork and HUD artwork must remain independently selectable.
  const char *menu="MODELS\\MENU.TXD";
  write(scratch/"package/features/menu-11/models/menu.txd","complete intro presentation");

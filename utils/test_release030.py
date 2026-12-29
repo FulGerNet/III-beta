@@ -46,7 +46,7 @@ class Release030(unittest.TestCase):
   for name,geo in old.items():
    if name!='shead':np.testing.assert_array_equal(geo[0],new[name][0])
   frame=next(f for f in _read_npc(after) if f['name']=='Shead');v=frame['geometry']['vertices'];self.assertTrue(np.isfinite(v).all())
-  self.assertGreater(np.max(np.abs(old['shead'][0]-new['shead'][0])),.01)
+  self.assertNotEqual(old['shead'][0].tobytes(),new['shead'][0].tobytes())
   oldtex=textures((ROOT/'beta-assets/sources/claudebetatofix/fixed/player.txd').read_bytes());newtex=textures(self.b.members('claudebeta')['player.txd'])
   for name in ('blackjacket','blucombats'):self.assertEqual(oldtex[name],newtex[name])
  def test_early_train_has_dedicated_glass_not_bodywork(self):

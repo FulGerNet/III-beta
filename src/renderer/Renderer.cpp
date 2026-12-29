@@ -8,6 +8,7 @@
 #include "Ped.h"
 #include "Vehicle.h"
 #include "Boat.h"
+#include "Train.h"
 #include "Heli.h"
 #include "Object.h"
 #include "PathFind.h"
@@ -254,6 +255,9 @@ CRenderer::RenderOneNonRoad(CEntity *e)
 		BACKFACE_CULLING_OFF;
 		e->bImBeingRendered = true;
 		CVisibilityPlugins::RenderAlphaAtomics();
+		// The beta glass is alpha-sorted: illuminate it only after that draw.
+		if(((CVehicle*)e)->IsTrain())
+			((CTrain*)e)->RenderWindowLights();
 		e->bImBeingRendered = false;
 		BACKFACE_CULLING_ON;
 	}

@@ -1,5 +1,8 @@
 #include "common.h"
 #include "BetaMultiplayer.h"
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#include "Re3Paths.h"
+#endif
 
 #include "Garages.h"
 #include "main.h"
@@ -191,6 +194,17 @@ void CGarages::Update(void)
 	TheCamera.pToGarageWeAreIn = nil;
 	TheCamera.pToGarageWeAreInForHackAvoidFirstPerson = nil;
 	for (int i = 0; i < NUM_GARAGES; i++) {
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+        // Migrate the original mission garage once, including existing saves.
+        // The beta mansion has a solid facade where the retail garage stood.
+        auto &garage=aGarages[i];
+        if(Re3FeatureEnabled(BETA_GTA3DMap) &&
+           Abs(garage.m_fX1-1428.75f)<0.1f && Abs(garage.m_fX2-1442.5f)<0.1f &&
+           Abs(garage.m_fY1+187.0f)<0.1f && Abs(garage.m_fY2+179.875f)<0.1f) {
+            garage.m_fX1-=18.0f;garage.m_fX2-=18.0f;
+            garage.m_pDoor1=nil;garage.m_pDoor2=nil;
+        }
+#endif
 		if (aGarages[i].IsUsed())
 			aGarages[i].Update();
 	}

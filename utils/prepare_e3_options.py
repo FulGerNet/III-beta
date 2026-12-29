@@ -12,7 +12,7 @@ def organize(path, defaults=None):
     old.read(path,encoding='utf-8-sig')
     names={'PS2Hud':'E3Hud','GTA3DPeds':'BetaPeds','GTA3DMap':'BetaMap'}
     def get(section,key,fallback):
-        canonical='ExtraAddons' if key in ('LCSPedsAddon','Passengers','TrafficEnhanced','PedestriansEnhanced','FirstPerson') else 'Beta' if key=='Enabled' else 'BetaExperience'
+        canonical='ExtraAddons' if key in ('LCSPedsAddon','Passengers','TrafficEnhanced','PedestriansEnhanced','FirstPerson','TrainWindowLights') else 'Beta' if key=='Enabled' else 'BetaExperience'
         name=names.get(key,key)
         value=defaults.get(canonical,name,fallback=fallback) if defaults else fallback
         # Oldest sections, previous layout, then current names; personal values win.
@@ -23,7 +23,7 @@ def organize(path, defaults=None):
     for section,key,value in [('Player','Skin','Default'),('Beta','GraphicStyle','Modern'),('Beta','OnScreenLogo','1')]+[('BetaPackages',n,'1') for n in PACKAGES]:
         lines.append(names.get(key,key)+'='+get(section,key,value))
     lines+=['','[ExtraAddons]']
-    for section,key,value in [('Beta','LCSPedsAddon','0'),('ExtraAddons','Passengers','0'),('Beta','TrafficEnhanced','0'),('Beta','PedestriansEnhanced','0'),('BetaPackages','FirstPerson','0')]:
+    for section,key,value in [('Beta','LCSPedsAddon','0'),('ExtraAddons','Passengers','0'),('Beta','TrafficEnhanced','0'),('Beta','PedestriansEnhanced','0'),('BetaPackages','FirstPerson','0'),('ExtraAddons','TrainWindowLights','0')]:
         lines.append(key+'='+get(section,key,value))
     if old.has_section('Game'):
         lines+=['','[Game]']+[k+'='+v for k,v in old.items('Game')]

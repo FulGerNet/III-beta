@@ -1,0 +1,49 @@
+{
+  "source": "User-provided classic GTA III data",
+  "models": {
+    "bridge_endbit01": {
+      "source": "img:bridge_endbit01.dff",
+      "sha256": "8fe3c31e088a4cb3c2fdea5063ef883023c182d463e657e4829a4eee69adfaef",
+      "legacy_container_size_repaired": false
+    },
+    "ind_land110": {
+      "source": "img:ind_land110.dff",
+      "sha256": "e2d623672ce3359a76ba30ca738e8e8f041ca65aacb97a0b718e786a57257ae7",
+      "legacy_container_size_repaired": false
+    },
+    "ind_brgrd1way": {
+      "source": "img:ind_brgrd1way.dff",
+      "sha256": "58d9609b24b270d073022c73c6e7e9b99a357b6679434a60a69b0e1756c03965",
+      "legacy_container_size_repaired": true
+    },
+    "ind_land139": {
+      "source": "img:ind_land139.dff",
+      "sha256": "0ff8ae86d8bf47411fd67018bd9cd0bb3d85e2cbce8c7bb1b7b705ccd2e02378",
+      "legacy_container_size_repaired": false
+    },
+    "ind_land098": {
+      "source": "img:ind_land098.dff",
+      "sha256": "d6c33af02f99556de1f02ae6fd765a69c87d346405c90304f1aa6da85359e895",
+      "legacy_container_size_repaired": false
+    }
+  },
+  "collisions": {
+    "bridge_endbit01": {
+      "source": "data/maps/indroads/indroads.col",
+      "sha256": "156c24d70a22d85f33f3bd66fb30a9df0aee3ddfcaaacb0b611eda82a70a1648"
+    },
+    "ind_land110": {
+      "source": "data/maps/industsw/industsw.col",
+      "sha256": "fccd223cfb29fa223037dbec824038dc97a1aa869edde0f2ac8b8881758d197a"
+    },
+    "ind_land139": {
+      "source": "data/maps/industse/industse.col",
+      "sha256": "cb306835dd04b45b6151920626b0461057611e6a26e1b15edb6674a51c1aea23"
+    },
+    "ind_land098": {
+      "source": "data/maps/industse/industse.col",
+      "sha256": "9b44772f71d54c7d33a23a1c859b7d9d7debaeb555a69223fb3adfe2c3be7d56"
+    }
+  },
+  "placements_unchanged": true
+}

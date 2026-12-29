@@ -13,3 +13,5 @@ git fetch origin
 Check git status and include integration sources, utilities, documentation, manifest and required bundled payloads in the chosen branch. Keep branch naming consistent with the remote. Preserve remote history rather than force-pushing over it.
 
 README.md, CREDITS.md and gta3betalogo_real.png belong at the repository root. Asset preparation is documented in the README and docs/beta-options.md. Build outputs do not belong in source commits. Prepare release archives separately and retain source attribution and license notices.
+
+For 0.3.0, complete the packed Blender texture/statue/installer checks before committing. After the commit, reconfigure and rebuild so the embedded Git revision matches that commit, then stage the clean ZIP from that revision. Include installer.md and the final integration reports. Preserve the previous local candidate before regenerating the same version; do not silently reuse a stale staging folder. Commit/push and local ZIP creation do not create or publish a GitHub Release automatically.

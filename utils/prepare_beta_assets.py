@@ -36,7 +36,7 @@ RE3BETA_TEXT = {
     "RB_BCIA": "adv_enture1995 - BetaCarsInActionWIP",
     "RB_SAVE": "All saved games",
     "FED_SHU": "Show HUD",
-    "FEM_MP": "Multiplayer",
+    "FEM_MP": "MULTIPLAYER",
     "RB_MPO": "Beta maps - single player exploration",
     "RB_MP1": "Red Light",
     "RB_MP2": "Chinatown",

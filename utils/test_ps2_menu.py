@@ -35,7 +35,7 @@ class PS2Menu(unittest.TestCase):
   for x in range(230,235):
    for y in range(210,218):self.assertGreater(actual.getpixel((x,y))[3],0)
  def test_loading_replacements_and_fatfemale_match_requested_sources(self):
-  expected=Image.open(SOURCE/'betaloadingsc1.png').convert('RGBA')
+  expected=images(SOURCE/'The Beta Collection/HUD and UI/E3/loading screens/greyscale/without text/mainsc1.txd')['mainsc1']
   for name in ('loadsc0','mainsc1','mainsc2'):
    actual=images(GAME/('txd/'+name+'.txd'))[name];self.assertEqual(actual.size,expected.size);self.assertEqual(actual.tobytes(),expected.tobytes())
   peds=archive(GAME/'models/re3beta/gta3dpeds')

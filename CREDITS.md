@@ -140,3 +140,11 @@ Original public-mod credits additionally name Silent (GInput, SilentPatch), Fire
 Updated BetaCarsInActionWIP vehicle assets: adv_enture1995 and rebeldavid2010. The Beta Collection supplies the selected early-beta pedestrian variants; individual source authors remain unverified. The two alpha-styled civilian women are by rebeldavid2010. Beta Stadium, Ammu-Nation, Carson Hospital and Duncans are by AlexMoreau888. Luigi's beta mesh remains credited to rebeldavid2010; its native facial-rig adaptation is an engine integration change.
 
 Classic lighting research: aap's SkyGfx VC (https://github.com/aap/skygfx_vc), with the existing librw PS2 clamp-before-material path. The native ambient-fill mood profile is a new adaptation; it is not the SkyGfx ASI or recovered beta lighting data. See docs/classic-lighting.md for scope and source references.
+
+## Final 0.3.0 map, artwork and Claude update
+
+The seven selected map groups and beta Uzi texture are from darkcenturies' Race'n'Chase / Open Beta, with its GTA 3 E3 2001 Edition, GTA3D, SP:RP and community contributions. Upstream attribution is retained in `credits/Race-n-Chase/CREDITS.md` and `THIRD-PARTY-NOTICES.md`; source URL and integration inventory accompany them. Only selected visual assets and reconstruction metadata were downloaded.
+
+Final Claude head geometry and texture: the maintainer's supplied `Claude_Beta_Final.blend`, including the edited image assigned inside the blend, applied to the existing credited Claude model while preserving its body and native rig. The external PNG is retained as a source reference rather than overriding packed edits. Complete blue loading artwork comes from the supplied SP:RP collection. The textless greyscale startup artwork comes from The Beta Collection's E3 loading-screen variant. Original contributor attribution remains with the respective source collections.
+
+The smaller sculpture beside Face of Liberty is extracted from Open Beta's Portland City kb_scrap_6 variant; B_Smiles' existing large sculpture/building is retained. The integration adds private texture aliases and collision for both sculptures. Upstream and original sculpture notices remain included.

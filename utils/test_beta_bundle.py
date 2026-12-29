@@ -43,14 +43,14 @@ class BundleTests(unittest.TestCase):
             bundle.mkdir()
             base.mkdir()
             (base / 'test.dat').write_bytes(b'wrong original')
-            target = b'modded'
+            target = b'expected original modded'
             entry = {'path': 'test.dat', 'asset': 'patch.gz', 'base': 'test.dat',
                      'base_sha256': digest(b'expected original'),
                      'sha256': digest(target), 'size': len(target)}
             (bundle / 'manifest.json').write_text(json.dumps(
                 {'version': 1, 'files': [entry], 'archives': []}), encoding='utf-8')
             (bundle / 'patch.gz').write_bytes(gzip.compress(json.dumps(
-                {'operations': [base64.b64encode(target).decode('ascii')]}).encode()))
+                {'operations': [[0, len(b'expected original')], base64.b64encode(b' modded').decode('ascii')]}).encode()))
             with self.assertRaisesRegex(ValueError, 'Original data differs'):
                 install_bundle(bundle, base, output)
             self.assertFalse(output.exists())

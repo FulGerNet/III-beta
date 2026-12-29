@@ -1,0 +1,35 @@
+{
+  "package": "Sculpture",
+  "model": "kb_scrap_6",
+  "large_statue_preserved": true,
+  "small_statue": {
+    "triangles": 656,
+    "vertices": 1957,
+    "local_bounds": [
+      [
+        -69.35469055175781,
+        -13.49768352508545,
+        -52.6654052734375
+      ],
+      [
+        -67.15894317626953,
+        -10.604907989501953,
+        -47.98463439941406
+      ]
+    ]
+  },
+  "combined_sha256": "2fa02d68ed85099dd683a2df0be4fdda7f38d529e61154fd2222b6b383896f56",
+  "collision": {
+    "vertices": 1448,
+    "triangles": 2576,
+    "surface": "default concrete",
+    "method": "transformed visible triangles; degenerate faces removed"
+  },
+  "collision_sha256": "1fa595a863f3bc4a877c66ad45c7a2c985020a8b109a4b610d3dbec8d31285c6",
+  "collision_paths": [
+    "data/maps/comnbtm/comNbtm.col",
+    "data/gta3dmap/sprp/comnbtm.col"
+  ],
+  "sculpture_off_uses_retail_collision": true,
+  "source": "Race n Chase / Open Beta Portland City kb_scrap_6 variant; small sculpture only"
+}

@@ -38,7 +38,7 @@ float
 CDraw::FindAspectRatio(void)
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
-	if (Re3ClassicGraphicsEnabled() && !FrontEndMenuManager.m_bMenuActive) return 4.0f / 3.0f;
+	if (Re3ClassicGraphicsEnabled()) return 4.0f / 3.0f;
 #endif
 #ifndef ASPECT_RATIO_SCALE
 	if(FrontEndMenuManager.m_PrefsUseWideScreen)	

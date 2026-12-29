@@ -3,66 +3,66 @@
   "files": [
     {
       "path": "TEXT/JAPANESE.gxt",
-      "size": 139492,
-      "sha256": "235a305c49b3a033dabc15abdba8c3b41cd0641697057dfc5e8fa6ebacfa50f8",
+      "sha256": "b4610b9f6b11663c75ed85a80fe1593ac2ee7fa3b68167bfebd01596883afbe0",
+      "size": 139596,
       "asset": "files/TEXT/JAPANESE.gxt"
     },
     {
       "path": "TEXT/american.gxt",
-      "size": 239544,
-      "sha256": "4ef8e9443ccca87916bfde521215e3113022715cc178e084cbd80ce76f349499",
+      "sha256": "7d6bbfadc98dd88fc51beb7ee58793d9ac9edb0e3732673be6a2e1387d6cf453",
+      "size": 239648,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/TEXT/american.gxt.json.gz"
     },
     {
       "path": "TEXT/english.gxt",
-      "size": 222632,
-      "sha256": "a075f97b9bc956072c6b7d71ee404c8625fee33ec2e3d3135e010f2e2e4a5dd3",
+      "sha256": "042a7c75c77171384cf583fc2b17a537e8c76c4f62ec2a69051adbb5666f69bd",
+      "size": 222736,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/TEXT/english.gxt.json.gz"
     },
     {
       "path": "TEXT/french.gxt",
-      "size": 265108,
-      "sha256": "a887a773dfc6c0b1d540deb7ab7b68d15fc4ee02b189f1268aefa63f92499700",
+      "sha256": "a380f923f7c2924e74b00d412463f1f5ec275d3792d4b41f3f5b0d69677bdc4e",
+      "size": 265212,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/TEXT/french.gxt.json.gz"
     },
     {
       "path": "TEXT/german.gxt",
-      "size": 261144,
-      "sha256": "35f04087ba3f616b529b3f8d7188cd1d20157f32ea31b9ddc2301edf933b35f6",
+      "sha256": "b9dcfd7ca74f11ca930d166281eb12649b0d24d1dfbcd63a22fd0e2dd98b00fc",
+      "size": 261248,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/TEXT/german.gxt.json.gz"
     },
     {
       "path": "TEXT/italian.gxt",
-      "size": 260518,
-      "sha256": "ab2d15ce507dd994cc0a5697fd41e269cdc18dd803bbf0eca5c7359df88dd143",
+      "sha256": "d7083fad0cfedd557e157bce9b7c7251201453049cfe6ea47352416147f7c89a",
+      "size": 260622,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "TEXT/polish.gxt",
-      "size": 260086,
-      "sha256": "60aab388d8b0e46f8845f314ee7a3c1c5b7b064610e385ae95c7761a08ebb4ad",
+      "sha256": "163e6a4d2ac04d37b9d0f1e03c308d2c818a4867650d7f3bddfc1d3a5061e713",
+      "size": 260190,
       "asset": "files/TEXT/polish.gxt"
     },
     {
       "path": "TEXT/russian.gxt",
-      "size": 240952,
-      "sha256": "babb3df9a6c166f88243be59daed5cf18b3a5203a0119dd10987ea40b9c34f57",
+      "sha256": "499012ffb95572132a5b8ac2ad7983c30325ebc90c032ecab1887c19aa3c5fbc",
+      "size": 241056,
       "asset": "files/TEXT/russian.gxt"
     },
     {
       "path": "TEXT/spanish.gxt",
-      "size": 254060,
-      "sha256": "2c96640ba844a0f55619f60f0adbb3c28eca53ee6875671734f8832b34e4a412",
+      "sha256": "bd430d3230c73484cf002172e41898d99a44c562f84863ad1f48971d341c24d7",
+      "size": 254164,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/TEXT/spanish.gxt.json.gz"
@@ -145,8 +145,8 @@
     },
     {
       "path": "archive-members/beta/avery.txd",
-      "size": 137216,
-      "sha256": "4b4f6c6946cb766f8448c32da674d6031047d67e4a2bfb3ba0953a4e702b25db",
+      "size": 341800,
+      "sha256": "0e1f6a228090eda2c9b7fe7e1ee7ca4e9d443b8b5a782cec742add27eed15b2b",
       "asset": "files/archive-members/beta/avery.txd"
     },
     {
@@ -531,8 +531,8 @@
     },
     {
       "path": "archive-members/beta/kb_scrap_6.dff",
-      "size": 368640,
-      "sha256": "6795ad3766fe2111fbfa8676da1fb4af123a01cb395f956951273eec757fbc08",
+      "size": 452297,
+      "sha256": "2fa02d68ed85099dd683a2df0be4fdda7f38d529e61154fd2222b6b383896f56",
       "asset": "files/archive-members/beta/kb_scrap_6.dff"
     },
     {
@@ -943,26 +943,26 @@
     },
     {
       "path": "archive-members/claudebeta/player.dff",
-      "size": 76099,
-      "sha256": "6a7d5190d90872c1f57af5faeb68be9748079676aa340e757f23c84bafb35c2d",
+      "size": 76391,
+      "sha256": "d6beb224efe3b9f94570984e834842c04650460561c283e7c1e3e61fa9957b6d",
       "asset": "files/archive-members/claudebeta/player.dff"
     },
     {
       "path": "archive-members/claudebeta/player.txd",
-      "size": 6421560,
-      "sha256": "2f090fe031ec7a4daa778229bc335c07d370908bd469e8e992d88a5ed3c2dfeb",
+      "size": 12375288,
+      "sha256": "80a0fbcb129d1fdac79794fb93b8a68d9fd835d981f32c582c97634c916edf1a",
       "asset": "files/archive-members/claudebeta/player.txd"
     },
     {
       "path": "archive-members/claudebeta/playerp.dff",
-      "size": 76099,
-      "sha256": "6a7d5190d90872c1f57af5faeb68be9748079676aa340e757f23c84bafb35c2d",
+      "size": 76391,
+      "sha256": "d6beb224efe3b9f94570984e834842c04650460561c283e7c1e3e61fa9957b6d",
       "asset": "files/archive-members/claudebeta/playerp.dff"
     },
     {
       "path": "archive-members/claudebeta/playerp.txd",
-      "size": 6421560,
-      "sha256": "2f090fe031ec7a4daa778229bc335c07d370908bd469e8e992d88a5ed3c2dfeb",
+      "size": 12375288,
+      "sha256": "80a0fbcb129d1fdac79794fb93b8a68d9fd835d981f32c582c97634c916edf1a",
       "asset": "files/archive-members/claudebeta/playerp.txd"
     },
     {
@@ -1021,8 +1021,8 @@
     },
     {
       "path": "archive-members/gta3dmap/airport.txd",
-      "size": 322728,
-      "sha256": "c527c8de5c74f1b88813e96944c877d63db8c102071c101f1e78fca7b7ec1b3d",
+      "size": 1214632,
+      "sha256": "a4cd3288e96449e98d19439d057fc8373484ea2e6b4aac22834c1ed1378a2b69",
       "asset": "files/archive-members/gta3dmap/airport.txd"
     },
     {
@@ -1392,9 +1392,15 @@
       "asset": "files/archive-members/gta3dmap/bin1.dff"
     },
     {
+      "path": "archive-members/gta3dmap/block4_scraperl0.dff",
+      "size": 95237,
+      "sha256": "0a1e38b347bbdbc42eb5205c1c94078f40f274122643f8c28964d83432e349b3",
+      "asset": "files/archive-members/gta3dmap/block4_scraperl0.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/block4grn.txd",
-      "size": 386472,
-      "sha256": "e4449658447a564bd692cbbed732376c4e3e69eab940757c7075567bbbd15ffe",
+      "size": 404008,
+      "sha256": "60cc78dc9eb2fbd95aba5fb32fc42f339b9dc18bb87eab1eceadec214884986c",
       "asset": "files/archive-members/gta3dmap/block4grn.txd"
     },
     {
@@ -1573,8 +1579,8 @@
     },
     {
       "path": "archive-members/gta3dmap/bridge_endbit01.dff",
-      "size": 3040,
-      "sha256": "d0b2b09e4c0de6af5de75ef63127e0c006293da75777ddd9f2ba801455fbffec",
+      "size": 2871,
+      "sha256": "8fe3c31e088a4cb3c2fdea5063ef883023c182d463e657e4829a4eee69adfaef",
       "asset": "files/archive-members/gta3dmap/bridge_endbit01.dff"
     },
     {
@@ -1638,6 +1644,18 @@
       "asset": "files/archive-members/gta3dmap/briefcase.dff"
     },
     {
+      "path": "archive-members/gta3dmap/broadwaybuild2.dff",
+      "size": 70449,
+      "sha256": "ae955e0dcf3b9aaed93f959af348d74f9e1c1446ced446df081d0e450305da64",
+      "asset": "files/archive-members/gta3dmap/broadwaybuild2.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/broadwaybuild3.dff",
+      "size": 41937,
+      "sha256": "fb5d2db1ad3dfcdd4e3893e13b3bc7b09c3dcf8159170e06a06d5a696133f270",
+      "asset": "files/archive-members/gta3dmap/broadwaybuild3.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/broken_inside.dff",
       "size": 9748,
       "sha256": "8df2d6ebe04bed6193a8f10ce392c44d68d95d4aeb4d60e96cbc7a7f28d9d1de",
@@ -1699,8 +1717,8 @@
     },
     {
       "path": "archive-members/gta3dmap/buildingsite.txd",
-      "size": 59560,
-      "sha256": "a3e8ae18968b40151e975d06774cdeb46ad86fa1a76cf97b9397181caa76e75a",
+      "size": 640168,
+      "sha256": "77c4e00480b8c02fcd6beb0b7d753afd27fbc66b8f78fb241a376b48dda19c2c",
       "asset": "files/archive-members/gta3dmap/buildingsite.txd"
     },
     {
@@ -1717,8 +1735,8 @@
     },
     {
       "path": "archive-members/gta3dmap/buildsite.txd",
-      "size": 3250984,
-      "sha256": "da4343221a0956debd8c9434ff88349f542bbcef74fdbe6f5b2cec38627fe970",
+      "size": 3054376,
+      "sha256": "1a5d320aa7bf6c0317956e20e9f7f6f0a861c3158557df176f8ab0f590e498e0",
       "asset": "files/archive-members/gta3dmap/buildsite.txd"
     },
     {
@@ -2325,8 +2343,8 @@
     },
     {
       "path": "archive-members/gta3dmap/com_police.txd",
-      "size": 668456,
-      "sha256": "50ecca9d506989161cd21714fdb8a919e5519588c32eacedbeec3ffcefb07c93",
+      "size": 656168,
+      "sha256": "34fbaaad383e21b4861ef3e33d3c1759d7735d37fc676a481a6c7a662ce7ae0d",
       "asset": "files/archive-members/gta3dmap/com_police.txd"
     },
     {
@@ -2385,8 +2403,8 @@
     },
     {
       "path": "archive-members/gta3dmap/combroadwy2.txd",
-      "size": 1008552,
-      "sha256": "5a57f103c72ab098ef2020242c3c422776a57331a61c0a89a1dae46a30ac1e0f",
+      "size": 3884840,
+      "sha256": "642894b8cdcebca52d82b802b56f0eb4dc984f02247c10212c122b962384e680",
       "asset": "files/archive-members/gta3dmap/combroadwy2.txd"
     },
     {
@@ -2404,7 +2422,7 @@
     {
       "path": "archive-members/gta3dmap/comhilo1.txd",
       "size": 270760,
-      "sha256": "7f456b5e3192ac7e3b1bd396129d9a1bd29b68c2b9586236c13f85e37fd7b464",
+      "sha256": "8647a2fb25db8a625db970f14120cabb214c64949ad979cabbdd1bb7924a3e46",
       "asset": "files/archive-members/gta3dmap/comhilo1.txd"
     },
     {
@@ -2439,8 +2457,8 @@
     },
     {
       "path": "archive-members/gta3dmap/comhospital.txd",
-      "size": 701352,
-      "sha256": "0be0f97c91106f58ad8a8ac69abeabbf0e89a0d2134c5916185808401bc106ee",
+      "size": 3253160,
+      "sha256": "689db39441f98f6fa16221274410b688f050d11d7556e23408b41b91f108ea13",
       "asset": "files/archive-members/gta3dmap/comhospital.txd"
     },
     {
@@ -2454,6 +2472,18 @@
       "size": 10536,
       "sha256": "8611e31dca2d0c20f258db975203ebc54bd2e4abf7ba5f204a20c01acf21c6ee",
       "asset": "files/archive-members/gta3dmap/comlights.txd"
+    },
+    {
+      "path": "archive-members/gta3dmap/comlights02.dff",
+      "size": 968,
+      "sha256": "acaccf1eaa37effce8269c108bdc3f6248d630c172c3b3b7a47ec17add0c7c6f",
+      "asset": "files/archive-members/gta3dmap/comlights02.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/comlights03.dff",
+      "size": 968,
+      "sha256": "3f1050b66da49dddf107a3d4c231632ce08ecd064244c891c27e9c8fcc9c9a52",
+      "asset": "files/archive-members/gta3dmap/comlights03.dff"
     },
     {
       "path": "archive-members/gta3dmap/comlights_top02.dff",
@@ -2475,14 +2505,14 @@
     },
     {
       "path": "archive-members/gta3dmap/comlod1.txd",
-      "size": 1075368,
-      "sha256": "a02b5120e51eb3c224bce23dfbdae98f6d003be9ba82884fdfdb9da4c83057c9",
+      "size": 1087656,
+      "sha256": "ebdc0f336a41532336581a0e347b9dbed7d3b7b148f88d4acd20cda3f723f0d3",
       "asset": "files/archive-members/gta3dmap/comlod1.txd"
     },
     {
       "path": "archive-members/gta3dmap/comlod2.txd",
-      "size": 753960,
-      "sha256": "a3142149738ad6e27cbf30d844836a317a08f9848b106b473f4967913269efd5",
+      "size": 715304,
+      "sha256": "ba177d775507175c89c101bf7d41f318ddb548a0552fce3c6c2ca46c9f31343d",
       "asset": "files/archive-members/gta3dmap/comlod2.txd"
     },
     {
@@ -2493,8 +2523,8 @@
     },
     {
       "path": "archive-members/gta3dmap/compark.txd",
-      "size": 527656,
-      "sha256": "c22c6ea1997a2d15fcbe09078f23b74e6bf6c77e9347f1bb0ff3a0eb933b2bc3",
+      "size": 1922344,
+      "sha256": "aa827136cd0317f3efc7fbafac92933281525b0135c010ac73f721f59dce1220",
       "asset": "files/archive-members/gta3dmap/compark.txd"
     },
     {
@@ -2511,8 +2541,8 @@
     },
     {
       "path": "archive-members/gta3dmap/compound.txd",
-      "size": 303400,
-      "sha256": "f0f08055b5229e6de3d9f7a3071321d26aa4ad88a744f908bbbd9600046817a7",
+      "size": 887080,
+      "sha256": "169422a5a079d2ad8295f0edeab3ece5edc61fdab5a5b829aca9245c448af8ac",
       "asset": "files/archive-members/gta3dmap/compound.txd"
     },
     {
@@ -2565,20 +2595,20 @@
     },
     {
       "path": "archive-members/gta3dmap/comsub_b.txd",
-      "size": 494248,
-      "sha256": "f953990a7f4baf4f5df658e89d9441ae368ff661ad704ae29fce3c16d58bab8b",
+      "size": 1824424,
+      "sha256": "0b6731d3951f82c9319ff131ca8a8586051cdda4d45e44be4e353bb2425d5fa7",
       "asset": "files/archive-members/gta3dmap/comsub_b.txd"
     },
     {
       "path": "archive-members/gta3dmap/comsub_c.txd",
-      "size": 644776,
-      "sha256": "da5d249fde3b489d2d056300fb0fd215781ed5516a4b8b8046bd754fdc6fd7fc",
+      "size": 2103976,
+      "sha256": "3cd73fa52d78f6d8a4d23dbe3bf7154da875dda53c8e6f02ab4e93d6440288e3",
       "asset": "files/archive-members/gta3dmap/comsub_c.txd"
     },
     {
       "path": "archive-members/gta3dmap/comsw_lod.txd",
-      "size": 759592,
-      "sha256": "fe1aa78fe0c8fa81705f41e2633b6b716d7e7fc92938a7d48e78f71ca9b4da1d",
+      "size": 874024,
+      "sha256": "bc75a509eae9375d2346b11a67f8754665cb1d0e7a7f4d0777ddf2fd33f43797",
       "asset": "files/archive-members/gta3dmap/comsw_lod.txd"
     },
     {
@@ -2848,7 +2878,7 @@
     {
       "path": "archive-members/gta3dmap/cskydark.txd",
       "size": 338344,
-      "sha256": "5e3ef8beb8552b68203df36cd2339f9dc78cf0ade9c3c1adaa9930d92296b8ab",
+      "sha256": "9d65bd8d9b11ff6f4f4fd458583db47542b114ac8b9e47c762d703b48933c62a",
       "asset": "files/archive-members/gta3dmap/cskydark.txd"
     },
     {
@@ -5187,8 +5217,8 @@
     },
     {
       "path": "archive-members/gta3dmap/ind_land098.dff",
-      "size": 40676,
-      "sha256": "bf19c527515749a9189c075ba0ce21ae1870ead05dd061415d91ee76e7066d06",
+      "size": 31788,
+      "sha256": "d6c33af02f99556de1f02ae6fd765a69c87d346405c90304f1aa6da85359e895",
       "asset": "files/archive-members/gta3dmap/ind_land098.dff"
     },
     {
@@ -5259,8 +5289,8 @@
     },
     {
       "path": "archive-members/gta3dmap/ind_land110.dff",
-      "size": 26200,
-      "sha256": "bdf82ecdee95daad657feb3e688b084874e337756fafe9f1e37d04714fe3a575",
+      "size": 20943,
+      "sha256": "e2d623672ce3359a76ba30ca738e8e8f041ca65aacb97a0b718e786a57257ae7",
       "asset": "files/archive-members/gta3dmap/ind_land110.dff"
     },
     {
@@ -5361,8 +5391,8 @@
     },
     {
       "path": "archive-members/gta3dmap/ind_land139.dff",
-      "size": 32614,
-      "sha256": "76bfe483ebd1a1f88b6a157a79b46328755388416fc3e27a845e58c99a51d9a3",
+      "size": 18120,
+      "sha256": "0ff8ae86d8bf47411fd67018bd9cd0bb3d85e2cbce8c7bb1b7b705ccd2e02378",
       "asset": "files/archive-members/gta3dmap/ind_land139.dff"
     },
     {
@@ -5758,7 +5788,7 @@
     {
       "path": "archive-members/gta3dmap/inddbridge.txd",
       "size": 520872,
-      "sha256": "8e0106322e097d52454b5ba0d30133306f1c5354bee52e80753561751d01fb34",
+      "sha256": "3a1e2ad367be6f0105b31dce9ed77d86e3d4c91387228727bc27c87dad78e9af",
       "asset": "files/archive-members/gta3dmap/inddbridge.txd"
     },
     {
@@ -6052,7 +6082,7 @@
     {
       "path": "archive-members/gta3dmap/indsupasave.txd",
       "size": 364712,
-      "sha256": "01e113be5d44678a5b81c2e1316c270bf1d9cd7ad1020ae7933a83fdf120d106",
+      "sha256": "217bd300408c38dfa3230716b0d0f1d3092a562cddf55e532964dc5a0fb8e8f3",
       "asset": "files/archive-members/gta3dmap/indsupasave.txd"
     },
     {
@@ -6082,7 +6112,7 @@
     {
       "path": "archive-members/gta3dmap/indtunlrail.txd",
       "size": 92968,
-      "sha256": "1453d6ef61652bf244a4c03f114fb29cffaf9178d8503f6fffe846cd4ebbed6d",
+      "sha256": "4111205cebd059a2500d205de32749787dcd320e8eb2904f369d10f1d88ffb61",
       "asset": "files/archive-members/gta3dmap/indtunlrail.txd"
     },
     {
@@ -6618,6 +6648,12 @@
       "size": 2199,
       "sha256": "070752c0e2ea09f10b24f5f072f2528fe150d64850aa0206b980516638a5bce8",
       "asset": "files/archive-members/gta3dmap/junk_tyre_pilemid.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/kb_ofis2.dff",
+      "size": 97756,
+      "sha256": "8cf43daea2d4c5e4c2b14ab8e72a7e2b2c81ecf95c0f7c8f786ccaffb35e6700",
+      "asset": "files/archive-members/gta3dmap/kb_ofis2.dff"
     },
     {
       "path": "archive-members/gta3dmap/killfrenzy.dff",
@@ -7580,6 +7616,18 @@
       "asset": "files/archive-members/gta3dmap/lod_tenement02.dff"
     },
     {
+      "path": "archive-members/gta3dmap/lodadwaybuild2.dff",
+      "size": 5033,
+      "sha256": "003140b44f20fe5cc3c4a38b455eaeb1f6b2e40a64223aad69faaa13d39cc2ee",
+      "asset": "files/archive-members/gta3dmap/lodadwaybuild2.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodadwaybuild3.dff",
+      "size": 21929,
+      "sha256": "8285477628851a0ca506a5c5c40c6aea0b0c1ecfe90ac7426d6c29f0da19a2dd",
+      "asset": "files/archive-members/gta3dmap/lodadwaybuild3.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/lodage_oddjob.dff",
       "size": 1116,
       "sha256": "224c119898caa4a3e105f1150551d571c99d4d9df2ff9d9f27b1f31142fb43f6",
@@ -7638,6 +7686,12 @@
       "size": 3758,
       "sha256": "79041b287922122707bb7d20297b01aaa2f9d9aa9e5cde4895bf004828a2e094",
       "asset": "files/archive-members/gta3dmap/lodbuildind.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodck4_scraperl0.dff",
+      "size": 9204,
+      "sha256": "1cfbba61429c07b62c3bf53088133eec6e5dab3d9812a3e03681ccf51dd436cc",
+      "asset": "files/archive-members/gta3dmap/lodck4_scraperl0.dff"
     },
     {
       "path": "archive-members/gta3dmap/lodck_maindrag.dff",
@@ -7886,16 +7940,40 @@
       "asset": "files/archive-members/gta3dmap/lodhwall.dff"
     },
     {
+      "path": "archive-members/gta3dmap/lodice_com.dff",
+      "size": 11433,
+      "sha256": "31c71f05f167abbe9c65b3628ad6e55a8318b42f0edf776d23f5a9abebb1095c",
+      "asset": "files/archive-members/gta3dmap/lodice_com.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/lodice_station_ind.dff",
       "size": 5824,
       "sha256": "4fe0d75d27d0297951b4746c133ae74b3149a4170041aae29548359937954d55",
       "asset": "files/archive-members/gta3dmap/lodice_station_ind.dff"
     },
     {
+      "path": "archive-members/gta3dmap/lodiceally.dff",
+      "size": 2224,
+      "sha256": "e564a865b37c1e81c505df9e25ab2d3973dc37211e91807377bae2765220c2c1",
+      "asset": "files/archive-members/gta3dmap/lodiceally.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/lodiceballhall.dff",
       "size": 5793,
       "sha256": "161f2fe4fbde8e3e243e17aef3ea6a2918eaae7bdb1ea1ca3557ec5198f80fb3",
       "asset": "files/archive-members/gta3dmap/lodiceballhall.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodicetenkb1.dff",
+      "size": 4040,
+      "sha256": "eaf0b615938e8d281af9f1a2b775eb0b255254ca1e82657c4af2079723eb578f",
+      "asset": "files/archive-members/gta3dmap/lodicetenkb1.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/lodicetenkb2.dff",
+      "size": 4772,
+      "sha256": "7f2d281b953c80dd51c869b49c99efdc290683471badafd078a858588d88ca34",
+      "asset": "files/archive-members/gta3dmap/lodicetenkb2.dff"
     },
     {
       "path": "archive-members/gta3dmap/lodigarage.dff",
@@ -8294,6 +8372,12 @@
       "asset": "files/archive-members/gta3dmap/lodnksclbase.dff"
     },
     {
+      "path": "archive-members/gta3dmap/lodofis2.dff",
+      "size": 7951,
+      "sha256": "114b56f4fc0ed715790ede5d1a896c56b236a3b9cff1bc5eafa4039648bc24df",
+      "asset": "files/archive-members/gta3dmap/lodofis2.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/lodoheadqrts.dff",
       "size": 2819,
       "sha256": "73d53a40bc947b166e76bb1e1a20f5ddeab71bb4608d158265adcd496f7b9ed4",
@@ -8673,8 +8757,8 @@
     },
     {
       "path": "archive-members/gta3dmap/mallab.txd",
-      "size": 204072,
-      "sha256": "dd8e592d5bad375c477876a26c292e7d83d6646cb3830f912122de3a898df034",
+      "size": 739624,
+      "sha256": "73f23af0d82cf0431e3d568660f33f2ef8c8dcf839b106ce1625b6b3a068afaa",
       "asset": "files/archive-members/gta3dmap/mallab.txd"
     },
     {
@@ -9344,10 +9428,22 @@
       "asset": "files/archive-members/gta3dmap/police_cell_wall.dff"
     },
     {
+      "path": "archive-members/gta3dmap/police_com.dff",
+      "size": 150858,
+      "sha256": "728607af558a9f03aaf0a1c5d34cb17838b3eb3b61666efe033efce953b78c46",
+      "asset": "files/archive-members/gta3dmap/police_com.dff"
+    },
+    {
       "path": "archive-members/gta3dmap/police_station_ind.dff",
       "size": 60262,
       "sha256": "212ee996fd73edd99152a5a421a6a4bb6bd306150eaed23840c90e609f731c65",
       "asset": "files/archive-members/gta3dmap/police_station_ind.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/policeally.dff",
+      "size": 2288,
+      "sha256": "cad3ec18ee7e116e13d799bb6a3480a76d75ff6b2d09e4dfc7a2863ce7c13d36",
+      "asset": "files/archive-members/gta3dmap/policeally.dff"
     },
     {
       "path": "archive-members/gta3dmap/policeballdoor.dff",
@@ -9366,6 +9462,18 @@
       "size": 1282,
       "sha256": "a9baf4f822ec87a521b46c381e4e34b59d8e08b810b71eb562afccf8de6180c1",
       "asset": "files/archive-members/gta3dmap/policeballsigns.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/policetenkb1.dff",
+      "size": 26576,
+      "sha256": "6bdd5a9f5e2963a425286cc31d57ee993d0e15cfb2a37db539c09697159daa64",
+      "asset": "files/archive-members/gta3dmap/policetenkb1.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/policetenkb2.dff",
+      "size": 7412,
+      "sha256": "cbe9b4572312ddb134c19107d73fb60b61898fa20a2ecb652266239ad877ac4f",
+      "asset": "files/archive-members/gta3dmap/policetenkb2.dff"
     },
     {
       "path": "archive-members/gta3dmap/policind.txd",
@@ -9411,8 +9519,8 @@
     },
     {
       "path": "archive-members/gta3dmap/postersub.txd",
-      "size": 633000,
-      "sha256": "d1a042837062c723db7493428ab81ca4bea4f22c005b500d99b7d2253160180e",
+      "size": 2348200,
+      "sha256": "f698febcab2f060ecf0d1c9e1ac608a9ddb5e985b085d5688c834a363ffc2336",
       "asset": "files/archive-members/gta3dmap/postersub.txd"
     },
     {
@@ -9873,20 +9981,20 @@
     },
     {
       "path": "archive-members/gta3dmap/railtrax_2b.dff",
-      "size": 8143,
-      "sha256": "950966d1eea6d3d5fd734297b9b57937ac31a59b6163989846b32c5cd04b0388",
+      "size": 261239,
+      "sha256": "c69f241530bcf31ed1a4727c1c7bd6e5991bccc85bdf42d9080ce51958dea791",
       "asset": "files/archive-members/gta3dmap/railtrax_2b.dff"
     },
     {
       "path": "archive-members/gta3dmap/railtrax_bentl.dff",
-      "size": 31521,
-      "sha256": "ed302f082761857fba45bc0f38113e8178701e525e44a2a7893a94adebb8fb2c",
+      "size": 540165,
+      "sha256": "7ed6cba10255b6e6f5efd2ebd9014c3df317850a26a6c304b24e80d3450a697c",
       "asset": "files/archive-members/gta3dmap/railtrax_bentl.dff"
     },
     {
       "path": "archive-members/gta3dmap/railtrax_bentr.dff",
-      "size": 31193,
-      "sha256": "ad14b57eebb27dffe572a3f41093d34602d417054e235e507753609639c0efbd",
+      "size": 540005,
+      "sha256": "5627e53f0152de339e21bdb3a04121aec78f0f7b4cf2df906888516bf46d8676",
       "asset": "files/archive-members/gta3dmap/railtrax_bentr.dff"
     },
     {
@@ -9897,8 +10005,8 @@
     },
     {
       "path": "archive-members/gta3dmap/railtrax_bentrb.dff",
-      "size": 32319,
-      "sha256": "aa12cb2ffead9978b5d143a2bca80492517e79cdc20ee0d16a45d76e49dcfce8",
+      "size": 536911,
+      "sha256": "180c993292ca7d3d46672d375fa61a77580881c0ddfc61de210151da4bd88710",
       "asset": "files/archive-members/gta3dmap/railtrax_bentrb.dff"
     },
     {
@@ -9909,50 +10017,50 @@
     },
     {
       "path": "archive-members/gta3dmap/railtrax_lo4b.dff",
-      "size": 13494,
-      "sha256": "3b0c1d94920bc083689f3e381f5bdf2660c8e1dfa5a4450ecb90faf6b8063a09",
+      "size": 16868,
+      "sha256": "45f7b39118ff8f58e0271150c7e45e0151aa54b81cd869add85a6b3d694a6fd7",
       "asset": "files/archive-members/gta3dmap/railtrax_lo4b.dff"
     },
     {
       "path": "archive-members/gta3dmap/railtrax_ske2b.dff",
-      "size": 13161,
-      "sha256": "1b906a75fec511445c0b6ae519d624f7465ddd62d8f43d1fda72c79797bd8dd6",
+      "size": 492637,
+      "sha256": "a1042a50476c3c44d1334d00aaad09835312b06b1e0ff24f530dd064bd5ac793",
       "asset": "files/archive-members/gta3dmap/railtrax_ske2b.dff"
     },
     {
       "path": "archive-members/gta3dmap/railtrax_skew.dff",
-      "size": 13159,
-      "sha256": "73e28c5122b8d7536507f1f6c2d67f657850bfcb99060313d44bb15697737da2",
+      "size": 492259,
+      "sha256": "62294edfac4d870a39f68784471fbfde770fb38a74bb58d66cc993115b2603b4",
       "asset": "files/archive-members/gta3dmap/railtrax_skew.dff"
     },
     {
       "path": "archive-members/gta3dmap/railtrax_skew5.dff",
-      "size": 12581,
-      "sha256": "a2622b9ce03c2de636b1fcc30a7e986d732a045224e7c5399f9ace3fd33fdd72",
+      "size": 491133,
+      "sha256": "f4c7c66aa8f80879a72fe75e2104be8c6834fc7fb9696063ba8f0fba9bc7c4f4",
       "asset": "files/archive-members/gta3dmap/railtrax_skew5.dff"
     },
     {
       "path": "archive-members/gta3dmap/railtrax_skewp.dff",
-      "size": 13269,
-      "sha256": "b7fffe7442a9e93e836bf5733f06200eb8659c9622b8552e96457f878ec84848",
+      "size": 495805,
+      "sha256": "3e5cc010730fb11c0dfefa3cc62fc0d1026e64dbc6df7d16cd11eb5a42090fbe",
       "asset": "files/archive-members/gta3dmap/railtrax_skewp.dff"
     },
     {
       "path": "archive-members/gta3dmap/railtrax_straight.dff",
-      "size": 12750,
-      "sha256": "d9ffe206f2ebaccde26c480c2ba30409e7a38fbb36cfaf9f808176cf33b6bfeb",
+      "size": 491555,
+      "sha256": "8cdee4d2b2b7bea8a54ab3096d711d278dc216edf517338a11f90c20588bdf50",
       "asset": "files/archive-members/gta3dmap/railtrax_straight.dff"
     },
     {
       "path": "archive-members/gta3dmap/railtrax_straightss.dff",
-      "size": 13027,
-      "sha256": "5dc66ae5dc5dde627182f6efcfea250958b84211a5d92e70849a2b34b587c751",
+      "size": 424727,
+      "sha256": "5f7d6a784029f4785f94738e9943091792a707af24d7659b6e8a8379a4933309",
       "asset": "files/archive-members/gta3dmap/railtrax_straightss.dff"
     },
     {
       "path": "archive-members/gta3dmap/railtrax_strtshort.dff",
-      "size": 8661,
-      "sha256": "a63e1f1b9a6462f83874fd315810252ace3b0b745efd0aecdec09418e43e86b5",
+      "size": 254357,
+      "sha256": "17e44cdcdd2411a9d3a935c93728c4fb1cca9105010e9f54d106728958b48416",
       "asset": "files/archive-members/gta3dmap/railtrax_strtshort.dff"
     },
     {
@@ -9969,8 +10077,8 @@
     },
     {
       "path": "archive-members/gta3dmap/railway.txd",
-      "size": 235304,
-      "sha256": "1e78a90f5d0a4a2d7c732a10d296bafc1faa0e1de063520753a8ba1acb571c4d",
+      "size": 240552,
+      "sha256": "c1f4bc56d6db8a1f643e1e41eee2e468123f3164359ea3fc3237c2eb70075703",
       "asset": "files/archive-members/gta3dmap/railway.txd"
     },
     {
@@ -10398,6 +10506,12 @@
       "size": 8360,
       "sha256": "0fe63257677ff632ceae1a4ad4fc1f4175d74f34e0f7db87f73f3c8d35a6bc5d",
       "asset": "files/archive-members/gta3dmap/rifle.txd"
+    },
+    {
+      "path": "archive-members/gta3dmap/road_broadway02.dff",
+      "size": 11112,
+      "sha256": "55e5c7143065436deb6d6fa8337dad0c78873949c41f406edabb42dbfdd57446",
+      "asset": "files/archive-members/gta3dmap/road_broadway02.dff"
     },
     {
       "path": "archive-members/gta3dmap/roadincustmn.dff",
@@ -11253,14 +11367,14 @@
     },
     {
       "path": "archive-members/gta3dmap/subway.txd",
-      "size": 375080,
-      "sha256": "4bf6eb43b2de7c70f5c68b8fc9094b9080415fe021e09e6abea025a6e543160a",
+      "size": 1347880,
+      "sha256": "5610a6d114276da4b1f152c548ca1d80962490a0e574e52a2312ee0591524e32",
       "asset": "files/archive-members/gta3dmap/subway.txd"
     },
     {
       "path": "archive-members/gta3dmap/subway1.txd",
-      "size": 397864,
-      "sha256": "ff2b03aac4fb573de1f7a8b9ed0e3cc08ebe1fcbf8ce222014bd38a5cad508a5",
+      "size": 1479208,
+      "sha256": "d71079918e4b198441d0d2485a19d58e4004dc55dc8989ce230a1c80b5f930e8",
       "asset": "files/archive-members/gta3dmap/subway1.txd"
     },
     {
@@ -11271,8 +11385,8 @@
     },
     {
       "path": "archive-members/gta3dmap/subway_comtop.txd",
-      "size": 362536,
-      "sha256": "f359673def216e1e0dc1ff1c4695f7d832618184d8e007de85c02671b70bce32",
+      "size": 1364008,
+      "sha256": "dc73d0f1c1ee281588a28c558f6b2120e0c501a94d0845292b4987460d1044fa",
       "asset": "files/archive-members/gta3dmap/subway_comtop.txd"
     },
     {
@@ -11367,8 +11481,8 @@
     },
     {
       "path": "archive-members/gta3dmap/tenement_ground.txd",
-      "size": 75432,
-      "sha256": "eccc9bac675da4bd82e2ec1ebae24f37bf50eabad337a93a5bbdfc114b557857",
+      "size": 86696,
+      "sha256": "5b7cc678453ed761e07d52b54415624ad9cf4d176fb1445b94ac639d0c46da30",
       "asset": "files/archive-members/gta3dmap/tenement_ground.txd"
     },
     {
@@ -21709,66 +21823,66 @@
     },
     {
       "path": "classic/TEXT/JAPANESE.gxt",
-      "size": 131302,
-      "sha256": "3399b8ca8ed39ee4aee997777cbf2e0af0c811a38e4a3fb6ae1dc1644a5e5ecf",
+      "sha256": "0137c49a2506f5db014527489e4826d13bbc0260f6a1b02ecd1ff3c4ead1ea3d",
+      "size": 131406,
       "asset": "files/classic/TEXT/JAPANESE.gxt"
     },
     {
       "path": "classic/TEXT/american.gxt",
-      "size": 230822,
-      "sha256": "5ff441459fa7737d24d0cd06e14d4b170ef3863d5fbeb6cb06ec28289da5ca45",
+      "sha256": "373c6bf18e101bec5932afd5d78cdc940469873bade58b1b3f50f1f22911b6e2",
+      "size": 230926,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/classic/TEXT/american.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/english.gxt",
-      "size": 213910,
-      "sha256": "b9c3453e303c55c735c303a6fa161f9a73ea581eb89cc57646d1231f0980efd6",
+      "sha256": "f6dfe4cd9266c5a9b634e29501dbbf9e0cfb08b60d0b03271207f342a102ea99",
+      "size": 214014,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/classic/TEXT/english.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/french.gxt",
-      "size": 256920,
-      "sha256": "d526f8914a6b859e7f7c74cbd67a65c7b4e5d69d8458da3de3a4ae65641c6a05",
+      "sha256": "6a8e155ba38b2989dd209616f820f9bf1d2d6de7f54a843676e4ae415b786aeb",
+      "size": 257024,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/classic/TEXT/french.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/german.gxt",
-      "size": 252950,
-      "sha256": "de394855f00a51360e0668c04fac2a683f20ed25562630d7f594d7c6eb9c619f",
+      "sha256": "a0d74d6c8395aac531f5132194a152f6228af36cb139fde218b50de60883e3f2",
+      "size": 253054,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/classic/TEXT/german.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/italian.gxt",
-      "size": 252332,
-      "sha256": "6b444510e654755ec77f5e97b6827b262c426ace1e79de21d6f3c56dad8e88a0",
+      "sha256": "c7ec6a1424dd696100c0021cecafe0e020a2228228f6124beb1a97bfbea0b7e9",
+      "size": 252436,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/classic/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "classic/TEXT/polish.gxt",
-      "size": 251928,
-      "sha256": "ac6cb14cfc65c68be2ca12a97dfd893abe34cd765b433db07c68db2cf664ed7e",
+      "sha256": "8150bb97146aec65234f06a0c47e858366b1f02daf894121437d635990ef7ca0",
+      "size": 252032,
       "asset": "files/classic/TEXT/polish.gxt"
     },
     {
       "path": "classic/TEXT/russian.gxt",
-      "size": 232760,
-      "sha256": "a2748103a2e4c77393f47078f851fb2474d84eb42f7e4e822289c1cd11b9c807",
+      "sha256": "8d3669e5e50c55611f56c6497fd3a6c44e761e9e7c3d28b0fd1836f5effdd6f1",
+      "size": 232864,
       "asset": "files/classic/TEXT/russian.gxt"
     },
     {
       "path": "classic/TEXT/spanish.gxt",
-      "size": 245922,
-      "sha256": "5d54f21859aed02790124417f8dd2928dc9cc02f5e3dc0111d459cd29880f2d8",
+      "sha256": "168ad240cc5b78d10210c0dba9012f948ed8fb50a704b7d5e53a490168e8d328",
+      "size": 246026,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/classic/TEXT/spanish.gxt.json.gz"
@@ -21822,6 +21936,18 @@
       "asset": "files/credits/Next beta packages/README.txt"
     },
     {
+      "path": "credits/Race-n-Chase/README.txt",
+      "size": 476,
+      "sha256": "91eddcecff72a7424c8b57445c04316738bf1498432356adc109a9b11f2df1cd",
+      "asset": "files/credits/Race-n-Chase/README.txt"
+    },
+    {
+      "path": "credits/Race-n-Chase/THIRD-PARTY-NOTICES.md",
+      "size": 7192,
+      "sha256": "6a1be25bb1f09f973b4b41e467bd29129105886c6729567eb179b9807524b1f5",
+      "asset": "files/credits/Race-n-Chase/THIRD-PARTY-NOTICES.md"
+    },
+    {
       "path": "credits/SPRP/README.txt",
       "size": 383,
       "sha256": "2e6f6726d32485541c5ed41f51a0b9c6dc9260d1351f192b91d07aa8f04f3af8",
@@ -21859,8 +21985,8 @@
     },
     {
       "path": "data/gta3dmap.dat",
-      "size": 2406,
-      "sha256": "512bedc62feb88ddc72b33037358a4c7e85bafe4d9951a831bd6de081763f790",
+      "size": 2414,
+      "sha256": "4b24b6b9bf1ebcc1a989f770abce9e0a8743917e3fe7a1594ebb592058d6c3c8",
       "asset": "files/data/gta3dmap.dat"
     },
     {
@@ -21925,8 +22051,8 @@
     },
     {
       "path": "data/gta3dmap/maps/indroads/indroads.col",
-      "sha256": "01421eb06790aa05140fef84b32966126a3528373f15050d1f5249770375a3a1",
       "size": 173444,
+      "sha256": "f574217b4efb2df35c8b4b76339f2f8912ce64d2aa75199208b07c50544a841c",
       "asset": "files/data/gta3dmap/maps/indroads/indroads.col"
     },
     {
@@ -21973,8 +22099,8 @@
     },
     {
       "path": "data/gta3dmap/maps/industse/industse.col",
-      "size": 353652,
-      "sha256": "d80e281fe3bd590b4ae9e883ee04a07fdd1077fa2fe1068a21c5cab310bb2d07",
+      "size": 353272,
+      "sha256": "85f255644644a9ec87a2b538f527168746852794a6b0363c13afb27754521d89",
       "asset": "files/data/gta3dmap/maps/industse/industse.col"
     },
     {
@@ -21991,8 +22117,8 @@
     },
     {
       "path": "data/gta3dmap/maps/industsw/industsw.col",
-      "sha256": "c1a9c3240260aa7ef9f46c34d8d2a878e63b6c160d16045f42beff187105dfc7",
-      "size": 177612,
+      "size": 175836,
+      "sha256": "93022235cd71d0ea678490c5e7eb9e866b6750b642277276848607505625bbaf",
       "asset": "files/data/gta3dmap/maps/industsw/industsw.col"
     },
     {
@@ -22057,8 +22183,8 @@
     },
     {
       "path": "data/gta3dmap/maps/temppart/temppart.col",
-      "sha256": "aeed01f259b49315915bbecc1d1556201e0668f9a327e95518dc06aaf079cc6f",
-      "size": 67404,
+      "size": 3070408,
+      "sha256": "c3dc7c6f986e1c5279c5728586c41cff394a8d5cb18bbeb9d0477106b9aae9b9",
       "asset": "files/data/gta3dmap/maps/temppart/temppart.col"
     },
     {
@@ -22080,9 +22206,57 @@
       "asset": "files/data/gta3dmap/models/coll/generic.col"
     },
     {
+      "path": "data/gta3dmap/rnc/comnbtm.ipl",
+      "size": 58077,
+      "sha256": "151d2a4678b7f81851c740820c5ff5fab7b4229e537c450f8f38789135e9245a",
+      "base": "data/maps/comnbtm/comnbtm.ipl",
+      "base_sha256": "5b40564f0e41e816dbfb78dfc6ab3d63206f2e0dd6bca48bc16ad80d24b0fc0a",
+      "asset": "patches/data/gta3dmap/rnc/comnbtm.ipl.json.gz"
+    },
+    {
+      "path": "data/gta3dmap/rnc/comse.ipl",
+      "size": 36147,
+      "sha256": "4af1879e25572cd49618e8a6239cc01bac8375e09ae43e849dc0b011cac92f37",
+      "base": "data/maps/comse/comse.ipl",
+      "base_sha256": "89184f15ef8fcb78afdc8eb0cb2fe211f75373c8bf13ae8b6953b483a43d5e61",
+      "asset": "patches/data/gta3dmap/rnc/comse.ipl.json.gz"
+    },
+    {
+      "path": "data/gta3dmap/rnc/comsw.col",
+      "size": 253196,
+      "sha256": "8c165ea33f3a07838e5c5e7d6d89b5e778ee6370581dfd4b86dcd53cfe3d2665",
+      "base": "DATA/MAPS/COMSW/COMSW.col",
+      "base_sha256": "fae933de109e8c3875203c7f872941bf9c9320c521e3a12eea55ea1acf757467",
+      "asset": "patches/data/gta3dmap/rnc/comsw.col.json.gz"
+    },
+    {
+      "path": "data/gta3dmap/rnc/comsw.ipl",
+      "size": 54945,
+      "sha256": "ed402ac9a29a2266b617ce992d06654b1d8f86fe21dcb40d24e7ff3c233444ad",
+      "base": "data/maps/comsw/comsw.ipl",
+      "base_sha256": "ecdb2c8b3160711546da881f3ee87990426f67c3acb3548c2fa51b48b3b441bb",
+      "asset": "patches/data/gta3dmap/rnc/comsw.ipl.json.gz"
+    },
+    {
+      "path": "data/gta3dmap/rnc/landne.ipl",
+      "size": 69965,
+      "sha256": "3eb785c4e4772e9052214a554102d3d1e61f895e68aa0f2e22a10d11eedc44d1",
+      "base": "data/maps/landne/landne.ipl",
+      "base_sha256": "8e5479895047d275869f47235ba217237a09dab7cdc5c4de949ec25238472767",
+      "asset": "patches/data/gta3dmap/rnc/landne.ipl.json.gz"
+    },
+    {
+      "path": "data/gta3dmap/rnc/landsw.ipl",
+      "size": 91227,
+      "sha256": "c294cc5258600a74e4f20d1d4db804c91503f48bdc3a32ac9b1dabd74281011e",
+      "base": "data/maps/landsw/landsw.ipl",
+      "base_sha256": "04d56e1315be26802dceff8ef137fc139934f04890c0c7f323f6473c71a67568",
+      "asset": "patches/data/gta3dmap/rnc/landsw.ipl.json.gz"
+    },
+    {
       "path": "data/gta3dmap/sprp/comnbtm.col",
-      "size": 318036,
-      "sha256": "17096e2fca10d9c32bbffba4e182a484eee4ff94805da72c202f5f4fb75a5faf",
+      "size": 375424,
+      "sha256": "5043068a3c9e3d61213ca7b8384e060f9b3799262baaa51ce1546b677e385caf",
       "base": "data/maps/comnbtm/comnbtm.col",
       "base_sha256": "ce482de7ce305380e61bc1df234e9d73ae7eeb838685c935aa3fbf8635443541",
       "asset": "patches/data/gta3dmap/sprp/comnbtm.col.json.gz"
@@ -22127,8 +22301,8 @@
     },
     {
       "path": "data/gta3dmap/sprp/comse.col",
-      "size": 195496,
-      "sha256": "d1d3592bc98660b29eb6f2390be64028f78e7e84f358aaf27abbe4e5f1fd0a6a",
+      "size": 194812,
+      "sha256": "c9a51c832c8e283aea9d04eab969c86d3294696a611c06251079b30fc371b714",
       "base": "data/maps/comse/comse.col",
       "base_sha256": "c5862a9feb1ef80dae4195006b77eb2e77b9f84b03803f91f219ba6f30459752",
       "asset": "patches/data/gta3dmap/sprp/comse.col.json.gz"
@@ -22193,8 +22367,8 @@
     },
     {
       "path": "data/maps/comnbtm/comNbtm.col",
-      "sha256": "103d5e664e264845c15e170402f2829f896e9eaea1331efdf7a24270b018fdea",
-      "size": 328984,
+      "size": 375024,
+      "sha256": "707f5f4e9735a7422691be292cc5b62697b8a48546d6138e14b45c5746357e42",
       "base": "data/maps/comnbtm/comNbtm.col",
       "base_sha256": "ce482de7ce305380e61bc1df234e9d73ae7eeb838685c935aa3fbf8635443541",
       "asset": "patches/data/maps/comnbtm/comNbtm.col.json.gz"
@@ -22444,25 +22618,65 @@
       "base_sha256": "5e20cf54cf569421f75e0896dee3da6e4ec00f905527d794b9d393e371afbc3f"
     },
     {
+      "path": "features/misc-00/models/misc.txd",
+      "size": 107944,
+      "sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6",
+      "base": "models/misc.txd",
+      "base_sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6",
+      "asset": "patches/features/misc-00/models/misc.txd.json.gz"
+    },
+    {
+      "path": "features/misc-01/models/misc.txd",
+      "size": 107960,
+      "sha256": "08c674d74b7225bd834fa47bb7d7c26265cd434e4739fd920d188afc7e3457ca",
+      "base": "models/misc.txd",
+      "base_sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6",
+      "asset": "patches/features/misc-01/models/misc.txd.json.gz"
+    },
+    {
+      "path": "features/misc-10/models/misc.txd",
+      "size": 107176,
+      "sha256": "3cb8ea81d5f2ef8af1be88f42f13d51b83d145f2ce4b8e59482aa7fe354c65bc",
+      "base": "models/misc.txd",
+      "base_sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6",
+      "asset": "patches/features/misc-10/models/misc.txd.json.gz"
+    },
+    {
+      "path": "features/misc-11/models/misc.txd",
+      "size": 107192,
+      "sha256": "409fe7ca4942255b682d031f274208f574192a848e0137165ff3aa2917cd4293",
+      "base": "models/misc.txd",
+      "base_sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6",
+      "asset": "patches/features/misc-11/models/misc.txd.json.gz"
+    },
+    {
       "path": "features/templates/data/carcols.dat.bin",
-      "size": 14355,
       "sha256": "24b6200bc438dba7716b7a55501278f1ebcc7ea2e88d65b2fe2ab595a3349c57",
+      "size": 14355,
       "base": "data/carcols.dat",
       "base_sha256": "5d4e036d82c8a9e72ebd28f3c8bdb397be135cc329b91795f73b8a024fad7aac",
       "asset": "patches/features/templates/data/carcols.dat.bin.json.gz"
     },
     {
       "path": "features/templates/data/default.ide.bin",
-      "size": 26569,
       "sha256": "b47759db8c0d7526554daccd8a85478993a6949c7ee326ccac41fb1e006fe154",
+      "size": 26569,
       "base": "data/default.ide",
       "base_sha256": "a0de7cf099779858b0a52968e9d687c3fdec91029c6b6ed0d76a2db6e45ed7e8",
       "asset": "patches/features/templates/data/default.ide.bin.json.gz"
     },
     {
+      "path": "features/templates/data/gta3dmap/sprp/comnbtm.col.bin",
+      "size": 696996,
+      "sha256": "409a773c5d09a4996d733578026026aceb3419509e6515fe469536a175df66a8",
+      "base": "data/maps/comnbtm/comnbtm.col",
+      "base_sha256": "ce482de7ce305380e61bc1df234e9d73ae7eeb838685c935aa3fbf8635443541",
+      "asset": "patches/features/templates/data/gta3dmap/sprp/comnbtm.col.bin.json.gz"
+    },
+    {
       "path": "features/templates/data/handling.cfg.bin",
-      "size": 25113,
       "sha256": "e4fad93e63a2cc5f90670a46ba7591064b3ae79357280045b8e75f7f10f7de3e",
+      "size": 25113,
       "base": "data/handling.cfg",
       "base_sha256": "edb090005461c04776a72bbab2108ca9452a3ea36d56322b0e7a40b09439428a",
       "asset": "patches/features/templates/data/handling.cfg.bin.json.gz"
@@ -22477,206 +22691,206 @@
     },
     {
       "path": "features/templates/models/Coll/vehicles.col.bin",
-      "size": 119204,
       "sha256": "bd19b64ffd38e3baaa24e94e8412e1cdaad3e120d0a9e2ae4cefff4269caaad9",
+      "size": 119204,
       "base": "models/Coll/vehicles.col",
       "base_sha256": "a26bd18eb3e1e0fc90462d97514c8ad14fc85a64882b73d19f6a50ac24a71599",
       "asset": "patches/features/templates/models/Coll/vehicles.col.bin.json.gz"
     },
     {
       "path": "features/text-00/TEXT/JAPANESE.gxt",
-      "size": 139472,
-      "sha256": "4c22a0e283d1175e13e6de86c279c07f6e6dba00cd55d5d7bf42d06e5775d2dc",
+      "sha256": "01e695158fa46fc2ff92b11cc5a2b7ec2eaaac217a697aba81a1b16ea8d94f91",
+      "size": 139576,
       "asset": "files/features/text-00/TEXT/JAPANESE.gxt"
     },
     {
       "path": "features/text-00/TEXT/american.gxt",
-      "size": 239442,
-      "sha256": "090bfb17f015f1d82246c5b1755cfc2846d0ddaab8df7662eed85cb80cc8e46f",
+      "sha256": "9d32ba3a75353e97b96ff12f80d3e4313ffac06a953467e23c5b03c4b7179337",
+      "size": 239546,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/features/text-00/TEXT/american.gxt.json.gz"
     },
     {
       "path": "features/text-00/TEXT/english.gxt",
-      "size": 222530,
-      "sha256": "44349868cae4e7977890cfa895ea7c4182b51ca01fd54163bb0bf043d10a5ce4",
+      "sha256": "28e714ef3e5161015f373328699c18822f18c10ecb7ec86db7558854071e1ef5",
+      "size": 222634,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/features/text-00/TEXT/english.gxt.json.gz"
     },
     {
       "path": "features/text-00/TEXT/french.gxt",
-      "size": 265090,
-      "sha256": "ed6e041e1afaf8fd816a2e8c6fc1d5f209faa8490aa4331b6732bbab4437f92f",
+      "sha256": "0906f99054898f1094ef57dffabd01a93ec5ce62f002baf4039ef5672beb6653",
+      "size": 265194,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/features/text-00/TEXT/french.gxt.json.gz"
     },
     {
       "path": "features/text-00/TEXT/german.gxt",
-      "size": 261120,
-      "sha256": "c1e2c1bde6db420fe512c7b7e81b83212159a58c3ba1ca67cedfeff0116e00d7",
+      "sha256": "44c067712120a00d01cbf8922d18ef76c4af58864839155e20ef634768f38b12",
+      "size": 261224,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/features/text-00/TEXT/german.gxt.json.gz"
     },
     {
       "path": "features/text-00/TEXT/italian.gxt",
-      "size": 260502,
-      "sha256": "2f79283e4978ec7c6025199e01aafa3a37fd18bab3476c437fe87c73f2c9f3f2",
+      "sha256": "fd7acd36becff6aab23dc62c6a115f0b1c0b2ef836e9a2a16c8a3d66965da2f0",
+      "size": 260606,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/features/text-00/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "features/text-00/TEXT/polish.gxt",
-      "size": 260098,
-      "sha256": "e71386b086d8754799a5b93dfe843f1b9743ce8ebdc5dd864b614fe411fb4e6c",
+      "sha256": "64cf38d5f6fe123086cf0d3656d8d339f5d353c4ab361abaf26c37070b255393",
+      "size": 260200,
       "asset": "files/features/text-00/TEXT/polish.gxt"
     },
     {
       "path": "features/text-00/TEXT/russian.gxt",
-      "size": 240930,
-      "sha256": "63542852438a38e6ffb59ead5c7f3eca1012e4d3d356c9f6d0e0a9a6421fe364",
+      "sha256": "22c587f2a2aabb60bbdfae3c0de57b50afc19d7b434b327f1615a6f49160dd71",
+      "size": 241028,
       "asset": "files/features/text-00/TEXT/russian.gxt"
     },
     {
       "path": "features/text-00/TEXT/spanish.gxt",
-      "size": 254092,
-      "sha256": "ffd8ea810f1794c9921dcf779eb10c35ecd2b7de6c22f7fed6cbca68217a4ddb",
+      "sha256": "f67c63fd8847a067a828eb325b26332e3861d958c2a83a2bcf24f5677564afcf",
+      "size": 254196,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/features/text-00/TEXT/spanish.gxt.json.gz"
     },
     {
       "path": "features/text-01/TEXT/JAPANESE.gxt",
-      "size": 139472,
-      "sha256": "4c22a0e283d1175e13e6de86c279c07f6e6dba00cd55d5d7bf42d06e5775d2dc",
+      "sha256": "01e695158fa46fc2ff92b11cc5a2b7ec2eaaac217a697aba81a1b16ea8d94f91",
+      "size": 139576,
       "asset": "files/features/text-01/TEXT/JAPANESE.gxt"
     },
     {
       "path": "features/text-01/TEXT/american.gxt",
-      "size": 239524,
-      "sha256": "a8dfb6615520b884b80ffde2e5150ad57698b5392332eb9bf717584775ea8152",
+      "sha256": "b1d70b87415341a55066189c4ffcfbfb06ba0371e70a9ee8cf506b752807e6b6",
+      "size": 239628,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/features/text-01/TEXT/american.gxt.json.gz"
     },
     {
       "path": "features/text-01/TEXT/english.gxt",
-      "size": 222612,
-      "sha256": "5f07a2c2bdd7757bdb982e135727a91a38bf4a71bcbe2a5ae4cb5100b7e677dc",
+      "sha256": "cd09d6656574646d4b82e8394e0a30844b898902f76ed5002f6acbb1706c3a6c",
+      "size": 222716,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/features/text-01/TEXT/english.gxt.json.gz"
     },
     {
       "path": "features/text-01/TEXT/french.gxt",
-      "size": 265090,
-      "sha256": "ed6e041e1afaf8fd816a2e8c6fc1d5f209faa8490aa4331b6732bbab4437f92f",
+      "sha256": "0906f99054898f1094ef57dffabd01a93ec5ce62f002baf4039ef5672beb6653",
+      "size": 265194,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/features/text-01/TEXT/french.gxt.json.gz"
     },
     {
       "path": "features/text-01/TEXT/german.gxt",
-      "size": 261120,
-      "sha256": "c1e2c1bde6db420fe512c7b7e81b83212159a58c3ba1ca67cedfeff0116e00d7",
+      "sha256": "44c067712120a00d01cbf8922d18ef76c4af58864839155e20ef634768f38b12",
+      "size": 261224,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/features/text-01/TEXT/german.gxt.json.gz"
     },
     {
       "path": "features/text-01/TEXT/italian.gxt",
-      "size": 260502,
-      "sha256": "2f79283e4978ec7c6025199e01aafa3a37fd18bab3476c437fe87c73f2c9f3f2",
+      "sha256": "fd7acd36becff6aab23dc62c6a115f0b1c0b2ef836e9a2a16c8a3d66965da2f0",
+      "size": 260606,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/features/text-01/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "features/text-01/TEXT/polish.gxt",
-      "size": 260098,
-      "sha256": "e71386b086d8754799a5b93dfe843f1b9743ce8ebdc5dd864b614fe411fb4e6c",
+      "sha256": "64cf38d5f6fe123086cf0d3656d8d339f5d353c4ab361abaf26c37070b255393",
+      "size": 260200,
       "asset": "files/features/text-01/TEXT/polish.gxt"
     },
     {
       "path": "features/text-01/TEXT/russian.gxt",
-      "size": 240930,
-      "sha256": "63542852438a38e6ffb59ead5c7f3eca1012e4d3d356c9f6d0e0a9a6421fe364",
+      "sha256": "22c587f2a2aabb60bbdfae3c0de57b50afc19d7b434b327f1615a6f49160dd71",
+      "size": 241028,
       "asset": "files/features/text-01/TEXT/russian.gxt"
     },
     {
       "path": "features/text-01/TEXT/spanish.gxt",
-      "size": 254092,
-      "sha256": "ffd8ea810f1794c9921dcf779eb10c35ecd2b7de6c22f7fed6cbca68217a4ddb",
+      "sha256": "f67c63fd8847a067a828eb325b26332e3861d958c2a83a2bcf24f5677564afcf",
+      "size": 254196,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/features/text-01/TEXT/spanish.gxt.json.gz"
     },
     {
       "path": "features/text-10/TEXT/JAPANESE.gxt",
-      "size": 139492,
-      "sha256": "235a305c49b3a033dabc15abdba8c3b41cd0641697057dfc5e8fa6ebacfa50f8",
+      "sha256": "b4610b9f6b11663c75ed85a80fe1593ac2ee7fa3b68167bfebd01596883afbe0",
+      "size": 139596,
       "asset": "files/features/text-10/TEXT/JAPANESE.gxt"
     },
     {
       "path": "features/text-10/TEXT/american.gxt",
-      "size": 239462,
-      "sha256": "61f349fbff11463a134f35ccaeca55ab0892cf83d1b82525ddab7c0e76a1f8da",
+      "sha256": "b9cfce62aab0b022610916bd29c3e245fec1694edcfb677c53c8be147800ab53",
+      "size": 239566,
       "base": "TEXT/american.gxt",
       "base_sha256": "ce5701f02650b9a8cfa15d3d90f3ebe48aafc5c2005fda30fb437815524ab102",
       "asset": "patches/features/text-10/TEXT/american.gxt.json.gz"
     },
     {
       "path": "features/text-10/TEXT/english.gxt",
-      "size": 222550,
-      "sha256": "608a2b93e36e2b1ce8cf67aa7f7a3248d3daeff90e7df99236c7a78f31da7515",
+      "sha256": "24e6941cbc31c96b1020349621342b9dcd654692a53262f5d08f10436a1a71d8",
+      "size": 222654,
       "base": "TEXT/english.gxt",
       "base_sha256": "1c19cc7cabedcf3c3f43877d50d486fb3f58598045db18edcae771275151c501",
       "asset": "patches/features/text-10/TEXT/english.gxt.json.gz"
     },
     {
       "path": "features/text-10/TEXT/french.gxt",
-      "size": 265108,
-      "sha256": "a887a773dfc6c0b1d540deb7ab7b68d15fc4ee02b189f1268aefa63f92499700",
+      "sha256": "a380f923f7c2924e74b00d412463f1f5ec275d3792d4b41f3f5b0d69677bdc4e",
+      "size": 265212,
       "base": "TEXT/french.gxt",
       "base_sha256": "f6cbfe84beabf39fc4108e07f0abebc2a6330077a7c4e3c696a550b644c611c9",
       "asset": "patches/features/text-10/TEXT/french.gxt.json.gz"
     },
     {
       "path": "features/text-10/TEXT/german.gxt",
-      "size": 261144,
-      "sha256": "35f04087ba3f616b529b3f8d7188cd1d20157f32ea31b9ddc2301edf933b35f6",
+      "sha256": "b9dcfd7ca74f11ca930d166281eb12649b0d24d1dfbcd63a22fd0e2dd98b00fc",
+      "size": 261248,
       "base": "TEXT/german.gxt",
       "base_sha256": "abd4aecc6c84e2d37d06339d365f628fc35390ace1bd093c290b631983d34a1d",
       "asset": "patches/features/text-10/TEXT/german.gxt.json.gz"
     },
     {
       "path": "features/text-10/TEXT/italian.gxt",
-      "size": 260518,
-      "sha256": "ab2d15ce507dd994cc0a5697fd41e269cdc18dd803bbf0eca5c7359df88dd143",
+      "sha256": "d7083fad0cfedd557e157bce9b7c7251201453049cfe6ea47352416147f7c89a",
+      "size": 260622,
       "base": "TEXT/italian.gxt",
       "base_sha256": "e0b3250474e0dd2065c7f5fd5ea080e579ce087bbab32c929fa546e593e6468d",
       "asset": "patches/features/text-10/TEXT/italian.gxt.json.gz"
     },
     {
       "path": "features/text-10/TEXT/polish.gxt",
-      "size": 260086,
-      "sha256": "60aab388d8b0e46f8845f314ee7a3c1c5b7b064610e385ae95c7761a08ebb4ad",
+      "sha256": "163e6a4d2ac04d37b9d0f1e03c308d2c818a4867650d7f3bddfc1d3a5061e713",
+      "size": 260190,
       "asset": "files/features/text-10/TEXT/polish.gxt"
     },
     {
       "path": "features/text-10/TEXT/russian.gxt",
-      "size": 240952,
-      "sha256": "babb3df9a6c166f88243be59daed5cf18b3a5203a0119dd10987ea40b9c34f57",
+      "sha256": "499012ffb95572132a5b8ac2ad7983c30325ebc90c032ecab1887c19aa3c5fbc",
+      "size": 241056,
       "asset": "files/features/text-10/TEXT/russian.gxt"
     },
     {
       "path": "features/text-10/TEXT/spanish.gxt",
-      "size": 254060,
-      "sha256": "2c96640ba844a0f55619f60f0adbb3c28eca53ee6875671734f8832b34e4a412",
+      "sha256": "bd430d3230c73484cf002172e41898d99a44c562f84863ad1f48971d341c24d7",
+      "size": 254164,
       "base": "TEXT/spanish.gxt",
       "base_sha256": "a5af51bcc3bd210474877e8a031fdfe735bb52e2d94aaf626c6d0b7b52b2ff5c",
       "asset": "patches/features/text-10/TEXT/spanish.gxt.json.gz"
@@ -22711,8 +22925,8 @@
     },
     {
       "path": "models/misc.txd",
-      "size": 107176,
-      "sha256": "3cb8ea81d5f2ef8af1be88f42f13d51b83d145f2ce4b8e59482aa7fe354c65bc",
+      "size": 107192,
+      "sha256": "409fe7ca4942255b682d031f274208f574192a848e0137165ff3aa2917cd4293",
       "base": "models/misc.txd",
       "base_sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6",
       "asset": "patches/models/misc.txd.json.gz"
@@ -22841,11 +23055,9 @@
     },
     {
       "path": "txd/LOADSC24.TXD",
-      "sha256": "bcdecf4411169a02d4cd215659490c989ee3fb174f53c83ae52bda9c80e2068a",
-      "size": 8294568,
-      "base": "txd/LOADSC24.TXD",
-      "base_sha256": "7a7fa3e41461d330aafe3891075b1dc1f98eb96c802ed8f2a39c696695616c46",
-      "asset": "patches/txd/LOADSC24.TXD.json.gz"
+      "size": 1048744,
+      "sha256": "6dfd1ff98b4faffa887665c8e5034004a155053ca3138541caea7add37bba24b",
+      "asset": "files/txd/LOADSC24.TXD"
     },
     {
       "path": "txd/LOADSC4.TXD",
@@ -22856,7 +23068,7 @@
     {
       "path": "txd/loadsc0.txd",
       "size": 1048744,
-      "sha256": "33188719f99cf6732b3951e06e8cd0b456ebd6d6a17ff28d822ffbeb5f81627a",
+      "sha256": "7758e1c949ed8b7e35fffcebedf27361a0a9e4979ac08eb5725690c4d72ba635",
       "asset": "files/txd/loadsc0.txd"
     },
     {
@@ -22970,14 +23182,32 @@
     {
       "path": "txd/mainsc1.txd",
       "size": 1048744,
-      "sha256": "561c76baed75081533173659119a145339ef5826404a062bbac979ff57cf4056",
+      "sha256": "6080f29778d65a7277f4c9c3de0070bf44de2f84a3166a54b6babd48cc149860",
       "asset": "files/txd/mainsc1.txd"
     },
     {
       "path": "txd/mainsc2.txd",
       "size": 1048744,
-      "sha256": "66f22d14a56aeefcfa56cc6dde822f0ec38ddf8de56fb01b4a72a8606ac9c65c",
+      "sha256": "c6461e4920ad2c9bf5e5466282e409b717efe5d7a97ca16e759a25cb619fc740",
       "asset": "files/txd/mainsc2.txd"
+    },
+    {
+      "path": "txd/splash1.txd",
+      "size": 1048744,
+      "sha256": "c0f87ee71cac164111b6e20c50dbdeced4d707d618f999761226f5dcbdfe9506",
+      "asset": "files/txd/splash1.txd"
+    },
+    {
+      "path": "txd/splash2.txd",
+      "size": 1048744,
+      "sha256": "15eb96941e3d023296919c5c5d13acb3e05d1eccbf9d5cc1e42eccc4ee2c0ec4",
+      "asset": "files/txd/splash2.txd"
+    },
+    {
+      "path": "txd/splash3.txd",
+      "size": 1048744,
+      "sha256": "67f2abc0b56c332d57aef692d1f158de28cebabc50d4d76cff0947c51d63c976",
+      "asset": "files/txd/splash3.txd"
     }
   ],
   "archives": [
@@ -29190,467 +29420,6 @@
       ]
     },
     {
-      "path": "models/re3beta/beta",
-      "members": [
-        {
-          "name": "ambulan.dff",
-          "path": "archive-members/beta/ambulan.dff"
-        },
-        {
-          "name": "ambulan.txd",
-          "path": "archive-members/beta/ambulan.txd"
-        },
-        {
-          "name": "avery.txd",
-          "path": "archive-members/beta/avery.txd"
-        },
-        {
-          "name": "banshee.dff",
-          "path": "archive-members/beta/banshee.dff"
-        },
-        {
-          "name": "banshee.txd",
-          "path": "archive-members/beta/banshee.txd"
-        },
-        {
-          "name": "barracks.dff",
-          "path": "archive-members/beta/barracks.dff"
-        },
-        {
-          "name": "barracks.txd",
-          "path": "archive-members/beta/barracks.txd"
-        },
-        {
-          "name": "beamer.dff",
-          "path": "archive-members/beta/beamer.dff"
-        },
-        {
-          "name": "beamer.txd",
-          "path": "archive-members/beta/beamer.txd"
-        },
-        {
-          "name": "bfinject.dff",
-          "path": "archive-members/beta/bfinject.dff"
-        },
-        {
-          "name": "bfinject.txd",
-          "path": "archive-members/beta/bfinject.txd"
-        },
-        {
-          "name": "blista.dff",
-          "path": "archive-members/beta/blista.dff"
-        },
-        {
-          "name": "blista.txd",
-          "path": "archive-members/beta/blista.txd"
-        },
-        {
-          "name": "bobcat.dff",
-          "path": "archive-members/beta/bobcat.dff"
-        },
-        {
-          "name": "bobcat.txd",
-          "path": "archive-members/beta/bobcat.txd"
-        },
-        {
-          "name": "buggys.dff",
-          "path": "archive-members/beta/buggys.dff"
-        },
-        {
-          "name": "buggys.txd",
-          "path": "archive-members/beta/buggys.txd"
-        },
-        {
-          "name": "bus.dff",
-          "path": "archive-members/beta/bus.dff"
-        },
-        {
-          "name": "bus.txd",
-          "path": "archive-members/beta/bus.txd"
-        },
-        {
-          "name": "busker1.dff",
-          "path": "archive-members/beta/busker1.dff"
-        },
-        {
-          "name": "busker1.txd",
-          "path": "archive-members/beta/busker1.txd"
-        },
-        {
-          "name": "busker2.dff",
-          "path": "archive-members/beta/busker2.dff"
-        },
-        {
-          "name": "busker2.txd",
-          "path": "archive-members/beta/busker2.txd"
-        },
-        {
-          "name": "busker3.dff",
-          "path": "archive-members/beta/busker3.dff"
-        },
-        {
-          "name": "busker3.txd",
-          "path": "archive-members/beta/busker3.txd"
-        },
-        {
-          "name": "busker4.dff",
-          "path": "archive-members/beta/busker4.dff"
-        },
-        {
-          "name": "busker4.txd",
-          "path": "archive-members/beta/busker4.txd"
-        },
-        {
-          "name": "cabbie.dff",
-          "path": "archive-members/beta/cabbie.dff"
-        },
-        {
-          "name": "cabbie.txd",
-          "path": "archive-members/beta/cabbie.txd"
-        },
-        {
-          "name": "cat.dff",
-          "path": "archive-members/beta/cat.dff"
-        },
-        {
-          "name": "cat.txd",
-          "path": "archive-members/beta/cat.txd"
-        },
-        {
-          "name": "cath.dff",
-          "path": "archive-members/beta/cath.dff"
-        },
-        {
-          "name": "cath.txd",
-          "path": "archive-members/beta/cath.txd"
-        },
-        {
-          "name": "cheetah.dff",
-          "path": "archive-members/beta/cheetah.dff"
-        },
-        {
-          "name": "cheetah.txd",
-          "path": "archive-members/beta/cheetah.txd"
-        },
-        {
-          "name": "chopper.dff",
-          "path": "archive-members/beta/chopper.dff"
-        },
-        {
-          "name": "chopper.txd",
-          "path": "archive-members/beta/chopper.txd"
-        },
-        {
-          "name": "coach.dff",
-          "path": "archive-members/beta/coach.dff"
-        },
-        {
-          "name": "coach.txd",
-          "path": "archive-members/beta/coach.txd"
-        },
-        {
-          "name": "colrob.dff",
-          "path": "archive-members/beta/colrob.dff"
-        },
-        {
-          "name": "colrob.txd",
-          "path": "archive-members/beta/colrob.txd"
-        },
-        {
-          "name": "cop.txd",
-          "path": "archive-members/beta/cop.txd"
-        },
-        {
-          "name": "dodo.dff",
-          "path": "archive-members/beta/dodo.dff"
-        },
-        {
-          "name": "dodo.txd",
-          "path": "archive-members/beta/dodo.txd"
-        },
-        {
-          "name": "dyablo.dff",
-          "path": "archive-members/beta/dyablo.dff"
-        },
-        {
-          "name": "dyablo.txd",
-          "path": "archive-members/beta/dyablo.txd"
-        },
-        {
-          "name": "eight.txd",
-          "path": "archive-members/beta/eight.txd"
-        },
-        {
-          "name": "eight2.txd",
-          "path": "archive-members/beta/eight2.txd"
-        },
-        {
-          "name": "eighth.txd",
-          "path": "archive-members/beta/eighth.txd"
-        },
-        {
-          "name": "enforcer.dff",
-          "path": "archive-members/beta/enforcer.dff"
-        },
-        {
-          "name": "enforcer.txd",
-          "path": "archive-members/beta/enforcer.txd"
-        },
-        {
-          "name": "esperant.dff",
-          "path": "archive-members/beta/esperant.dff"
-        },
-        {
-          "name": "esperant.txd",
-          "path": "archive-members/beta/esperant.txd"
-        },
-        {
-          "name": "firetruk.dff",
-          "path": "archive-members/beta/firetruk.dff"
-        },
-        {
-          "name": "firetruk.txd",
-          "path": "archive-members/beta/firetruk.txd"
-        },
-        {
-          "name": "hachura.dff",
-          "path": "archive-members/beta/hachura.dff"
-        },
-        {
-          "name": "hachura.txd",
-          "path": "archive-members/beta/hachura.txd"
-        },
-        {
-          "name": "idaho.dff",
-          "path": "archive-members/beta/idaho.dff"
-        },
-        {
-          "name": "idaho.txd",
-          "path": "archive-members/beta/idaho.txd"
-        },
-        {
-          "name": "infernus.dff",
-          "path": "archive-members/beta/infernus.dff"
-        },
-        {
-          "name": "infernus.txd",
-          "path": "archive-members/beta/infernus.txd"
-        },
-        {
-          "name": "kb_scrap_6.dff",
-          "path": "archive-members/beta/kb_scrap_6.dff"
-        },
-        {
-          "name": "kuruma.dff",
-          "path": "archive-members/beta/kuruma.dff"
-        },
-        {
-          "name": "kuruma.txd",
-          "path": "archive-members/beta/kuruma.txd"
-        },
-        {
-          "name": "linerun.dff",
-          "path": "archive-members/beta/linerun.dff"
-        },
-        {
-          "name": "linerun.txd",
-          "path": "archive-members/beta/linerun.txd"
-        },
-        {
-          "name": "luton.dff",
-          "path": "archive-members/beta/luton.dff"
-        },
-        {
-          "name": "luton.txd",
-          "path": "archive-members/beta/luton.txd"
-        },
-        {
-          "name": "manana.dff",
-          "path": "archive-members/beta/manana.dff"
-        },
-        {
-          "name": "manana.txd",
-          "path": "archive-members/beta/manana.txd"
-        },
-        {
-          "name": "moonbeam.dff",
-          "path": "archive-members/beta/moonbeam.dff"
-        },
-        {
-          "name": "moonbeam.txd",
-          "path": "archive-members/beta/moonbeam.txd"
-        },
-        {
-          "name": "mrwhoop.dff",
-          "path": "archive-members/beta/mrwhoop.dff"
-        },
-        {
-          "name": "mrwhoop.txd",
-          "path": "archive-members/beta/mrwhoop.txd"
-        },
-        {
-          "name": "mule.dff",
-          "path": "archive-members/beta/mule.dff"
-        },
-        {
-          "name": "mule.txd",
-          "path": "archive-members/beta/mule.txd"
-        },
-        {
-          "name": "novy.dff",
-          "path": "archive-members/beta/novy.dff"
-        },
-        {
-          "name": "novy.txd",
-          "path": "archive-members/beta/novy.txd"
-        },
-        {
-          "name": "panto.dff",
-          "path": "archive-members/beta/panto.dff"
-        },
-        {
-          "name": "panto.txd",
-          "path": "archive-members/beta/panto.txd"
-        },
-        {
-          "name": "patriot.dff",
-          "path": "archive-members/beta/patriot.dff"
-        },
-        {
-          "name": "patriot.txd",
-          "path": "archive-members/beta/patriot.txd"
-        },
-        {
-          "name": "peren.dff",
-          "path": "archive-members/beta/peren.dff"
-        },
-        {
-          "name": "peren.txd",
-          "path": "archive-members/beta/peren.txd"
-        },
-        {
-          "name": "police.dff",
-          "path": "archive-members/beta/police.dff"
-        },
-        {
-          "name": "police.txd",
-          "path": "archive-members/beta/police.txd"
-        },
-        {
-          "name": "predator.dff",
-          "path": "archive-members/beta/predator.dff"
-        },
-        {
-          "name": "predator.txd",
-          "path": "archive-members/beta/predator.txd"
-        },
-        {
-          "name": "rhino.dff",
-          "path": "archive-members/beta/rhino.dff"
-        },
-        {
-          "name": "rhino.txd",
-          "path": "archive-members/beta/rhino.txd"
-        },
-        {
-          "name": "rumpo.dff",
-          "path": "archive-members/beta/rumpo.dff"
-        },
-        {
-          "name": "rumpo.txd",
-          "path": "archive-members/beta/rumpo.txd"
-        },
-        {
-          "name": "school.dff",
-          "path": "archive-members/beta/school.dff"
-        },
-        {
-          "name": "school.txd",
-          "path": "archive-members/beta/school.txd"
-        },
-        {
-          "name": "securica.dff",
-          "path": "archive-members/beta/securica.dff"
-        },
-        {
-          "name": "securica.txd",
-          "path": "archive-members/beta/securica.txd"
-        },
-        {
-          "name": "sentinel.dff",
-          "path": "archive-members/beta/sentinel.dff"
-        },
-        {
-          "name": "sentinel.txd",
-          "path": "archive-members/beta/sentinel.txd"
-        },
-        {
-          "name": "stallion.dff",
-          "path": "archive-members/beta/stallion.dff"
-        },
-        {
-          "name": "stallion.txd",
-          "path": "archive-members/beta/stallion.txd"
-        },
-        {
-          "name": "stinger.dff",
-          "path": "archive-members/beta/stinger.dff"
-        },
-        {
-          "name": "stinger.txd",
-          "path": "archive-members/beta/stinger.txd"
-        },
-        {
-          "name": "stretch.dff",
-          "path": "archive-members/beta/stretch.dff"
-        },
-        {
-          "name": "stretch.txd",
-          "path": "archive-members/beta/stretch.txd"
-        },
-        {
-          "name": "taxi.dff",
-          "path": "archive-members/beta/taxi.dff"
-        },
-        {
-          "name": "taxi.txd",
-          "path": "archive-members/beta/taxi.txd"
-        },
-        {
-          "name": "tony.txd",
-          "path": "archive-members/beta/tony.txd"
-        },
-        {
-          "name": "tonyh.txd",
-          "path": "archive-members/beta/tonyh.txd"
-        },
-        {
-          "name": "train.dff",
-          "path": "archive-members/beta/train.dff"
-        },
-        {
-          "name": "train.txd",
-          "path": "archive-members/beta/train.txd"
-        },
-        {
-          "name": "trash.dff",
-          "path": "archive-members/beta/trash.dff"
-        },
-        {
-          "name": "trash.txd",
-          "path": "archive-members/beta/trash.txd"
-        },
-        {
-          "name": "xmags.dff",
-          "path": "archive-members/beta/xmags.dff"
-        },
-        {
-          "name": "xmags.txd",
-          "path": "archive-members/beta/xmags.txd"
-        }
-      ]
-    },
-    {
       "path": "models/re3beta/betaml",
       "members": [
         {
@@ -29721,27 +29490,6 @@
         {
           "name": "gun_cane.txd",
           "path": "archive-members/sprpdk/gun_cane.txd"
-        }
-      ]
-    },
-    {
-      "path": "models/re3beta/claudebeta",
-      "members": [
-        {
-          "name": "player.dff",
-          "path": "archive-members/claudebeta/player.dff"
-        },
-        {
-          "name": "player.txd",
-          "path": "archive-members/claudebeta/player.txd"
-        },
-        {
-          "name": "playerp.dff",
-          "path": "archive-members/claudebeta/playerp.dff"
-        },
-        {
-          "name": "playerp.txd",
-          "path": "archive-members/claudebeta/playerp.txd"
         }
       ]
     },
@@ -30033,6 +29781,10 @@
           "path": "archive-members/gta3dmap/bin1.dff"
         },
         {
+          "name": "block4_scraperl0.dff",
+          "path": "archive-members/gta3dmap/block4_scraperl0.dff"
+        },
+        {
           "name": "block4grn.txd",
           "path": "archive-members/gta3dmap/block4grn.txd"
         },
@@ -30195,6 +29947,14 @@
         {
           "name": "briefcase.dff",
           "path": "archive-members/gta3dmap/briefcase.dff"
+        },
+        {
+          "name": "broadwaybuild2.dff",
+          "path": "archive-members/gta3dmap/broadwaybuild2.dff"
+        },
+        {
+          "name": "broadwaybuild3.dff",
+          "path": "archive-members/gta3dmap/broadwaybuild3.dff"
         },
         {
           "name": "broken_inside.dff",
@@ -30731,6 +30491,14 @@
         {
           "name": "comlights.txd",
           "path": "archive-members/gta3dmap/comlights.txd"
+        },
+        {
+          "name": "comlights02.dff",
+          "path": "archive-members/gta3dmap/comlights02.dff"
+        },
+        {
+          "name": "comlights03.dff",
+          "path": "archive-members/gta3dmap/comlights03.dff"
         },
         {
           "name": "comlights_top02.dff",
@@ -33493,6 +33261,10 @@
           "path": "archive-members/gta3dmap/junk_tyre_pilemid.dff"
         },
         {
+          "name": "kb_ofis2.dff",
+          "path": "archive-members/gta3dmap/kb_ofis2.dff"
+        },
+        {
           "name": "killfrenzy.dff",
           "path": "archive-members/gta3dmap/killfrenzy.dff"
         },
@@ -34129,6 +33901,14 @@
           "path": "archive-members/gta3dmap/lod_tenement02.dff"
         },
         {
+          "name": "lodadwaybuild2.dff",
+          "path": "archive-members/gta3dmap/lodadwaybuild2.dff"
+        },
+        {
+          "name": "lodadwaybuild3.dff",
+          "path": "archive-members/gta3dmap/lodadwaybuild3.dff"
+        },
+        {
           "name": "lodage_oddjob.dff",
           "path": "archive-members/gta3dmap/lodage_oddjob.dff"
         },
@@ -34167,6 +33947,10 @@
         {
           "name": "lodbuildind.dff",
           "path": "archive-members/gta3dmap/lodbuildind.dff"
+        },
+        {
+          "name": "lodck4_scraperl0.dff",
+          "path": "archive-members/gta3dmap/lodck4_scraperl0.dff"
         },
         {
           "name": "lodck_maindrag.dff",
@@ -34333,12 +34117,28 @@
           "path": "archive-members/gta3dmap/lodhwall.dff"
         },
         {
+          "name": "lodice_com.dff",
+          "path": "archive-members/gta3dmap/lodice_com.dff"
+        },
+        {
           "name": "lodice_station_ind.dff",
           "path": "archive-members/gta3dmap/lodice_station_ind.dff"
         },
         {
+          "name": "lodiceally.dff",
+          "path": "archive-members/gta3dmap/lodiceally.dff"
+        },
+        {
           "name": "lodiceballhall.dff",
           "path": "archive-members/gta3dmap/lodiceballhall.dff"
+        },
+        {
+          "name": "lodicetenkb1.dff",
+          "path": "archive-members/gta3dmap/lodicetenkb1.dff"
+        },
+        {
+          "name": "lodicetenkb2.dff",
+          "path": "archive-members/gta3dmap/lodicetenkb2.dff"
         },
         {
           "name": "lodigarage.dff",
@@ -34603,6 +34403,10 @@
         {
           "name": "lodnksclbase.dff",
           "path": "archive-members/gta3dmap/lodnksclbase.dff"
+        },
+        {
+          "name": "lodofis2.dff",
+          "path": "archive-members/gta3dmap/lodofis2.dff"
         },
         {
           "name": "lodoheadqrts.dff",
@@ -35305,8 +35109,16 @@
           "path": "archive-members/gta3dmap/police_cell_wall.dff"
         },
         {
+          "name": "police_com.dff",
+          "path": "archive-members/gta3dmap/police_com.dff"
+        },
+        {
           "name": "police_station_ind.dff",
           "path": "archive-members/gta3dmap/police_station_ind.dff"
+        },
+        {
+          "name": "policeally.dff",
+          "path": "archive-members/gta3dmap/policeally.dff"
         },
         {
           "name": "policeballdoor.dff",
@@ -35319,6 +35131,14 @@
         {
           "name": "policeballsigns.dff",
           "path": "archive-members/gta3dmap/policeballsigns.dff"
+        },
+        {
+          "name": "policetenkb1.dff",
+          "path": "archive-members/gta3dmap/policetenkb1.dff"
+        },
+        {
+          "name": "policetenkb2.dff",
+          "path": "archive-members/gta3dmap/policetenkb2.dff"
         },
         {
           "name": "policind.txd",
@@ -35751,6 +35571,10 @@
         {
           "name": "rifle.txd",
           "path": "archive-members/gta3dmap/rifle.txd"
+        },
+        {
+          "name": "road_broadway02.dff",
+          "path": "archive-members/gta3dmap/road_broadway02.dff"
         },
         {
           "name": "roadincustmn.dff",
@@ -37015,6 +36839,488 @@
         {
           "name": "woodpanels.txd",
           "path": "archive-members/gta3dmap/woodpanels.txd"
+        }
+      ]
+    },
+    {
+      "path": "models/re3beta/claudebeta",
+      "members": [
+        {
+          "name": "player.dff",
+          "path": "archive-members/claudebeta/player.dff"
+        },
+        {
+          "name": "player.txd",
+          "path": "archive-members/claudebeta/player.txd"
+        },
+        {
+          "name": "playerp.dff",
+          "path": "archive-members/claudebeta/playerp.dff"
+        },
+        {
+          "name": "playerp.txd",
+          "path": "archive-members/claudebeta/playerp.txd"
+        }
+      ]
+    },
+    {
+      "path": "models/re3beta/beta",
+      "members": [
+        {
+          "name": "ambulan.dff",
+          "path": "archive-members/beta/ambulan.dff"
+        },
+        {
+          "name": "ambulan.txd",
+          "path": "archive-members/beta/ambulan.txd"
+        },
+        {
+          "name": "avery.txd",
+          "path": "archive-members/beta/avery.txd"
+        },
+        {
+          "name": "banshee.dff",
+          "path": "archive-members/beta/banshee.dff"
+        },
+        {
+          "name": "banshee.txd",
+          "path": "archive-members/beta/banshee.txd"
+        },
+        {
+          "name": "barracks.dff",
+          "path": "archive-members/beta/barracks.dff"
+        },
+        {
+          "name": "barracks.txd",
+          "path": "archive-members/beta/barracks.txd"
+        },
+        {
+          "name": "beamer.dff",
+          "path": "archive-members/beta/beamer.dff"
+        },
+        {
+          "name": "beamer.txd",
+          "path": "archive-members/beta/beamer.txd"
+        },
+        {
+          "name": "bfinject.dff",
+          "path": "archive-members/beta/bfinject.dff"
+        },
+        {
+          "name": "bfinject.txd",
+          "path": "archive-members/beta/bfinject.txd"
+        },
+        {
+          "name": "blista.dff",
+          "path": "archive-members/beta/blista.dff"
+        },
+        {
+          "name": "blista.txd",
+          "path": "archive-members/beta/blista.txd"
+        },
+        {
+          "name": "bobcat.dff",
+          "path": "archive-members/beta/bobcat.dff"
+        },
+        {
+          "name": "bobcat.txd",
+          "path": "archive-members/beta/bobcat.txd"
+        },
+        {
+          "name": "buggys.dff",
+          "path": "archive-members/beta/buggys.dff"
+        },
+        {
+          "name": "buggys.txd",
+          "path": "archive-members/beta/buggys.txd"
+        },
+        {
+          "name": "bus.dff",
+          "path": "archive-members/beta/bus.dff"
+        },
+        {
+          "name": "bus.txd",
+          "path": "archive-members/beta/bus.txd"
+        },
+        {
+          "name": "busker1.dff",
+          "path": "archive-members/beta/busker1.dff"
+        },
+        {
+          "name": "busker1.txd",
+          "path": "archive-members/beta/busker1.txd"
+        },
+        {
+          "name": "busker2.dff",
+          "path": "archive-members/beta/busker2.dff"
+        },
+        {
+          "name": "busker2.txd",
+          "path": "archive-members/beta/busker2.txd"
+        },
+        {
+          "name": "busker3.dff",
+          "path": "archive-members/beta/busker3.dff"
+        },
+        {
+          "name": "busker3.txd",
+          "path": "archive-members/beta/busker3.txd"
+        },
+        {
+          "name": "busker4.dff",
+          "path": "archive-members/beta/busker4.dff"
+        },
+        {
+          "name": "busker4.txd",
+          "path": "archive-members/beta/busker4.txd"
+        },
+        {
+          "name": "cabbie.dff",
+          "path": "archive-members/beta/cabbie.dff"
+        },
+        {
+          "name": "cabbie.txd",
+          "path": "archive-members/beta/cabbie.txd"
+        },
+        {
+          "name": "cat.dff",
+          "path": "archive-members/beta/cat.dff"
+        },
+        {
+          "name": "cat.txd",
+          "path": "archive-members/beta/cat.txd"
+        },
+        {
+          "name": "cath.dff",
+          "path": "archive-members/beta/cath.dff"
+        },
+        {
+          "name": "cath.txd",
+          "path": "archive-members/beta/cath.txd"
+        },
+        {
+          "name": "cheetah.dff",
+          "path": "archive-members/beta/cheetah.dff"
+        },
+        {
+          "name": "cheetah.txd",
+          "path": "archive-members/beta/cheetah.txd"
+        },
+        {
+          "name": "chopper.dff",
+          "path": "archive-members/beta/chopper.dff"
+        },
+        {
+          "name": "chopper.txd",
+          "path": "archive-members/beta/chopper.txd"
+        },
+        {
+          "name": "coach.dff",
+          "path": "archive-members/beta/coach.dff"
+        },
+        {
+          "name": "coach.txd",
+          "path": "archive-members/beta/coach.txd"
+        },
+        {
+          "name": "colrob.dff",
+          "path": "archive-members/beta/colrob.dff"
+        },
+        {
+          "name": "colrob.txd",
+          "path": "archive-members/beta/colrob.txd"
+        },
+        {
+          "name": "cop.txd",
+          "path": "archive-members/beta/cop.txd"
+        },
+        {
+          "name": "dodo.dff",
+          "path": "archive-members/beta/dodo.dff"
+        },
+        {
+          "name": "dodo.txd",
+          "path": "archive-members/beta/dodo.txd"
+        },
+        {
+          "name": "dyablo.dff",
+          "path": "archive-members/beta/dyablo.dff"
+        },
+        {
+          "name": "dyablo.txd",
+          "path": "archive-members/beta/dyablo.txd"
+        },
+        {
+          "name": "eight.txd",
+          "path": "archive-members/beta/eight.txd"
+        },
+        {
+          "name": "eight2.txd",
+          "path": "archive-members/beta/eight2.txd"
+        },
+        {
+          "name": "eighth.txd",
+          "path": "archive-members/beta/eighth.txd"
+        },
+        {
+          "name": "enforcer.dff",
+          "path": "archive-members/beta/enforcer.dff"
+        },
+        {
+          "name": "enforcer.txd",
+          "path": "archive-members/beta/enforcer.txd"
+        },
+        {
+          "name": "esperant.dff",
+          "path": "archive-members/beta/esperant.dff"
+        },
+        {
+          "name": "esperant.txd",
+          "path": "archive-members/beta/esperant.txd"
+        },
+        {
+          "name": "firetruk.dff",
+          "path": "archive-members/beta/firetruk.dff"
+        },
+        {
+          "name": "firetruk.txd",
+          "path": "archive-members/beta/firetruk.txd"
+        },
+        {
+          "name": "hachura.dff",
+          "path": "archive-members/beta/hachura.dff"
+        },
+        {
+          "name": "hachura.txd",
+          "path": "archive-members/beta/hachura.txd"
+        },
+        {
+          "name": "idaho.dff",
+          "path": "archive-members/beta/idaho.dff"
+        },
+        {
+          "name": "idaho.txd",
+          "path": "archive-members/beta/idaho.txd"
+        },
+        {
+          "name": "infernus.dff",
+          "path": "archive-members/beta/infernus.dff"
+        },
+        {
+          "name": "infernus.txd",
+          "path": "archive-members/beta/infernus.txd"
+        },
+        {
+          "name": "kb_scrap_6.dff",
+          "path": "archive-members/beta/kb_scrap_6.dff"
+        },
+        {
+          "name": "kuruma.dff",
+          "path": "archive-members/beta/kuruma.dff"
+        },
+        {
+          "name": "kuruma.txd",
+          "path": "archive-members/beta/kuruma.txd"
+        },
+        {
+          "name": "linerun.dff",
+          "path": "archive-members/beta/linerun.dff"
+        },
+        {
+          "name": "linerun.txd",
+          "path": "archive-members/beta/linerun.txd"
+        },
+        {
+          "name": "luton.dff",
+          "path": "archive-members/beta/luton.dff"
+        },
+        {
+          "name": "luton.txd",
+          "path": "archive-members/beta/luton.txd"
+        },
+        {
+          "name": "manana.dff",
+          "path": "archive-members/beta/manana.dff"
+        },
+        {
+          "name": "manana.txd",
+          "path": "archive-members/beta/manana.txd"
+        },
+        {
+          "name": "moonbeam.dff",
+          "path": "archive-members/beta/moonbeam.dff"
+        },
+        {
+          "name": "moonbeam.txd",
+          "path": "archive-members/beta/moonbeam.txd"
+        },
+        {
+          "name": "mrwhoop.dff",
+          "path": "archive-members/beta/mrwhoop.dff"
+        },
+        {
+          "name": "mrwhoop.txd",
+          "path": "archive-members/beta/mrwhoop.txd"
+        },
+        {
+          "name": "mule.dff",
+          "path": "archive-members/beta/mule.dff"
+        },
+        {
+          "name": "mule.txd",
+          "path": "archive-members/beta/mule.txd"
+        },
+        {
+          "name": "novy.dff",
+          "path": "archive-members/beta/novy.dff"
+        },
+        {
+          "name": "novy.txd",
+          "path": "archive-members/beta/novy.txd"
+        },
+        {
+          "name": "panto.dff",
+          "path": "archive-members/beta/panto.dff"
+        },
+        {
+          "name": "panto.txd",
+          "path": "archive-members/beta/panto.txd"
+        },
+        {
+          "name": "patriot.dff",
+          "path": "archive-members/beta/patriot.dff"
+        },
+        {
+          "name": "patriot.txd",
+          "path": "archive-members/beta/patriot.txd"
+        },
+        {
+          "name": "peren.dff",
+          "path": "archive-members/beta/peren.dff"
+        },
+        {
+          "name": "peren.txd",
+          "path": "archive-members/beta/peren.txd"
+        },
+        {
+          "name": "police.dff",
+          "path": "archive-members/beta/police.dff"
+        },
+        {
+          "name": "police.txd",
+          "path": "archive-members/beta/police.txd"
+        },
+        {
+          "name": "predator.dff",
+          "path": "archive-members/beta/predator.dff"
+        },
+        {
+          "name": "predator.txd",
+          "path": "archive-members/beta/predator.txd"
+        },
+        {
+          "name": "rhino.dff",
+          "path": "archive-members/beta/rhino.dff"
+        },
+        {
+          "name": "rhino.txd",
+          "path": "archive-members/beta/rhino.txd"
+        },
+        {
+          "name": "rumpo.dff",
+          "path": "archive-members/beta/rumpo.dff"
+        },
+        {
+          "name": "rumpo.txd",
+          "path": "archive-members/beta/rumpo.txd"
+        },
+        {
+          "name": "school.dff",
+          "path": "archive-members/beta/school.dff"
+        },
+        {
+          "name": "school.txd",
+          "path": "archive-members/beta/school.txd"
+        },
+        {
+          "name": "securica.dff",
+          "path": "archive-members/beta/securica.dff"
+        },
+        {
+          "name": "securica.txd",
+          "path": "archive-members/beta/securica.txd"
+        },
+        {
+          "name": "sentinel.dff",
+          "path": "archive-members/beta/sentinel.dff"
+        },
+        {
+          "name": "sentinel.txd",
+          "path": "archive-members/beta/sentinel.txd"
+        },
+        {
+          "name": "stallion.dff",
+          "path": "archive-members/beta/stallion.dff"
+        },
+        {
+          "name": "stallion.txd",
+          "path": "archive-members/beta/stallion.txd"
+        },
+        {
+          "name": "stinger.dff",
+          "path": "archive-members/beta/stinger.dff"
+        },
+        {
+          "name": "stinger.txd",
+          "path": "archive-members/beta/stinger.txd"
+        },
+        {
+          "name": "stretch.dff",
+          "path": "archive-members/beta/stretch.dff"
+        },
+        {
+          "name": "stretch.txd",
+          "path": "archive-members/beta/stretch.txd"
+        },
+        {
+          "name": "taxi.dff",
+          "path": "archive-members/beta/taxi.dff"
+        },
+        {
+          "name": "taxi.txd",
+          "path": "archive-members/beta/taxi.txd"
+        },
+        {
+          "name": "tony.txd",
+          "path": "archive-members/beta/tony.txd"
+        },
+        {
+          "name": "tonyh.txd",
+          "path": "archive-members/beta/tonyh.txd"
+        },
+        {
+          "name": "train.dff",
+          "path": "archive-members/beta/train.dff"
+        },
+        {
+          "name": "train.txd",
+          "path": "archive-members/beta/train.txd"
+        },
+        {
+          "name": "trash.dff",
+          "path": "archive-members/beta/trash.dff"
+        },
+        {
+          "name": "trash.txd",
+          "path": "archive-members/beta/trash.txd"
+        },
+        {
+          "name": "xmags.dff",
+          "path": "archive-members/beta/xmags.dff"
+        },
+        {
+          "name": "xmags.txd",
+          "path": "archive-members/beta/xmags.txd"
         }
       ]
     }

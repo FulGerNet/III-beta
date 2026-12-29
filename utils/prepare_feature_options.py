@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FEATURES = re.findall(r'X\((\w+), "(RBX\d+)", "([^"]+)"\)', (ROOT/'src/skel/win/BetaFeatures.h').read_text().split('enum Re3BetaFeature')[0])
 IDS = {name:i for i,(name,_,_) in enumerate(FEATURES)}
 PS2_MENU_LABELS = {
+ 'FEM_MP':'MULTIPLAYER',
  'RB_MPH':'Host game','RB_MPF':'Find game','RB_MPC':'Connection',
  'RB_MPP':'Player setup','RB_MPE':'Explore maps',
  'RB_MPN':'Preview only - networking is unavailable.',

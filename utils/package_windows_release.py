@@ -3,7 +3,7 @@ import hashlib,json,shutil,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 VERSION='0.3.0'
-TITLE='Beta III v0.2.0 — Vehicle Expansion & Stability Update'
+TITLE='Beta III v0.3.0 — Beta Map & SP:RP Expansion'
 NAME=f'Beta-III-v{VERSION}-windows-x64'
 DEST=ROOT/'artifacts/releases'/NAME
 def copy(source,target):
@@ -28,6 +28,8 @@ def main():
  copy(ROOT/'beta-assets/manifest.json',DEST/'beta-assets/manifest.json')
  copy(ROOT/'beta-assets/bcia-integration.json',DEST/'docs/bcia-integration.json')
  copy(ROOT/'beta-assets/sprp-integration.json',DEST/'docs/sprp-integration.json')
+ for name in ('rnc-map-integration.json','loading-final.json','beta-weapon-textures.json','claude-head-v030.json','liberty-statues.json'):
+  copy(ROOT/'beta-assets'/name,DEST/'docs'/name)
  for row in manifest['files']:
   for asset in row.get('assets',[row.get('asset')]):copy(ROOT/'beta-assets'/asset,DEST/'beta-assets'/asset)
  for path in (ROOT/'utils/windows-release').iterdir():
@@ -44,11 +46,12 @@ Engine source and bundled asset notices: https://github.com/FulGerNet/III-beta
 ''',encoding='utf-8')
  commit=subprocess.check_output(['git','-c','safe.directory='+ROOT.as_posix(),'-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
  metadata={'version':VERSION,'title':TITLE,'description':'docs/RELEASE-DESCRIPTION-v0.3.0.md','source_commit':commit,'platform':'Windows x64','renderer':'Direct3D 9','audio':'OpenAL',
+  'source_worktree_modified':subprocess.call(['git','-c','safe.directory='+ROOT.as_posix(),'-C',str(ROOT),'diff','--quiet'])!=0,
   'exe_sha256':sha(DEST/'re3.exe'),'asset_manifest_sha256':sha(DEST/'beta-assets/manifest.json'),
   'installation':'Launch Beta III.cmd; Windows PowerShell 5.1 and .NET Framework; no Python required',
   'verification':'Automated build, native asset parsing, reconstruction and regression tests; maintainer gameplay testing remains pending.'}
  (DEST/'release-info.json').write_text(json.dumps(metadata,indent=2)+'\n')
- (DEST/'READ-ME-FIRST.txt').write_text('BETA III - WINDOWS x64\n\n1. Extract the entire ZIP into a writable folder outside classic GTA III.\n2. Run "Launch Beta III.cmd" and select your classic PC GTA III installation.\n3. Wait for asset verification and reconstruction. Do not close the installer.\n4. Start a new game for Darkel missions. Use the same launcher next time.\n\nWindows 10/11 x64, Windows PowerShell 5.1 and .NET Framework are required.\nAllow approximately 6 GB for extraction, installed data and temporary files.\nNo Python, CLEO or ASI loader is required. Original game files stay unchanged.\nUse a supported clean classic PC installation if data verification fails.\n\nF5 / Back+B: mod menu. F6 / Back+A: noclip. B / L3: gesture on foot.\nSettings > Beta III Options: Beta experience and Extra addons.\nBeta peds and Beta map are enabled by default. First person is an Extra addon,\ndisabled by default. Package changes require a process restart.\nThe game selects its initial language from the device; personal choices persist.\nDarkel and classic saves use separate directories.\n\nSee README.md, docs/beta-options.md and CREDITS.md for packages and attribution.\n',encoding='utf-8')
+ (DEST/'READ-ME-FIRST.txt').write_text('BETA III 0.3.0 - WINDOWS x64\n\n1. Extract the entire ZIP into a writable folder outside your source game data.\n2. Run Launch Beta III.cmd and select complete classic GTA III or unmodified re3 data.\n   The folder contains models, data and anim. GTA3.exe is not required.\n3. Wait for verification/reconstruction. Source game data is never overwritten.\n4. Start a new game for the merged Darkel campaign; existing saves keep their profile.\n\nWindows PowerShell 5.1 and .NET Framework are required. No Python, CLEO or ASI\nis needed. Allow approximately 6 GB for extraction, installed and temporary data.\nAn executable-only upstream re3 download is not a complete source installation.\n\nCommand-line options (also accepted by Launch Beta III.cmd):\n-GameData "D:\\Games\\Clean re3" : select/change the source without resetting options\n-Repair : rebuild installed assets\n-PrepareOnly : install without starting the game\n-NonInteractive : report missing/invalid source instead of opening a folder dialog\n\nCompatible source differences are accepted only when every reconstructed output\nhas its exact expected size and SHA-256. Incompatible required bytes stop setup\nbefore installed assets change. See docs/installer.md for issue #3 and recovery.\n\nSettings > Beta III Options: Beta experience and Extra addons.\nTrain night lights and first person are default-Off Extra addons. Package changes\nrequire restart; train lighting applies live. F5 / Back+B opens tools; F6 / Back+A\nis noclip; F7 / Back+X is freecam. Saves and personal preferences are not bundled.\n\nSee README.md, CREDITS.md and docs/release030-completion.md.\nIn-game testing remains with the maintainer.\n',encoding='utf-8')
  sums=''.join(f'{sha(p)}  {p.relative_to(DEST).as_posix()}\n' for p in sorted(DEST.rglob('*')) if p.is_file())
  (DEST/'SHA256SUMS.txt').write_text(sums,encoding='utf-8')
  print('Staged clean release:',DEST)

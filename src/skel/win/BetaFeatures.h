@@ -44,7 +44,9 @@
  X(Red3DArrow, "RBX38", "Red mission arrows") \
  X(MariaLuigi, "RBX39", "Beta Maria and Luigi") \
  X(PS2Menu, "RBX40", "PS2-style menus") \
- X(ClassicLighting, "RBX41", "Classic PS2 lighting")
+ X(ClassicLighting, "RBX41", "Classic PS2 lighting") \
+ X(TrainWindowLights, "RBX42", "Train night lights") \
+ X(WeaponTextures, "RBX43", "Beta weapon textures")
 
 enum Re3BetaFeature {
 #define BETA_ENUM(name, key, label) BETA_##name,
@@ -65,6 +67,7 @@ bool Re3BetaArchiveMemberEnabled(const char *archive, const char *member);
  X(Darkel, "RBX00", "Beta missions and vehicles") \
  X(RoadCrimes, "RBX26", "Traffic crimes and police reports") \
  X(VehiclePack, "RBX10", "Beta vehicles and names") \
+ X(WeaponTextures, "RBX43", "Beta weapon textures") \
  X(GTA3DPeds, "RBX37", "Beta peds") \
  X(GTA3DMap, "RBX36", "Beta map") \
  X(Faces, "RBX11", "Beta characters and police") \

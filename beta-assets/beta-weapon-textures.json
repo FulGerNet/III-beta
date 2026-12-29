@@ -1,0 +1,34 @@
+{
+  "package": "WeaponTextures",
+  "source": "rnc-selected/modloader/Alpha Colt and Uzi/texture-overlays/models/misc.txd",
+  "rasters": [
+    "uzi_all"
+  ],
+  "scope": "Uzi weapon texture only; no Colt raster was present in the selected upstream overlay. Weapon models and statistics unchanged.",
+  "variants": [
+    {
+      "path": "features/misc-00/models/misc.txd",
+      "vehicles": 0,
+      "weapons": 0,
+      "sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6"
+    },
+    {
+      "path": "features/misc-01/models/misc.txd",
+      "vehicles": 0,
+      "weapons": 1,
+      "sha256": "08c674d74b7225bd834fa47bb7d7c26265cd434e4739fd920d188afc7e3457ca"
+    },
+    {
+      "path": "features/misc-10/models/misc.txd",
+      "vehicles": 1,
+      "weapons": 0,
+      "sha256": "3cb8ea81d5f2ef8af1be88f42f13d51b83d145f2ce4b8e59482aa7fe354c65bc"
+    },
+    {
+      "path": "features/misc-11/models/misc.txd",
+      "vehicles": 1,
+      "weapons": 1,
+      "sha256": "409fe7ca4942255b682d031f274208f574192a848e0137165ff3aa2917cd4293"
+    }
+  ]
+}

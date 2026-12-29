@@ -19,7 +19,8 @@ class FeatureOptions(unittest.TestCase):
   self.assertEqual(list(defaults['BetaExperience']), ['Skin','GraphicStyle','OnScreenLogo']+[names.get(n,n) for n in re.findall(r'X\((\w+),',registry)])
   for name in packages:self.assertTrue(defaults.getboolean('BetaExperience',names.get(name,name)))
   self.assertFalse(defaults.getboolean('ExtraAddons','FirstPerson'))
-  self.assertEqual(list(defaults['ExtraAddons']),['LCSPedsAddon','Passengers','TrafficEnhanced','PedestriansEnhanced','FirstPerson'])
+  self.assertFalse(defaults.getboolean('ExtraAddons','TrainWindowLights'))
+  self.assertEqual(list(defaults['ExtraAddons']),['LCSPedsAddon','Passengers','TrafficEnhanced','PedestriansEnhanced','FirstPerson','TrainWindowLights'])
  def test_e3_hud_preserves_icons_with_sprp_overlays_and_native_gold(self):
   source=ROOT.parent/'da aggiungere/The Beta Collection/HUD and UI/E3/HUD.TXD'
   from import_gta3d import textures
@@ -35,6 +36,7 @@ class FeatureOptions(unittest.TestCase):
   hud=(ROOT/'src/renderer/Hud.cpp').read_text()
   self.assertNotIn('BETA_WEAPON_ICON_TINT',hud)
   self.assertIn('BETA_AMMO_COLOR(248, 177, 0, 255)',hud)
+  self.assertIn('wastedColor=CRGBA(BETA_MONEY_COLOR.r,BETA_MONEY_COLOR.g,BETA_MONEY_COLOR.b,BigMessageAlpha[2])',hud)
  def data(self,name):return (PACKAGE/'features/templates'/('data/'+name+'.bin')).read_bytes()
  def test_all_on_and_all_off_reconstruct_exact_data(self):
   for path in (PACKAGE/'features/templates').rglob('*.bin'):
@@ -42,7 +44,10 @@ class FeatureOptions(unittest.TestCase):
    with self.subTest(path=relative):
     data=path.read_bytes()
     self.assertEqual(render_template(data,lambda f:True),(PACKAGE/relative).read_bytes())
-    self.assertEqual(render_template(data,lambda f:False),original(BASE,relative))
+    if not relative.replace('\\','/').lower().startswith('data/gta3dmap/'):
+     self.assertEqual(render_template(data,lambda f:False),original(BASE,relative))
+    # Map-local shared collision templates have record-level owner checks in
+    # test_liberty_statues; with BetaMap Off this entire path is not loaded.
  def test_buskers_and_darkel_have_independent_definitions(self):
   data=self.data('default.ide')
   no_buskers=render_template(data,lambda f:f!=IDS['Buskers']).decode('latin1')
@@ -81,7 +86,7 @@ class FeatureOptions(unittest.TestCase):
   registry=(ROOT/'src/skel/win/BetaFeatures.h').read_text().split('#define RE3_BETA_PACKAGES(X)')[1]
   packages=re.findall(r'X\((\w+),',registry)
   self.assertEqual(len(packages),len(set(packages)))
-  self.assertEqual(packages[:4],['Darkel','RoadCrimes','VehiclePack','GTA3DPeds'])
+  self.assertEqual(packages[:5],['Darkel','RoadCrimes','VehiclePack','WeaponTextures','GTA3DPeds'])
   self.assertEqual(packages[-3:],['BirdsMenu','Airtrain','Gesture'])
   self.assertTrue({'Noclip','Gesture','GTA3DPeds','GTA3DMap'}.issubset(packages))
   self.assertNotIn('FirstPerson',packages)
@@ -96,6 +101,7 @@ class FeatureOptions(unittest.TestCase):
    for path in (PACKAGE/folder).glob('*.gxt'):
     with self.subTest(path=path):
      entries=read_gxt(path)
+     self.assertEqual(entries[b'FEM_MP\0\0'],('MULTIPLAYER\0').encode('utf-16le'))
      for name,key,label in FEATURES:
       if name=='Reserved09':self.assertNotIn(key.encode().ljust(8,b'\0'),entries)
       else:self.assertEqual(entries[key.encode().ljust(8,b'\0')],(label+'\0').encode('utf-16le'))

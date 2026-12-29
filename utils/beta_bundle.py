@@ -304,15 +304,20 @@ def install_bundle(bundle, base, output):
         for entry in manifest['files']:
             assets = entry['assets'] if 'assets' in entry else [entry['asset']]
             payload = b''.join((bundle / asset).read_bytes() for asset in assets)
+            exact_source = True
             if 'base' in entry:
-                source = original(base, entry['base'])
-                if digest(source) != entry['base_sha256']:
-                    raise ValueError(f"Original data differs from the expected version: {entry['base']}. No files were installed.")
+                try:
+                    source = original(base, entry['base'])
+                except (FileNotFoundError, ValueError):
+                    source = b''
+                exact_source = digest(source) == entry['base_sha256']
                 patch = json.loads(gzip.decompress(payload))
                 data = restore(source, patch['operations'])
             else:
                 data = payload
             if digest(data) != entry['sha256'] or len(data) != entry['size']:
+                if not exact_source:
+                    raise ValueError(f"Original data differs in required bytes: {entry['base']}. Select complete, unmodified classic GTA III or re3 data. No files were installed.")
                 raise ValueError(f"Corrupt resource: {entry['path']}")
             target = staging / entry['path']
             target.parent.mkdir(parents=True, exist_ok=True)

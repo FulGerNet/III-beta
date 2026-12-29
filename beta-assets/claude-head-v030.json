@@ -1,16 +1,23 @@
 {
-  "changed_vertices": 66,
-  "vertices": 368,
-  "cap_lowering_metres": 0.015,
-  "body_meshes_preserved": 15,
-  "skeleton_preserved": true,
-  "source_sha256": "87d3e068455ba4cafb173fa55451630a463a28cfe03c8a2799643d91c940aea2",
-  "texture_sha256": "9631bbff5d71de4b28a57b4d8e279f4f81d6a1d54b0c38da0a245a7509530ae4",
-  "members": {
-    "player.dff": "6a7d5190d90872c1f57af5faeb68be9748079676aa340e757f23c84bafb35c2d",
-    "player.txd": "2f090fe031ec7a4daa778229bc335c07d370908bd469e8e992d88a5ed3c2dfeb",
-    "playerp.dff": "6a7d5190d90872c1f57af5faeb68be9748079676aa340e757f23c84bafb35c2d",
-    "playerp.txd": "2f090fe031ec7a4daa778229bc335c07d370908bd469e8e992d88a5ed3c2dfeb"
+  "source": "Claude_Beta_Final.blend",
+  "source_sha256": "2968d2bab8046faa258d5c4cb73e0ee0695e8c074d155fef06e135348695ebbe",
+  "texture_origin": "assigned image inside Claude_Beta_Final.blend",
+  "texture_sha256": "0ec678aae7976e5b578c17d985a622369fc2de67290e12439650870cde17b72e",
+  "texture_bgra_sha256": "a5447d0f656476b7274f2d839c11203103e973b499affcab0d4eaeb0cdc5f20c",
+  "changed_geometry": "Shead",
+  "unchanged_body_geometries": 15,
+  "skeleton_and_atomics_unchanged": true,
+  "head_sampler": "mirror U/V",
+  "previous_members": {
+    "player.dff": "87d3e068455ba4cafb173fa55451630a463a28cfe03c8a2799643d91c940aea2",
+    "playerp.dff": "87d3e068455ba4cafb173fa55451630a463a28cfe03c8a2799643d91c940aea2",
+    "player.txd": "22904bae6843d5ea2a93388acdfa5cdab639c814c76670fbd62c4fb8a3bba602",
+    "playerp.txd": "22904bae6843d5ea2a93388acdfa5cdab639c814c76670fbd62c4fb8a3bba602"
   },
-  "interpretation": "Low taper and rounded shorter cap inspired by the requested Mafia NPC reference; not claimed to be a recovered original beta model"
+  "members": {
+    "player.dff": "d6beb224efe3b9f94570984e834842c04650460561c283e7c1e3e61fa9957b6d",
+    "player.txd": "80a0fbcb129d1fdac79794fb93b8a68d9fd835d981f32c582c97634c916edf1a",
+    "playerp.dff": "d6beb224efe3b9f94570984e834842c04650460561c283e7c1e3e61fa9957b6d",
+    "playerp.txd": "80a0fbcb129d1fdac79794fb93b8a68d9fd835d981f32c582c97634c916edf1a"
+  }
 }

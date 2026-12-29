@@ -39,7 +39,8 @@ def material(m):
  name=img.name.split('/')[-2] if '/' in img.name else Path(img.name).stem
  if len(name.encode('ascii'))>31:raise ValueError('Texture name too long: '+name)
  textures[name]=img
- tex=chunk(6,chunk(1,struct.pack('<I',0x1102))+string(name)+string('')+chunk(3,b''))
+ address={'MIRROR':0x2202,'EXTEND':0x3302,'CLIP':0x3302}.get(nodes[0].extension,0x1102)
+ tex=chunk(6,chunk(1,struct.pack('<I',address))+string(name)+string('')+chunk(3,b''))
  return chunk(7,chunk(1,struct.pack('<I4BII3f',0,255,255,255,255,1,1,1.,0.,1.))+tex+chunk(3,b''))
 
 for fi,f in enumerate(frames):
@@ -78,7 +79,7 @@ for fi,f in enumerate(frames):
 framebytes=struct.pack('<I',len(frames))+b''.join(struct.pack('<12fii',*values(f['local']),f['parent'],0) for f in frames)
 dff=chunk(16,chunk(1,struct.pack('<I',len(atomics)))+chunk(14,chunk(1,framebytes)+b''.join(chunk(3,chunk(0x253f2fe,f['name'].encode())) for f in frames))+chunk(26,chunk(1,struct.pack('<I',len(newgeo)))+b''.join(newgeo))+b''.join(atomics)+chunk(3,b''))
 # D3D8 RGBA8888 native textures and a GTA III compatible dictionary header.
-texchunks=[]
+texchunks=[];pixel_hashes={}
 for name,img in textures.items():
  width,height=img.size[:];pixels=list(img.pixels[:]);data=bytearray(width*height*4)
  # Blender pixels have bottom-left origin; native raster rows start at the top.
@@ -87,10 +88,11 @@ for name,img in textures.items():
    src=((height-1-y)*width+x)*4;dst=(y*width+x)*4
    r,g,b,a=(max(0,min(255,round(pixels[src+i]*255))) for i in range(4))
    data[dst:dst+4]=bytes((b,g,r,a))
+ pixel_hashes[name]=hashlib.sha256(data).hexdigest()
  header=struct.pack('<II',8,0x1102)+name.encode().ljust(32,b'\0')+bytes(32)+struct.pack('<IIHHBBBBI',0x500,int(any(data[i]<255 for i in range(3,len(data),4))),width,height,32,1,4,0,len(data))
  texchunks.append(chunk(21,chunk(1,header+data)+chunk(3,b'')))
 txd=chunk(22,chunk(1,struct.pack('<I',len(texchunks)))+b''.join(texchunks)+chunk(3,b''))
 (OUT/'player.dff').write_bytes(dff);(OUT/'player.txd').write_bytes(txd)
 source=Path(bpy.data.filepath)
-(OUT/'conversion-report.json').write_text(json.dumps(dict(source=str(source),source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),frames=[dict(name=f['name'],parent=f['parent'],local=[list(r) for r in f['local']]) for f in frames],geometry=report,textures=list(textures)),indent=2))
+(OUT/'conversion-report.json').write_text(json.dumps(dict(source=str(source),source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),exporter_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),texture_bgra_sha256=pixel_hashes,texture_origin='assigned Blender image pixels, including packed edits',frames=[dict(name=f['name'],parent=f['parent'],local=[list(r) for r in f['local']]) for f in frames],geometry=report,textures=list(textures)),indent=2))
 print('CLAUDE_FINAL_EXPORT_OK',len(frames),len(newgeo),len(dff),len(txd),list(textures))

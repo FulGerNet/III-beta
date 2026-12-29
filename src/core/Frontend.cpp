@@ -303,11 +303,16 @@ const char* MenuFilenames[][2] = {
 	{ nil, nil }
 };
 
-#define MENU_X_RIGHT_ALIGNED(x) SCALE_AND_CENTER_X(DEFAULT_SCREEN_WIDTH - (x))
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+#define BETA_MENU_X(x) (Re3ClassicGraphicsEnabled() ? SCREEN_SCALE_X(x) : SCALE_AND_CENTER_X(x))
+#else
+#define BETA_MENU_X(x) SCALE_AND_CENTER_X(x)
+#endif
+#define MENU_X_RIGHT_ALIGNED(x) BETA_MENU_X(DEFAULT_SCREEN_WIDTH - (x))
 
 #ifdef ASPECT_RATIO_SCALE
 // All of the defines below replace the StretchX function. Otherwise use SCREEN_SCALE_X.
-#define MENU_X_LEFT_ALIGNED(x) SCALE_AND_CENTER_X(x)
+#define MENU_X_LEFT_ALIGNED(x) BETA_MENU_X(x)
 #define MENU_X(x) SCREEN_SCALE_X(x)
 #define MENU_Y(y) SCREEN_SCALE_Y(y)
 #else
@@ -4571,6 +4576,14 @@ CMenuManager::ProcessButtonPresses(void)
 	m_nMouseOldPosY = m_nMousePosY;
 	m_nMousePosX = m_nMouseTempPosX;
 	m_nMousePosY = m_nMouseTempPosY;
+#if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
+    if(Re3ClassicGraphicsEnabled()) {
+        const float width=Min(SCREEN_WIDTH,SCREEN_HEIGHT*4.0f/3.0f);
+        const float height=Min(SCREEN_HEIGHT,SCREEN_WIDTH*3.0f/4.0f);
+        m_nMousePosX=(m_nMouseTempPosX-(SCREEN_WIDTH-width)*0.5f)*SCREEN_WIDTH/width;
+        m_nMousePosY=(m_nMouseTempPosY-(SCREEN_HEIGHT-height)*0.5f)*SCREEN_HEIGHT/height;
+    }
+#endif
 
 	if (m_nMousePosX < 0) m_nMousePosX = 0;
 	if (m_nMousePosX > SCREEN_WIDTH) m_nMousePosX = SCREEN_WIDTH;

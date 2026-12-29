@@ -1,0 +1,153 @@
+{
+  "package": "Intro",
+  "startup_source": "The Beta Collection/HUD and UI/E3/loading screens/greyscale/without text/mainsc1.txd",
+  "startup_sha256": "2bf813f2c87e78085baae796d5e25ecf4da375cf496ee013c5b8711e385e9a7c",
+  "screens": {
+    "loadsc0": {
+      "source": "E3 greyscale without text / mainsc1.txd"
+    },
+    "mainsc1": {
+      "source": "E3 greyscale without text / mainsc1.txd"
+    },
+    "mainsc2": {
+      "source": "E3 greyscale without text / mainsc1.txd"
+    },
+    "loadsc1": {
+      "source": "loadsc1.txd",
+      "sha256": "57fd6f1b323e8d64344ea123721ac0a8e3ed8ae39201f53ea763a077225e764f",
+      "alias": false
+    },
+    "loadsc2": {
+      "source": "loadsc2.txd",
+      "sha256": "0dcf4f7a7ef58a0f9228929f6bf4f6591dda0dbb00edd74712e898537c8f956c",
+      "alias": false
+    },
+    "loadsc3": {
+      "source": "loadsc3.txd",
+      "sha256": "3df90e119f49f8ab359228ea185d31f8ae05c1b16299809e5dc5ec1dc393b1bb",
+      "alias": false
+    },
+    "loadsc4": {
+      "source": "loadsc4.txd",
+      "sha256": "afb45d4c3329e16b1f9c44ff84d25b9d7fe0cd0ceb84de5bb5fda4891d08cefc",
+      "alias": false
+    },
+    "loadsc5": {
+      "source": "loadsc5.txd",
+      "sha256": "c9b50eecc5f46dae2ef17f057c66fc6238dbd464d8b7784812ad335056442322",
+      "alias": false
+    },
+    "loadsc6": {
+      "source": "loadsc6.txd",
+      "sha256": "73e989af88213488303ceee8cab4b57968d0c6619008aaea3dcb94a62471257e",
+      "alias": false
+    },
+    "loadsc7": {
+      "source": "loadsc7.txd",
+      "sha256": "16e1d51e167a79d17b57b6adc7475929a32cf6fbb542d1b22fd461c300516b70",
+      "alias": false
+    },
+    "loadsc8": {
+      "source": "loadsc8.txd",
+      "sha256": "c988b46745c5b42ce9fb478ed1f3e8e6b3f01093de79306bbd3e52ffe8bacf00",
+      "alias": false
+    },
+    "loadsc9": {
+      "source": "loadsc9.txd",
+      "sha256": "a058ce7780d96ddadea76015a0781ad7fd8b06d3be14aa2e72f4d4882d0ee259",
+      "alias": false
+    },
+    "loadsc10": {
+      "source": "loadsc10.txd",
+      "sha256": "d61f21db9b1d18a4abade82ef232399500c0f96695805eb593e2f802c907c734",
+      "alias": false
+    },
+    "loadsc11": {
+      "source": "loadsc11.txd",
+      "sha256": "f9b2807f1977bd9fc162739fc7c620b5c68156d21fb30c6ff8c242e72eaa4bfa",
+      "alias": false
+    },
+    "loadsc12": {
+      "source": "loadsc12.txd",
+      "sha256": "b14e9cb7601964d3e084a0d633ee5155784b0589374c3eb579c89c35e1000021",
+      "alias": false
+    },
+    "loadsc13": {
+      "source": "loadsc13.txd",
+      "sha256": "5dc7da1c0bdf62d1c523c5fb00f13bccb30f0cb718f090bca06474901621afe7",
+      "alias": false
+    },
+    "loadsc14": {
+      "source": "loadsc14.txd",
+      "sha256": "eb38ce859a10b29cf80d5ea01f7e36b6cf03c43e2110679839f941b337e81611",
+      "alias": false
+    },
+    "loadsc15": {
+      "source": "loadsc15.txd",
+      "sha256": "48793f5dba1a691b68c7828eb776babb8b381f33952f11b444f9250edf3b7ba0",
+      "alias": false
+    },
+    "loadsc16": {
+      "source": "loadsc16.txd",
+      "sha256": "53afd09b0198e38289ae7f17e3139fc34002b7ba38dc81dc1382a587108b560b",
+      "alias": false
+    },
+    "loadsc17": {
+      "source": "loadsc17.txd",
+      "sha256": "ebb8095bda4b5f71391652907a1772979e1fba80da411eca7f291d41e6aaea54",
+      "alias": false
+    },
+    "loadsc18": {
+      "source": "loadsc18.txd",
+      "sha256": "9080d5ff72992f897a220c5250231be48ba430e8598e5f45bcf308f6fc81de42",
+      "alias": false
+    },
+    "loadsc19": {
+      "source": "loadsc19.txd",
+      "sha256": "5e0fa6d2e599ea9f6fa762f9f46956fbd21ae6c690dc1c5ff22a85f6a985f426",
+      "alias": false
+    },
+    "loadsc20": {
+      "source": "loadsc20.txd",
+      "sha256": "7f9293418c3dff50e29b131c2b5c32981e0ebcb99f04443eac1615ba2b9760bb",
+      "alias": false
+    },
+    "loadsc21": {
+      "source": "loadsc21.txd",
+      "sha256": "926fc5b73eabc036d0a7b90c6e8b07865f846b13a20a5af0bee72f4317fa8c38",
+      "alias": false
+    },
+    "loadsc22": {
+      "source": "loadsc22.txd",
+      "sha256": "909695a9ec8c7f2e91835d9b5505a368dac0e3b8db706d4ad7ff4d5a5338de4c",
+      "alias": false
+    },
+    "loadsc23": {
+      "source": "loadsc23.txd",
+      "sha256": "b8fd030dbd5ca8fcb3ee56176ceb3382c7bfbdcc625c622290b5aeb5eb69e22f",
+      "alias": false
+    },
+    "loadsc24": {
+      "source": "loadsc25.txd",
+      "sha256": "6dfd1ff98b4faffa887665c8e5034004a155053ca3138541caea7add37bba24b",
+      "alias": true
+    },
+    "loadsc25": {
+      "source": "loadsc25.txd",
+      "sha256": "e0328ef603ae1d99c2de59530c3f4583f729b300bda7a14d1c5335a96a7da6be",
+      "alias": false
+    },
+    "splash1": {
+      "source": "loadsc1.txd",
+      "purpose": "island transition"
+    },
+    "splash2": {
+      "source": "loadsc13.txd",
+      "purpose": "island transition"
+    },
+    "splash3": {
+      "source": "loadsc25.txd",
+      "purpose": "island transition"
+    }
+  }
+}

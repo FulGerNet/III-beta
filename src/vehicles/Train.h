@@ -70,7 +70,8 @@ public:
 	void SetModelIndex(uint32 id);
 	void ProcessControl(void);
 	void PreRender(void);
-	void Render(void);
+	void RenderWindowLights(void);
+	void RegisterWindowGlow(void);
 
 	void AddPassenger(CPed *ped);
 	void OpenTrainDoor(float ratio);

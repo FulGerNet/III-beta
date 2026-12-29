@@ -84,6 +84,7 @@ static bool featureSaveFailed[BETA_FEATURE_COUNT];
  static void ToggleFeature##name(int8 action) { if (action == FEOPTION_ACTION_SELECT || action == FEOPTION_ACTION_LEFT || action == FEOPTION_ACTION_RIGHT) featureSaveFailed[BETA_##name] = !Re3SaveFeaturePreference(BETA_##name, !Re3FeatureSelected(BETA_##name)); }
 RE3_BETA_PACKAGES(BETA_CALLBACK)
 BETA_CALLBACK(FirstPerson, "RBX23", "First person camera")
+BETA_CALLBACK(TrainWindowLights, "RBX42", "Train night lights")
 #undef BETA_CALLBACK
 static bool passengersSaveFailed;
 static wchar *DrawPassengers(bool *, bool) { return TheText.Get(passengersSaveFailed ? "RB_ERR" : Re3PassengersSelected() ? "FEM_ON" : "FEM_OFF"); }
@@ -1232,6 +1233,7 @@ CMenuScreenCustom aScreens[MENUPAGES] = {
         MENUACTION_CFO_DYNAMIC, "RB_TRFE", { new CCFODynamic(nil, nil, nil, DrawTrafficEnhanced, ToggleTrafficEnhanced) },
         MENUACTION_CFO_DYNAMIC, "RB_PEDX", { new CCFODynamic(nil, nil, nil, DrawPedestriansEnhanced, TogglePedestriansEnhanced) },
         MENUACTION_CFO_DYNAMIC, "RBX23", { new CCFODynamic(nil, nil, nil, DrawFeatureFirstPerson, ToggleFeatureFirstPerson) },
+        MENUACTION_CFO_DYNAMIC, "RBX42", { new CCFODynamic(nil, nil, nil, DrawFeatureTrainWindowLights, ToggleFeatureTrainWindowLights) },
         MENUACTION_CHANGEMENU, "RB_FP", { nil, SAVESLOT_NONE, MENUPAGE_RE3BETA_FIRSTPERSON },
         MENUACTION_CHANGEMENU, "FEDS_TB", { nil, SAVESLOT_NONE, MENUPAGE_NONE },
     },

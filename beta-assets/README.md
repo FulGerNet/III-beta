@@ -1,4 +1,4 @@
-# III Beta integrated assets
+# Beta III 0.3.0 integrated assets
 
 This folder contains the mod assets used by the integration, author notices under `credits/`, and a manifest recording file sizes, reconstruction references and SHA-256 hashes.
 
@@ -6,6 +6,9 @@ This folder contains the mod assets used by the integration, author notices unde
 - `patches/`: modifications and references to original byte ranges, without complete copies of the original base files.
 - `manifest.json`: the full list of files to reconstruct and mod archives to assemble.
 - `vehicle-pack.json`: imported DFF source-to-slot mapping, preservation status, source/package hashes and material corrections.
+- `rnc-map-integration.json`, `liberty-statues.json`: approved map groups, preserved content, the added small sculpture and collision ownership.
+- `claude-head-v030.json`: final Blender source/export hashes and the assigned image's pixel hash; packed Blender edits take precedence over external PNGs.
+- `loading-final.json`, `beta-weapon-textures.json`: complete loading coverage and independent vehicle/weapon raster variants.
 - `sources/`: maintainer source packs, local only and excluded from Git. Replaces the old external `Things to add` folder; not required to build or install the bundle.
 
 Manifest version 2 stores large assets in parts no larger than 48 MiB (`.part000`, `.part001`, etc.), suitable for GitHub. The installer joins them in order and verifies complete file size and SHA-256 before installation. Audio is not resampled or re-encoded. Version 1 manifests remain supported.
@@ -16,7 +19,7 @@ To regenerate the bundle from local source packs, run from the repository root:
 py -3 utils/beta_bundle.py export beta-assets/sources "C:/path/to/GTA III" build/beta-assets-export
 ```
 
-Mixed files (missions, definitions, text, collisions, menus, police textures and other replacements) are reconstructed from the local GTA III copy. Game data must match the manifest hashes; otherwise installation stops before copying assets. The original folder is not modified.
+Mixed files are reconstructed from a local classic GTA III or unmodified re3 data folder. Source variations are accepted only if the complete reconstructed resource still matches its expected size and SHA-256. Incompatible required bytes stop installation before assets are copied. The source folder is not modified. See [the installer guide](../docs/installer.md), including support for upstream re3 data without GTA3.exe.
 
 ```powershell
 py -3 utils/beta_bundle.py install "C:/path/to/GTA III" artifacts/re3beta-win64-selettore

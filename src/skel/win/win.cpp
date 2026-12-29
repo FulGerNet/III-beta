@@ -1830,7 +1830,7 @@ static std::wstring BetaDefaultsPath() {
 }
 static const wchar_t *BetaOptionSection(const wchar_t *section, const wchar_t *key) {
  if (!_wcsicmp(section, L"BetaPackages"))
-  return !_wcsicmp(key, L"FirstPerson") ? L"ExtraAddons" : L"BetaExperience";
+  return (!_wcsicmp(key, L"FirstPerson") || !_wcsicmp(key, L"TrainWindowLights")) ? L"ExtraAddons" : L"BetaExperience";
  if (!_wcsicmp(section, L"Player")) return L"BetaExperience";
  if (!_wcsicmp(section, L"Beta")) {
   if (!_wcsicmp(key, L"Enabled")) return L"Beta";
@@ -1925,6 +1925,7 @@ bool Re3SaveFeaturePreference(Re3BetaFeature feature, bool enabled) {
  feature = Re3FeaturePackage(feature);
  if (!WriteBetaPreference(L"BetaPackages", featureNames[feature], enabled ? L"1" : L"0")) return false;
  featureSelected[feature] = enabled;
+ if (feature == BETA_TrainWindowLights) featureActive[feature] = enabled;
  return true;
 }
 
@@ -1932,7 +1933,7 @@ static void LoadBetaFeaturePreferences() {
  for (int i = 0; i < BETA_FEATURE_COUNT; ++i) {
   if(i == BETA_Reserved09) { featureActive[i] = featureSelected[i] = false; continue; }
   auto package = Re3FeaturePackage((Re3BetaFeature)i);
-  int fallback = package == BETA_FirstPerson ? 0 : 1;
+  int fallback = (package == BETA_FirstPerson || package == BETA_TrainWindowLights) ? 0 : 1;
   int previous = BetaPreferenceInt(L"BetaExperience", featureNames[package], fallback);
   featureActive[i] = featureSelected[i] = BetaPreferenceInt(L"BetaPackages", featureNames[package], previous) != 0;
  }
@@ -2023,6 +2024,10 @@ Re3DefaultSettingsPath(char *buffer, unsigned int capacity)
 // These maps filter only the beta archive. Retail archive entries remain available.
 bool Re3BetaArchiveMemberEnabled(const char *archive, const char *member)
 {
+ // The approved E3 map owns this tower while active. The later legacy Newport
+ // archive must not silently overwrite it; retain that variant for map Off.
+ if (_stricmp(archive,"MODELS\\NEWPORTBETA\\TOWERS.DIR")==0 &&
+     _stricmp(member,"block4_scraperl0.dff")==0 && Re3FeatureEnabled(BETA_GTA3DMap)) return false;
  // A map-local atlas must never replace the shared weapons/street-furniture TXD.
  if (_stricmp(archive,"MODELS\\RE3BETA\\GTA3DMAP.DIR")==0 && _stricmp(member,"generic.txd")==0) return false;
  if (_stricmp(archive, "MODELS\\RE3BETA\\BETA.DIR") != 0) return true;
@@ -2047,12 +2052,13 @@ static bool FeatureFileEnabled(const char *relative)
   { "DATA\\MAIN.SCM", BETA_Darkel }, { "DATA\\RE3BETA-DARKEL", BETA_Darkel },
   { "DATA\\RE3BETA-SPRP", BETA_Darkel }, { "MODELS\\RE3BETA\\SPRPDK.", BETA_Darkel },
   { "ANIM\\BETA-DARKEL\\", BETA_Darkel },
-  { "MODELS\\GENERIC\\WHEELS.DFF", BETA_VehiclePack }, { "MODELS\\MISC.TXD", BETA_VehiclePack },
+  { "MODELS\\GENERIC\\WHEELS.DFF", BETA_VehiclePack },
   { "MODELS\\RE3BETA\\SPRP\\", BETA_PS2Hud },
   { "DATA\\TIMECYC.DAT", BETA_Timecycle },
   { "DATA\\MAPS\\COMNBTM\\COMNBTM.COL", BETA_Sculpture },
   { "MOVIES\\", BETA_Intro }, { "TXD\\LOADSC", BETA_LoadingScreens },
   { "TXD\\MAINSC", BETA_LoadingScreens },
+  { "TXD\\SPLASH", BETA_LoadingScreens },
   { "MODELS\\RE3BETA\\HUD.TXD", BETA_PS2Hud },
   { "MODELS\\RE3BETA\\PS2MENU.TXD", BETA_PS2Menu },
   { "MODELS\\RE3BETA\\ALPHA.", BETA_Claude }, { "MODELS\\RE3BETA\\CLAUDEBETA.", BETA_Claude },
@@ -2072,7 +2078,7 @@ static bool FeatureFileEnabled(const char *relative)
 // per process so asset settings are frozen until restart, like the master switch.
 static bool FeatureDataPath(const char *relative, char *buffer, unsigned int capacity)
 {
- static const char *paths[] = { "DATA\\DEFAULT.IDE", "DATA\\HANDLING.CFG", "DATA\\CARCOLS.DAT", "DATA\\PEDGRP.DAT", "MODELS\\COLL\\VEHICLES.COL" };
+ static const char *paths[] = { "DATA\\DEFAULT.IDE", "DATA\\HANDLING.CFG", "DATA\\CARCOLS.DAT", "DATA\\PEDGRP.DAT", "MODELS\\COLL\\VEHICLES.COL", "DATA\\GTA3DMAP\\SPRP\\COMNBTM.COL", "DATA\\GTA3DMAP\\RNC\\COMNBTM.COL" };
  static bool prepared[ARRAYSIZE(paths)];
  static unsigned int generations[ARRAYSIZE(paths)];
  for (unsigned int i = 0; i < ARRAYSIZE(paths); ++i) {
@@ -2137,6 +2143,16 @@ Re3ResourcePath(const char *path, char *buffer, unsigned int capacity)
    if (!Re3FeatureEnabled(BETA_Intro)) return path;
    int count = snprintf(buffer, capacity, "%sfeatures\\menu-11\\models\\menu.txd", packageDirectory);
    if (count >= 0 && (unsigned int)count < capacity && GetFileAttributesA(buffer) != INVALID_FILE_ATTRIBUTES) return buffer;
+  }
+  // Vehicle wheel rasters and beta weapon rasters share misc.txd, but have
+  // independent package ownership. Resolve the prebuilt named-raster variant.
+  if (_stricmp(relative, "MODELS\\MISC.TXD") == 0) {
+   int vehicles = Re3FeatureEnabled(BETA_VehiclePack) ? 1 : 0;
+   int weapons = Re3FeatureEnabled(BETA_WeaponTextures) ? 1 : 0;
+   if (!vehicles && !weapons) return path;
+   int count = snprintf(buffer, capacity, "%sfeatures\\misc-%d%d\\models\\misc.txd", packageDirectory, vehicles, weapons);
+   if (count >= 0 && (unsigned int)count < capacity && GetFileAttributesA(buffer) != INVALID_FILE_ATTRIBUTES) return buffer;
+   return path;
   }
   if (!FeatureFileEnabled(relative)) return path;
   if (_stricmp(relative,"DATA\\MAIN.SCM")==0 && Re3FeatureEnabled(BETA_Darkel) && BetaDarkelStory::UseLegacyCampaign()) {
