@@ -1,0 +1,31 @@
+{
+  "package": "GTA3DMap",
+  "model": "bridgefukb",
+  "police_blue_rgb": [
+    30,
+    55,
+    96
+  ],
+  "car_aqua_rgb": [
+    65,
+    153,
+    143
+  ],
+  "materials": [
+    {
+      "slot": 3,
+      "texture": "intro_police_blue"
+    },
+    {
+      "slot": 14,
+      "texture": "intro_car_aqua"
+    },
+    {
+      "slot": 16,
+      "texture": "intro_car_aqua"
+    }
+  ],
+  "model_sha256": "8bba7f4b4905dbb95c982918471099fb30677c6e9ef9d191d8b8b88c1605af35",
+  "textures_sha256": "82bcf9ef5af873f057d736f81dccbc3b129333ac622ef3e531bb25896576149d",
+  "preserved": "geometry, UVs, baked lighting, police white panels, decals, glass, wheels, collision, intro timing and all drivable vehicles"
+}

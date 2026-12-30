@@ -919,9 +919,12 @@ SelectedCutscenePlayerModel(const char *modelName)
 {
 #if defined(_WIN32) && defined(RW_D3D9) && defined(LIBRW)
 	// The opening BET scene requests PLAYERX, not the gameplay player model.
-	// playerp is indexed from the selected beta skin archive with its own TXD.
+	// Bank-only aliases include the original weapons in the animated right hand.
+	// Gameplay player/playerp and the unarmed robber remain separate resources.
 	if (CPlayerSkin::IsBetaActive() && CGeneral::faststricmp(modelName, "playerx") == 0)
-		return "playerp";
+		return "betplay";
+	if (Re3FeatureEnabled(BETA_Faces) && CGeneral::faststricmp(modelName, "colrob") == 0)
+		return "betrob";
 #endif
 	return modelName;
 }

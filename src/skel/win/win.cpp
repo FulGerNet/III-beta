@@ -2053,6 +2053,7 @@ static bool FeatureFileEnabled(const char *relative)
   { "DATA\\RE3BETA-SPRP", BETA_Darkel }, { "MODELS\\RE3BETA\\SPRPDK.", BETA_Darkel },
   { "ANIM\\BETA-DARKEL\\", BETA_Darkel },
   { "MODELS\\GENERIC\\WHEELS.DFF", BETA_VehiclePack },
+  { "MODELS\\GENERIC\\WEAPONS.DFF", BETA_WeaponTextures },
   { "MODELS\\RE3BETA\\SPRP\\", BETA_PS2Hud },
   { "DATA\\TIMECYC.DAT", BETA_Timecycle },
   { "DATA\\MAPS\\COMNBTM\\COMNBTM.COL", BETA_Sculpture },

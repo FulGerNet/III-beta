@@ -12,6 +12,7 @@ from import_gta3d import geometries,textures,dictionary,repair_legacy_clump,text
 from integrate_sprp import mesh_collision
 from fix_portland_surfaces import split_collision
 from prepare_feature_options import IDS,render_template
+from geometry_materials import canonical_model
 
 SOURCE=BUNDLE/'sources/rnc-selected/modloader/City & Roads/Portland/City'
 
@@ -100,7 +101,7 @@ def main():
  b=Bundle();members=b.members('beta');retained=BUNDLE/'sources/liberty-statues';retained.mkdir(parents=True,exist_ok=True)
  before=retained/'original-kb_scrap_6.dff'
  if not before.exists():before.write_bytes(members['kb_scrap_6.dff'])
- old=repair_legacy_clump(before.read_bytes());small,details=filter_geometry(repair_legacy_clump((SOURCE/'kb_scrap_6.dff').read_bytes()))
+ old=canonical_model(repair_legacy_clump(before.read_bytes()));small,details=filter_geometry(canonical_model(repair_legacy_clump((SOURCE/'kb_scrap_6.dff').read_bytes())))
  root=list(chunks(old))[0];parts=list(chunks(root[2]));out=[]
  for k,v,p in parts:
   if k==26:

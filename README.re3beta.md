@@ -43,6 +43,10 @@ python utils/prepare_final_loading.py
 python utils/prepare_beta_weapon_textures.py
 python utils/prepare_feature_options.py
 python utils/complete_liberty_statues.py
+python utils/prepare_last_release_fixes.py
+python utils/prepare_beta_weapon_textures.py
+python utils/integrate_rnc_final_details.py
+python utils/fix_intro_wreck_colors.py
 ```
 
 Local sources are retained under beta-assets/sources; downloads are not repeated for normal builds. The statue override runs after city/feature regeneration so its shared collision template remains current. The Blender source is read without auto-execution and is never saved over by the exporter.

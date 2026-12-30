@@ -28,7 +28,7 @@ def main():
  copy(ROOT/'beta-assets/manifest.json',DEST/'beta-assets/manifest.json')
  copy(ROOT/'beta-assets/bcia-integration.json',DEST/'docs/bcia-integration.json')
  copy(ROOT/'beta-assets/sprp-integration.json',DEST/'docs/sprp-integration.json')
- for name in ('rnc-map-integration.json','loading-final.json','beta-weapon-textures.json','claude-head-v030.json','liberty-statues.json'):
+ for name in ('rnc-map-integration.json','loading-final.json','beta-weapon-textures.json','claude-head-v030.json','liberty-statues.json','last-release-fixes.json','rnc-final-details.json','intro-wreck-colors.json'):
   copy(ROOT/'beta-assets'/name,DEST/'docs'/name)
  for row in manifest['files']:
   for asset in row.get('assets',[row.get('asset')]):copy(ROOT/'beta-assets'/asset,DEST/'beta-assets'/asset)

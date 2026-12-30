@@ -68,6 +68,7 @@ class FinalRelease(unittest.TestCase):
   self.assertEqual(set(re.findall(r'"loadsc(\d+)"',code)),set(map(str,range(1,26))))
  def test_weapon_and_vehicle_rasters_have_four_independent_variants(self):
   overlay=textures((BUNDLE/'sources/rnc-selected/modloader/Alpha Colt and Uzi/texture-overlays/models/misc.txd').read_bytes())
+  overlay['bat_all']=textures((BUNDLE/'sources/last-release-fixes/gta3d-misc.txd').read_bytes())['bat_all']
   vehicle=textures((BUNDLE/'sources/rnc-selected/before/vehicle-misc.txd').read_bytes());retail=textures(original(BASE,'models/misc.txd'))
   for cars in (0,1):
    for weapons in (0,1):

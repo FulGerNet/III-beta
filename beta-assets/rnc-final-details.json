@@ -1,0 +1,40 @@
+{
+  "package_map": "GTA3DMap",
+  "package_vehicles": "VehiclePack",
+  "source": "Race-n-Chase Open Beta R8 selected visual assets",
+  "map": {
+    "trees.txd": {
+      "rasters": [
+        "bark04s64",
+        "fencekb_64h",
+        "newtreeleaves128",
+        "newtreeleavesb128",
+        "planks02_64hv"
+      ],
+      "sha256": "de39b8db5056fbd7a6b2630dff251b6b4b50293f4354b4326984a5294e8a2a39",
+      "mode": "named raster overlay; extra existing rasters retained"
+    },
+    "trees2.txd": {
+      "rasters": [
+        "newtreea128",
+        "newtreeb256",
+        "newtreed256"
+      ],
+      "sha256": "cc2344d03d3f0c7679ae785fc8bb7295e13ad180af22032b3198f4384e06ea3e",
+      "mode": "named raster overlay; extra existing rasters retained"
+    },
+    "treesuni1.dff": {
+      "sha256": "3ff6339d56dbfaed892c25f8e2cbb8106a30232296ce7657e92bec5f9a5faa3f",
+      "mode": "campus tree canopy shading; identical vertices, UV, faces and materials; collision/placements unchanged"
+    }
+  },
+  "vehicles": {},
+  "not_selected": {
+    "Campus Tower Roof": "current District mesh already has the same vertices, faces, UVs and bounds; preserve existing city selection",
+    "E3 Silver Train": "existing chosen early train and night glass retained",
+    "Liberty City Plates": "reference triangle/corner guards do not select compatible plate faces on the current vehicle models; preserve existing UVs",
+    "Yakuza Stinger Trim": "reference targets a stock Yakuza model, not the current selected Stinger; no compatible improvement established",
+    "broad Portland/campus replacements": "preserve terrain, terminal, casino, temple and mission compatibility",
+    "native plugins": "no ASI/plugin runtime imported"
+  }
+}

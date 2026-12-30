@@ -2,9 +2,10 @@
   "package": "WeaponTextures",
   "source": "rnc-selected/modloader/Alpha Colt and Uzi/texture-overlays/models/misc.txd",
   "rasters": [
+    "bat_all",
     "uzi_all"
   ],
-  "scope": "Uzi weapon texture only; no Colt raster was present in the selected upstream overlay. Weapon models and statistics unchanged.",
+  "scope": "Uzi and local GTA3D bat rasters; the companion last-release recipe replaces only bat geometry. Weapon statistics unchanged.",
   "variants": [
     {
       "path": "features/misc-00/models/misc.txd",
@@ -16,7 +17,7 @@
       "path": "features/misc-01/models/misc.txd",
       "vehicles": 0,
       "weapons": 1,
-      "sha256": "08c674d74b7225bd834fa47bb7d7c26265cd434e4739fd920d188afc7e3457ca"
+      "sha256": "3df464bf0b3f04978072b202dde8b4ba2440f3e4377db3fbdbf34def1ea8fd42"
     },
     {
       "path": "features/misc-10/models/misc.txd",
@@ -28,7 +29,7 @@
       "path": "features/misc-11/models/misc.txd",
       "vehicles": 1,
       "weapons": 1,
-      "sha256": "409fe7ca4942255b682d031f274208f574192a848e0137165ff3aa2917cd4293"
+      "sha256": "671789e2de3107b8c354e923f1660b72b86f2faabe56038392a0a9c3db2aa512"
     }
   ]
 }

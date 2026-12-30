@@ -6,7 +6,7 @@
 using int32=int;using uint32=unsigned int;
 #define nil nullptr
 using uint16=unsigned short;using uint8=unsigned char;
-enum {MARKERTYPE_ARROW,MARKERTYPE_CYLINDER,BETA_Red3DArrow,BETA_PS2Hud};
+enum {MARKERTYPE_ARROW,MARKERTYPE_CYLINDER,BETA_Red3DArrow,BETA_PS2Hud,BETA_Faces};
 bool enabled=true;
 bool Re3FeatureEnabled(int){return enabled;}
 struct CPlayerSkin{static bool beta;static bool IsBetaActive(){return beta;}};bool CPlayerSkin::beta=true;
@@ -26,7 +26,7 @@ struct CModelInfo {
 };
 struct CTxdStore {
  struct Slot{void *texDict;};
- static int FindTxdSlot(const char *name){return std::strcmp(name,"playerp")==0?1:-1;}
+ static int FindTxdSlot(const char *name){return std::strcmp(name,"betplay")==0||std::strcmp(name,"betrob")==0?1:-1;}
  static Slot *GetSlot(int){static Slot s{nullptr};return &s;}
  static void AddRef(int){}static void RemoveRefWithoutDelete(int){}
 };
@@ -50,15 +50,19 @@ int main(){
  enabled=false;r=0;g=128;b=255;BetaMarkerColour(MARKERTYPE_CYLINDER,r,g,b);check(r==0&&g==128&&b==255);
  enabled=true;r=20;g=180;b=40;BetaMarkerColour(MARKERTYPE_CYLINDER,r,g,b);check(r==20&&g==180&&b==40);
  r=g=b=0;BetaMarkerColour(MARKERTYPE_ARROW,r,g,b);check(r==255&&g==0&&b==0);
- check(std::strcmp(SelectedCutscenePlayerModel("playerx"),"playerp")==0);
- check(std::strcmp(SelectedCutscenePlayerModel("PLAYERX"),"playerp")==0);
+ check(std::strcmp(SelectedCutscenePlayerModel("playerx"),"betplay")==0);
+ check(std::strcmp(SelectedCutscenePlayerModel("PLAYERX"),"betplay")==0);
+ check(std::strcmp(SelectedCutscenePlayerModel("COLROB"),"betrob")==0);
+ enabled=false;check(std::strcmp(SelectedCutscenePlayerModel("colrob"),"colrob")==0);enabled=true;
  check(std::strcmp(SelectedCutscenePlayerModel("eight"),"eight")==0);
  CPlayerSkin::beta=false;check(std::strcmp(SelectedCutscenePlayerModel("playerx"),"playerx")==0);
  CPlayerSkin::beta=true;
  CStreaming::RequestSpecialModel(0,"playerx",0);
- check(actor.name=="playerx" && actor.txd=="playerp" && directory.requested=="playerp");
+ check(actor.name=="playerx" && actor.txd=="betplay" && directory.requested=="betplay");
+ actor.name="unused";CStreaming::RequestSpecialModel(0,"colrob",0);
+ check(actor.name=="colrob" && actor.txd=="betrob" && directory.requested=="betrob");
  CPlayerSkin::beta=false;actor.name="unused";
  CStreaming::RequestSpecialModel(0,"playerx",0);
  check(actor.name=="playerx" && actor.txd=="generic" && directory.requested=="playerx");
- puts("PASS: script/IFP model identity stays PLAYERX while Beta resources use playerp;  production mission cylinders turn red only under E3 HUD; other colors and Off preserved; intro PLAYERX resolves to beta playerp only for active Beta skin.");
+ puts("PASS: bank aliases preserve PLAYERX/COLROB script identity and package Off fallbacks; mission marker colors preserved.");
 }

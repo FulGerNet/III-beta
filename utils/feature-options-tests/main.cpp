@@ -163,8 +163,17 @@ int main(int argc, char **argv) {
   if(!cars&&!weapons)check(resolved==misc,"both packages Off restore retail misc");
   else {char expected[32];snprintf(expected,sizeof(expected),"misc-%d%d",cars,weapons);
    check(resolved==buffer&&strstr(buffer,expected),"misc selects independent car/weapon variant");}
+  const char *models="MODELS\\GENERIC\\WEAPONS.DFF";
+  write(scratch/"package/models/generic/weapons.dff","bat geometry fixture");
+  check((Re3ResourcePath(models,buffer,sizeof(buffer))==buffer)==bool(weapons),"bat geometry follows weapons independently of vehicles");
  }
  featureActive[BETA_VehiclePack]=savedVehicles;featureActive[BETA_WeaponTextures]=savedWeapons;
+ bool savedFaces=featureActive[BETA_Faces];featureActive[BETA_Faces]=false;
+ check(!Re3BetaArchiveMemberEnabled("MODELS\\RE3BETA\\BETA.DIR","betrob.dff"),"bank robber geometry follows characters Off");
+ check(!Re3BetaArchiveMemberEnabled("MODELS\\RE3BETA\\BETA.DIR","betrob.txd"),"bank robber textures follow characters Off");
+ featureActive[BETA_Faces]=true;
+ check(Re3BetaArchiveMemberEnabled("MODELS\\RE3BETA\\BETA.DIR","betrob.dff"),"bank robber available with characters On");
+ featureActive[BETA_Faces]=savedFaces;
  // Statue collision inside BetaMap keeps its independent Sculpture owner.
  std::string statue="BFT1";uint32 statueHeader[]={uint32(BETA_Sculpture),4,6};
  statue.append((char*)statueHeader,sizeof(statueHeader));statue+="bothretail";

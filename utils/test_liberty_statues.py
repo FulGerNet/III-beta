@@ -5,11 +5,12 @@ from import_gta3d import geometries,repair_legacy_clump,textures,texture_names
 from fix_portland_surfaces import split_collision
 from prepare_feature_options import render_template,IDS
 from beta_bundle import original,digest
+from geometry_materials import canonical_model
 
 class LibertyStatues(unittest.TestCase):
  def test_original_sculpture_and_new_small_sculpture_have_matching_collision(self):
   b=Bundle();members=b.members('beta');model=members['kb_scrap_6.dff'];report=json.loads((BUNDLE/'liberty-statues.json').read_text())
-  old=next(iter(geometries(repair_legacy_clump((BUNDLE/'sources/liberty-statues/original-kb_scrap_6.dff').read_bytes())).values()))
+  old=next(iter(geometries(canonical_model(repair_legacy_clump((BUNDLE/'sources/liberty-statues/original-kb_scrap_6.dff').read_bytes()))).values()))
   current=geometries(model);self.assertEqual(len(current),1)
   from retarget_lcs_peds import chunks
   parts=list(chunks(next(p for k,v,p in chunks(model) if k==16)))

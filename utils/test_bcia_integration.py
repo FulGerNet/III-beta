@@ -27,6 +27,15 @@ class BCIAIntegration(unittest.TestCase):
         # for the complete original bytes, including their retained padding.
         entries = {e['path']: e for e in json.loads((ROOT / 'beta-assets/manifest.json').read_text())['files']}
         for name, checksum in self.report['protected'].items():
+            if name == 'school.dff':
+                # The final grille-only repair follows this import. Keep the
+                # original protection chain and verify the resulting snapshot.
+                from beta_bundle import digest
+                before = ROOT / 'beta-assets/sources/last-release-fixes/school-before.dff'
+                self.assertEqual(digest(before.read_bytes()), checksum)
+                repair = json.loads((ROOT / 'beta-assets/last-release-fixes.json').read_text())
+                self.assertEqual(entries['archive-members/beta/' + name]['sha256'], repair['school']['model_sha256'])
+                continue
             self.assertEqual(entries['archive-members/beta/' + name]['sha256'], checksum, name)
 
     def test_new_models_have_complete_textures_and_existing_switch(self):

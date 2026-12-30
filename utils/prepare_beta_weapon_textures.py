@@ -7,6 +7,8 @@ from import_gta3d import textures,dictionary
 def prepare():
  b=Bundle();source=BUNDLE/'sources/rnc-selected/modloader/Alpha Colt and Uzi/texture-overlays/models/misc.txd'
  overlay=textures(source.read_bytes());assert set(overlay)=={'uzi_all'}
+ bat=BUNDLE/'sources/last-release-fixes/gta3d-misc.txd'
+ if bat.exists():overlay['bat_all']=textures(bat.read_bytes())['bat_all']
  retail=original(BASE,'models/misc.txd')
  baseline=BUNDLE/'sources/rnc-selected/before/vehicle-misc.txd'
  if not baseline.exists():baseline.parent.mkdir(parents=True,exist_ok=True);baseline.write_bytes(b.load('models/misc.txd'))
@@ -20,6 +22,6 @@ def prepare():
    b.store(path,data,'models/misc.txd');reports.append(dict(path=path,vehicles=cars,weapons=weapons,sha256=digest(data)))
  b.store('models/misc.txd',b.load('features/misc-11/models/misc.txd'),'models/misc.txd');b.finish()
  (BUNDLE/'beta-weapon-textures.json').write_text(json.dumps(dict(package='WeaponTextures',source=source.relative_to(BUNDLE/'sources').as_posix(),rasters=sorted(overlay),
-   scope='Uzi weapon texture only; no Colt raster was present in the selected upstream overlay. Weapon models and statistics unchanged.',variants=reports),indent=2)+'\n')
- print('Prepared independent vehicle/weapon misc dictionaries; beta raster: uzi_all')
+   scope='Uzi and local GTA3D bat rasters; the companion last-release recipe replaces only bat geometry. Weapon statistics unchanged.',variants=reports),indent=2)+'\n')
+ print('Prepared independent vehicle/weapon misc dictionaries; beta rasters:',sorted(overlay))
 if __name__=='__main__':prepare()

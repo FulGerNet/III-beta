@@ -1,0 +1,23 @@
+{
+  "bat": {
+    "package": "WeaponTextures",
+    "model_sha256": "618a5a942d7ddf6edc9af188789502df3f6330d2aac1c72b85c245cf65139260",
+    "raster": "bat_all",
+    "other_weapon_geometries": "retail unchanged"
+  },
+  "school": {
+    "package": "SchoolBus",
+    "grille_triangles": 2,
+    "uv_vertices": 4,
+    "model_sha256": "cb04064244a0cc014d5070343a735d91321c7e79c561a4ed3c3d7d4c6288b4f0",
+    "positions_collision_lights": "unchanged"
+  },
+  "intro": {
+    "claude_alias": "betplay",
+    "claude_weapon_triangles": 268,
+    "robber_alias": "betrob",
+    "robber_weapon_triangles": 136,
+    "donors": "local original PLAYERX/colrob right-hand weapon faces only",
+    "gameplay_models": "unchanged"
+  }
+}

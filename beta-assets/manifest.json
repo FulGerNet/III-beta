@@ -190,6 +190,18 @@
       "asset": "files/archive-members/beta/beamer.txd"
     },
     {
+      "path": "archive-members/beta/betrob.dff",
+      "size": 70528,
+      "sha256": "6aead4433df28ba009077f7744278baa9376f96f6f43644de3a63e0b31095673",
+      "asset": "files/archive-members/beta/betrob.dff"
+    },
+    {
+      "path": "archive-members/beta/betrob.txd",
+      "size": 79656,
+      "sha256": "d99b2b461ef1f76167abca827d529004259e4d5f802d652c5a58cc2ab1ca709d",
+      "asset": "files/archive-members/beta/betrob.txd"
+    },
+    {
       "path": "archive-members/beta/bfinject.dff",
       "size": 159135,
       "sha256": "b881fa30f20b25c9470e2f91ebec56d8929281799f281b5bf199bdcbaa9dbdf2",
@@ -531,8 +543,8 @@
     },
     {
       "path": "archive-members/beta/kb_scrap_6.dff",
-      "size": 451920,
-      "sha256": "f8234f9e194ac0f6494318fa9996eb30a8cc49cf2c0a5587300ac819362debe6",
+      "size": 451992,
+      "sha256": "44ce3bba89c984716248d15453824d08b5902ab7e90acad498e5c7fc1ae49a77",
       "asset": "files/archive-members/beta/kb_scrap_6.dff"
     },
     {
@@ -739,8 +751,8 @@
     },
     {
       "path": "archive-members/beta/school.dff",
-      "size": 180224,
-      "sha256": "15ecf6bcae10facce17354751829273661c78ec4e56ee1a5dfe5b46ed8fe47e5",
+      "size": 177759,
+      "sha256": "cb04064244a0cc014d5070343a735d91321c7e79c561a4ed3c3d7d4c6288b4f0",
       "asset": "files/archive-members/beta/school.dff"
     },
     {
@@ -940,6 +952,18 @@
       "size": 8360,
       "sha256": "f626e59dde8d1a83b3be729e3af134fce93820f9aaaa363f18059d88893edcab",
       "asset": "files/archive-members/betaml/mariah.txd"
+    },
+    {
+      "path": "archive-members/claudebeta/betplay.dff",
+      "size": 95955,
+      "sha256": "135791302b9c3c2f3747494e1388ef6efba14285e60e0d3ad37c649005005d00",
+      "asset": "files/archive-members/claudebeta/betplay.dff"
+    },
+    {
+      "path": "archive-members/claudebeta/betplay.txd",
+      "size": 12380536,
+      "sha256": "a73714f7ae4cd960a086a14b13b464b1de90ae2ab211bb0df0ded5f2832ea80f",
+      "asset": "files/archive-members/claudebeta/betplay.txd"
     },
     {
       "path": "archive-members/claudebeta/player.dff",
@@ -1615,8 +1639,8 @@
     },
     {
       "path": "archive-members/gta3dmap/bridgefukb.dff",
-      "size": 160223,
-      "sha256": "287d9e8992cb93a15767a64667508b5382f3d013f161c5e994ca2e587ad4466f",
+      "size": 160395,
+      "sha256": "8bba7f4b4905dbb95c982918471099fb30677c6e9ef9d191d8b8b88c1605af35",
       "asset": "files/archive-members/gta3dmap/bridgefukb.dff"
     },
     {
@@ -6213,8 +6237,8 @@
     },
     {
       "path": "archive-members/gta3dmap/introbits.txd",
-      "size": 182312,
-      "sha256": "a79c12133c6f3cf344d5b8fa547c94327b5f855806167aec22e9e6cd827e9789",
+      "size": 199016,
+      "sha256": "82bcf9ef5af873f057d736f81dccbc3b129333ac622ef3e531bb25896576149d",
       "asset": "files/archive-members/gta3dmap/introbits.txd"
     },
     {
@@ -11763,14 +11787,14 @@
     },
     {
       "path": "archive-members/gta3dmap/trees.txd",
-      "size": 48040,
-      "sha256": "a3d8d1c3c04ecdab20a7579dfedd76058001293b4d801532244241ba1844b739",
+      "size": 185256,
+      "sha256": "de39b8db5056fbd7a6b2630dff251b6b4b50293f4354b4326984a5294e8a2a39",
       "asset": "files/archive-members/gta3dmap/trees.txd"
     },
     {
       "path": "archive-members/gta3dmap/trees2.txd",
-      "size": 52648,
-      "sha256": "ab2b9d6b63a77821588b54eb4972618fa5fb12adcae38a6d85758922ebfd8d6e",
+      "size": 197032,
+      "sha256": "cc2344d03d3f0c7679ae785fc8bb7295e13ad180af22032b3198f4384e06ea3e",
       "asset": "files/archive-members/gta3dmap/trees2.txd"
     },
     {
@@ -11808,6 +11832,12 @@
       "size": 30931,
       "sha256": "d42b62ce687c0a664b450ab4a4bd4225daf80b0f637c7dc3fcdf015b6a631003",
       "asset": "files/archive-members/gta3dmap/treeshads05.dff"
+    },
+    {
+      "path": "archive-members/gta3dmap/treesuni1.dff",
+      "size": 7432,
+      "sha256": "3ff6339d56dbfaed892c25f8e2cbb8106a30232296ce7657e92bec5f9a5faa3f",
+      "asset": "files/archive-members/gta3dmap/treesuni1.dff"
     },
     {
       "path": "archive-members/gta3dmap/trepatchindaa1.dff",
@@ -22627,8 +22657,8 @@
     },
     {
       "path": "features/misc-01/models/misc.txd",
-      "size": 107960,
-      "sha256": "08c674d74b7225bd834fa47bb7d7c26265cd434e4739fd920d188afc7e3457ca",
+      "size": 107976,
+      "sha256": "3df464bf0b3f04978072b202dde8b4ba2440f3e4377db3fbdbf34def1ea8fd42",
       "base": "models/misc.txd",
       "base_sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6",
       "asset": "patches/features/misc-01/models/misc.txd.json.gz"
@@ -22643,8 +22673,8 @@
     },
     {
       "path": "features/misc-11/models/misc.txd",
-      "size": 107192,
-      "sha256": "409fe7ca4942255b682d031f274208f574192a848e0137165ff3aa2917cd4293",
+      "size": 107208,
+      "sha256": "671789e2de3107b8c354e923f1660b72b86f2faabe56038392a0a9c3db2aa512",
       "base": "models/misc.txd",
       "base_sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6",
       "asset": "patches/features/misc-11/models/misc.txd.json.gz"
@@ -22910,6 +22940,14 @@
       "asset": "patches/models/Coll/vehicles.col.json.gz"
     },
     {
+      "path": "models/generic/weapons.dff",
+      "size": 165283,
+      "sha256": "618a5a942d7ddf6edc9af188789502df3f6330d2aac1c72b85c245cf65139260",
+      "base": "models/generic/weapons.dff",
+      "base_sha256": "ba6ab3d335450a5c86729940b0cf0682a885ba998656fec5b0bcb820d391dc12",
+      "asset": "patches/models/generic/weapons.dff.json.gz"
+    },
+    {
       "path": "models/generic/wheels.dff",
       "size": 84187,
       "sha256": "badfd0fab87285fc51d238f7dcc46c63d1b50cb28a2411596280acfdfd6e119f",
@@ -22925,8 +22963,8 @@
     },
     {
       "path": "models/misc.txd",
-      "size": 107192,
-      "sha256": "409fe7ca4942255b682d031f274208f574192a848e0137165ff3aa2917cd4293",
+      "size": 107208,
+      "sha256": "671789e2de3107b8c354e923f1660b72b86f2faabe56038392a0a9c3db2aa512",
       "base": "models/misc.txd",
       "base_sha256": "fb6ebee7d6793bc4287261a2d6e0b31552c1f1563742b7ef8799a5d01134c9a6",
       "asset": "patches/models/misc.txd.json.gz"
@@ -36441,6 +36479,10 @@
           "path": "archive-members/gta3dmap/treeshads05.dff"
         },
         {
+          "name": "treesuni1.dff",
+          "path": "archive-members/gta3dmap/treesuni1.dff"
+        },
+        {
           "name": "trepatchindaa1.dff",
           "path": "archive-members/gta3dmap/trepatchindaa1.dff"
         },
@@ -36846,6 +36888,14 @@
       "path": "models/re3beta/claudebeta",
       "members": [
         {
+          "name": "betplay.dff",
+          "path": "archive-members/claudebeta/betplay.dff"
+        },
+        {
+          "name": "betplay.txd",
+          "path": "archive-members/claudebeta/betplay.txd"
+        },
+        {
           "name": "player.dff",
           "path": "archive-members/claudebeta/player.dff"
         },
@@ -36901,6 +36951,14 @@
         {
           "name": "beamer.txd",
           "path": "archive-members/beta/beamer.txd"
+        },
+        {
+          "name": "betrob.dff",
+          "path": "archive-members/beta/betrob.dff"
+        },
+        {
+          "name": "betrob.txd",
+          "path": "archive-members/beta/betrob.txd"
         },
         {
           "name": "bfinject.dff",
